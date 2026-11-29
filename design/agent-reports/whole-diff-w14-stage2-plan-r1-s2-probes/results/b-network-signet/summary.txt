@@ -1,0 +1,3 @@
+## b-network-signet
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_comparison_basis']
+     ['Summary [   0.754s] 46 tests run: 45 passed, 1 failed, 0 skipped']

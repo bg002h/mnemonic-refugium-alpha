@@ -1,0 +1,5 @@
+PASS specification
+PASS inventory-tests
+PASS inventory
+PASS W14S2FIX plan gate; logs: /scratch/code/shibboleth/w14-stage2-fixed-evidence/build-query-response-plan-r1
+Not covered: assertion/fixture/advice correctness, failure causes, mutants, toolkit full CI/PDF/prose, remote platform CI, independent review.

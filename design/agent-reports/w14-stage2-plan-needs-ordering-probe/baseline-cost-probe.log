@@ -1,0 +1,3 @@
+$ /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/baseline-cost-probe
+original actual cost::tree_costs=Err(CostUnsignable { path: "@0, @1, @2 with older(288)" })
+replacement actual cost::tree_costs=Ok([PathCost { path: Path { leaves: {4, 5}, keys: {0, 1, 2}, locks: [PathLock { node: 5, kind: Blocks, value: 144, unclamped: 144, clamped: false, origin: Template }], key_path: false }, weight_wu: 536 }, PathCost { path: Path { leaves: {8, 9}, keys: {3, 4, 5}, locks: [PathLock { node: 9, kind: Blocks, value: 288, unclamped: 288, clamped: false, origin: Template }], key_path: false }, weight_wu: 535 }])

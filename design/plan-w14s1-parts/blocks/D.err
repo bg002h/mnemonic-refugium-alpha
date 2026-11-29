@@ -1,0 +1,11 @@
+gen_edits: crates/mr-cli/src/create.rs: 1 block(s)
+gen_edits: crates/mr-codec/src/app/create/chainrun.rs: 2 block(s)
+gen_edits: crates/mr-codec/src/app/create/rootrun.rs: 1 block(s)
+gen_edits: crates/mr-codec/src/app/request.rs: 2 block(s)
+gen_edits: crates/mr-codec/src/bip85.rs: 2 block(s)
+gen_edits: crates/mr-codec/src/chain_text.rs: 2 block(s)
+gen_edits: crates/mr-codec/src/error.rs: 2 block(s)
+gen_edits: crates/mr-codec/tests/m9_guard.rs: 1 block(s)
+gen_edits: touch (none)
+gen_edits: git rm (none)
+gen_edits: 13 edit(s), D1 to D13

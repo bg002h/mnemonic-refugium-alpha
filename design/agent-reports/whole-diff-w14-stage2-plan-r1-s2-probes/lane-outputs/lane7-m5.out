@@ -1,0 +1,24 @@
+## gift-nolock-broad
+  extra: rc=100 compile_error=False fails=['mr-codec::codec_tests every_test_file_is_listed']
+     ['Summary [ 103.599s] 1221 tests run: 1220 passed, 1 failed, 1 skipped']
+## gift-subset-broad
+  extra: rc=100 compile_error=False fails=['mr-codec::codec_tests every_test_file_is_listed']
+     ['Summary [ 100.741s] 1221 tests run: 1220 passed, 1 failed, 1 skipped']
+## gift-any-creator-broad
+  extra: rc=100 compile_error=False fails=['mr-codec::codec_tests every_test_file_is_listed']
+     ['Summary [  93.515s] 1221 tests run: 1220 passed, 1 failed, 1 skipped']
+## opens-time-ge-broad
+  extra: rc=100 compile_error=False fails=['mr-codec::codec_tests every_test_file_is_listed', 'mr-codec::codec_tests m10a_kits::m10a_kit_vec_heir_older2400_passes', 'mr-codec::codec_tests m10a_seeds::m10a_corpus_committed']
+     ['Summary [  70.962s] 1221 tests run: 1218 passed, 3 failed, 1 skipped']
+## opens-wait-min-broad
+  extra: rc=100 compile_error=False fails=['mr-codec::codec_tests every_test_file_is_listed']
+     ['Summary [  79.467s] 1221 tests run: 1220 passed, 1 failed, 1 skipped']
+## opens-wait-seconds-1-broad
+  extra: rc=100 compile_error=False fails=['mr-codec::codec_tests every_test_file_is_listed']
+     ['Summary [  61.953s] 1221 tests run: 1220 passed, 1 failed, 1 skipped']
+## project-letters-skip-root-broad
+  extra: rc=100 compile_error=False fails=['mr-codec::codec_tests every_test_file_is_listed']
+     ['Summary [  52.079s] 1221 tests run: 1220 passed, 1 failed, 1 skipped']
+## project-groups-sorted-broad
+  extra: rc=100 compile_error=False fails=['mr-codec::codec_tests every_test_file_is_listed']
+     ['Summary [  43.999s] 1221 tests run: 1220 passed, 1 failed, 1 skipped']

@@ -1,0 +1,15 @@
+Q2 mk1 arm dropped: Summary [   2.284s] 186 tests run: 185 passed, 1 failed, 4048 skipped; fail ['fj3_refuse_seat_out_of_range']
+Q3 script unmapped ANCHOR 5
+Q7 siblings out of letter set: Summary [   2.256s] 186 tests run: 185 passed, 1 failed, 4048 skipped; fail ['fj3_at47_sibling_letter']
+Q7 hint always: Summary [   2.269s] 186 tests run: 181 passed, 5 failed, 4048 skipped; fail ['fj3_at47_fate_triggers', 'fj3_at47_hk_text', 'fj3_at47_sibling_hint', 'fj3_at47_sibling_letter', 'fj3_recipe_hot_command']
+Q7 hint never: Summary [   2.245s] 186 tests run: 175 passed, 11 failed, 4048 skipped; fail ['fj3_at47_chain_flags', 'fj3_at47_fate_triggers', 'fj3_at47_hn_text', 'fj3_at47_hs_text', 'fj3_at47_part1b_without_root', 'fj3_at47_r_sources', 'fj3_at47_room_successor', 'fj3_at47_root_line', 'fj3_at47_root_line_conditions', 'fj3_at47_sibling_hint', 'fj3_at47_text_carry_over']
+Q7 hint ignores --sibling: Summary [   2.280s] 186 tests run: 184 passed, 2 failed, 4048 skipped; fail ['fj3_at47_sibling_hint', 'fj3_at47_sibling_letter']
+Q7 predicate lacks hint: Summary [   2.230s] 186 tests run: 174 passed, 12 failed, 4048 skipped; fail ['fj3_at47_chain_flags', 'fj3_at47_fate_triggers', 'fj3_at47_hn_text', 'fj3_at47_hs_text', 'fj3_at47_part1b_without_root', 'fj3_at47_r_sources', 'fj3_at47_room_successor', 'fj3_at47_root_line', 'fj3_at47_root_line_conditions', 'fj3_at47_root_line_hot_parent', 'fj3_at47_sibling_hint', 'fj3_at47_text_carry_over']
+Q7 no value_parser: Summary [   2.302s] 186 tests run: 185 passed, 1 failed, 4048 skipped; fail ['fj3_flag_sibling_values']
+Q7 prefix dropped: Summary [   2.267s] 186 tests run: 185 passed, 1 failed, 4048 skipped; fail ['fj3_flag_sibling_values']
+Q8 joiner: Summary [   2.299s] 186 tests run: 184 passed, 2 failed, 4048 skipped; fail ['fj3_at48_letters_alternatives', 'fj3_at48_no_path']
+Q9 header: Summary [   2.276s] 186 tests run: 185 passed, 1 failed, 4048 skipped; fail ['fj3_destination_rule_lines']
+Q9 (a): Summary [   2.288s] 186 tests run: 185 passed, 1 failed, 4048 skipped; fail ['fj3_destination_rule_lines']
+Q9 (b): Summary [   2.351s] 186 tests run: 185 passed, 1 failed, 4048 skipped; fail ['fj3_destination_rule_lines']
+
+[exited with code 0]

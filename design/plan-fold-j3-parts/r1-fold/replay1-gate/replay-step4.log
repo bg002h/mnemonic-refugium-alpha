@@ -1,0 +1,34 @@
+V1 crates/mr-codec/src/lost_text.rs: OK (append)
+V2 crates/mr-cli/src/lost_or_stolen.rs: OK (append)
+V3 crates/mr-cli/src/lost_or_stolen/triage.rs: OK (append)
+V4 crates/mr-cli/src/lost_or_stolen/verdict.rs: OK (append)
+V5 crates/mr-cli/src/lost_or_stolen/gone.rs: OK (append)
+V6 crates/mr-cli/src/lost_or_stolen/succ.rs: OK (append)
+V7 crates/mr-cli/src/lost_or_stolen/sweep.rs: OK (append)
+V8 crates/mr-cli/src/main.rs: OK (insert-after)
+V9 crates/mr-cli/src/main.rs: OK (insert-after)
+V10 crates/mr-cli/src/main.rs: OK (insert-after)
+V11 crates/mr-cli/tests/m12_fold_e45.rs: OK (insert-after)
+plan-edits: applied 11 edit(s) of step V to 9 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  86.039s] 4200 tests run: 4053 passed, 147 failed, 36 skipped
+4140 rows with a Quote column: 3519 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before V that fail: none
+other failing tests: none
+later rows failing: 147
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD a26c08c8] GREEN V: fold J slice J3, the verb (lead's replay)
+ 9 files changed, 952 insertions(+)
+ create mode 100644 crates/mr-cli/src/lost_or_stolen.rs
+ create mode 100644 crates/mr-cli/src/lost_or_stolen/gone.rs
+ create mode 100644 crates/mr-cli/src/lost_or_stolen/succ.rs
+ create mode 100644 crates/mr-cli/src/lost_or_stolen/sweep.rs
+ create mode 100644 crates/mr-cli/src/lost_or_stolen/triage.rs
+ create mode 100644 crates/mr-cli/src/lost_or_stolen/verdict.rs

@@ -1,0 +1,169 @@
+{
+  "base": "b1699d2114390944bd3dda98adc60aff483247b6",
+  "worktree": "/scratch/code/shibboleth/mr-w14s2-typed-mutations",
+  "target": "/scratch/cache/w14-stage2-typed-mutations-b1699d21",
+  "pid": 3595456,
+  "active": null,
+  "completed": {
+    "missing-callback": {
+      "exit_code": 100,
+      "command": [
+        "cargo",
+        "nextest",
+        "run",
+        "--locked",
+        "-p",
+        "mr-codec",
+        "--test",
+        "codec_tests",
+        "--all-features",
+        "--no-fail-fast",
+        "-E",
+        "test(/(^|::)w14s2_typed_callback_order$/)"
+      ],
+      "log": "missing-callback.log",
+      "sha256": "a636afe10a3d66766bba87882fc3b3e131e1ba404c1da57aae5e34e79ab0ebcb",
+      "diff_sha256": "91471139255e18d77aa377b55ba27bd5139c2f8a45e5cd58d84ca45e6b8c2d06"
+    },
+    "wrong-failure-kind": {
+      "exit_code": 100,
+      "command": [
+        "cargo",
+        "nextest",
+        "run",
+        "--locked",
+        "-p",
+        "mr-codec",
+        "--test",
+        "codec_tests",
+        "--all-features",
+        "--no-fail-fast",
+        "-E",
+        "test(/(^|::)w14s2_typed_matches_print$/)"
+      ],
+      "log": "wrong-failure-kind.log",
+      "sha256": "6353af3b3f7ae0fa25d5ca059419ac27b949cd71de85de7b79d5504460be60cd",
+      "diff_sha256": "6b9ece04b9f988ee991a7b0a1c3aa09556efe47596f2bff069c1310f35b0f482"
+    },
+    "omitted-kit": {
+      "exit_code": 100,
+      "command": [
+        "cargo",
+        "nextest",
+        "run",
+        "--locked",
+        "-p",
+        "mr-codec",
+        "--test",
+        "codec_tests",
+        "--all-features",
+        "--no-fail-fast",
+        "-E",
+        "test(/(^|::)w14s2_typed_kitview_refuges$/)"
+      ],
+      "log": "omitted-kit.log",
+      "sha256": "3ceaf04dba5a16d1a1207c863e17c4074ec835604d97cc89435c1e618782847a",
+      "diff_sha256": "124e65ffe31b5c2ec85054b61156413b4a8dd1e2843bee67b32e3b3be311f78e"
+    },
+    "omitted-holder": {
+      "exit_code": 100,
+      "command": [
+        "cargo",
+        "nextest",
+        "run",
+        "--locked",
+        "-p",
+        "mr-codec",
+        "--test",
+        "codec_tests",
+        "--all-features",
+        "--no-fail-fast",
+        "-E",
+        "test(/(^|::)w14s2_typed_kitview_refuges$/)"
+      ],
+      "log": "omitted-holder.log",
+      "sha256": "40bd62b5c37b966dc8884e7bf8512d908952e5ed8c820d1b4ae8f341b7883a57",
+      "diff_sha256": "25b0d96147b8c00e3d8483db77e8017c6962cdfb3c3c73eabb69057c222b9181"
+    },
+    "wrong-quorum": {
+      "exit_code": 100,
+      "command": [
+        "cargo",
+        "nextest",
+        "run",
+        "--locked",
+        "-p",
+        "mr-codec",
+        "--test",
+        "codec_tests",
+        "--all-features",
+        "--no-fail-fast",
+        "-E",
+        "test(/(^|::)w14s2_typed_kitview_refuges$/)"
+      ],
+      "log": "wrong-quorum.log",
+      "sha256": "62ed4b191fd08ceba82c48872569ea5d4f35b8fb801a4d068ff7aeaaee95d97c",
+      "diff_sha256": "8e5c4e9e0893d8ea8cd17a303d6dee87c97d0e3627c444b10edc89d5804ecb28"
+    },
+    "qms3-truncated-vector": {
+      "exit_code": 100,
+      "command": [
+        "cargo",
+        "nextest",
+        "run",
+        "--locked",
+        "-p",
+        "mr-codec",
+        "--test",
+        "codec_tests",
+        "--all-features",
+        "--no-fail-fast",
+        "-E",
+        "test(/(^|::)w14s2_typed_failure_kind$/)"
+      ],
+      "log": "qms3-truncated-vector.log",
+      "sha256": "63444b2922b2b72ccb3e6006c43ba6b7d3065aabf9097a59ce74a86a28516573",
+      "diff_sha256": "55b23b29b388afcaa330dc1553b963c25bc8858f5aeb8288df7f61b5eb3599d0"
+    },
+    "parent-for-hot-child": {
+      "exit_code": 100,
+      "command": [
+        "cargo",
+        "nextest",
+        "run",
+        "--locked",
+        "-p",
+        "mr-codec",
+        "--test",
+        "codec_tests",
+        "--all-features",
+        "--no-fail-fast",
+        "-E",
+        "test(/(^|::)w14s2_typed_stdout_fields$/)"
+      ],
+      "log": "parent-for-hot-child.log",
+      "sha256": "96a773b6bb0e43b014a06bf976125a7284c072e8ed31611c314671428680863d",
+      "diff_sha256": "d3b4bc31a29430a97e34f3dcbaf983b4217036667afcb02df2a6126e4fdf133e"
+    }
+  },
+  "control": {
+    "exit_code": 0,
+    "command": [
+      "cargo",
+      "nextest",
+      "run",
+      "--locked",
+      "-p",
+      "mr-codec",
+      "--test",
+      "codec_tests",
+      "--all-features",
+      "--no-fail-fast",
+      "-E",
+      "test(/(^|::)(w14s2_typed_kitview_refuges|w14s2_typed_alone_spend|w14s2_typed_creator_verdict|w14s2_typed_failure_kind|w14s2_typed_band|w14s2_typed_matches_print|w14s2_typed_callback_order|w14s2_typed_late_unlock|w14s2_typed_shapes_errors|w14s2_typed_stdout_fields)$/)"
+    ],
+    "log": "control.log",
+    "sha256": "ebc0367c62b7995273ed210a31cef7d2872f1be9019643832b16055969032faa"
+  },
+  "finished": true
+}

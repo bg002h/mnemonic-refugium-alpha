@@ -1,0 +1,42 @@
+{
+  "runtime_baseline": "8bd88d90920cfcdea3447b6b8b6866dd3525c0b0",
+  "test_checkpoint": "0ec7fe9d plus owner/unknown retired-fixture strengthening and helper formatting in this commit",
+  "discovered": 15,
+  "run": 15,
+  "passed": [
+    "w14s2_fixed_recipient_gift_runs",
+    "w14s2_fixed_compromised_runs"
+  ],
+  "failed": {
+    "w14s2_fixed_all_fixed": "Independent full checklist advice item/order/prefix differs",
+    "w14s2_fixed_eternal": "Independent full checklist advice item/order/prefix differs",
+    "w14s2_fixed_mixed": "Independent full checklist advice item/order/prefix differs",
+    "w14s2_fixed_epochless": "Independent full checklist advice item/order/prefix differs",
+    "w14s2_fixed_typed_parity": "Independent full checklist advice item/order/prefix differs",
+    "w14s2_fixed_card_current_unchanged": "Independent full checklist advice item/order/prefix differs",
+    "w14s2_fixed_later_metadata": "Independent full checklist advice item/order/prefix differs",
+    "w14s2_fixed_gift_destination_runs": "Missing concrete source destination-choice line before step 1",
+    "w14s2_fixed_birthday_destination_runs": "Missing concrete source destination-choice line before step 1",
+    "w14s2_fixed_owner_destination_runs": "Missing concrete source destination-choice line before step 1",
+    "w14s2_fixed_unknown_destination_runs": "Missing concrete source destination-choice line before step 1",
+    "w14s2_fixed_address_refusal": "Missing complete conditional FIXED/ETERNAL refusal text after successful query/consent checks",
+    "fixed_advice_cli_parity": "Actual CLI differs from independent complete checklist advice before parity"
+  },
+  "failure_causes_reviewed": true,
+  "limits": [
+    "First failing assertion stops each row; later cases await implementation/mutation runs.",
+    "Baseline predates the independent empty-query plan correction c8399e18; that legacy test is outside the 15-test acceptance selection.",
+    "No runtime change, whole-suite GREEN, mutant, manual or whole-diff review acceptance."
+  ],
+  "sha256": {
+    "specification.log": "1c4136ab26f54fcc24f0c3be4af22756199480a415494390a37573bfd2156565",
+    "inventory-tests.log": "c48b91fa87247fa9868c21ee771f21b1553fad9423993f27118d46d9ddcb9fe3",
+    "inventory.log": "a0bcf54f77c5c25d36af9f2cb8d01c5c83e18c7113ff837defa586f8c827cab7",
+    "compiled.json": "ccb50e9b8eb1ef0d006e97b1c438ed91500897d3f69d6bb179ec538ffcfd08a2",
+    "compiled-build.log": "5e1b1231ab2b09af100995371da369715eed337075c931b0b4dc220ba40e74a3",
+    "compiled.log": "5546c97c5194eec94499425fca1162ea877ddf9cf76f9a98e5d53791d71bf1b3",
+    "baseline.log": "ddffe1849deca5e3a43e867ca946229c4bf531ab462218e003d7111ebac62a6f",
+    "baseline-accounting.log": "c84bfab581444fa0477a6d5c968ee48729617d15d6c132542d8c7be5e2cfdd01",
+    "gate-driver.log": "ca6cedc31361d9b889ca846e332f05157be7314e597fe53e21b5e2e1d7fc02c8"
+  }
+}

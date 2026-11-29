@@ -1,0 +1,27 @@
+{
+  "status": "Precise counting companion passes; public route/graph and complete build remain unfinished.",
+  "red_commit": "b2c619282b8f44e88d1dd854eb8aad31d1668afc",
+  "source_files": {
+    "crates/mr-codec/src/paths.rs": "0728626e3eda790d35898bdc1d077ad067a6b4c72e6151fd9d2ea4cc428f2788",
+    "crates/mr-codec/src/plan_analysis/tests.rs": "a4751b6bc6aaf06274dfc7f96b79de35635076272a15e624c5d85f98736db113"
+  },
+  "artifacts": {
+    "private-green.log": "44b711b1022d535b7b5375572509c5908ff0b3b15365581e7b45bf222b1ff12b",
+    "preserved-counting.log.gz": "25e4d6d9cd917f3852d2d4a35118dc74db61a2b1686d293404343a2ec5857d46"
+  },
+  "private_green": {
+    "run": 1,
+    "passed": 1,
+    "exit": 0,
+    "cases": "3432 exact,6435 limit,intermediate15of15 limit,4096/4160 product,no witness,missing lock witness,unsupported tree,shape error,public wrapper simple outcomes"
+  },
+  "preservation": {
+    "status": "complete",
+    "source_commit": "f07fd1e3",
+    "run": 4,
+    "passed": 4,
+    "exit_code": 0,
+    "scope": "four existing jf13 counting/seed-group owners; not the full127/full suite"
+  },
+  "next": "Finish preserved counting run; connect exact path/shared reporting calculations, real invariant fault RED and bounded collaborator RED, group graph/holder results. Renew route proof and final gates later."
+}

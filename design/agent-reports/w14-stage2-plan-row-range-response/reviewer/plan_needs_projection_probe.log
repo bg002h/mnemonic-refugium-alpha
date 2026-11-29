@@ -1,0 +1,6 @@
+same=false, code=0, kits=2
+alice: [NeedsLine { path: 1, keys: 2, person: "alice", held: ['B', 'D'], from_roots: [] }]
+bob: [NeedsLine { path: 1, keys: 2, person: "alice", held: ['B', 'D'], from_roots: [] }]
+same=true, code=0, kits=2
+alice: [NeedsLine { path: 1, keys: 2, person: "alice", held: ['B'], from_roots: [] }]
+bob: [NeedsLine { path: 1, keys: 2, person: "alice", held: ['B'], from_roots: [] }]

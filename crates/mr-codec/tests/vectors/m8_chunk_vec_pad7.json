@@ -1,0 +1,112 @@
+{
+  "chunk_headers": [
+    {
+      "chunk_set_id": "3a0c4",
+      "content_bytes": 10,
+      "count": 2,
+      "index": 0,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "3a0c4",
+      "content_bytes": 10,
+      "count": 2,
+      "index": 1,
+      "ok": true,
+      "version": 15
+    }
+  ],
+  "chunks": [
+    "mr1l8gxyqsqquyzq027ejqq8e5ge7gz6j250dqmd",
+    "mr1l8gxyqstsspqsgqpsgwzyxqqpu59fz8te8ftd"
+  ],
+  "decode": {
+    "testnet": {
+      "chunk_set_id": "3a0c4",
+      "content": "00e10407abd990007cd170804104003043844300",
+      "header": {
+        "anchor_height": null,
+        "anchor_time": null,
+        "bundle": null,
+        "delta_blocks": null,
+        "delta_seconds": null,
+        "horizon": null,
+        "own_wallet": null,
+        "path_convention": true,
+        "purpose_number": 270028,
+        "rounds": [
+          {
+            "round": 70000,
+            "seat": 1
+          }
+        ],
+        "seat_map": "identity",
+        "slots": 1,
+        "table": {
+          "preset": 0
+        },
+        "units": 1
+      },
+      "identity": {
+        "digest": "467f919d62aecf22",
+        "digest_pad_bits": 3,
+        "digest_preimage": "6d72312f636172640000005b00e10407abd990007cd170800000074410400304384430",
+        "header_bits": "0000000011100001000001000000011110101011110110011001000000000000011111001101000101110000100",
+        "header_pad_bits": 4,
+        "lh": 91,
+        "lh_mod_5": 1,
+        "set_id": "073e0ac094567239",
+        "set_id_header_bits": "0000000011000001000001000000011110101011110110011001000000000000011111001101000101110000100",
+        "set_id_prefix32": "073e0ac0",
+        "set_id_preimage": "00c10407abd990007cd17080074410400304384430",
+        "total_bits": 58
+      },
+      "lh": 91,
+      "md1_00": {
+        "strings": [
+          "md15z874anyywql6hkvs3lchqrzpl40veprj5qqcy8pzrqsmf8wg0g4m8s8"
+        ],
+        "warning": null
+      },
+      "n": 3,
+      "ok": true,
+      "p_bits": "0010000010000010000000000001100000100001110000100010000110",
+      "p_plus_bits": "1010000010001111111010101111011001100100001000111000000111111101010111101100110010000100011111111000101110000000011000100000111111101010111101100110010000100011100101010000000000001100000100001110000100010000110",
+      "p_plus_total_bits": 211,
+      "p_total_bits": 58,
+      "pad_bits": 7,
+      "paths": [
+        "m/270028'/1'/0'",
+        "m/270028'/1'/2240001'",
+        "m/270028'/1'/2'"
+      ],
+      "policy_id_00": "9eab4858553f0a3e291c21442deab4f8",
+      "seat_letters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "slot_refusals": [],
+      "slots": 1,
+      "units": [
+        "sortedmulti(2,@0,@1,@2)"
+      ],
+      "warnings": []
+    }
+  },
+  "name": "m8_chunk_vec_pad7",
+  "note": "a chunked card whose content needs 7 zero bits after P to reach a byte: accepted",
+  "repair": {
+    "corrections": [],
+    "exit": 0,
+    "report": "mr1l8gxyqsqquyzq027ejqq8e5ge7gz6j250dqmd\nmr1l8gxyqstsspqsgqpsgwzyxqqpu59fz8te8ftd\n",
+    "strings": [
+      "mr1l8gxyqsqquyzq027ejqq8e5ge7gz6j250dqmd",
+      "mr1l8gxyqstsspqsgqpsgwzyxqqpu59fz8te8ftd"
+    ]
+  },
+  "trace_rows": [
+    "m8_chunk_pad_le7"
+  ]
+}

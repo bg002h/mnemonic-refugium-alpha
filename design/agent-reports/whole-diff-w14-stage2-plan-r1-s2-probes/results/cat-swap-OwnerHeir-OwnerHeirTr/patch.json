@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "OwnerHeir => 0,\n                OwnerHeirTr => 1,",
+ "new": "OwnerHeir => 1,\n                OwnerHeirTr => 0,"
+}

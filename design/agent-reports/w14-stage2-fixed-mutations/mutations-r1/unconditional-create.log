@@ -1,0 +1,53 @@
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-mutants/crates/mr-cli)
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-mutants/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 31s
+────────────
+ Nextest run ID 3cb261d8-0aa2-498d-ba94-bf0dfa816ea9 with nextest profile: default
+    Starting 2 tests across 5 binaries (4508 tests skipped)
+        FAIL [   0.341s] (1/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_all_fixed
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_all_fixed ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_all_fixed
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3225 filtered out; finished in 0.33s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_all_fixed' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:205:5:
+    assertion `left == right` failed: independent complete advice items/order/prefix
+      left: ["  - migrate on spend: ETERNAL refuges only. Check the refuge's kit notes before following this advice; if its choice is unknown, confirm it first. For an ETERNAL refuge, when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline. FIXED funds are not rolled forward (§7a)."]
+     right: ["  - refuge 0 is fixed: no routine rollover. Leave other unspent outputs at their intended epoch. Any change kept in this refuge stays at the source member's epoch and policy; for birthday gifts, that is the epoch of the birthday being spent. Ordinary payments and recovery from compromise are still possible (§7a)."]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.393s] (2/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_mixed
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_mixed ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_mixed
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3225 filtered out; finished in 0.39s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_mixed' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:205:5:
+    assertion `left == right` failed: independent complete advice items/order/prefix
+      left: ["  - migrate on spend: ETERNAL refuges only. Check the refuge's kit notes before following this advice; if its choice is unknown, confirm it first. For an ETERNAL refuge, when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline. FIXED funds are not rolled forward (§7a)."]
+     right: ["  - refuge 0 is fixed: no routine rollover. Leave other unspent outputs at their intended epoch. Any change kept in this refuge stays at the source member's epoch and policy; for birthday gifts, that is the epoch of the birthday being spent. Ordinary payments and recovery from compromise are still possible (§7a).", "  - refuge 1: migrate on spend: ETERNAL refuges only. Check the refuge's kit notes before following this advice; if its choice is unknown, confirm it first. For an ETERNAL refuge, when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline. FIXED funds are not rolled forward (§7a)."]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+────────────
+     Summary [   0.397s] 2 tests run: 0 passed, 2 failed, 4508 skipped
+        FAIL [   0.341s] (1/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_all_fixed
+        FAIL [   0.393s] (2/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_mixed
+error: test run failed

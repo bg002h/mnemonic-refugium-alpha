@@ -1,0 +1,2 @@
+warning: test chains do not keep 10-minute blocks: the tip check and the dates are rough; check the tip by hand
+mr: `--slots` line 1 (slot 1): the row is all keep, so its members are slot 0's at every epoch and the heir would scan it for nothing: drop the row, or give it an operation (`mr units` lists them)

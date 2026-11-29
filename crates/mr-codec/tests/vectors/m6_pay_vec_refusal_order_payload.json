@@ -1,0 +1,18 @@
+{
+  "card": "mr1qzssspatmxgqyzpqqxppcgsc5hg4dr6x89g7e5sp",
+  "decode": {
+    "main": {
+      "ok": false,
+      "refusal": "md1 TLV tag 0x05 is outside this version's closed set (0x01 Fingerprints, 0x02 Pubkeys, 0x03 OriginPathOverrides): a new tag needs a new mr version"
+    },
+    "signet": {
+      "ok": false,
+      "refusal": "md1 TLV tag 0x05 is outside this version's closed set (0x01 Fingerprints, 0x02 Pubkeys, 0x03 OriginPathOverrides): a new tag needs a new mr version"
+    }
+  },
+  "name": "m6_pay_vec_refusal_order_payload",
+  "note": "an unknown TLV (step 2) and a wrong U (step 4): the payload's refusal",
+  "trace_rows": [
+    "m6_pay_vec_refusal_order"
+  ]
+}

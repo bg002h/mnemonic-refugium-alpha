@@ -1,0 +1,12 @@
+## parent-quorum-all-seats
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_limits']
+     ['Summary [   1.135s] 56 tests run: 55 passed, 1 failed, 0 skipped']
+## parent-no-epoch-zero
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_counts_paths_never_omits_an_unavailable_refuge', 'mr-codec::w14s2 w14s2_plan_no_epoch']
+     ['Summary [   0.744s] 57 tests run: 55 passed, 2 failed, 0 skipped']
+## parent-root-child-index-only
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_pending_indices']
+     ['Summary [   0.660s] 57 tests run: 56 passed, 1 failed, 0 skipped']
+## parent-regrow-first-nonempty
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_regrow']
+     ['Summary [   0.654s] 57 tests run: 56 passed, 1 failed, 0 skipped']

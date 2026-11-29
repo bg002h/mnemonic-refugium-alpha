@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "                OwnerHeir => 0,\n                OwnerHeirTr => 1,\n                TwoOfThreeHeir => 2,\n                TwoOfThreeHeirTr => 3,\n                ThreeOfFiveTwoHeirs => 4,\n                ThreeOfFiveTwoHeirsTr => 5,\n                Gift => 6,\n                GiftTr => 7,",
+ "new": "                OwnerHeir => 6,\n                OwnerHeirTr => 7,\n                TwoOfThreeHeir => 2,\n                TwoOfThreeHeirTr => 3,\n                ThreeOfFiveTwoHeirs => 4,\n                ThreeOfFiveTwoHeirsTr => 5,\n                Gift => 0,\n                GiftTr => 1,"
+}

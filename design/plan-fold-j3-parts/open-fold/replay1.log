@@ -1,0 +1,623 @@
+===== step 0
+clippy 0.1.85 (4d91de4e48 2025-02-17)
+inputs-present
+9
+1
+1
+1
+mk 0.13.0
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+plan-edits: all 19 edit(s) of step E apply (--check: nothing written)
+base exit 0
+     Summary [  84.029s] 4012 tests run: 4012 passed, 35 skipped
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 192 rows with a quote the spec does not hold (194 pieces: 0 new, 194 allowlisted); 0 stale allowlist entries; 0 unparsed
+
+===== step 1
+D1 crates/mr-codec/src/paths.rs: OK (insert-before)
+D2 crates/mr-codec/src/card.rs: OK (insert-after)
+D3 crates/mr-codec/src/lib.rs: OK (insert-after)
+D4 crates/mr-codec/src/lost.rs: OK (append)
+D5 crates/mr-codec/src/lost_text.rs: OK (append)
+D6 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+D7 crates/mr-cli/tests/all.rs: OK (insert-after)
+D8 crates/mr-cli/tests/all.rs: OK (insert-after)
+D9 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+D10 crates/mr-cli/tests/fj3_kits.rs: OK (append)
+D11 crates/mr-cli/tests/fj3_los.rs: OK (append)
+D12 crates/mr-cli/tests/fj3_lost.rs: OK (append)
+D13 crates/mr-cli/tests/fj3_member.rs: OK (append)
+D14 crates/mr-cli/tests/fj3_pages.rs: OK (append)
+plan-edits: applied 14 edit(s) of step D to 13 file(s)
+R100 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R101 crates/mr-cli/tests/fj3_member.rs: OK (append)
+R102 crates/mr-cli/tests/fj1_guard.rs: OK (insert-before)
+R103 crates/mr-cli/tests/fj1_guard.rs: OK (replace)
+R104 crates/mr-cli/tests/fj1_guard.rs: OK (replace)
+R105 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R106 crates/mr-cli/tests/fj3_member.rs: OK (append)
+R201 crates/mr-codec/src/lost.rs: OK (append)
+R202 crates/mr-cli/tests/fj3_lost.rs: OK (append)
+R300 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R301 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R302 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R303 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R400 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R401 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R500 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R501 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R502 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R600 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R601 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R602 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R603 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R604 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R605 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R606 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R607 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R608 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R609 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R610 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R611 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R612 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R613 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R614 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R615 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R616 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R617 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R618 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R619 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R620 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R621 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R622 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R623 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R624 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R625 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R626 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R900 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R901 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R902 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R903 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R904 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R905 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R906 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R907 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R908 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R909 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R910 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R911 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R912 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R913 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R914 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R915 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R916 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R917 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R918 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R919 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R920 crates/mr-codec/src/lost_text.rs: OK (append)
+R921 crates/mr-cli/tests/fj3_lost.rs: OK (append)
+R700 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R701 crates/mr-cli/tests/fj3_kits.rs: OK (append)
+R702 crates/mr-cli/tests/m13a_create_kits.rs: OK (replace)
+R703 crates/mr-cli/tests/m11_member.rs: OK (replace)
+R704 crates/mr-cli/tests/fj2_t21.rs: OK (replace)
+R705 crates/mr-cli/tests/fj2_t21.rs: OK (replace)
+R706 crates/mr-cli/tests/fj2_t21.rs: OK (replace)
+R707 crates/mr-cli/tests/fj2_t21.rs: OK (replace)
+R708 crates/mr-codec/tests/m10a_kits.rs: OK (replace)
+R709 crates/mr-cli/tests/m14_regtest.rs: OK (replace)
+R710 crates/mr-cli/tests/m14_regtest.rs: OK (replace)
+R800 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R801 crates/mr-cli/tests/fj3_pages.rs: OK (append)
+R802 crates/mr-cli/tests/fj1_proc.rs: OK (replace)
+R803 crates/mr-cli/tests/fj1_proc.rs: OK (insert-after)
+R804 crates/mr-cli/tests/fj1_proc.rs: OK (replace)
+R805 crates/mr-cli/tests/fj1_proc.rs: OK (replace)
+R806 crates/mr-cli/tests/fj1_proc.rs: OK (replace)
+R807 crates/mr-cli/tests/fj2_pages.rs: OK (replace)
+R808 crates/mr-cli/tests/fj2_pages.rs: OK (replace)
+R809 crates/mr-cli/tests/fj2_pages.rs: OK (replace)
+R810 crates/mr-cli/tests/fj2_pages.rs: OK (replace)
+R811 crates/mr-cli/tests/fi10_pointer.rs: OK (replace)
+plan-edits: applied 90 edit(s) of step R to 18 file(s)
+E300 design/TRACE_mr_v0_1.md: OK (replace)
+E400 design/TRACE_mr_v0_1.md: OK (replace)
+E601 design/TRACE_mr_v0_1.md: OK (replace)
+E602 design/TRACE_mr_v0_1.md: OK (replace)
+E700 design/TRACE_mr_v0_1.md: OK (replace)
+E701 design/TRACE_mr_v0_1.md: OK (replace)
+E702 design/TRACE_mr_v0_1.md: OK (replace)
+E703 design/TRACE_mr_v0_1.md: OK (replace)
+E704 design/TRACE_mr_v0_1.md: OK (replace)
+E705 design/TRACE_mr_v0_1.md: OK (replace)
+E706 design/TRACE_mr_v0_1.md: OK (replace)
+E707 design/TRACE_mr_v0_1.md: OK (replace)
+E708 design/TRACE_mr_v0_1.md: OK (replace)
+E709 scripts/trace-quote-allowlist.txt: OK (delete)
+E710 scripts/trace-quote-allowlist.txt: OK (delete)
+E711 scripts/trace-quote-allowlist.txt: OK (delete)
+E712 scripts/trace-quote-allowlist.txt: OK (delete)
+E713 scripts/trace-quote-allowlist.txt: OK (delete)
+E800 design/TRACE_mr_v0_1.md: OK (replace)
+plan-edits: applied 19 edit(s) of step E to 2 file(s)
+capture exit 0
+total 12
+-rw-r--r-- 1 bcg bcg 8716 Oct 18 06:13 kits.json
+02002d3a8dc18cb562a27e58693a880cdc8cc7064abdcd8aee64f550e37f0a56  crates/mr-cli/tests/fj3_base/kits.json
+old: | **Total** |  | **3329** | 123 | 1352 | 141 | 753 | 241 | 228 | 491 | — | 14 |
+new: | **Total** |  | **3515** | 123 | 1399 | 144 | 876 | 250 | 229 | 494 | — | 14 |
+FJ3: 186 [0, 47, 3, 123, 9, 1, 3]
+186
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+187
+red exit 100
+     Summary [  85.634s] 4198 tests run: 3999 passed, 199 failed, 36 skipped
+mr-cli::cli_tests fj1_guard::fj1_first_card_outputs_gain_only_j1_lines
+mr-cli::cli_tests fj1_proc::fj1_proc_help_appends_pages
+mr-cli::cli_tests fj1_proc::fj1_proc_list
+mr-cli::cli_tests fj2_pages::fj2_proc_later_cards_text
+mr-cli::cli_tests fj2_pages::fj2_proc_list_and_help
+mr-cli::cli_tests fj2_pages::fj2_proc_page_replacing_a_seat
+mr-cli::cli_tests fj2_t21::fj2_t21_at28_privacy_only
+mr-cli::cli_tests fj2_t21::fj2_t21_rehearsal_line_successor
+mr-cli::cli_tests fj2_t21::fj2_t21_two_roots
+mr-cli::cli_tests fj2_t21::fj2_t21_unused_root_plate
+mr-cli::cli_tests m11_member::m11_member_compromised_dest_order_text
+mr-cli::cli_tests m13a_create_kits::m13a_create_kitnote_placement_creator_lines
+mr-codec::codec_tests m10a_kits::m10a_kitnote_placement_order
+unexpected: 1
+[detached HEAD ca5284a3] RED: fold J slice J3 (spec "Fold J, slice J3") (lead's replay)
+ 25 files changed, 9313 insertions(+), 157 deletions(-)
+ create mode 100644 crates/mr-cli/tests/fj3_at47.rs
+ create mode 100644 crates/mr-cli/tests/fj3_base/kits.json
+ create mode 100644 crates/mr-cli/tests/fj3_common/mod.rs
+ create mode 100644 crates/mr-cli/tests/fj3_kits.rs
+ create mode 100644 crates/mr-cli/tests/fj3_los.rs
+ create mode 100644 crates/mr-cli/tests/fj3_lost.rs
+ create mode 100644 crates/mr-cli/tests/fj3_member.rs
+ create mode 100644 crates/mr-cli/tests/fj3_pages.rs
+ create mode 100644 crates/mr-codec/src/lost.rs
+ create mode 100644 crates/mr-codec/src/lost_text.rs
+
+===== step 2
+M1 crates/mr-codec/src/handout.rs: OK (replace)
+M2 crates/mr-codec/src/handout.rs: OK (replace)
+M3 crates/mr-codec/src/handout.rs: OK (replace)
+M4 crates/mr-codec/src/handout.rs: OK (replace)
+M5 crates/mr-codec/src/handout.rs: OK (replace)
+M6 crates/mr-codec/src/handout.rs: OK (replace)
+M7 crates/mr-codec/src/handout.rs: OK (replace)
+M8 crates/mr-codec/src/handout.rs: OK (replace)
+M9 crates/mr-codec/src/handout.rs: OK (replace)
+M10 crates/mr-codec/src/handout.rs: OK (replace)
+M11 crates/mr-codec/src/handout.rs: OK (replace)
+M12 crates/mr-cli/src/member.rs: OK (replace)
+M13 crates/mr-cli/src/member.rs: OK (replace)
+M14 crates/mr-cli/src/member.rs: OK (replace)
+M15 crates/mr-cli/src/member.rs: OK (replace)
+M16 crates/mr-cli/src/member.rs: OK (replace)
+M17 crates/mr-cli/src/member.rs: OK (replace)
+M18 crates/mr-cli/src/address.rs: OK (replace)
+M19 crates/mr-codec/tests/jf2_items.rs: OK (replace)
+M20 crates/mr-codec/tests/jf3_items.rs: OK (replace)
+M21 crates/mr-codec/src/export.rs: OK (replace)
+M22 crates/mr-cli/src/export.rs: OK (replace)
+M23 crates/mr-cli/src/member.rs: OK (replace)
+M24 crates/mr-cli/src/member.rs: OK (replace)
+M25 crates/mr-cli/src/member.rs: OK (replace)
+M26 crates/mr-cli/src/member.rs: OK (replace)
+M27 crates/mr-cli/src/member.rs: OK (replace)
+M28 crates/mr-cli/src/address.rs: OK (replace)
+M29 crates/mr-cli/src/address.rs: OK (replace)
+M30 crates/mr-cli/src/address.rs: OK (replace)
+M31 crates/mr-cli/src/address.rs: OK (replace)
+M32 crates/mr-cli/src/current.rs: OK (replace)
+M33 crates/mr-cli/src/current.rs: OK (replace)
+M34 crates/mr-cli/src/decode.rs: OK (replace)
+M35 crates/mr-cli/src/decode.rs: OK (replace)
+M36 crates/mr-cli/src/decode.rs: OK (replace)
+M37 crates/mr-cli/src/decode.rs: OK (replace)
+M38 crates/mr-cli/src/create.rs: OK (replace)
+M39 crates/mr-cli/src/create.rs: OK (replace)
+M40 crates/mr-cli/src/create.rs: OK (replace)
+M41 crates/mr-cli/src/create.rs: OK (replace)
+M42 crates/mr-cli/src/create.rs: OK (replace)
+plan-edits: applied 42 edit(s) of step M to 10 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.299s] 4198 tests run: 4014 passed, 184 failed, 36 skipped
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before M that fail: none
+other failing tests: none
+later rows failing: 184
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD 420782c3] GREEN M: fold J slice J3, member (lead's replay)
+ 10 files changed, 195 insertions(+), 61 deletions(-)
+
+===== step 3
+L1 crates/mr-codec/src/lost.rs: OK (replace)
+L2 crates/mr-codec/src/lost.rs: OK (replace)
+plan-edits: applied 2 edit(s) of step L to 1 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.865s] 4198 tests run: 4015 passed, 183 failed, 36 skipped
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before L that fail: none
+other failing tests: none
+later rows failing: 183
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD ed53470a] GREEN L: fold J slice J3, lost.rs (lead's replay)
+ 1 file changed, 994 insertions(+), 9 deletions(-)
+
+===== step 4
+V1 crates/mr-codec/src/lost_text.rs: OK (append)
+V2 crates/mr-cli/src/lost_or_stolen.rs: OK (append)
+V3 crates/mr-cli/src/lost_or_stolen/triage.rs: OK (append)
+V4 crates/mr-cli/src/lost_or_stolen/verdict.rs: OK (append)
+V5 crates/mr-cli/src/lost_or_stolen/gone.rs: OK (append)
+V6 crates/mr-cli/src/lost_or_stolen/succ.rs: OK (append)
+V7 crates/mr-cli/src/lost_or_stolen/sweep.rs: OK (append)
+V8 crates/mr-cli/src/main.rs: OK (insert-after)
+V9 crates/mr-cli/src/main.rs: OK (insert-after)
+V10 crates/mr-cli/src/main.rs: OK (insert-after)
+V11 crates/mr-cli/tests/m12_fold_e45.rs: OK (insert-after)
+plan-edits: applied 11 edit(s) of step V to 9 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  86.268s] 4198 tests run: 4054 passed, 144 failed, 36 skipped
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before V that fail: none
+other failing tests: none
+later rows failing: 144
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD f815a62f] GREEN V: fold J slice J3, the verb (lead's replay)
+ 9 files changed, 951 insertions(+)
+ create mode 100644 crates/mr-cli/src/lost_or_stolen.rs
+ create mode 100644 crates/mr-cli/src/lost_or_stolen/gone.rs
+ create mode 100644 crates/mr-cli/src/lost_or_stolen/succ.rs
+ create mode 100644 crates/mr-cli/src/lost_or_stolen/sweep.rs
+ create mode 100644 crates/mr-cli/src/lost_or_stolen/triage.rs
+ create mode 100644 crates/mr-cli/src/lost_or_stolen/verdict.rs
+
+===== step 5
+O1 crates/mr-codec/src/lost_text.rs: OK (append)
+O2 crates/mr-cli/src/lost_or_stolen/verdict.rs: OK (replace)
+plan-edits: applied 2 edit(s) of step O to 2 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.632s] 4198 tests run: 4084 passed, 114 failed, 36 skipped
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before O that fail: none
+other failing tests: none
+later rows failing: 114
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD db3bd351] GREEN O: fold J slice J3, the verdict (lead's replay)
+ 2 files changed, 599 insertions(+), 14 deletions(-)
+
+===== step 6
+G1 crates/mr-codec/src/lost_text.rs: OK (append)
+G2 crates/mr-codec/src/lost.rs: OK (append)
+G3 crates/mr-cli/src/lost_or_stolen/gone.rs: OK (replace)
+plan-edits: applied 3 edit(s) of step G to 3 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  86.241s] 4198 tests run: 4114 passed, 84 failed, 36 skipped
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before G that fail: none
+other failing tests: none
+later rows failing: 84
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD 13f2e41b] GREEN G: fold J slice J3, gone seats (lead's replay)
+ 3 files changed, 821 insertions(+), 8 deletions(-)
+
+===== step 7
+S1 crates/mr-codec/src/chain_text.rs: OK (append)
+S2 crates/mr-codec/src/lost_text.rs: OK (append)
+S3 crates/mr-cli/src/lost_or_stolen/succ.rs: OK (replace)
+plan-edits: applied 3 edit(s) of step S to 3 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  86.129s] 4198 tests run: 4145 passed, 53 failed, 36 skipped
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before S that fail: none
+other failing tests: none
+later rows failing: 53
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD e7211d35] GREEN S: fold J slice J3, AT47 (lead's replay)
+ 3 files changed, 471 insertions(+), 2 deletions(-)
+
+===== step 8
+H1 crates/mr-codec/src/lost_text.rs: OK (append)
+H2 crates/mr-codec/src/lost.rs: OK (append)
+H3 crates/mr-cli/src/lost_or_stolen/sweep.rs: OK (replace)
+H4 crates/mr-codec/src/lost_text.rs: OK (replace)
+plan-edits: applied 4 edit(s) of step H to 3 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.637s] 4198 tests run: 4162 passed, 36 failed, 36 skipped
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before H that fail: none
+other failing tests: none
+later rows failing: 36
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD a975e8f4] GREEN H: fold J slice J3, AT48 (lead's replay)
+ 3 files changed, 486 insertions(+), 11 deletions(-)
+
+===== step 9
+K1 crates/mr-codec/src/lost_text.rs: OK (append)
+K2 crates/mr-codec/src/kits.rs: OK (replace)
+K3 crates/mr-codec/src/handout.rs: OK (replace)
+K4 crates/mr-cli/tests/fj1_guard.rs: OK (insert-before)
+K5 crates/mr-cli/tests/fj2_guard.rs: OK (insert-before)
+K6 crates/mr-cli/tests/snapshots/gs__create_height31_out.txt: OK (insert-after)
+K7 crates/mr-cli/tests/snapshots/m13a_fold_r5__3of5_create.txt: OK (insert-after)
+K8 crates/mr-cli/tests/snapshots/m13a_fold_r5__block_table_seeds.txt: OK (insert-after)
+K9 crates/mr-cli/tests/snapshots/m13a_fold_r5__decaying_create.txt: OK (insert-after)
+K10 crates/mr-cli/tests/snapshots/m13a_fold_r5__nums_create.txt: OK (insert-after)
+K11 crates/mr-cli/tests/snapshots/m13a_fold_r5__oh_create.txt: OK (insert-after)
+K12 crates/mr-cli/tests/snapshots/m13a_fold_r5__oh_tr_create.txt: OK (insert-after)
+K13 crates/mr-cli/tests/snapshots/m13a_fold_r5__older12_create.txt: OK (insert-after)
+K14 crates/mr-cli/tests/snapshots/m13a_fold_r5__role_vault.txt: OK (insert-after)
+K15 crates/mr-cli/tests/snapshots/m13a_fold_r5__stress_create.txt: OK (insert-after)
+K16 crates/mr-cli/tests/snapshots/m13a_fold_r5__word1_abandon.txt: OK (insert-after)
+K17 crates/mr-cli/tests/snapshots/pe__create_height8_out.txt: OK (insert-after)
+K18 crates/mr-cli/tests/snapshots/cli_tests__m11_golden__member_hot_compromised_for_spend.snap: OK (replace)
+K19 crates/mr-cli/tests/snapshots/cli_tests__m11_golden__pinned_constants.snap: OK (replace)
+K20 design/TRACE_mr_v0_1.md: OK (insert-after)
+plan-edits: applied 20 edit(s) of step K to 20 file(s)
+build exit 0
+vectors exit 0
+29d90ce6007a8d8adc59c6f16fea6e8d21a33d38f4bd58ac6275ee940542f5d9  m10a_c1_vec_creator_ABH.json
+be49993802ce5df079b66eb645a7d65183cfcb6e382841256f0235ff4e9d9bec  m10a_c1_vec_creator_only_2of3.json
+ff1db34a4a8932f0eb4c882ffa5884abff15bf4d366a57690139950b8365cd13  m10a_c1_vec_partial_keyed.json
+ce3a8ceba5249a8b95f3fcbc033d9367514d536e97a9213f8e34e2f1dcefc41f  m10a_c1_vec_same_seed_multi2_not_survivable.json
+b9a505c8301cf764d1653ce9187c1b7ac3d935ab979f8e7acc2faf7a95e64da3  m10a_hot_vec_no_cold_owner_key.json
+0518c08e14768ce42f3c385efeceaf86af105d9f5d6be46d7638765eac3ea90d  m10a_hot_vec_parent_own_letter.json
+c6a64292ceeb50d0a69d0a9d5bee1a0cadd45350e65982a28439025db01f16c5  m10a_kit_vec_card_length.json
+17c6426b95bfc2f813cc45aa527f76416fb7cdee995e777be22ca870a0d4431c  m10a_kit_vec_heir_older2400_passes.json
+d39850126846c3cfc8d26492066adf3cf3c0460c453e511aecdea5177f74e588  m10a_kit_vec_hot_branch_after1300000.json
+e1cd6ff92eabf9347554e0ae035758b95cdbd76e5d48e4774f64bee1e7e523f2  m10a_kit_vec_or_i_older5000.json
+26980eab6b752f374b627effb113cbc84cb3e969c1bb9ad9348da7b124416f4b  m10a_kit_vec_owner_heir_hot_every_seat.json
+8f23cd297b062dcbc7f8760e2c9ea0838b4f09115a07ae6400b0bd78ef2115d1  m10a_kit_vec_r21i3_hot_kit.json
+4414f2f371c30fd96c598d2185197a01002372044a4cc695b8333f389b9e311c  m10a_kit_vec_roles_basic.json
+13
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  86.142s] 4198 tests run: 4179 passed, 19 failed, 36 skipped
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before K that fail: none
+other failing tests: none
+later rows failing: 19
+rows that did not run: none
+step-ok
+regtest exit 0
+     Summary [  45.019s] 31 tests run: 31 passed, 0 skipped
+unexpected: 1
+[detached HEAD 28a21992] GREEN K: fold J slice J3, kits (lead's replay)
+ 33 files changed, 201 insertions(+), 56 deletions(-)
+
+===== step 10
+P1 scripts/fold-i-clean-procedures.py: OK (replace)
+P2 scripts/fold-i-clean-procedures.py: OK (replace)
+P3 scripts/fold-i-clean-procedures.py: OK (replace)
+P4 scripts/fold-i-clean-procedures.py: OK (replace)
+P5 scripts/fold-i-clean-procedures.py: OK (replace)
+P6 scripts/fold-i-clean-procedures.py: OK (replace)
+P7 scripts/fold-i-clean-procedures.py: OK (replace)
+P8 crates/mr-codec/src/error.rs: OK (replace)
+P9 crates/mr-codec/src/error.rs: OK (replace)
+P10 crates/mr-codec/src/root_procedures.in: OK (replace)
+P11 crates/mr-codec/src/root_procedures.in: OK (replace)
+P12 crates/mr-codec/src/root_procedures.in: OK (replace)
+P13 crates/mr-codec/src/root_procedures.in: OK (replace)
+P14 crates/mr-codec/src/root_procedures.in: OK (replace)
+P15 crates/mr-codec/src/root_procedures.in: OK (replace)
+P16 crates/mr-cli/tests/fh_items.rs: OK (replace)
+P17 crates/mr-cli/tests/fi10_pointer.rs: OK (replace)
+plan-edits: applied 17 edit(s) of step P to 5 file(s)
+fold-j exit 0
+b39cc9e3ca69ec95ded1e97d35f0e17a7d3f0d2064ae8ded4de0919290bea902  crates/mr-codec/src/fold_j_pages.in
+05dd9865cb754ac904daf168e6f891bc283ea21817df143187ae91effb06c941  target/gate/P-pages.txt
+  416 crates/mr-codec/src/fold_j_pages.in
+  451 target/gate/P-pages.txt
+  867 total
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 0
+     Summary [  86.165s] 4200 tests run: 4200 passed, 34 skipped
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before P that fail: none
+other failing tests: none
+later rows failing: 0
+rows that did not run: none
+step-ok
+2
+fold-i-identity: crates/mr-codec/tests/vectors/fold_i_identity.json matches (7 cards)
+fold-i identity exit 0
+fold-j1-identity: crates/mr-codec/tests/vectors/fold_j1_identity.json matches (6 cards)
+fold-j1 identity exit 0
+unexpected: 1
+[detached HEAD 0841a19b] GREEN P: fold J slice J3, pages (lead's replay)
+ 6 files changed, 337 insertions(+), 29 deletions(-)
+
+===== step 11
+ca5284a3 420782c3 ed53470a f815a62f db3bd351 13f2e41b e7211d35 a975e8f4 28a21992 0841a19b
+B1 design/FOLLOWUPS.md: OK (replace)
+B2 design/FOLLOWUPS.md: OK (replace)
+B3 design/FOLLOWUPS.md: OK (replace)
+B4 design/FOLLOWUPS.md: OK (replace)
+B5 design/FOLLOWUPS.md: OK (replace)
+B6 design/FOLLOWUPS.md: OK (replace)
+B7 design/FOLLOWUPS.md: OK (replace)
+B8 design/FOLLOWUPS.md: OK (replace)
+B9 design/FOLLOWUPS.md: OK (replace)
+B10 design/FOLLOWUPS.md: OK (replace)
+B11 design/FOLLOWUPS.md: OK (replace)
+B12 design/FOLLOWUPS.md: OK (replace)
+B13 design/FOLLOWUPS.md: OK (replace)
+B14 design/FOLLOWUPS.md: OK (replace)
+B15 design/FOLLOWUPS.md: OK (replace)
+B16 design/FOLLOWUPS.md: OK (replace)
+B17 design/FOLLOWUPS.md: OK (replace)
+B18 design/FOLLOWUPS.md: OK (replace)
+B19 design/FOLLOWUPS.md: OK (replace)
+plan-edits: applied 19 edit(s) of step B to 1 file(s)
+1
+crates/mr-cli/tests/all.rs
+crates/mr-cli/tests/fh_items.rs
+crates/mr-cli/tests/fi10_pointer.rs
+crates/mr-cli/tests/fj1_guard.rs
+crates/mr-cli/tests/fj1_proc.rs
+crates/mr-cli/tests/fj2_guard.rs
+crates/mr-cli/tests/fj2_pages.rs
+crates/mr-cli/tests/fj2_t21.rs
+crates/mr-cli/tests/m11_member.rs
+crates/mr-cli/tests/m12_fold_e45.rs
+crates/mr-cli/tests/m13a_create_kits.rs
+crates/mr-cli/tests/m14_regtest.rs
+crates/mr-codec/tests/jf2_items.rs
+crates/mr-codec/tests/jf3_items.rs
+crates/mr-codec/tests/m10a_kits.rs
+**FJ3 re-pinned test files** (Build impact (9), (10), (12), (13), (14)): the existing test files the J3 build changes, each for a J3 line its tests now pin: `crates/mr-cli/tests/all.rs`; `crates/mr-cli/tests/fh_items.rs`; `crates/mr-cli/tests/fi10_pointer.rs`; `crates/mr-cli/tests/fj1_guard.rs`; `crates/mr-cli/tests/fj1_proc.rs`; `crates/mr-cli/tests/fj2_guard.rs`; `crates/mr-cli/tests/fj2_pages.rs`; `crates/mr-cli/tests/fj2_t21.rs`; `crates/mr-cli/tests/m11_member.rs`; `crates/mr-cli/tests/m12_fold_e45.rs`; `crates/mr-cli/tests/m13a_create_kits.rs`; `crates/mr-cli/tests/m14_regtest.rs`; `crates/mr-codec/tests/jf2_items.rs`; `crates/mr-codec/tests/jf3_items.rs`; `crates/mr-codec/tests/m10a_kits.rs`.
+nextest exit 0
+doc exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+vendor exit 0
+trace exit 0
+trace-tests exit 0
+plan-edits-tests exit 0
+identity exit 0
+identity-i exit 0
+14 186
+rows exit 0
+regtest exit 0
+target/gate/nextest.log:     Summary [  86.215s] 4200 tests run: 4200 passed, 34 skipped
+target/gate/rows.log:     Summary [   2.282s] 186 tests run: 186 passed, 4048 skipped
+target/gate/regtest.log:     Summary [  45.124s] 31 tests run: 31 passed, 0 skipped
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+vendor-freshness: OK -- vendor/ satisfies Cargo.lock and both git sources are grounded.
+4138 rows with a Quote column: 3517 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+fold-j1-identity: crates/mr-codec/tests/vectors/fold_j1_identity.json matches (6 cards)
+fold-i-identity: crates/mr-codec/tests/vectors/fold_i_identity.json matches (7 cards)
+OK
+OK
+186
+close-msg-written
+M  design/FOLLOWUPS.md
+M  design/TRACE_mr_v0_1.md
+[detached HEAD df358b3c] fold J slice J3: bookkeeping and phase-close gate (lead's replay)
+ 2 files changed, 22 insertions(+), 20 deletions(-)
+replay-no-push
+pushed
+
+===== step 12
+16ba5bbf
+HEAD is now at 16ba5bbf Merge pull request #109 from bg002h/build/mr-fold-j2-manual
+T1 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T2 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T3 docs/manual/src/40-cli-reference/45-mr.md: OK (insert-after)
+T4 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T5 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T6 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T7 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T8 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T9 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T10 docs/manual/src/40-cli-reference/45-mr.md: OK (insert-before)
+T11 docs/manual/src/40-cli-reference/45-mr.md: OK (insert-before)
+T12 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T13 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T14 docs/manual/src/40-cli-reference/45-mr.md: OK (insert-before)
+T15 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T16 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T17 docs/manual/src/40-cli-reference/45-mr.md: OK (insert-before)
+T18 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T19 docs/manual/tests/cli-subcommands.list: OK (insert-after)
+plan-edits: applied 19 edit(s) of step T to 2 file(s)
+flags-checked
+pages: 26 checked, 0 differ
+guard-test exit 0
+mnemonic-build exit 0
+audit exit 0
+	--output /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/build/m-format-manual.html \
+	/scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/00-disclaimer.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/00-frontmatter.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/10-foundations/11-welcome.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/10-foundations/12-how-to-read.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/10-foundations/13-concept-signposts.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/20-quickstart/21-install.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/20-quickstart/22-first-bundle.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/20-quickstart/23-verify.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/20-quickstart/24-recover.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/30-workflows/31-singlesig-steel.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/30-workflows/32-multisig-2of3.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/30-workflows/33-taproot-multi.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/30-workflows/34-watch-only.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/30-workflows/35-recovery-paths.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/30-workflows/36-migration.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/30-workflows/37-wallet-export.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/30-workflows/38-bip85-children.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/30-workflows/39-cross-format-conversion.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/30-workflows/3A-bsms-round1-verify.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/30-workflows/3B-payload-unlock-refusals.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/40-cli-reference/41-mnemonic.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/40-cli-reference/42-md.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/40-cli-reference/43-ms.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/40-cli-reference/44-mk-cli.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/40-cli-reference/45-mr.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/45-foreign-formats.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/50-comparing/51-format-decision.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/50-comparing/52-toolkit-vs-ms-cli.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/50-comparing/53-toolkit-vs-md-cli.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/50-comparing/54-mformat-vs-others.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/50-comparing/55-singlesig-vs-multi.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/50-comparing/56-bip39-vs-bip38-pass.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/50-comparing/57-coredesc-vs-bip388.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/60-appendices/61-glossary.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/60-appendices/62-bip39-primer.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/60-appendices/63-bip32-primer.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/60-appendices/64-descriptors-primer.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/60-appendices/65-bch-codex-primer.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/60-appendices/66-test-seeds.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/60-appendices/67-troubleshooting.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/60-appendices/68-release-history.md /scratch/code/shibboleth/mt-j3-fold-replay/docs/manual/src/60-appendices/69-index-table.md
+OK anchor-check: 9 danglers in current run match baseline (no new, no shrunk)
+flag-lint-test exit 0
+
+12 passed, 0 failed
+pdf exit 0
+ M docs/manual/src/40-cli-reference/45-mr.md
+ M docs/manual/tests/cli-subcommands.list
+M  docs/manual/src/40-cli-reference/45-mr.md
+M  docs/manual/tests/cli-subcommands.list
+[detached HEAD be3d3088] manual: mr chapter, refugium fold J slice J3 (lead's replay)
+ 2 files changed, 1193 insertions(+), 19 deletions(-)
+replay-no-push
+manual-pushed
+Preparing worktree (detached HEAD 16ba5bbf)
+

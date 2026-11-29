@@ -1,0 +1,243 @@
+{
+  "source_commit": "caa90bf8290a7fe3c985862cefc0f338dc711665",
+  "control_passed": 15,
+  "planned_families_killed": 8,
+  "additional_member_only_deadline_mutants_killed": 1,
+  "compiled_mutants_total": 9,
+  "expected_failing_test_executions": 12,
+  "families": [
+    {
+      "name": "unconditional-create",
+      "selected": 2,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_all_fixed"
+        ],
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_mixed"
+        ]
+      ],
+      "log_sha256": "943d3af370e03029d6f86832bb867e126e424f1060a75d0745ac94980f1b88c8",
+      "assertions": [
+        {
+          "test": "w14s2_fixed_advice::w14s2_fixed_all_fixed",
+          "location": "crates/mr-cli/tests/w14s2_fixed_advice.rs:205:5:",
+          "first_line": "assertion `left == right` failed: independent complete advice items/order/prefix"
+        },
+        {
+          "test": "w14s2_fixed_advice::w14s2_fixed_mixed",
+          "location": "crates/mr-cli/tests/w14s2_fixed_advice.rs:205:5:",
+          "first_line": "assertion `left == right` failed: independent complete advice items/order/prefix"
+        }
+      ]
+    },
+    {
+      "name": "owner-restriction",
+      "selected": 1,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs"
+        ]
+      ],
+      "log_sha256": "d3fe6f675fcf110fb989a4421488a6d3cc756e426fe59b0e488ff3654df6c710",
+      "assertions": [
+        {
+          "test": "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs",
+          "location": "crates/mr-cli/tests/w14s2_fixed_advice.rs:832:5:",
+          "first_line": "assertion failed: err(&source).contains(&format!(\"DESTINATION is {OWNER};\"))"
+        }
+      ]
+    },
+    {
+      "name": "unknown-restriction",
+      "selected": 1,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs"
+        ]
+      ],
+      "log_sha256": "ccb4c4e2c2be38a4f700a65487368b567e262581db2932a26880d82598c759f5",
+      "assertions": [
+        {
+          "test": "w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs",
+          "location": "crates/mr-cli/tests/w14s2_fixed_advice.rs:855:5:",
+          "first_line": "assertion failed: err(&source).contains(&format!(\"DESTINATION is {UNKNOWN};\"))"
+        }
+      ]
+    },
+    {
+      "name": "source-zero",
+      "selected": 1,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs"
+        ]
+      ],
+      "log_sha256": "52d67e594cba77b8cab49890a58d1c202a482a12b58046998339e53f45d1483b",
+      "assertions": [
+        {
+          "test": "w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs",
+          "location": "crates/mr-cli/tests/w14s2_fixed_advice.rs:230:5:",
+          "first_line": "assertion `left == right` failed: complete independent choice text"
+        }
+      ]
+    },
+    {
+      "name": "source-current",
+      "selected": 2,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs"
+        ],
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs"
+        ]
+      ],
+      "log_sha256": "41141030743493597a6e152405926b95632361cf3a5910384e94e994380ec1ce",
+      "assertions": [
+        {
+          "test": "w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs",
+          "location": "crates/mr-cli/tests/w14s2_fixed_advice.rs:230:5:",
+          "first_line": "assertion `left == right` failed: complete independent choice text"
+        },
+        {
+          "test": "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs",
+          "location": "crates/mr-cli/tests/w14s2_fixed_advice.rs:230:5:",
+          "first_line": "assertion `left == right` failed: complete independent choice text"
+        }
+      ]
+    },
+    {
+      "name": "deadline-unconditional",
+      "selected": 1,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_address_refusal"
+        ]
+      ],
+      "log_sha256": "430649d6add3a682d1692575a88eb641c88250790f6416e28bcea53a8a19e18f",
+      "assertions": [
+        {
+          "test": "w14s2_fixed_advice::w14s2_fixed_address_refusal",
+          "location": "crates/mr-cli/tests/w14s2_fixed_advice.rs:951:9:",
+          "first_line": "complete conditional refusal: this set may have addenda: 16 slots of room are free; an addendum card, if one exists, names set 991a8997f190336a; keep every card of this set together in every kit and give each to `mr` with `--card`"
+        }
+      ]
+    },
+    {
+      "name": "retired-old-selector",
+      "selected": 1,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs"
+        ]
+      ],
+      "log_sha256": "13e1bdb41af2cdd8e583a220cbd299830753d29ecf1dcd6f33f56bbe36f6d5dd",
+      "assertions": [
+        {
+          "test": "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs",
+          "location": "crates/mr-cli/tests/w14s2_fixed_advice.rs:694:5:",
+          "first_line": "assertion failed: page.contains(\"when it gives the ordinary owner/co-signer destination without the heir alternative\")"
+        }
+      ]
+    },
+    {
+      "name": "retired-no-precedence",
+      "selected": 2,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs"
+        ],
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs"
+        ]
+      ],
+      "log_sha256": "a161f7c8f1070033d5b36b9aa3bfe0df5bf6836d5e74e793d6737a4f27ad665c",
+      "assertions": [
+        {
+          "test": "w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs",
+          "location": "crates/mr-cli/tests/w14s2_fixed_advice.rs:697:5:",
+          "first_line": "assertion failed: page.contains(\"This retired-card recovery rule takes precedence over the ordinary FIXED/ETERNAL return-funds and migrate-on-spend advice\")"
+        },
+        {
+          "test": "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs",
+          "location": "crates/mr-cli/tests/w14s2_fixed_advice.rs:697:5:",
+          "first_line": "assertion failed: page.contains(\"This retired-card recovery rule takes precedence over the ordinary FIXED/ETERNAL return-funds and migrate-on-spend advice\")"
+        }
+      ]
+    }
+  ],
+  "member_only": {
+    "source_commit": "caa90bf8290a7fe3c985862cefc0f338dc711665",
+    "control": "mutations-r1/control-15.log: same clean source; all15 passed",
+    "scope": "Member caller only; address remains corrected. The single new test exercises both consumers before its complete-text assertions.",
+    "status": "killed",
+    "exit_code": 100,
+    "selected": 1,
+    "restored_clean": true,
+    "sha256": {
+      "member-only.patch": "e4c4b9687c30b3f44d4a6d7d18ea74a0ddfeda1d17bca890a1d9712dbbf5535c",
+      "member-only.log": "e53b050327f439998b0f72f2323ad38c2f8ca1a70b27a01912cc54814a98bed0"
+    }
+  },
+  "restored_clean": true,
+  "count_parser_correction": "Initial script counted nextest repeated summary rows twice. Original failure receipt/driver retained. Corrected parser reads pre-summary rows; original control and first mutant logs/exits reused, not rerun for counts.",
+  "limitations": "These probes discriminate the named faults; they do not prove all advice or replace whole-diff review.",
+  "artifact_sha256": {
+    "mutations-member-r1/member-only.log": "e53b050327f439998b0f72f2323ad38c2f8ca1a70b27a01912cc54814a98bed0",
+    "mutations-member-r1/member-only.patch": "e4c4b9687c30b3f44d4a6d7d18ea74a0ddfeda1d17bca890a1d9712dbbf5535c",
+    "mutations-member-r1/receipt.json": "7d08815faa0714fe9035f5e9474c6389c0068185cf47727787f8f25d9b6f6d17",
+    "mutations-member-r1-driver.log": "ca66399ecdcb100484a3d42c8723803b3a342fc0376cfdb8cfbc28bdb81e3989",
+    "mutations-r1/control-15.exit.json": "d6d651a50b0fc020a83f52336f0d3d68439be6980f9eaf5a471e831894bc5292",
+    "mutations-r1/control-15.log": "2c1faf7b4339c76e992e55ee91c4a9d2361cb3d49bf9e017073c8bcaa149d2f8",
+    "mutations-r1/deadline-unconditional.exit.json": "543a4f2cf32a9a1c0bb73b03e5fdb9c362a69cb6486485292e9484258dcd10df",
+    "mutations-r1/deadline-unconditional.log": "430649d6add3a682d1692575a88eb641c88250790f6416e28bcea53a8a19e18f",
+    "mutations-r1/deadline-unconditional.patch": "b1ab00f1a2704361d606cf1ea06517be66786458ef2f9dc8b2a383fd23904129",
+    "mutations-r1/owner-restriction.exit.json": "7cdfb73ee9ec6df24335d8ccb5ce351dddb6602f505b2fb242142fd13fb068dc",
+    "mutations-r1/owner-restriction.log": "d3fe6f675fcf110fb989a4421488a6d3cc756e426fe59b0e488ff3654df6c710",
+    "mutations-r1/owner-restriction.patch": "e9d8336648d9a85ea10d6eacf3dd3199e6018d04b56c0f67176c4ff5f7a0cc93",
+    "mutations-r1/parser-failure-driver.log": "27d0fcc46715a025cbd274341ac2d7905a9feab6d4ab943d1b3d8fb1aadb073a",
+    "mutations-r1/parser-failure-original.json": "c1a6c0576ee728dffb81dbd67fc79179c74e40ec88c2264e3441f4a18b4f24c5",
+    "mutations-r1/receipt.json": "eb1e9f616656cba38dd6aa3f3a2cb56156959b1d20d6b5539b3f61c367e71987",
+    "mutations-r1/retired-no-precedence.exit.json": "f1e73fd0a4418df1e49f81e6e5a1f0e02186517cf94bf8c2500ef3111a86139e",
+    "mutations-r1/retired-no-precedence.log": "a161f7c8f1070033d5b36b9aa3bfe0df5bf6836d5e74e793d6737a4f27ad665c",
+    "mutations-r1/retired-no-precedence.patch": "c0c4025dceb42f6beff9314627159ef8f8ca3296996bdfc17f81e5e3518ed928",
+    "mutations-r1/retired-old-selector.exit.json": "3dde40462e806d3fad4c88eebbf761abc5d021d03a794e4868942fe6d231bd46",
+    "mutations-r1/retired-old-selector.log": "13e1bdb41af2cdd8e583a220cbd299830753d29ecf1dcd6f33f56bbe36f6d5dd",
+    "mutations-r1/retired-old-selector.patch": "f4b43715c1ce9a1f383df8fff94bc37c30bfcef4a9c44bc63b8208bdb55dd052",
+    "mutations-r1/source-current.exit.json": "57fb9826defe6365c056c51c14b8ab548a569957fa96520449f0f567355c7175",
+    "mutations-r1/source-current.log": "41141030743493597a6e152405926b95632361cf3a5910384e94e994380ec1ce",
+    "mutations-r1/source-current.patch": "8d5410bd6325c7c82b7bf4b5b184e7419bac08e4b0ca15e30e6d55b01515862c",
+    "mutations-r1/source-zero.exit.json": "7073cb99473c7488165fc7517bd910e8670dac4d5167f77fb42e19ca5182cb28",
+    "mutations-r1/source-zero.log": "52d67e594cba77b8cab49890a58d1c202a482a12b58046998339e53f45d1483b",
+    "mutations-r1/source-zero.patch": "045764d46df215ce2e02e610fe381f6d8c6aca2321f7a6036729d1b42321ec95",
+    "mutations-r1/unconditional-create.exit.json": "d7b17bd3c7b57f564e129a030dae3adb7f90b489047f025985edfadaa737e7ba",
+    "mutations-r1/unconditional-create.log": "943d3af370e03029d6f86832bb867e126e424f1060a75d0745ac94980f1b88c8",
+    "mutations-r1/unconditional-create.patch": "3d0cafe12bba8a73d810a86278518f9621caa5688ec9fe25707f896e22223f46",
+    "mutations-r1/unknown-restriction.exit.json": "210949d0ca5b23bb2942de1819c3fd11aba452fb3e783304c0dc9efb7eb2f35e",
+    "mutations-r1/unknown-restriction.log": "ccb4c4e2c2be38a4f700a65487368b567e262581db2932a26880d82598c759f5",
+    "mutations-r1/unknown-restriction.patch": "f7259269404bfe99aa5000927546d3bd64a1e818a22e72768d8d5ec7d427c792",
+    "mutations-r1-resumed-driver.log": "09fb555812017dad635ffda325e5cf1eefafaa04bac0086ee249b6833e1ed59f",
+    "run-fixed-member-mutant.py": "8463831abafc411ae2442b77dc62c1722934b69ccba2065fc5d3f19852ff2c49",
+    "run-fixed-mutants.py": "239f489225f4bd02682952dc3174dab82b2ce07598eb37ebfc8ad2b3d560931b"
+  }
+}

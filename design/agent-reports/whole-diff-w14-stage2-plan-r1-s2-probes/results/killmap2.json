@@ -1,0 +1,1406 @@
+{
+ "alone-no-disjoint-never": [
+  "KILLED",
+  [
+   "w14s2_plan_actual_parity",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "b-basis-normalized-room": [
+  "KILLED",
+  [
+   "w14s2_plan_comparison_basis"
+  ],
+  []
+ ],
+ "b-network-signet": [
+  "KILLED",
+  [
+   "w14s2_plan_comparison_basis"
+  ],
+  []
+ ],
+ "c-groups-by-letter": [
+  "KILLED",
+  [
+   "w14s2_plan_pending_indices",
+   "w14s2_plan_people_groups",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "c-mapping-sort-typed": [
+  "KILLED",
+  [
+   "w14s2_plan_invariants",
+   "w14s2_plan_mapping"
+  ],
+  []
+ ],
+ "c-paths-count-first-only": [
+  "KILLED",
+  [
+   "w14s2_plan_mapping",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "c-paths-unavailable-ignored": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_counts_paths_never_omits_an_unavailable_refuge"
+  ]
+ ],
+ "c-people-count-roles": [
+  "KILLED",
+  [
+   "w14s2_plan_people_groups"
+  ],
+  []
+ ],
+ "c-refuges-count-valid-only": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "cat-swap-Gift-GiftTr": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_catalogue_wrapper_identity"
+  ]
+ ],
+ "cat-swap-GiftSolo-GiftSoloTr": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_catalogue_wrapper_identity"
+  ]
+ ],
+ "cat-swap-OwnerHeir-Gift": [
+  "KILLED",
+  [
+   "w14s2_plan_actual_parity",
+   "w14s2_plan_timing"
+  ],
+  [
+   "probe_revocable_gift_negative_locked_creator_path"
+  ]
+ ],
+ "cat-swap-OwnerHeir-OwnerHeirTr": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_catalogue_wrapper_identity"
+  ]
+ ],
+ "cat-swap-ThreeOfFiveTwoHeirs-ThreeOfFiveTwoHeirsTr": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_catalogue_wrapper_identity"
+  ]
+ ],
+ "cat-swap-TwoOfThreeHeir-TwoOfThreeHeirTr": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_catalogue_wrapper_identity"
+  ]
+ ],
+ "closed-all-people": [
+  "KILLED",
+  [
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "collab-size-desc": [
+  "KILLED",
+  [
+   "w14s2_plan_collaborators",
+   "w14s2_plan_holds_not_alone",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "creator-gift-closed": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_revocable_gift_uses_creator_root_closure"
+  ]
+ ],
+ "creator-holds-closed": [
+  "KILLED",
+  [
+   "w14s2_plan_regrow",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "creator-regrow-path-number": [
+  "KILLED",
+  [
+   "w14s2_plan_regrow",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "g-cosigner-rootchild-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_cosigner_cannot_hold_root_child"
+  ]
+ ],
+ "g-creator-count-two": [
+  "KILLED",
+  [
+   "w14s2_plan_invalid"
+  ],
+  []
+ ],
+ "g-creator-count": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_missing_creator_alone_is_refused"
+  ]
+ ],
+ "g-direct-root-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_direct_root_holding_refused"
+  ]
+ ],
+ "g-dup-hot-index": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "g-dup-root-child-index": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_duplicate_deterministic_root_child_other_letters"
+  ]
+ ],
+ "g-gift-hot-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_gift_cannot_directly_hold_hot_child"
+  ]
+ ],
+ "g-heir-empty-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_heir_gift_cosigner_need_nonempty_holdings"
+  ]
+ ],
+ "g-held-dup-ok": [
+  "KILLED",
+  [
+   "w14s2_plan_invalid"
+  ],
+  []
+ ],
+ "g-held-unknown-ok": [
+  "KILLED",
+  [
+   "w14s2_plan_invalid"
+  ],
+  []
+ ],
+ "g-helper-holds-ok": [
+  "KILLED",
+  [
+   "w14s2_plan_invalid"
+  ],
+  []
+ ],
+ "g-hot-collide-others-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_hot_letter_collisions"
+  ]
+ ],
+ "g-hot-index-16-ok": [
+  "KILLED",
+  [
+   "w14s2_plan_pending_indices"
+  ],
+  []
+ ],
+ "g-hot-letter-collision-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_hot_letter_collisions"
+  ]
+ ],
+ "g-hot-multi-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_two_hot_children_refused"
+  ]
+ ],
+ "g-hot-words-12-bad": [
+  "KILLED",
+  [
+   "w14s2_plan_needs",
+   "w14s2_plan_people_groups",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "g-indep-vs-mask-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_independent_group_cannot_reuse_root_made_letter"
+  ]
+ ],
+ "g-person-unknown-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_role_for_undeclared_person_is_refused"
+  ]
+ ],
+ "g-root-masks-overlap-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_root_masks_overlap_two_roots_same_letter"
+  ]
+ ],
+ "g-root-window-lower": [
+  "KILLED",
+  [
+   "w14s2_plan_pending_indices"
+  ],
+  [
+   "probe_root_index_window_edges"
+  ]
+ ],
+ "g-root-window-upper": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_root_index_window_edges"
+  ]
+ ],
+ "g-rootchild-index-lower": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "g-rootchild-letter-A-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_root_child_letter_a_refused"
+  ]
+ ],
+ "g-rootchild-unlisted-ok": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_root_child_must_be_listed_by_some_role"
+  ]
+ ],
+ "g-seat-undeclared-group-ok": [
+  "KILLED",
+  [
+   "w14s2_plan_invalid"
+  ],
+  []
+ ],
+ "g-second-creator-role-ok": [
+  "KILLED",
+  [
+   "w14s2_plan_invalid"
+  ],
+  []
+ ],
+ "gift-any-creator-broad": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "gift-any-creator": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_revocable_gift_negative_creator_holds_only_part"
+  ]
+ ],
+ "gift-nolock-broad": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "gift-nolock": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_revocable_gift_negative_locked_creator_path"
+  ]
+ ],
+ "gift-subset-broad": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "gift-subset": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_revocable_gift_gift_holds_part_of_path"
+  ]
+ ],
+ "graph-cold-nocreator": [
+  "KILLED",
+  [
+   "w14s2_plan_needs",
+   "w14s2_plan_pending_indices",
+   "w14s2_plan_regrow",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "graph-direct-first-role": [
+  "KILLED",
+  [
+   "w14s2_plan_needs"
+  ],
+  []
+ ],
+ "graph-gift-all-roles": [
+  "KILLED",
+  [
+   "w14s2_plan_actual_parity"
+  ],
+  []
+ ],
+ "graph-hot-child-only": [
+  "KILLED",
+  [
+   "w14s2_plan_actual_parity",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "graph-hot-parent-only": [
+  "KILLED",
+  [
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "graph-people-order-sorted": [
+  "KILLED",
+  [
+   "w14s2_plan_comparison_basis",
+   "w14s2_plan_needs"
+  ],
+  []
+ ],
+ "h-budget-default-huge": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_default_collaborator_budget_exact_at_65536_and_exhausted_beyond"
+  ]
+ ],
+ "h-budget-default-small": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_default_collaborator_budget_exact_at_65536_and_exhausted_beyond"
+  ]
+ ],
+ "h-creator-roots-empty-ok": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "h-gift-const-false": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_revocable_gift_gift_holds_part_of_path",
+   "probe_revocable_gift_negative_no_gift_seat_on_paths",
+   "probe_revocable_gift_positive"
+  ]
+ ],
+ "h-gift-const-true": [
+  "KILLED",
+  [
+   "w14s2_plan_actual_parity",
+   "w14s2_plan_gift_never"
+  ],
+  [
+   "probe_revocable_gift_negative_creator_holds_only_part",
+   "probe_revocable_gift_negative_locked_creator_path"
+  ]
+ ],
+ "h-needs-person-order-rev": [
+  "KILLED",
+  [
+   "w14s2_plan_needs",
+   "w14s2_plan_pending_indices",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "h-union-check-removed": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "hot-parent-grant-off": [
+  "KILLED",
+  [
+   "w14s2_plan_actual_parity",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "i-add-fact-drop": [
+  "KILLED",
+  [
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "i-add-no-dedup": [
+  "KILLED",
+  [
+   "w14s2_plan_partial"
+  ],
+  []
+ ],
+ "i-field-order-rev": [
+  "KILLED",
+  [
+   "w14s2_plan_partial"
+  ],
+  []
+ ],
+ "i-no-dedup": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "i-no-sort": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_order_follows_request_field_order_then_index"
+  ]
+ ],
+ "i-rank-missing-low": [
+  "KILLED",
+  [
+   "w14s2_plan_gift_never",
+   "w14s2_plan_invalid",
+   "w14s2_plan_no_epoch",
+   "w14s2_plan_partial",
+   "w14s2_plan_people_groups",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "i-rank-unavail-high": [
+  "KILLED",
+  [
+   "w14s2_plan_no_epoch",
+   "w14s2_plan_partial",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "i-rank-unavail-over-invalid": [
+  "KILLED",
+  [
+   "w14s2_plan_no_epoch",
+   "w14s2_plan_partial",
+   "w14s2_plan_root_hot"
+  ],
+  []
+ ],
+ "i-sort-index-first": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_order_follows_request_field_order_then_index"
+  ]
+ ],
+ "l-detail-propagation": [
+  "KILLED",
+  [
+   "w14s2_plan_partial"
+  ],
+  []
+ ],
+ "l-dup-id-index": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "l-group-origin-field": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "l-group-origin-index": [
+  "KILLED",
+  [
+   "w14s2_plan_pending_indices"
+  ],
+  []
+ ],
+ "l-groups-missing-field": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "l-missing-held-field": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "l-missing-held-index": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "l-refuge-loc-always-id": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "l-refuge-loc-index0": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "l-refuge-loc-never-id": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "l-seat-group-field": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "l-seat-undeclared-index": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "l-template-line": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "l-template-source": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "n-accept-tip-always": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_main_tip_refusal_needs_accept"
+  ]
+ ],
+ "n-accept-tip-never": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_main_tip_refusal_needs_accept"
+  ]
+ ],
+ "n-anchor-h-incl": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "n-anchor-t-excl": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-base-no-accum": [
+  "KILLED",
+  [
+   "w14s2_plan_catalogue",
+   "w14s2_plan_mapping",
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-classic-empty": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-ctx-nonfirst-ok": [
+  "KILLED",
+  [
+   "w14s2_plan_partial"
+  ],
+  []
+ ],
+ "n-custom-default-delta": [
+  "KILLED",
+  [
+   "w14s2_plan_actual_parity",
+   "w14s2_plan_catalogue",
+   "w14s2_plan_collaborators",
+   "w14s2_plan_comparison_basis",
+   "w14s2_plan_holds_not_alone",
+   "w14s2_plan_invalid",
+   "w14s2_plan_invariants",
+   "w14s2_plan_limits",
+   "w14s2_plan_mapping",
+   "w14s2_plan_needs",
+   "w14s2_plan_pending_indices",
+   "w14s2_plan_people_groups",
+   "w14s2_plan_policy",
+   "w14s2_plan_regrow",
+   "w14s2_plan_root_hot",
+   "w14s2_plan_timing"
+  ],
+  [
+   "probe_heir_gift_cosigner_need_nonempty_holdings",
+   "probe_needs_witness_groups_in_seat_order_not_id_order",
+   "probe_revocable_gift_gift_holds_part_of_path",
+   "probe_revocable_gift_negative_creator_holds_only_part",
+   "probe_revocable_gift_negative_no_gift_seat_on_paths",
+   "probe_revocable_gift_positive",
+   "probe_root_index_window_edges",
+   "probe_seat_holders_keep_every_role_of_one_person",
+   "probe_signs_nothing_when_holding_only_other_refuge_seats",
+   "probe_time_lock_reached_at_tip_time",
+   "probe_two_hot_children_refused",
+   "probe_two_waits_use_larger_wait_in_opens"
+  ]
+ ],
+ "n-delta-blocks-zero-ok": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "n-delta-seconds-zero-ok": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "n-dupname-after-first": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_issue_locations"
+  ]
+ ],
+ "n-horizon-10": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-horizon-64": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-horizon-axis-skip": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-later-typed-as-local": [
+  "KILLED",
+  [
+   "w14s2_plan_invalid",
+   "w14s2_plan_mapping",
+   "w14s2_plan_root_hot"
+  ],
+  [
+   "probe_signs_nothing_when_holding_only_other_refuge_seats"
+  ]
+ ],
+ "n-lead-143": [
+  "KILLED",
+  [
+   "w14s2_plan_policy",
+   "w14s2_plan_timing"
+  ],
+  []
+ ],
+ "n-mapping-nosort": [
+  "KILLED",
+  [
+   "w14s2_plan_invariants",
+   "w14s2_plan_mapping"
+  ],
+  []
+ ],
+ "n-name-41": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-name-bytes": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-name-no-control": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-name-no-leading-space": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-name-no-trailing-space": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-notes-dropped": [
+  "KILLED",
+  [
+   "w14s2_plan_timing"
+  ],
+  [
+   "probe_main_tip_refusal_needs_accept"
+  ]
+ ],
+ "n-own-nodedup": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-own-nosort": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-person-colon-name": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_role_name_grammar_each_forbidden_character"
+  ]
+ ],
+ "n-person-comma-name": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_role_name_grammar_each_forbidden_character"
+  ]
+ ],
+ "n-person-dupname-ok": [
+  "KILLED",
+  [
+   "w14s2_plan_invalid"
+  ],
+  []
+ ],
+ "n-person-eq-name": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_role_name_grammar_each_forbidden_character"
+  ]
+ ],
+ "n-person-hash-name": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_role_name_grammar_each_forbidden_character"
+  ]
+ ],
+ "n-shapes-7": [
+  "KILLED",
+  [
+   "w14s2_plan_invalid"
+  ],
+  []
+ ],
+ "n-shapes-9": [
+  "KILLED",
+  [
+   "w14s2_plan_invalid"
+  ],
+  []
+ ],
+ "n-source-never-catalogue-default": [
+  "KILLED",
+  [
+   "w14s2_plan_catalogue",
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-source-reuse-ok": [
+  "KILLED",
+  [
+   "w14s2_plan_invalid",
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-total-255": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-total-257": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_total_slots_cap_with_two_shapes"
+  ]
+ ],
+ "n-total-no-room": [
+  "KILLED",
+  [
+   "w14s2_plan_catalogue",
+   "w14s2_plan_mapping",
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "n-unused-delta-ok": [
+  "KILLED",
+  [
+   "w14s2_plan_policy"
+  ],
+  []
+ ],
+ "needs-creator-roots-all": [
+  "KILLED",
+  [
+   "w14s2_plan_needs",
+   "w14s2_plan_pending_indices"
+  ],
+  []
+ ],
+ "needs-path-number": [
+  "KILLED",
+  [
+   "w14s2_plan_actual_parity",
+   "w14s2_plan_needs"
+  ],
+  []
+ ],
+ "needs-quorum1": [
+  "KILLED",
+  [
+   "w14s2_plan_actual_parity",
+   "w14s2_plan_needs"
+  ],
+  []
+ ],
+ "opens-reached-ge": [
+  "KILLED",
+  [
+   "w14s2_plan_timing"
+  ],
+  []
+ ],
+ "opens-time-ge-broad": [
+  "KILLED",
+  [
+   "m10a_corpus_committed",
+   "m10a_kit_vec_heir_older2400_passes"
+  ],
+  []
+ ],
+ "opens-time-ge": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_time_lock_reached_at_tip_time"
+  ]
+ ],
+ "opens-wait-min-broad": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "opens-wait-min": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_two_waits_use_larger_wait_in_opens"
+  ]
+ ],
+ "opens-wait-seconds-1-broad": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "opens-wait-seconds-1": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_time_wait_opens_display_uses_decoded_seconds"
+  ]
+ ],
+ "p-cond-height-lt": [
+  "KILLED",
+  [
+   "w14s2_plan_timing"
+  ],
+  []
+ ],
+ "p-cond-min": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_two_waits_use_larger_wait_in_opens"
+  ]
+ ],
+ "p-cond-time-false": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_time_lock_reached_at_tip_time"
+  ]
+ ],
+ "p-cond-time-lt": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_time_lock_reached_at_tip_time"
+  ]
+ ],
+ "p-cond-wait-sec-1": [
+  "KILLED",
+  [
+   "w14s2_plan_timing"
+  ],
+  []
+ ],
+ "p-fewest-keylen": [
+  "KILLED",
+  [
+   "w14s2_plan_catalogue",
+   "w14s2_plan_invalid",
+   "w14s2_plan_limits",
+   "w14s2_plan_needs"
+  ],
+  []
+ ],
+ "p-no-prereq-unique": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "p-number-0": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "p-seats-unsorted": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_later_shape_multikey_path_seats_ascending_stored"
+  ]
+ ],
+ "parent-collaborator-exhaustion-never": [
+  "KILLED",
+  [
+   "w14s2_plan_collaborator_budget"
+  ],
+  []
+ ],
+ "parent-collapsed-known-empty": [
+  "KILLED",
+  [
+   "w14s2_plan_invariant_faults"
+  ],
+  []
+ ],
+ "parent-missing-map-identity": [
+  "KILLED",
+  [
+   "w14s2_plan_invariant_faults"
+  ],
+  []
+ ],
+ "parent-needs-parent-or-letter-order": [
+  "KILLED",
+  [
+   "w14s2_plan_actual_parity",
+   "w14s2_plan_invariant_faults",
+   "w14s2_plan_needs"
+  ],
+  [
+   "probe_needs_witness_groups_in_seat_order_not_id_order"
+  ]
+ ],
+ "parent-no-epoch-zero": [
+  "KILLED",
+  [
+   "w14s2_plan_no_epoch"
+  ],
+  [
+   "probe_counts_paths_never_omits_an_unavailable_refuge"
+  ]
+ ],
+ "parent-quorum-all-seats": [
+  "KILLED",
+  [
+   "w14s2_plan_limits"
+  ],
+  []
+ ],
+ "parent-regrow-first-nonempty": [
+  "KILLED",
+  [
+   "w14s2_plan_regrow"
+  ],
+  []
+ ],
+ "parent-root-child-index-only": [
+  "KILLED",
+  [
+   "w14s2_plan_pending_indices"
+  ],
+  []
+ ],
+ "project-groups-dup": [
+  "KILLED",
+  [
+   "w14s2_plan_pending_indices"
+  ],
+  []
+ ],
+ "project-groups-sorted-broad": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "project-groups-sorted": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_needs_witness_groups_in_seat_order_not_id_order"
+  ]
+ ],
+ "project-letters-skip-root-broad": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "project-letters-skip-root": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "project-root-nofilter": [
+  "KILLED",
+  [
+   "w14s2_plan_needs",
+   "w14s2_plan_pending_indices"
+  ],
+  []
+ ],
+ "q-axis": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-collapsed-code": [
+  "KILLED",
+  [
+   "w14s2_plan_invariant_faults"
+  ],
+  []
+ ],
+ "q-count-err-default": [
+  "KILLED",
+  [
+   "w14s2_plan_invariant_faults"
+  ],
+  []
+ ],
+ "q-count-none-default": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-enum-other-err": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-idlimit": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-lock-domain": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-map-contains": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-map-contig": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-map-dup-stored": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-map-ids-unique": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-map-len": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-map-stored-unique": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-rows": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-slotcount": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-tree-eq-evwalk": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-tree-eq-walk": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "q-unique-limit": [
+  "KILLED",
+  [
+   "w14s2_plan_invariant_faults"
+  ],
+  []
+ ],
+ "q-unique-seen": [
+  "KILLED",
+  [
+   "w14s2_plan_invariant_faults"
+  ],
+  []
+ ],
+ "r-alt-limit-off": [
+  "KILLED",
+  [
+   "w14s2_plan_counting_boundaries"
+  ],
+  []
+ ],
+ "r-budget-after": [
+  "KILLED",
+  [
+   "w14s2_plan_collaborator_budget"
+  ],
+  []
+ ],
+ "r-budget-gt": [
+  "KILLED",
+  [
+   "w14s2_plan_collaborator_budget"
+  ],
+  []
+ ],
+ "r-counting-limit-gt": [
+  "KILLED",
+  [
+   "w14s2_plan_counting_boundaries"
+  ],
+  []
+ ],
+ "r-cross-limit-ge": [
+  "KILLED",
+  [
+   "w14s2_plan_counting_boundaries"
+  ],
+  []
+ ],
+ "r-cross-limit-off": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "r-holder-count-default": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "r-limit-as-never": [
+  "KILLED",
+  [
+   "w14s2_plan_collaborator_budget"
+  ],
+  []
+ ],
+ "r-needs-count-default": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "r-union-count-default": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "regrow-allow-empty": [
+  "SURVIVED",
+  [],
+  []
+ ],
+ "regrow-any-seat": [
+  "KILLED",
+  [
+   "w14s2_plan_regrow"
+  ],
+  []
+ ],
+ "revocable-opens-nonempty": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_revocable_gift_negative_locked_creator_path"
+  ]
+ ],
+ "seat-holders-first-only": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_seat_holders_keep_every_role_of_one_person"
+  ]
+ ],
+ "seatview-paths-0based": [
+  "KILLED",
+  [
+   "w14s2_plan_actual_parity"
+  ],
+  []
+ ],
+ "signs-nothing-cells": [
+  "KILLED",
+  [
+   "w14s2_plan_collaborators",
+   "w14s2_plan_gift_never"
+  ],
+  []
+ ],
+ "signs-nothing-empty": [
+  "PROBE-ONLY",
+  [],
+  [
+   "probe_signs_nothing_when_holding_only_other_refuge_seats"
+  ]
+ ],
+ "witness-desc": [
+  "KILLED",
+  [
+   "w14s2_plan_needs"
+  ],
+  []
+ ],
+ "witness-nodelete": [
+  "KILLED",
+  [
+   "w14s2_plan_needs"
+  ],
+  []
+ ]
+}

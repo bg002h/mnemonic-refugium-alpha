@@ -1,0 +1,7 @@
+gen_edits: crates/mr-codec/src/app/create/rootrun.rs: 1 block(s)
+gen_edits: crates/mr-codec/src/error.rs: 3 block(s)
+gen_edits: crates/mr-codec/src/kits.rs: 1 block(s)
+gen_edits: crates/mr-codec/src/root_procedures.in: 8 block(s)
+gen_edits: touch (none)
+gen_edits: git rm (none)
+gen_edits: 13 edit(s), C1 to C13

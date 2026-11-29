@@ -1,0 +1,7 @@
+$ /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/replacement-root-hot --exact w14s2_plan_root_hot --nocapture
+
+running 1 test
+test w14s2_plan_root_hot ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.03s
+

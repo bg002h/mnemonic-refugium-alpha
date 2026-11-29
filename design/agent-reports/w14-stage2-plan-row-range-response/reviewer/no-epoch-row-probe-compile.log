@@ -1,0 +1,11 @@
+error[E0560]: struct `EpochAxis` has no field named `delta_blocks`
+ --> target/hot-needs-correction-review/no-epoch-row-probe.rs:6:21
+  |
+6 |  let axis=EpochAxis{delta_blocks:Some(52560),..Default::default()};
+  |                     ^^^^^^^^^^^^ `EpochAxis` does not have this field
+  |
+  = note: available fields are: `delta_height`, `delta_time`, `anchor_height`, `anchor_time`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0560`.

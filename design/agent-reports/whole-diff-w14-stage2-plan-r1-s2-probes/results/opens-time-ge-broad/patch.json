@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "most(LockKind::Time).filter(|s| *s > tip.time)",
+ "new": "most(LockKind::Time).filter(|s| *s >= tip.time)"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "quorum-all-seats",
+  "base_commit": "22f3c25827eeb889ca12acd2e086a5a90fbf5d4e",
+  "control": {
+    "names": [
+      "w14s2_plan_limits"
+    ],
+    "exit_code": 0,
+    "discovery": {
+      "path": "control-discovery.json.gz",
+      "sha256": "ddb92d997012c375d386964b965fd22da9e567cc39e3f4f649ba7d3c3a6d4e5c"
+    },
+    "log": {
+      "path": "control.log.gz",
+      "sha256": "747c5a1e2800a3a36f463327f308b4a6c1060bdcdaeeb9e41d5e88d67f391c07"
+    }
+  },
+  "patch": {
+    "path": "source.patch.gz",
+    "sha256": "e7463687706a59c508d1b5d2d0d8c00df183909b084f0ae66defdb4fc7993932"
+  },
+  "mutant": {
+    "names": [
+      "w14s2_plan_limits"
+    ],
+    "exit_code": 100,
+    "discovery": {
+      "path": "mutant-discovery.json.gz",
+      "sha256": "ddb92d997012c375d386964b965fd22da9e567cc39e3f4f649ba7d3c3a6d4e5c"
+    },
+    "log": {
+      "path": "mutant.log.gz",
+      "sha256": "ac72b2dde2b84568439dfc4a6f7c312ebbdf9556c28ffc2c2d9faed2267d61d1"
+    },
+    "assertions": {
+      "mr-codec::codec_tests w14s2_plan::w14s2_plan_limits": "\n\n    thread 'w14s2_plan::w14s2_plan_limits' panicked at crates/mr-codec/tests/w14s2_plan.rs:2410:5:\n    assertion `left == right` failed\n      left: [([PlanId(100), PlanId(101), PlanId(102), PlanId(103), PlanId(104), PlanId(105), PlanId(106), PlanId(107), PlanId(108), PlanId(109), PlanId(110), PlanId(111), PlanId(112), PlanId(113), PlanId(114), PlanId(115)], 16)]\n     right: [([PlanId(100), PlanId(101), PlanId(102), PlanId(103), PlanId(104), PlanId(105), PlanId(106), PlanId(107), PlanId(108), PlanId(109), PlanId(110), PlanId(111), PlanId(112), PlanId(113), PlanId(114), PlanId(115)], 8)]\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+    }
+  },
+  "discriminator": "w14s2_plan_limits",
+  "decisive_assertion": "\n\n    thread 'w14s2_plan::w14s2_plan_limits' panicked at crates/mr-codec/tests/w14s2_plan.rs:2410:5:\n    assertion `left == right` failed\n      left: [([PlanId(100), PlanId(101), PlanId(102), PlanId(103), PlanId(104), PlanId(105), PlanId(106), PlanId(107), PlanId(108), PlanId(109), PlanId(110), PlanId(111), PlanId(112), PlanId(113), PlanId(114), PlanId(115)], 16)]\n     right: [([PlanId(100), PlanId(101), PlanId(102), PlanId(103), PlanId(104), PlanId(105), PlanId(106), PlanId(107), PlanId(108), PlanId(109), PlanId(110), PlanId(111), PlanId(112), PlanId(113), PlanId(114), PlanId(115)], 8)]\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+}

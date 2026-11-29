@@ -1,0 +1,31 @@
+$ /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/baseline-hot-probe
+CASE root-multisig: wsh(multi(2,@0,@1,@2))
+map={0: 0, 1: 1, 2: 2}; analysis=MemberAnalysis { type_error: None, size_error: None, size_kind: None, sanity_error: None }; guard=Ok(())
+hot typed2/stored2: Err(HotSeatTest { seat: 2, rule: 2 }); units=[Unit { index: 0, kind: RootWholeScript, split: None, split_tag: None, position: 0, alt: None, node: Some(1), lock_ids: [], constant: false, sorted: false, text: "multi(2,@0,@1,@2)", after_kinds: [], older_kinds: [] }]
+member_key_sets=Ok([(Path { leaves: {1}, keys: {0, 1, 2}, locks: [], key_path: false }, Sets([{0, 1}, {0, 2}, {1, 2}]))])
+actual_cost=Ok([PathCost { path: Path { leaves: {1}, keys: {0, 1, 2}, locks: [], key_path: false }, weight_wu: 418 }])
+PASS root-multisig
+CASE multikey-branch: wsh(or_i(pk(@0),multi(2,@1,@2)))
+map={0: 0, 1: 1, 2: 2}; analysis=MemberAnalysis { type_error: None, size_error: None, size_kind: None, sanity_error: None }; guard=Ok(())
+hot typed2/stored2: Err(HotSeatTest { seat: 2, rule: 3 }); units=[Unit { index: 0, kind: Branch, split: Some(1), split_tag: Some(OrI), position: 0, alt: Some(Node(2)), node: None, lock_ids: [], constant: false, sorted: false, text: "pk(@0)", after_kinds: [], older_kinds: [] }, Unit { index: 1, kind: Branch, split: Some(1), split_tag: Some(OrI), position: 1, alt: Some(Node(3)), node: None, lock_ids: [], constant: false, sorted: false, text: "multi(2,@1,@2)", after_kinds: [], older_kinds: [] }]
+member_key_sets=Ok([(Path { leaves: {2}, keys: {0}, locks: [], key_path: false }, Sets([{0}])), (Path { leaves: {3}, keys: {1, 2}, locks: [], key_path: false }, Sets([{1, 2}]))])
+actual_cost=Ok([PathCost { path: Path { leaves: {2}, keys: {0}, locks: [], key_path: false }, weight_wu: 350 }, PathCost { path: Path { leaves: {3}, keys: {1, 2}, locks: [], key_path: false }, weight_wu: 423 }])
+PASS multikey-branch
+CASE enclosing-conjunction: wsh(and_v(v:pk(@0),or_i(pk(@1),pk(@2))))
+map={0: 0, 1: 1, 2: 2}; analysis=MemberAnalysis { type_error: None, size_error: None, size_kind: None, sanity_error: None }; guard=Ok(())
+hot typed2/stored2: Err(HotSeatTest { seat: 2, rule: 4 }); units=[Unit { index: 0, kind: Branch, split: Some(4), split_tag: Some(OrI), position: 0, alt: Some(Node(5)), node: None, lock_ids: [], constant: false, sorted: false, text: "pk(@1)", after_kinds: [], older_kinds: [] }, Unit { index: 1, kind: Branch, split: Some(4), split_tag: Some(OrI), position: 1, alt: Some(Node(6)), node: None, lock_ids: [], constant: false, sorted: false, text: "pk(@2)", after_kinds: [], older_kinds: [] }]
+member_key_sets=Ok([(Path { leaves: {3, 5}, keys: {0, 1}, locks: [], key_path: false }, Sets([{0, 1}])), (Path { leaves: {3, 6}, keys: {0, 2}, locks: [], key_path: false }, Sets([{0, 2}]))])
+actual_cost=Ok([PathCost { path: Path { leaves: {3, 5}, keys: {0, 1}, locks: [], key_path: false }, weight_wu: 422 }, PathCost { path: Path { leaves: {3, 6}, keys: {0, 2}, locks: [], key_path: false }, weight_wu: 421 }])
+PASS enclosing-conjunction
+CASE threshold-hidden-original: wsh(thresh(2,pk(@0),a:or_i(pk(@2),pk(@1)),s:pk(@3)))
+map={0: 0, 1: 2, 2: 1, 3: 3}; analysis=MemberAnalysis { type_error: None, size_error: None, size_kind: None, sanity_error: Some("Miniscript is malleable") }; guard=Err(RowCheck { slot: 0, epoch: 0, reason: "not sane miniscript: Miniscript is malleable" })
+hot typed2/stored1: Err(HotSeatTest { seat: 1, rule: 2 }); units=[Unit { index: 0, kind: RootWholeScript, split: None, split_tag: None, position: 0, alt: None, node: Some(1), lock_ids: [], constant: false, sorted: false, text: "thresh(2,pk(@0),a:or_i(pk(@1),pk(@2)),s:pk(@3))", after_kinds: [], older_kinds: [] }]
+member_key_sets=Ok([(Path { leaves: {2, 5, 6, 8}, keys: {0, 1, 2, 3}, locks: [], key_path: false }, Sets([{0, 1}, {0, 2}, {0, 3}, {1, 3}, {2, 3}]))])
+actual_cost=Ok([PathCost { path: Path { leaves: {2, 5, 6, 8}, keys: {0, 1, 2, 3}, locks: [], key_path: false }, weight_wu: 465 }])
+PASS threshold-hidden-original
+CASE threshold-hidden-replacement: wsh(thresh(2,pk(@0),a:or_d(pk(@2),pk(@1)),s:pk(@3)))
+map={0: 0, 1: 2, 2: 1, 3: 3}; analysis=MemberAnalysis { type_error: None, size_error: None, size_kind: None, sanity_error: None }; guard=Ok(())
+hot typed2/stored1: Err(HotSeatTest { seat: 1, rule: 2 }); units=[Unit { index: 0, kind: RootWholeScript, split: None, split_tag: None, position: 0, alt: None, node: Some(1), lock_ids: [], constant: false, sorted: false, text: "thresh(2,pk(@0),a:or_d(pk(@1),pk(@2)),s:pk(@3))", after_kinds: [], older_kinds: [] }]
+member_key_sets=Ok([(Path { leaves: {2, 5, 6, 8}, keys: {0, 1, 2, 3}, locks: [], key_path: false }, Sets([{0, 1}, {0, 2}, {0, 3}, {1, 3}, {2, 3}]))])
+actual_cost=Ok([PathCost { path: Path { leaves: {2, 5, 6, 8}, keys: {0, 1, 2, 3}, locks: [], key_path: false }, weight_wu: 464 }])
+PASS threshold-hidden-replacement

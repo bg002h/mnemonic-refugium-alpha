@@ -1,0 +1,75 @@
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/crates/mr-codec)
+warning: fields `template`, `rows`, `axis`, and `evaluator` are never read
+  --> crates/mr-codec/src/plan_analysis/normalize.rs:25:9
+   |
+24 | pub(super) struct Shape {
+   |                   ----- fields in this struct
+25 |     pub template: Template,
+   |         ^^^^^^^^
+26 |     pub rows: Vec<crate::eval::Row>,
+   |         ^^^^
+27 |     pub axis: EpochAxis,
+   |         ^^^^
+28 |     pub evaluator: Evaluator,
+   |         ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `shapes` is never read
+  --> crates/mr-codec/src/plan_analysis/normalize.rs:33:9
+   |
+31 | pub(super) struct Normalized {
+   |                   ---------- field in this struct
+32 |     pub analysis: PlanAnalysis,
+33 |     pub shapes: Vec<Option<Shape>>,
+   |         ^^^^^^
+
+warning: `mr-codec` (lib test) generated 2 warnings
+    Finished `test` profile [optimized + debuginfo] target(s) in 3.82s
+────────────
+ Nextest run ID 19744f56-5526-4daa-805d-be9fa069ee66 with nextest profile: default
+    Starting 1 test across 1 binary (20 tests skipped)
+        SKIP [         ] (───) mr-codec api::capture_tests::typed_capture_retains_callbacks_after_later_failure
+        SKIP [         ] (───) mr-codec app::create::rootrun::tests::seats_lines_skip_hot_seat
+        SKIP [         ] (───) mr-codec app::create::shapes::tests::shapes_canonical_order
+        SKIP [         ] (───) mr-codec app::export::remedy_tests::jf2_n2_remedy_lines_once_on_terminal
+        SKIP [         ] (───) mr-codec app::verify::parentage::tests::pr51_item9_hot_on_names_other_child_text
+        SKIP [         ] (───) mr-codec app::verify::parentage::tests::pr51_item9_search_passes_over_text
+        SKIP [         ] (───) mr-codec describe::tests::pr44_describe_row_script_size_mark
+        SKIP [         ] (───) mr-codec lower::tests::site_names_only_inserted_locks
+        SKIP [         ] (───) mr-codec par::tests::pe_earlier_break_wins_over_later_panic
+        SKIP [         ] (───) mr-codec par::tests::pe_error_before_later_open_wins
+        SKIP [         ] (───) mr-codec par::tests::pe_for_each_ordered_keeps_order
+        SKIP [         ] (───) mr-codec par::tests::pe_for_each_ordered_spawns_workers
+        SKIP [         ] (───) mr-codec par::tests::pe_spawn_failure_keeps_order
+        SKIP [         ] (───) mr-codec par::tests::pe_threads_is_available_parallelism_capped
+        SKIP [         ] (───) mr-codec par::tests::pe_with_threads_overrides_and_restores
+        SKIP [         ] (───) mr-codec par::tests::pe_worker_runs_with_one_thread
+        SKIP [         ] (───) mr-codec par::tests::pe_worker_stack_is_large
+        SKIP [         ] (───) mr-codec paths::tests::gs_after_fields_matches_inline_formula
+        SKIP [         ] (───) mr-codec paths::tests::gs_skeleton_fallback_on_duplicate_ids
+        SKIP [         ] (───) mr-codec paths::tests::gs_skeleton_paths_equal_direct_enumeration
+        PASS [   0.074s] (1/1) mr-codec plan_analysis::tests::w14s2_plan_counting_boundaries
+────────────
+     Summary [   0.075s] 1 test run: 1 passed, 20 skipped
+        PASS [   0.074s] (1/1) mr-codec plan_analysis::tests::w14s2_plan_counting_boundaries
+        SKIP [         ] (───) mr-codec api::capture_tests::typed_capture_retains_callbacks_after_later_failure
+        SKIP [         ] (───) mr-codec app::create::rootrun::tests::seats_lines_skip_hot_seat
+        SKIP [         ] (───) mr-codec app::create::shapes::tests::shapes_canonical_order
+        SKIP [         ] (───) mr-codec app::export::remedy_tests::jf2_n2_remedy_lines_once_on_terminal
+        SKIP [         ] (───) mr-codec app::verify::parentage::tests::pr51_item9_hot_on_names_other_child_text
+        SKIP [         ] (───) mr-codec app::verify::parentage::tests::pr51_item9_search_passes_over_text
+        SKIP [         ] (───) mr-codec describe::tests::pr44_describe_row_script_size_mark
+        SKIP [         ] (───) mr-codec lower::tests::site_names_only_inserted_locks
+        SKIP [         ] (───) mr-codec par::tests::pe_earlier_break_wins_over_later_panic
+        SKIP [         ] (───) mr-codec par::tests::pe_error_before_later_open_wins
+        SKIP [         ] (───) mr-codec par::tests::pe_for_each_ordered_keeps_order
+        SKIP [         ] (───) mr-codec par::tests::pe_for_each_ordered_spawns_workers
+        SKIP [         ] (───) mr-codec par::tests::pe_spawn_failure_keeps_order
+        SKIP [         ] (───) mr-codec par::tests::pe_threads_is_available_parallelism_capped
+        SKIP [         ] (───) mr-codec par::tests::pe_with_threads_overrides_and_restores
+        SKIP [         ] (───) mr-codec par::tests::pe_worker_runs_with_one_thread
+        SKIP [         ] (───) mr-codec par::tests::pe_worker_stack_is_large
+        SKIP [         ] (───) mr-codec paths::tests::gs_after_fields_matches_inline_formula
+        SKIP [         ] (───) mr-codec paths::tests::gs_skeleton_fallback_on_duplicate_ids
+        SKIP [         ] (───) mr-codec paths::tests::gs_skeleton_paths_equal_direct_enumeration

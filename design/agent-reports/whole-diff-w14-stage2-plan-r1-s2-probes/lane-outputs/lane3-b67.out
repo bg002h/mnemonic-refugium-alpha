@@ -1,0 +1,12 @@
+## b-basis-normalized-room
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_comparison_basis']
+     ['Summary [   1.346s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## l-missing-held-index
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.738s] 46 tests run: 46 passed, 0 skipped']
+## l-refuge-loc-never-id
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.682s] 46 tests run: 46 passed, 0 skipped']
+## l-dup-id-index
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.589s] 46 tests run: 46 passed, 0 skipped']

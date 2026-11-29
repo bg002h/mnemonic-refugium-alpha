@@ -1,0 +1,19 @@
+O1 crates/mr-codec/src/lost_text.rs: OK (append)
+O2 crates/mr-cli/src/lost_or_stolen/verdict.rs: OK (replace)
+plan-edits: applied 2 edit(s) of step O to 2 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  86.039s] 4200 tests run: 4083 passed, 117 failed, 36 skipped
+4140 rows with a Quote column: 3519 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before O that fail: none
+other failing tests: none
+later rows failing: 117
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD fb3156b4] GREEN O: fold J slice J3, the verdict (lead's replay)
+ 2 files changed, 599 insertions(+), 14 deletions(-)

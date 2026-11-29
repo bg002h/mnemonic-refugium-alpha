@@ -1,0 +1,3 @@
+## g-gift-hot-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_gift_cannot_directly_hold_hot_child']
+     ['Summary [   0.970s] 38 tests run: 37 passed, 1 failed, 0 skipped']

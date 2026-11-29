@@ -1,0 +1,88 @@
+[workspace]
+resolver = "3"
+members = ["crates/mr-codec", "crates/mr-cli", "crates/mr-sitting"]
+# scripts/factcheck is a throwaway crate with its own [workspace].
+exclude = ["scripts"]
+
+[workspace.package]
+version = "0.1.0-alpha.2"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Unlicense"
+repository = "https://github.com/bg002h/mnemonic-refugium-alpha"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+
+[workspace.dependencies]
+# md-codec from git (plan D2): md-codec >= 0.48 patches miniscript to a git rev,
+# so it cannot be published to crates.io. The rev is md-codec 0.48.5 (tag
+# `md-codec-v0.48.5`; 0.48.4 added plan P0 `chunk::split_unadmitted`, PR
+# bg002h/descriptor-mnemonic#32). It is pinned in full and checked by the
+# `m1_scaffold_md_codec_pin` test and by ci/repro/vendor-freshness.sh.
+md-codec = { git = "https://github.com/bg002h/descriptor-mnemonic", rev = "c8bb97a5e2feccded5f05caf4c79c2458756c1c2" }
+bitcoin = "0.32"
+# Pinned exactly (plan §1): the facts the word matcher relies on were checked on
+# 2.2.2; `all-languages` carries the ten BIP-39 wordlists (plan D8). M10a:
+# `zeroize` scrubs a `Mnemonic`'s word indices on drop (zeroize is already in
+# the lock and vendored).
+bip39 = { version = "=2.2.2", features = ["all-languages", "zeroize"] }
+mk-codec = "0.5"
+ms-codec = "0.9"
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+miniscript = "13.0"
+# Dev-only: the M3 property tests (plan M3). Default features off, `std` only,
+# to keep the vendored tree small.
+proptest = { version = "1", default-features = false, features = ["std"] }
+# Dev-only: the M7 tests' independent SHA-256 (the crate hashes through
+# `bitcoin::hashes`). Already in the lock and vendored (via md-codec), so
+# no new crate enters the tree.
+sha2 = "0.10"
+# M10a: secret buffers (entropy, passphrases, BIP-39 seeds) are scrubbed on
+# drop; NFKD and combining-mark stripping for the word matcher (spec §5c
+# "Which language typed words are in"). Both already in the lock and vendored
+# (via ms-codec and bip39), so no new crate enters the tree.
+zeroize = "1.8"
+unicode-normalization = "0.1.22"
+# Dev-only: the M10a tests' independent BIP-39 seed oracle (PBKDF2-HMAC-SHA512
+# without the bip39 crate) and BIP-85 HMAC. Already in the lock and vendored
+# (via ms-codec).
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+hmac = "0.12"
+# W1T S10: the sealed plates file (AES-256-GCM; mnemonic-engrave's container, §T19.6).
+aes-gcm = { version = "0.10.3", default-features = false, features = ["aes", "alloc", "zeroize"] }
+# Secret defect w1t-s1: aes-gcm's own `zeroize` feature does not reach the
+# round keys (aes 0.8 keeps them only under its own `zeroize` feature, and for
+# AES-256 the first two round keys are the plates key) or the GHASH/POLYVAL
+# state, so the three crates are named here with the feature on. All three are
+# already in the lock and vendored; no new crate enters the tree.
+aes = { version = "0.8", default-features = false, features = ["zeroize"] }
+ghash = { version = "0.5", default-features = false, features = ["zeroize"] }
+polyval = { version = "0.6", default-features = false, features = ["zeroize"] }
+# Dev-only: M11's golden output texts (mr-cli). Default features off to keep
+# the vendored tree small.
+insta = { version = "1", default-features = false }
+
+# The same rust-miniscript rev as descriptor-mnemonic's workspace (md-codec's own
+# `[patch]` does not apply to a dependent workspace, so it is repeated here).
+# Kept by decision 2026-11-03 (architect miniscript-13-2): no 13.x port; drop
+# when one release carries #910, #915, #911 and #929; the tripwire watches for
+# it. See descriptor-mnemonic's Cargo.toml for the full rationale.
+[patch.crates-io]
+miniscript = { git = "https://github.com/rust-bitcoin/rust-miniscript", rev = "ff4732e5f75aa555682343cb180fa72ee3e8e9d5" }
+
+# Keep debug assertions and overflow checks; raise the optimisation level
+# instead of reaching for --release (CLAUDE.md).
+[profile.test]
+opt-level = 2
+debug = "line-tables-only"
+
+[profile.dev]
+opt-level = 2
+debug = "line-tables-only"

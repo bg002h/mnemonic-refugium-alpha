@@ -1,0 +1,3 @@
+## opens-time-ge-broad
+  extra: rc=100 compile_error=False fails=['mr-codec::codec_tests every_test_file_is_listed', 'mr-codec::codec_tests m10a_kits::m10a_kit_vec_heir_older2400_passes', 'mr-codec::codec_tests m10a_seeds::m10a_corpus_committed']
+     ['Summary [  70.962s] 1221 tests run: 1218 passed, 3 failed, 1 skipped']

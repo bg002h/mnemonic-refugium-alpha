@@ -1,0 +1,107 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.26
+   Compiling quote v1.0.47
+   Compiling libc v0.2.189
+   Compiling arrayvec v0.7.8
+   Compiling version_check v0.9.5
+   Compiling getrandom v0.3.4
+   Compiling cfg-if v1.0.5
+   Compiling bitcoin-io v0.1.101
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.14
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.229
+   Compiling hex_lit v0.1.1
+   Compiling bitcoin v0.32.102
+   Compiling subtle v2.6.1
+   Compiling thiserror v2.0.21
+   Compiling bech32 v0.11.1
+   Compiling serde v1.0.229
+   Compiling bitcoin-units v0.1.101
+   Compiling tinyvec v1.13.3
+   Compiling zmij v1.0.23
+   Compiling cpufeatures v0.2.17
+   Compiling serde_json v1.0.151
+   Compiling bitflags v2.13.2
+   Compiling utf8parse v0.2.2
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling cc v1.5.1
+   Compiling anstyle-parse v1.0.0
+   Compiling hex-conservative v0.2.3
+   Compiling hex-conservative v1.3.0
+   Compiling colorchoice v1.0.5
+   Compiling generic-array v0.14.7
+   Compiling anstyle-query v1.1.5
+   Compiling rustix v1.1.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling zerocopy v0.8.59
+   Compiling anstyle v1.0.14
+   Compiling strsim v0.11.1
+   Compiling heck v0.5.0
+   Compiling linux-raw-sys v0.12.1
+   Compiling clap_lex v1.1.1
+   Compiling autocfg v1.5.1
+   Compiling bitcoin_hashes v0.14.101
+   Compiling anstream v1.0.0
+   Compiling unicode-normalization v0.1.25
+   Compiling fastrand v2.5.0
+   Compiling once_cell v1.21.4
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-mutants/crates/mr-cli)
+   Compiling similar v2.7.0
+   Compiling unarray v0.1.4
+   Compiling clap_builder v4.6.7
+   Compiling regex-syntax v0.8.11
+   Compiling num-traits v0.2.19
+   Compiling syn v3.0.6
+   Compiling syn v2.0.119
+   Compiling secp256k1-sys v0.10.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling base58ck v0.1.101
+   Compiling digest v0.10.7
+   Compiling hmac v0.12.1
+   Compiling sha2 v0.10.9
+   Compiling pbkdf2 v0.12.2
+   Compiling rand_core v0.9.5
+   Compiling rand v0.9.5
+   Compiling rand_xorshift v0.4.0
+   Compiling tempfile v3.27.0
+   Compiling insta v1.48.0
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling clap_derive v4.6.7
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.9.0
+   Compiling clap v4.6.7
+   Compiling zeroize_derive v1.5.0
+   Compiling proptest v1.11.0
+   Compiling zeroize v1.9.0
+   Compiling ms-codec v0.9.0
+   Compiling bip39 v2.2.2
+   Compiling secp256k1 v0.29.1
+   Compiling miniscript v13.0.0 (https://github.com/rust-bitcoin/rust-miniscript?rev=ff4732e5f75aa555682343cb180fa72ee3e8e9d5#ff4732e5)
+   Compiling mk-codec v0.5.0
+   Compiling md-codec v0.48.4 (https://github.com/bg002h/descriptor-mnemonic?rev=6cf6599ab71eb37adef836641095fb3c8756784f#6cf6599a)
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-mutants/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 3m 26s
+────────────
+ Nextest run ID d6f2d4b8-f9fb-4430-a160-1eef50401b5f with nextest profile: default
+    Starting 15 tests across 5 binaries (4495 tests skipped)
+        PASS [   2.790s] ( 1/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs
+        PASS [   3.508s] ( 2/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_compromised_runs
+        PASS [   3.550s] ( 3/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_gift_destination_runs
+        PASS [   4.069s] ( 4/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_address_refusal
+        PASS [   5.914s] ( 5/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_card_current_unchanged
+        PASS [   6.515s] ( 6/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_eternal
+        PASS [   6.547s] ( 7/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_all_fixed
+        PASS [   6.972s] ( 8/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_mixed
+        PASS [   8.868s] ( 9/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_recipient_gift_runs
+        PASS [   8.888s] (10/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs
+        PASS [   9.884s] (11/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_epochless
+        PASS [  11.117s] (12/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_owner_destination_runs
+        PASS [  12.139s] (13/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_later_metadata
+        PASS [  19.182s] (14/15) mr-codec::codec_tests api::w14s2_fixed_typed_parity
+        PASS [  24.429s] (15/15) mr-cli::cli_tests api_parity::fixed_advice_cli_parity
+────────────
+     Summary [  24.492s] 15 tests run: 15 passed, 4495 skipped

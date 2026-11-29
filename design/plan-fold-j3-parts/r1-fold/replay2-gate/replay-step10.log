@@ -1,0 +1,45 @@
+P1 scripts/fold-i-clean-procedures.py: OK (replace)
+P2 scripts/fold-i-clean-procedures.py: OK (replace)
+P3 scripts/fold-i-clean-procedures.py: OK (replace)
+P4 scripts/fold-i-clean-procedures.py: OK (replace)
+P5 scripts/fold-i-clean-procedures.py: OK (replace)
+P6 scripts/fold-i-clean-procedures.py: OK (replace)
+P7 scripts/fold-i-clean-procedures.py: OK (replace)
+P8 crates/mr-codec/src/error.rs: OK (replace)
+P9 crates/mr-codec/src/error.rs: OK (replace)
+P10 crates/mr-codec/src/root_procedures.in: OK (replace)
+P11 crates/mr-codec/src/root_procedures.in: OK (replace)
+P12 crates/mr-codec/src/root_procedures.in: OK (replace)
+P13 crates/mr-codec/src/root_procedures.in: OK (replace)
+P14 crates/mr-codec/src/root_procedures.in: OK (replace)
+P15 crates/mr-codec/src/root_procedures.in: OK (replace)
+P16 crates/mr-cli/tests/fh_items.rs: OK (replace)
+P17 crates/mr-cli/tests/fi10_pointer.rs: OK (replace)
+plan-edits: applied 17 edit(s) of step P to 5 file(s)
+fold-j exit 0
+b39cc9e3ca69ec95ded1e97d35f0e17a7d3f0d2064ae8ded4de0919290bea902  crates/mr-codec/src/fold_j_pages.in
+05dd9865cb754ac904daf168e6f891bc283ea21817df143187ae91effb06c941  target/gate/P-pages.txt
+  416 crates/mr-codec/src/fold_j_pages.in
+  451 target/gate/P-pages.txt
+  867 total
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 0
+     Summary [  86.289s] 4202 tests run: 4202 passed, 34 skipped
+4140 rows with a Quote column: 3519 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before P that fail: none
+other failing tests: none
+later rows failing: 0
+rows that did not run: none
+step-ok
+2
+fold-i-identity: crates/mr-codec/tests/vectors/fold_i_identity.json matches (7 cards)
+fold-i identity exit 0
+fold-j1-identity: crates/mr-codec/tests/vectors/fold_j1_identity.json matches (6 cards)
+fold-j1 identity exit 0
+unexpected: 1
+[detached HEAD 7f86fa39] GREEN P: fold J slice J3, pages (lead's replay)
+ 6 files changed, 337 insertions(+), 29 deletions(-)

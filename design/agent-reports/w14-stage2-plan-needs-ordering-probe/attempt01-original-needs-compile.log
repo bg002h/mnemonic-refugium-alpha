@@ -1,0 +1,1231 @@
+$ rustup run 1.85.0 rustc --edition=2024 /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs --extern mr_codec=/scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib -L dependency=/scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/deps -C opt-level=2 -o /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/original-needs --test
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+ --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:4:5
+  |
+4 | use mr_codec::api::plan::*;
+  |     ^^^^^^^^
+  |
+  = note: the following crate versions were found:
+          crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+  = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+ --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:5:5
+  |
+5 | use mr_codec::api::{self, Network};
+  |     ^^^^^^^^
+  |
+  = note: the following crate versions were found:
+          crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+  = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1222:9
+     |
+1222 |     use mr_codec::api::typed::Opens;
+     |         ^^^^^^^^
+     |
+     = note: the following crate versions were found:
+             crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+     = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2186:9
+     |
+2186 |     use mr_codec::api::typed::{CreatorVerdict, Who};
+     |         ^^^^^^^^
+     |
+     = note: the following crate versions were found:
+             crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+     = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0432]: unresolved import `PlanCatalogue`
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:143:9
+    |
+143 |     use PlanCatalogue::*;
+    |         ^^^^^^^^^^^^^ use of undeclared type `PlanCatalogue`
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:113:21
+    |
+113 |         .stack_size(mr_codec::par::STACK_BYTES)
+    |                     ^^^^^^^^
+    |
+    = note: the following crate versions were found:
+            crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+    = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1384:20
+     |
+1384 |     let expected = mr_codec::tip::check_tip(
+     |                    ^^^^^^^^
+     |
+     = note: the following crate versions were found:
+             crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+     = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1386:9
+     |
+1386 |         mr_codec::eval::Tip {
+     |         ^^^^^^^^
+     |
+     = note: the following crate versions were found:
+             crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+     = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1390:9
+     |
+1390 |         mr_codec::tip::TipMode::Refuse,
+     |         ^^^^^^^^
+     |
+     = note: the following crate versions were found:
+             crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+     = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2202:21
+     |
+2202 |         .stack_size(mr_codec::par::STACK_BYTES)
+     |                     ^^^^^^^^
+     |
+     = note: the following crate versions were found:
+             crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+     = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2364:25
+     |
+2364 |             .stack_size(mr_codec::par::STACK_BYTES)
+     |                         ^^^^^^^^
+     |
+     = note: the following crate versions were found:
+             crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+     = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2449:21
+     |
+2449 |         .stack_size(mr_codec::par::STACK_BYTES)
+     |                     ^^^^^^^^
+     |
+     = note: the following crate versions were found:
+             crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+     = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2474:16
+     |
+2474 |     let card = mr_codec::chunked::decode_strings(&minted.strings, Network::Signet).unwrap();
+     |                ^^^^^^^^
+     |
+     = note: the following crate versions were found:
+             crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+     = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:121:5
+    |
+121 |     known(&value.paths)
+    |     ^^^^^ cannot infer type of the type parameter `T` declared on the function `known`
+122 |         .iter()
+    |          ---- type must be known at this point
+    |
+help: consider specifying the generic argument
+    |
+121 |     known::<T>(&value.paths)
+    |          +++++
+
+error[E0609]: no field `total_slots` on type `&_`
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:174:42
+    |
+174 |         assert_eq!(known(&result.layout).total_slots, 17);
+    |                                          ^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `epoch` on type `&_`
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:176:46
+    |
+176 |             known(&result.refuges[0].timing).epoch,
+    |                                              ^^^^^ unknown field
+
+error[E0609]: no field `delta_blocks` on type `&_`
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:180:50
+    |
+180 |             known(&result.refuges[0].normalized).delta_blocks,
+    |                                                  ^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `template` on type `&_`
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:188:78
+    |
+188 |             PlanInput::Declared(custom(&known(&result.refuges[0].normalized).template, 800));
+    |                                                                              ^^^^^^^^ unknown field
+
+error[E0609]: no field `delta_blocks` on type `&mut _`
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:202:39
+    |
+202 |     entered(&mut req.refuges[0].axis).delta_blocks = Some(52_560);
+    |                                       ^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `local_to_stored` on type `&_`
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:231:39
+    |
+231 |         .map(|r| known(&r.normalized).local_to_stored.clone())
+    |                                       ^^^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `total_slots` on type `&_`
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:235:38
+    |
+235 |     assert_eq!(known(&result.layout).total_slots, 19);
+    |                                      ^^^^^^^^^^^ unknown field
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:236:5
+    |
+236 |     entered(&mut req.seats).reverse();
+    |     ^^^^^^^                 ------- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+236 |     entered::<T>(&mut req.seats).reverse();
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:244:16
+    |
+244 |     assert_eq!(known(&reordered.mappings).len(), 3);
+    |                ^^^^^                      --- type must be known at this point
+    |                |
+    |                cannot infer type of the type parameter `T` declared on the function `known`
+    |
+help: consider specifying the generic argument
+    |
+244 |     assert_eq!(known::<T>(&reordered.mappings).len(), 3);
+    |                     +++++
+
+error[E0609]: no field `id` on type `&mut _`
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:267:28
+    |
+267 |     entered(&mut zero.tip).id = PlanId(0);
+    |                            ^^ unknown field
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:331:16
+    |
+331 |     assert_eq!(known(&result.refuges[0].alone).len(), 3);
+    |                ^^^^^                           --- type must be known at this point
+    |                |
+    |                cannot infer type of the type parameter `T` declared on the function `known`
+    |
+help: consider specifying the generic argument
+    |
+331 |     assert_eq!(known::<T>(&result.refuges[0].alone).len(), 3);
+    |                     +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:332:16
+    |
+332 |     assert_eq!(entered(&mut req.roles).len(), 4);
+    |                ^^^^^^^                 --- type must be known at this point
+    |                |
+    |                cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+332 |     assert_eq!(entered::<T>(&mut req.roles).len(), 4);
+    |                       +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:333:5
+    |
+333 |     entered(&mut req.groups).push(PlanGroup {
+    |     ^^^^^^^                  ---- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+333 |     entered::<T>(&mut req.groups).push(PlanGroup {
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:356:5
+    |
+356 |     entered(&mut shared.groups).truncate(1);
+    |     ^^^^^^^                     -------- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+356 |     entered::<T>(&mut shared.groups).truncate(1);
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:365:16
+    |
+365 |     assert_eq!(known(&result.refuges[0].seats).len(), 3);
+    |                ^^^^^                           --- type must be known at this point
+    |                |
+    |                cannot infer type of the type parameter `T` declared on the function `known`
+    |
+help: consider specifying the generic argument
+    |
+365 |     assert_eq!(known::<T>(&result.refuges[0].seats).len(), 3);
+    |                     +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:376:5
+    |
+376 |     entered(&mut rooted.groups).push(PlanGroup {
+    |     ^^^^^^^                     ---- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+376 |     entered::<T>(&mut rooted.groups).push(PlanGroup {
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:497:5
+    |
+497 |     entered(&mut req.people).push(PlanPerson {
+    |     ^^^^^^^                  ---- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+497 |     entered::<T>(&mut req.people).push(PlanPerson {
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:503:5
+    |
+503 |     entered(&mut req.people).push(PlanPerson {
+    |     ^^^^^^^                  ---- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+503 |     entered::<T>(&mut req.people).push(PlanPerson {
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:510:5
+    |
+510 |     entered(&mut req.groups).push(duplicate);
+    |     ^^^^^^^                  ---- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+510 |     entered::<T>(&mut req.groups).push(duplicate);
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:547:17
+    |
+547 |                 entered(&mut req.roles).push(copy);
+    |                 ^^^^^^^                 ---- type must be known at this point
+    |                 |
+    |                 cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+547 |                 entered::<T>(&mut req.roles).push(copy);
+    |                        +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:550:18
+    |
+550 |             2 => entered(&mut req.roles).clear(),
+    |                  ^^^^^^^                 ----- type must be known at this point
+    |                  |
+    |                  cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+550 |             2 => entered::<T>(&mut req.roles).clear(),
+    |                         +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:552:18
+    |
+552 |             4 => entered(&mut req.roles).push(PlanRole {
+    |                  ^^^^^^^                 ---- type must be known at this point
+    |                  |
+    |                  cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+552 |             4 => entered::<T>(&mut req.roles).push(PlanRole {
+    |                         +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:559:18
+    |
+559 |             7 => entered(&mut req.people).push(PlanPerson {
+    |                  ^^^^^^^                  ---- type must be known at this point
+    |                  |
+    |                  cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+559 |             7 => entered::<T>(&mut req.people).push(PlanPerson {
+    |                         +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:604:5
+    |
+604 |     entered(&mut mapping.seats).push(PlanSeat {
+    |     ^^^^^^^                     ---- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+604 |     entered::<T>(&mut mapping.seats).push(PlanSeat {
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:629:16
+    |
+629 |     assert_eq!(known(&result.mappings).len(), 32);
+    |                ^^^^^                   --- type must be known at this point
+    |                |
+    |                cannot infer type of the type parameter `T` declared on the function `known`
+    |
+help: consider specifying the generic argument
+    |
+629 |     assert_eq!(known::<T>(&result.mappings).len(), 32);
+    |                     +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:642:5
+    |
+642 |     entered(&mut seats33.seats).push(PlanSeat {
+    |     ^^^^^^^                     ---- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+642 |     entered::<T>(&mut seats33.seats).push(PlanSeat {
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:697:9
+    |
+697 |         entered(&mut req.groups).push(PlanGroup {
+    |         ^^^^^^^                  ---- type must be known at this point
+    |         |
+    |         cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+697 |         entered::<T>(&mut req.groups).push(PlanGroup {
+    |                +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:743:5
+    |
+743 |     entered(&mut req.people).push(PlanPerson {
+    |     ^^^^^^^                  ---- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+743 |     entered::<T>(&mut req.people).push(PlanPerson {
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:747:5
+    |
+747 |     entered(&mut req.roles).push(PlanRole {
+    |     ^^^^^^^                 ---- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+747 |     entered::<T>(&mut req.roles).push(PlanRole {
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:784:5
+    |
+784 |     entered(&mut req.groups).push(root_group(700));
+    |     ^^^^^^^                  ---- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+784 |     entered::<T>(&mut req.groups).push(root_group(700));
+    |            +++++
+
+error[E0282]: type annotations needed
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:888:5
+    |
+888 |     entered(&mut two.groups).push(root_group(701));
+    |     ^^^^^^^                  ---- type must be known at this point
+    |     |
+    |     cannot infer type of the type parameter `T` declared on the function `entered`
+    |
+help: consider specifying the generic argument
+    |
+888 |     entered::<T>(&mut two.groups).push(root_group(701));
+    |            +++++
+
+error[E0609]: no field `delta_blocks` on type `&mut _`
+   --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:919:41
+    |
+919 |     entered(&mut later.refuges[0].axis).delta_blocks = Some(52_560);
+    |                                         ^^^^^^^^^^^^ unknown field
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1023:5
+     |
+1023 |     entered(&mut unused.groups).push(root_group(701));
+     |     ^^^^^^^                     ---- type must be known at this point
+     |     |
+     |     cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1023 |     entered::<T>(&mut unused.groups).push(root_group(701));
+     |            +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1041:17
+     |
+1041 |                 entered(&mut req.seats).push(PlanSeat {
+     |                 ^^^^^^^                 ---- type must be known at this point
+     |                 |
+     |                 cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1041 |                 entered::<T>(&mut req.seats).push(PlanSeat {
+     |                        +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1046:17
+     |
+1046 |                 entered(&mut req.groups).push(PlanGroup {
+     |                 ^^^^^^^                  ---- type must be known at this point
+     |                 |
+     |                 cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1046 |                 entered::<T>(&mut req.groups).push(PlanGroup {
+     |                        +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1061:22
+     |
+1061 |             assert!(!known(&result.refuges[0].paths).is_empty());
+     |                      ^^^^^                           -------- type must be known at this point
+     |                      |
+     |                      cannot infer type of the type parameter `T` declared on the function `known`
+     |
+help: consider specifying the generic argument
+     |
+1061 |             assert!(!known::<T>(&result.refuges[0].paths).is_empty());
+     |                           +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1087:5
+     |
+1087 |     entered(&mut unseated.seats).remove(0);
+     |     ^^^^^^^                      ------ type must be known at this point
+     |     |
+     |     cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1087 |     entered::<T>(&mut unseated.seats).remove(0);
+     |            +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1206:5
+     |
+1206 |     entered(&mut shared.groups).remove(1);
+     |     ^^^^^^^                     ------ type must be known at this point
+     |     |
+     |     cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1206 |     entered::<T>(&mut shared.groups).remove(1);
+     |            +++++
+
+error[E0609]: no field `epoch` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1226:42
+     |
+1226 |         known(&result.refuges[0].timing).epoch,
+     |                                          ^^^^^ unknown field
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1229:26
+     |
+1229 |     for (path, block) in known(&result.refuges[0].paths)
+     |                          ^^^^^ cannot infer type of the type parameter `T` declared on the function `known`
+1230 |         .iter()
+     |          ---- type must be known at this point
+     |
+help: consider specifying the generic argument
+     |
+1229 |     for (path, block) in known::<T>(&result.refuges[0].paths)
+     |                               +++++
+
+error[E0609]: no field `height` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1241:28
+     |
+1241 |     entered(&mut gift.tip).height = 1_260_000;
+     |                            ^^^^^^ unknown field
+
+error[E0609]: no field `epoch` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1244:42
+     |
+1244 |         known(&result.refuges[0].timing).epoch,
+     |                                          ^^^^^ unknown field
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1247:26
+     |
+1247 |     for (path, block) in known(&result.refuges[0].paths)
+     |                          ^^^^^ cannot infer type of the type parameter `T` declared on the function `known`
+1248 |         .iter()
+     |          ---- type must be known at this point
+     |
+help: consider specifying the generic argument
+     |
+1247 |     for (path, block) in known::<T>(&result.refuges[0].paths)
+     |                               +++++
+
+error[E0609]: no field `delta_blocks` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1260:39
+     |
+1260 |     entered(&mut req.refuges[0].axis).delta_blocks = Some(52_560);
+     |                                       ^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `min_lead_days` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1261:30
+     |
+1261 |     entered(&mut req.policy).min_lead_days = 0;
+     |                              ^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `height` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1279:27
+     |
+1279 |     entered(&mut req.tip).height = 1_250_100;
+     |                           ^^^^^^ unknown field
+
+error[E0609]: no field `delta_blocks_duration` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1310:53
+     |
+1310 |         assert_eq!(known(&result.refuges[0].timing).delta_blocks_duration, None);
+     |                                                     ^^^^^^^^^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `delta_seconds_duration` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1312:46
+     |
+1312 |             known(&result.refuges[0].timing).delta_seconds_duration,
+     |                                              ^^^^^^^^^^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `min_lead_days` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1317:34
+     |
+1317 |     entered(&mut no_axis.policy).min_lead_days = u32::MAX;
+     |                                  ^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `epoch` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1320:42
+     |
+1320 |         known(&result.refuges[0].timing).epoch,
+     |                                          ^^^^^ unknown field
+
+error[E0609]: no field `lead_blocks` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1323:38
+     |
+1323 |     assert_eq!(known(&result.layout).lead_blocks, i64::from(u32::MAX) * 144);
+     |                                      ^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `lead_seconds` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1325:31
+     |
+1325 |         known(&result.layout).lead_seconds,
+     |                               ^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `min_lead_days` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1336:35
+     |
+1336 |     entered(&mut combined.policy).min_lead_days = 0;
+     |                                   ^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `delta_blocks` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1337:44
+     |
+1337 |     entered(&mut combined.refuges[0].axis).delta_blocks = Some(52_560);
+     |                                            ^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `delta_seconds` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1338:44
+     |
+1338 |     entered(&mut combined.refuges[0].axis).delta_seconds = Some(31_536_000);
+     |                                            ^^^^^^^^^^^^^ unknown field
+
+error[E0282]: type annotations needed for `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1340:9
+     |
+1340 |     let paths = known(&result.refuges[0].paths);
+     |         ^^^^^
+1341 |     assert_eq!(paths.len(), 2);
+     |                      --- type must be known at this point
+     |
+help: consider giving `paths` an explicit type, where the type for type parameter `T` is specified
+     |
+1340 |     let paths: &T = known(&result.refuges[0].paths);
+     |              ++++
+
+error[E0609]: no field `delta_blocks_duration` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1375:16
+     |
+1375 |         timing.delta_blocks_duration,
+     |                ^^^^^^^^^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `accept_tip` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1396:34
+     |
+1396 |         entered(&mut req.policy).accept_tip = accept;
+     |                                  ^^^^^^^^^^ unknown field
+
+error[E0609]: no field `median_time` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1398:31
+     |
+1398 |         entered(&mut req.tip).median_time = 1_598_918_399;
+     |                               ^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `median_time` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1400:31
+     |
+1400 |         entered(&mut req.tip).median_time = Q.median_time;
+     |                               ^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `height` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1401:31
+     |
+1401 |         entered(&mut req.tip).height = 500_000_000;
+     |                               ^^^^^^ unknown field
+
+error[E0609]: no field `delta_blocks` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1409:39
+     |
+1409 |     entered(&mut req.refuges[0].axis).delta_blocks = Some(52_560);
+     |                                       ^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `height` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1410:27
+     |
+1410 |     entered(&mut req.tip).height = 499_999_999;
+     |                           ^^^^^^ unknown field
+
+error[E0609]: no field `epoch` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1413:42
+     |
+1413 |         known(&result.refuges[0].timing).epoch,
+     |                                          ^^^^^ unknown field
+
+error[E0609]: no field `slot_count` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1433:27
+     |
+1433 |     assert_eq!(normalized.slot_count, 2);
+     |                           ^^^^^^^^^^ unknown field
+
+error[E0282]: type annotations needed for `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1476:9
+     |
+1476 |     let paths = known(&result.refuges[0].paths);
+     |         ^^^^^
+1477 |     assert_eq!(paths.len(), 2);
+     |                      --- type must be known at this point
+     |
+help: consider giving `paths` an explicit type, where the type for type parameter `T` is specified
+     |
+1476 |     let paths: &T = known(&result.refuges[0].paths);
+     |              ++++
+
+error[E0609]: no field `local_to_stored` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1518:18
+     |
+1518 |                 .local_to_stored
+     |                  ^^^^^^^^^^^^^^^ unknown field
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1523:5
+     |
+1523 |     entered(&mut missing.seats).pop();
+     |     ^^^^^^^                     --- type must be known at this point
+     |     |
+     |     cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1523 |     entered::<T>(&mut missing.seats).pop();
+     |            +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1583:17
+     |
+1583 |                 entered(&mut req.roles).remove(2);
+     |                 ^^^^^^^                 ------ type must be known at this point
+     |                 |
+     |                 cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1583 |                 entered::<T>(&mut req.roles).remove(2);
+     |                        +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1584:37
+     |
+1584 |                 for (role, bits) in entered(&mut req.roles).iter_mut().zip(holdings) {
+     |                                     ^^^^^^^                 -------- type must be known at this point
+     |                                     |
+     |                                     cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1584 |                 for (role, bits) in entered::<T>(&mut req.roles).iter_mut().zip(holdings) {
+     |                                            +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1594:33
+     |
+1594 |                 for (i, row) in known(&result.refuges[0].alone).iter().enumerate() {
+     |                                 ^^^^^                           ---- type must be known at this point
+     |                                 |
+     |                                 cannot infer type of the type parameter `T` declared on the function `known`
+     |
+help: consider specifying the generic argument
+     |
+1594 |                 for (i, row) in known::<T>(&result.refuges[0].alone).iter().enumerate() {
+     |                                      +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1649:9
+     |
+1649 |         known(&result.refuges[0].needs)
+     |         ^^^^^ cannot infer type of the type parameter `T` declared on the function `known`
+1650 |             .iter()
+     |              ---- type must be known at this point
+     |
+help: consider specifying the generic argument
+     |
+1649 |         known::<T>(&result.refuges[0].needs)
+     |              +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1664:5
+     |
+1664 |     entered(&mut req.roles).swap(0, 1);
+     |     ^^^^^^^                 ---- type must be known at this point
+     |     |
+     |     cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1664 |     entered::<T>(&mut req.roles).swap(0, 1);
+     |            +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1667:9
+     |
+1667 |         known(&result.refuges[0].needs)
+     |         ^^^^^ cannot infer type of the type parameter `T` declared on the function `known`
+1668 |             .iter()
+     |              ---- type must be known at this point
+     |
+help: consider specifying the generic argument
+     |
+1667 |         known::<T>(&result.refuges[0].needs)
+     |              +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1715:5
+     |
+1715 |     entered(&mut ordered_roots.groups).push(root_group(701));
+     |     ^^^^^^^                            ---- type must be known at this point
+     |     |
+     |     cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1715 |     entered::<T>(&mut ordered_roots.groups).push(root_group(701));
+     |            +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1717:5
+     |
+1717 |     entered(&mut ordered_roots.groups).swap(2, 3);
+     |     ^^^^^^^                            ---- type must be known at this point
+     |     |
+     |     cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1717 |     entered::<T>(&mut ordered_roots.groups).swap(2, 3);
+     |            +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1731:5
+     |
+1731 |     entered(&mut hot.groups).push(PlanGroup {
+     |     ^^^^^^^                  ---- type must be known at this point
+     |     |
+     |     cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1731 |     entered::<T>(&mut hot.groups).push(PlanGroup {
+     |            +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1738:13
+     |
+1738 |     assert!(known(&result.refuges[0].needs).is_empty());
+     |             ^^^^^                           -------- type must be known at this point
+     |             |
+     |             cannot infer type of the type parameter `T` declared on the function `known`
+     |
+help: consider specifying the generic argument
+     |
+1738 |     assert!(known::<T>(&result.refuges[0].needs).is_empty());
+     |                  +++++
+
+error[E0609]: no field `local_to_stored` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1759:46
+     |
+1759 |         known(&result.refuges[0].normalized).local_to_stored,
+     |                                              ^^^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `id` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1773:44
+     |
+1773 |             1 => entered(&mut changed.tip).id = PlanId(901),
+     |                                            ^^ unknown field
+
+error[E0609]: no field `height` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1774:44
+     |
+1774 |             2 => entered(&mut changed.tip).height += 1,
+     |                                            ^^^^^^ unknown field
+
+error[E0609]: no field `median_time` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1775:44
+     |
+1775 |             3 => entered(&mut changed.tip).median_time += 1,
+     |                                            ^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `room` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1776:47
+     |
+1776 |             4 => entered(&mut changed.policy).room = Some(0),
+     |                                               ^^^^ unknown field
+
+error[E0609]: no field `horizon` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1777:47
+     |
+1777 |             5 => entered(&mut changed.policy).horizon = Some(11),
+     |                                               ^^^^^^^ unknown field
+
+error[E0609]: no field `min_lead_days` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1778:47
+     |
+1778 |             6 => entered(&mut changed.policy).min_lead_days = 0,
+     |                                               ^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `accept_tip` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1789:48
+     |
+1789 |             14 => entered(&mut changed.policy).accept_tip = true,
+     |                                                ^^^^^^^^^^ unknown field
+
+error[E0609]: no field `delta_blocks` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1790:57
+     |
+1790 |             15 => entered(&mut changed.refuges[0].axis).delta_blocks = Some(60_000),
+     |                                                         ^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `rows` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1825:46
+     |
+1825 |         known(&before.refuges[0].normalized).rows,
+     |                                              ^^^^ unknown field
+
+error[E0609]: no field `rows` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1835:52
+     |
+1835 |     assert_eq!(known(&after.refuges[0].normalized).rows, vec!["set-wait:2"]);
+     |                                                    ^^^^ unknown field
+
+error[E0609]: no field `rows` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1837:46
+     |
+1837 |         known(&before.refuges[0].normalized).rows,
+     |                                              ^^^^ unknown field
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1843:5
+     |
+1843 |     entered(&mut people.roles).swap(0, 1);
+     |     ^^^^^^^                    ---- type must be known at this point
+     |     |
+     |     cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+1843 |     entered::<T>(&mut people.roles).swap(0, 1);
+     |            +++++
+
+error[E0609]: no field `room` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1873:30
+     |
+1873 |     entered(&mut req.policy).room = Some(0);
+     |                              ^^^^ unknown field
+
+error[E0609]: no field `room` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1875:38
+     |
+1875 |         known(&analyze(&req).layout).room,
+     |                                      ^^^^ unknown field
+
+error[E0609]: no field `room` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1882:34
+     |
+1882 |         entered(&mut req.policy).room = Some(room);
+     |                                  ^^^^ unknown field
+
+error[E0609]: no field `total_slots` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1883:49
+     |
+1883 |         assert_eq!(known(&analyze(&req).layout).total_slots, total);
+     |                                                 ^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `room` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1885:30
+     |
+1885 |     entered(&mut req.policy).room = Some(256);
+     |                              ^^^^ unknown field
+
+error[E0609]: no field `horizon` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1889:34
+     |
+1889 |         entered(&mut req.policy).horizon = Some(horizon);
+     |                                  ^^^^^^^ unknown field
+
+error[E0609]: no field `horizon` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1891:42
+     |
+1891 |             known(&analyze(&req).layout).horizon,
+     |                                          ^^^^^^^ unknown field
+
+error[E0609]: no field `total_slots` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1898:49
+     |
+1898 |         assert_eq!(known(&analyze(&req).layout).total_slots, 18);
+     |                                                 ^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `horizon` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1902:34
+     |
+1902 |         entered(&mut req.policy).horizon = Some(horizon);
+     |                                  ^^^^^^^ unknown field
+
+error[E0609]: no field `horizon` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1906:30
+     |
+1906 |     entered(&mut req.policy).horizon = Some(11);
+     |                              ^^^^^^^ unknown field
+
+error[E0609]: no field `min_lead_days` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1910:34
+     |
+1910 |         entered(&mut req.policy).min_lead_days = days;
+     |                                  ^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `lead_blocks` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1912:42
+     |
+1912 |         assert_eq!(known(&result.layout).lead_blocks, i64::from(days) * 144);
+     |                                          ^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `lead_seconds` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1913:42
+     |
+1913 |         assert_eq!(known(&result.layout).lead_seconds, i64::from(days) * 86_400);
+     |                                          ^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `slot_count` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1924:27
+     |
+1924 |     assert_eq!(normalized.slot_count, 3);
+     |                           ^^^^^^^^^^ unknown field
+
+error[E0609]: no field `slot_base` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1930:53
+     |
+1930 |     assert_eq!(known(&result.refuges[1].normalized).slot_base, 3);
+     |                                                     ^^^^^^^^^ unknown field
+
+error[E0609]: no field `total_slots` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1931:38
+     |
+1931 |     assert_eq!(known(&result.layout).total_slots, 20);
+     |                                      ^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `slot_count` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1963:57
+     |
+1963 |         known(&analyze(&classic).refuges[0].normalized).slot_count,
+     |                                                         ^^^^^^^^^^ unknown field
+
+error[E0609]: no field `slot_count` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:1976:57
+     |
+1976 |         known(&analyze(&slots32).refuges[0].normalized).slot_count,
+     |                                                         ^^^^^^^^^^ unknown field
+
+error[E0609]: no field `anchor_height` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2023:57
+     |
+2023 |         assert_eq!(known(&result.refuges[0].normalized).anchor_height, height);
+     |                                                         ^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `anchor_time` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2024:57
+     |
+2024 |         assert_eq!(known(&result.refuges[0].normalized).anchor_time, time);
+     |                                                         ^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `delta_blocks` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2060:23
+     |
+2060 |             0 => axis.delta_blocks = Some(0),
+     |                       ^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `anchor_height` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2075:45
+     |
+2075 |     entered(&mut redundant.refuges[0].axis).anchor_height = Some(1_260_000);
+     |                                             ^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `delta_seconds` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2082:53
+     |
+2082 |     entered(&mut seconds_catalogue.refuges[0].axis).delta_seconds = Some(31_536_000);
+     |                                                     ^^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `anchor_time` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2083:53
+     |
+2083 |     entered(&mut seconds_catalogue.refuges[0].axis).anchor_time = Some(1_800_000_100);
+     |                                                     ^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `epochs` on type `&mut _`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2084:53
+     |
+2084 |     entered(&mut seconds_catalogue.refuges[0].axis).epochs = true;
+     |                                                     ^^^^^^ unknown field
+
+error[E0609]: no field `delta_blocks` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2087:46
+     |
+2087 |         known(&result.refuges[0].normalized).delta_blocks,
+     |                                              ^^^^^^^^^^^^ unknown field
+
+error[E0609]: no field `template` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2095:74
+     |
+2095 |         PlanInput::Declared(custom(&known(&result.refuges[0].normalized).template, 800));
+     |                                                                          ^^^^^^^^ unknown field
+
+error[E0609]: no field `name` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2110:57
+     |
+2110 |         assert_eq!(known(&result.refuges[0].normalized).name, Some(name));
+     |                                                         ^^^^ unknown field
+
+error[E0609]: no field `fixed` on type `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2111:54
+     |
+2111 |         assert!(known(&result.refuges[0].normalized).fixed);
+     |                                                      ^^^^^ unknown field
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2256:17
+     |
+2256 |         assert!(known(&draft.refuges[0].needs).is_empty());
+     |                 ^^^^^                          -------- type must be known at this point
+     |                 |
+     |                 cannot infer type of the type parameter `T` declared on the function `known`
+     |
+help: consider specifying the generic argument
+     |
+2256 |         assert!(known::<T>(&draft.refuges[0].needs).is_empty());
+     |                      +++++
+
+error[E0282]: type annotations needed for `&_`
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2258:13
+     |
+2258 |         let planned_seats = known(&draft.refuges[0].seats);
+     |             ^^^^^^^^^^^^^
+2259 |         assert_eq!(planned_seats.len(), 2);
+     |                                  --- type must be known at this point
+     |
+help: consider giving `planned_seats` an explicit type, where the type for type parameter `T` is specified
+     |
+2258 |         let planned_seats: &T = known(&draft.refuges[0].seats);
+     |                          ++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2414:5
+     |
+2414 |     entered(&mut hot_plan.groups).push(PlanGroup {
+     |     ^^^^^^^                       ---- type must be known at this point
+     |     |
+     |     cannot infer type of the type parameter `T` declared on the function `entered`
+     |
+help: consider specifying the generic argument
+     |
+2414 |     entered::<T>(&mut hot_plan.groups).push(PlanGroup {
+     |            +++++
+
+error[E0282]: type annotations needed
+    --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/original_w14s2_plan.rs:2432:13
+     |
+2432 |     assert!(known(&draft.refuges[0].needs).is_empty());
+     |             ^^^^^                          -------- type must be known at this point
+     |             |
+     |             cannot infer type of the type parameter `T` declared on the function `known`
+     |
+help: consider specifying the generic argument
+     |
+2432 |     assert!(known::<T>(&draft.refuges[0].needs).is_empty());
+     |                  +++++
+
+error: aborting due to 138 previous errors
+
+Some errors have detailed explanations: E0282, E0432, E0514, E0609.
+For more information about an error, try `rustc --explain E0282`.

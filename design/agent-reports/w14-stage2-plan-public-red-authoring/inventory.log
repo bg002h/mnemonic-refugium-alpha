@@ -1,0 +1,2 @@
+{"paragraphs": 102, "plan_legs": 7, "preserved_tests": 127, "schema": 44, "tests": 23}
+Mechanical only: not assertion quality, proof, mutant cause, GUI behavior or independent acceptance.

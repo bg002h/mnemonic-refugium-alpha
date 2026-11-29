@@ -1,0 +1,37 @@
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-mutants/crates/mr-cli)
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-mutants/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 44.04s
+────────────
+ Nextest run ID bb6abfa1-6b9a-467e-bbb6-1956403c0c15 with nextest profile: default
+    Starting 1 test across 5 binaries (4509 tests skipped)
+        FAIL [   0.216s] (1/1) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_address_refusal
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_address_refusal ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_address_refusal
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3225 filtered out; finished in 0.21s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_address_refusal' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:951:9:
+    complete conditional refusal: this set may have addenda: 16 slots of room are free; an addendum card, if one exists, names set 991a8997f190336a; keep every card of this set together in every kit and give each to `mr` with `--card`
+    warning: tip height 1,260,000 and time 1,960,000,000 disagree by 4,570 days with this release's anchor (height 0, 2020-09-01) extrapolated at 10 minutes per block, more than 180 days
+    warning: this release's anchor is 4,179 days old at this tip, which does not explain a gap of 4,570 days: check `--height` and `--time` (`blocks` and `mediantime` in your node's `bitcoin-cli getblockchaininfo`) (`--accept-tip` is given)
+    mr: deadline: height 1,260,000 (reached): closer than --min-lead to the tip
+    to spend from this member rather than hand it out, run `mr member` with `--for-spend`, which skips this guardrail
+    why: a deadline already past or this close protects nothing
+    override: --accept-deadline
+    to hand out a member of this slot, take its epoch from `mr current mr1q2qyyter2scsqzpl40veqyppqqxpxpgnxjakqqn88sqhs3eutks2ms6yd7yaazuu7aevtsfa --network signet --height 1260000 --time 1960000000 --lead L --slot 0 --accept-tip`
+
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+────────────
+     Summary [   0.219s] 1 test run: 0 passed, 1 failed, 4509 skipped
+        FAIL [   0.216s] (1/1) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_address_refusal
+error: test run failed

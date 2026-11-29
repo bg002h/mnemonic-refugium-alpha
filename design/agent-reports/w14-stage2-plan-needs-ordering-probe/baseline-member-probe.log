@@ -1,0 +1,23 @@
+$ /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/baseline-member-probe
+CASE original: wsh(and_v(v:multi(2,@0,@1,@2),or_i(older(144),older(288))))
+typed_to_stored={0: 0, 1: 1, 2: 2}
+member_analysis=MemberAnalysis { type_error: None, size_error: None, size_kind: None, sanity_error: Some("Miniscript is malleable") }
+check_member_tree=Err(RowCheck { slot: 0, epoch: 0, reason: "not sane miniscript: Miniscript is malleable" })
+member_valid(0,0)=true
+PASS original
+CASE replacement: wsh(or_i(and_v(v:multi(2,@0,@1,@2),older(144)),and_v(v:multi(2,@3,@4,@5),older(288))))
+typed_to_stored={0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+member_analysis=MemberAnalysis { type_error: None, size_error: None, size_kind: None, sanity_error: None }
+check_member_tree=Ok(())
+member_valid(0,0)=true
+member_key_sets=[(Path { leaves: {4, 5}, keys: {0, 1, 2}, locks: [PathLock { node: 5, kind: Blocks, value: 144, unclamped: 144, clamped: false, origin: Template }], key_path: false }, Sets([{0, 1}, {0, 2}, {1, 2}])), (Path { leaves: {8, 9}, keys: {3, 4, 5}, locks: [PathLock { node: 9, kind: Blocks, value: 288, unclamped: 288, clamped: false, origin: Template }], key_path: false }, Sets([{3, 4}, {3, 5}, {4, 5}]))]
+PASS replacement
+CASE control: wsh(sortedmulti(2,@0,@1,@2))
+typed_to_stored={0: 0, 1: 1, 2: 2}
+member_analysis=MemberAnalysis { type_error: None, size_error: None, size_kind: None, sanity_error: None }
+check_member_tree=Ok(())
+member_valid(0,0)=true
+member_key_sets=[(Path { leaves: {1}, keys: {0, 1, 2}, locks: [], key_path: false }, Sets([{0, 1}, {0, 2}, {1, 2}]))]
+PASS control
+CASE reused_seats: Err(RepeatedPlaceholder { index: 0, count: 2 })
+PASS reused_seats_rejected_by_template_lexer

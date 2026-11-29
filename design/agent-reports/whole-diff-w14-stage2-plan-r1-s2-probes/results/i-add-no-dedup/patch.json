@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/issues.rs",
+ "old": "        for issue in &other.issues {\n            if !self.issues.contains(issue) {\n                self.issues.push(issue.clone());\n            }\n        }",
+ "new": "        for issue in &other.issues {\n            self.issues.push(issue.clone());\n        }"
+}

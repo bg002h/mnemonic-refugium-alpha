@@ -1,0 +1,175 @@
+{"build_items": 4, "catalogue": 10, "deliberate_static_failures": 7, "rows": 18}
+Scope: wiring/signatures only; not fixture behavior, analysis proof, runtime/GUI acceptance or review.
+4410 rows with a Quote column: 3783 quote spec text, 627 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+841 printed-command rows (listed "printed"): 225 run a printed command, 615 run nothing printed, 1 name a test not found; 616 misses: 0 new, 616 allowlisted; 0 stale allowlist entries; 63 rows listed "not printed"; 0 stale rows entries; advisory check: 884 rows flagged (141 by their quote, 267 by a run note, 464 by a hint, 562 by their test), 0 not listed; 0 unparsed
+code-docs check: ok (444 files scanned, 1615 docs files)
+Preparing worktree (detached HEAD 11b851a6)
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.26
+   Compiling quote v1.0.47
+   Compiling bitcoin-io v0.1.101
+   Compiling version_check v0.9.5
+    Checking arrayvec v0.7.8
+   Compiling find-msvc-tools v0.1.14
+   Compiling shlex v2.0.1
+    Checking typenum v1.20.1
+   Compiling hex_lit v0.1.1
+   Compiling serde_core v1.0.229
+    Checking subtle v2.6.1
+   Compiling bitcoin v0.32.102
+    Checking bech32 v0.11.1
+    Checking bitcoin-units v0.1.101
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling libc v0.2.189
+   Compiling getrandom v0.3.4
+    Checking cfg-if v1.0.5
+   Compiling zmij v1.0.23
+    Checking utf8parse v0.2.2
+    Checking tinyvec v1.13.3
+    Checking anstyle v1.0.14
+    Checking colorchoice v1.0.5
+   Compiling serde_json v1.0.151
+    Checking anstyle-parse v1.0.0
+    Checking anstyle-query v1.1.5
+    Checking is_terminal_polyfill v1.70.2
+   Compiling cc v1.5.1
+    Checking cpufeatures v0.2.17
+    Checking clap_lex v1.1.1
+    Checking hex-conservative v0.2.3
+    Checking hex-conservative v1.3.0
+    Checking itoa v1.0.18
+    Checking anstream v1.0.0
+    Checking memchr v2.8.3
+    Checking strsim v0.11.1
+   Compiling heck v0.5.0
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/target/hot-needs-spec-check/target/w14s2-plan-spec-wt/crates/mr-cli)
+   Compiling generic-array v0.14.7
+    Checking clap_builder v4.6.7
+    Checking bitcoin_hashes v0.14.101
+    Checking unicode-normalization v0.1.25
+   Compiling syn v3.0.6
+   Compiling syn v2.0.119
+    Checking block-buffer v0.10.4
+    Checking crypto-common v0.1.7
+    Checking digest v0.10.7
+    Checking base58ck v0.1.101
+   Compiling secp256k1-sys v0.10.1
+    Checking hmac v0.12.1
+    Checking sha2 v0.10.9
+    Checking pbkdf2 v0.12.2
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling clap_derive v4.6.7
+   Compiling zeroize_derive v1.5.0
+    Checking clap v4.6.7
+    Checking zeroize v1.9.0
+    Checking ms-codec v0.9.0
+    Checking bip39 v2.2.2
+    Checking secp256k1 v0.29.1
+    Checking miniscript v13.0.0 (https://github.com/rust-bitcoin/rust-miniscript?rev=ff4732e5f75aa555682343cb180fa72ee3e8e9d5#ff4732e5)
+    Checking mk-codec v0.5.0
+    Checking md-codec v0.48.4 (https://github.com/bg002h/descriptor-mnemonic?rev=6cf6599ab71eb37adef836641095fb3c8756784f#6cf6599a)
+    Checking mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/target/hot-needs-spec-check/target/w14s2-plan-spec-wt/crates/mr-codec)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 13.45s
+   Compiling getrandom v0.3.4
+    Checking bitflags v2.13.2
+   Compiling zerocopy v0.8.59
+   Compiling rustix v1.1.5
+    Checking linux-raw-sys v0.12.1
+   Compiling autocfg v1.5.1
+    Checking once_cell v1.21.4
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/target/hot-needs-spec-check/target/w14s2-plan-spec-wt/crates/mr-cli)
+    Checking fastrand v2.5.0
+    Checking similar v2.7.0
+    Checking unarray v0.1.4
+    Checking regex-syntax v0.8.11
+   Compiling num-traits v0.2.19
+    Checking ms-codec v0.9.0
+    Checking rand_core v0.9.5
+    Checking rand v0.9.5
+    Checking rand_xorshift v0.4.0
+    Checking mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/target/hot-needs-spec-check/target/w14s2-plan-spec-wt/crates/mr-codec)
+    Checking tempfile v3.27.0
+    Checking insta v1.48.0
+    Checking ppv-lite86 v0.2.21
+    Checking rand_chacha v0.9.0
+    Checking proptest v1.11.0
+    Finished `dev` profile [optimized + debuginfo] target(s) in 22.62s
+ Documenting mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/target/hot-needs-spec-check/target/w14s2-plan-spec-wt/crates/mr-codec)
+ Documenting mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/target/hot-needs-spec-check/target/w14s2-plan-spec-wt/crates/mr-cli)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 1.51s
+   Generated /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/target/hot-needs-spec-check/target/w14s2-plan-spec-pinned/doc/mr/index.html and 1 other file
+   Compiling arrayvec v0.7.8
+   Compiling libc v0.2.189
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling syn v3.0.6
+   Compiling subtle v2.6.1
+   Compiling bech32 v0.11.1
+   Compiling bitcoin-units v0.1.101
+   Compiling tinyvec v1.13.3
+   Compiling cpufeatures v0.2.17
+   Compiling bitcoin-io v0.1.101
+   Compiling serde_core v1.0.229
+   Compiling hex_lit v0.1.1
+   Compiling zerocopy v0.8.59
+   Compiling zeroize v1.9.0
+   Compiling zmij v1.0.23
+   Compiling regex-syntax v0.8.11
+   Compiling itoa v1.0.18
+   Compiling bitflags v2.13.2
+   Compiling memchr v2.8.3
+   Compiling unarray v0.1.4
+   Compiling secp256k1-sys v0.10.1
+   Compiling num-traits v0.2.19
+   Compiling hex-conservative v0.2.3
+   Compiling hex-conservative v1.3.0
+   Compiling unicode-normalization v0.1.25
+   Compiling bitcoin_hashes v0.14.101
+   Compiling generic-array v0.14.7
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling getrandom v0.3.4
+   Compiling rand_core v0.9.5
+   Compiling hmac v0.12.1
+   Compiling sha2 v0.10.9
+   Compiling pbkdf2 v0.12.2
+   Compiling rand v0.9.5
+   Compiling rand_xorshift v0.4.0
+   Compiling ms-codec v0.9.0
+   Compiling secp256k1 v0.29.1
+   Compiling base58ck v0.1.101
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling bitcoin v0.32.102
+   Compiling serde_json v1.0.151
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling bip39 v2.2.2
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.9.0
+   Compiling proptest v1.11.0
+   Compiling miniscript v13.0.0 (https://github.com/rust-bitcoin/rust-miniscript?rev=ff4732e5f75aa555682343cb180fa72ee3e8e9d5#ff4732e5)
+   Compiling mk-codec v0.5.0
+   Compiling md-codec v0.48.4 (https://github.com/bg002h/descriptor-mnemonic?rev=6cf6599ab71eb37adef836641095fb3c8756784f#6cf6599a)
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/target/hot-needs-spec-check/target/w14s2-plan-spec-wt/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 21.03s
+     Running unittests src/lib.rs (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/target/hot-needs-spec-check/target/w14s2-plan-spec-pinned/debug/deps/mr_codec-5f44e5dc727b8ee6)
+discovered exactly six existing-primitives/signature/fixture-shape preflight tests
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.04s
+     Running unittests src/lib.rs (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/target/hot-needs-spec-check/target/w14s2-plan-spec-pinned/debug/deps/mr_codec-5f44e5dc727b8ee6)
+
+running 6 tests
+test w14_plan_oracle::w14_plan_preflight_signature ... ok
+test w14_plan_oracle::w14_plan_preflight_timing ... ok
+test w14_plan_oracle::w14_plan_preflight_review_fixtures ... ok
+test w14_plan_oracle::w14_plan_preflight_mapping ... ok
+test w14_plan_oracle::w14_plan_preflight_catalogue ... ok
+test w14_plan_oracle::w14_plan_preflight_limits ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.03s
+
+PASS: 18 rows, 10 catalogue entries, six existing-primitives/fixture-shape probes, seven static negatives, one wrong-fixture assertion, two compile-fail calls.
+Not covered: new API runtime, group graph/closure, renewed DP proof, actual-create parity, GUI/consent or independent review.

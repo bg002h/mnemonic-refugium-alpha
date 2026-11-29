@@ -1,0 +1,6 @@
+[gate] PASS 14: toolkit manual lint of the mr chapter at c0a99dfb
+
+== plan-gate-w14-stage2 summary (a1d46587; logs in /scratch/code/shibboleth/w14-stage2-fixed-evidence/final-pin-c0a99dfb)
+PASS  14  toolkit manual lint of the mr chapter at c0a99dfb
+NOT COVERED: whether each row's test asserts its TRACE Rule cell and the plan's text (review); the mutants (plan §5, by hand); a RED's rows failing for the plan's reason; a golden commit's values being the spec's (plan D5, by hand); CI's Windows and macOS jobs; the toolkit's own CI; printed text in the toolkit chapter; the API stub (typed-results PR); FOLLOWUPS statuses (plan step 10); step 16 once crates/ moves.
+RESULT: PASS

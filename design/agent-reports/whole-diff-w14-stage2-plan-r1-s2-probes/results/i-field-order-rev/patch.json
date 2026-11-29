@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/issues.rs",
+ "old": "\"id\", \"context\", \"tip\", \"policy\", \"refuges\", \"seats\", \"groups\", \"people\", \"roles\",",
+ "new": "\"roles\", \"people\", \"groups\", \"seats\", \"refuges\", \"policy\", \"tip\", \"context\", \"id\","
+}

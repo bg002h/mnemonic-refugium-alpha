@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-31",
+  "reviewed_candidate": "0325c6649d434962a15b6a806ae437d71386c5b7",
+  "reports": [
+    {
+      "slice": "s1",
+      "commit": "ece24c3c74af2bea8ce26a68b8941a4c38d223ae",
+      "path": "design/agent-reports/w14-stage2-plan-review-r2-s1.md",
+      "sha256": "9fd2c01bca6c05c6aa66a5daa3cdf470b087254130024dc9d076c07549d63f84",
+      "counts": "0C/0I/0M/0N",
+      "fold_attribution": "0C/0I/0M/0N",
+      "pre_existing": "0C/0I/0M/0N"
+    },
+    {
+      "slice": "s2",
+      "commit": "328772b6e7cb2d37b8026ce2a682e93a4464f72a",
+      "path": "design/agent-reports/w14-stage2-plan-review-r2-s2.md",
+      "sha256": "f05e795e5ce27f37ee7ba72b56d7d8611db9d5ec3a412648075395baaccf9c07",
+      "counts": "0C/0I/0M/0N",
+      "fold_attribution": "0C/0I/0M/0N",
+      "pre_existing": "0C/0I/0M/0N"
+    }
+  ],
+  "parent_read_and_verified_before_acceptance": true,
+  "agents_closed": true,
+  "scope": "Stage2 only; no stages3\u20135",
+  "unchanged_inputs": {
+    "Cargo.lock": "321c58dc24673c04a18fa3684092eecd9ff2688506d164a17c512ed495b17bf6",
+    "Cargo.toml": "8f3587a7d1fa87abd9dddcb52298b4b6d2e5e0c85d17eeeb89b74c8fa3139f94",
+    "ci/toolkit-manual.rev": "325da98a98712956690c6f193c7911ec04d031d5e2a7d24c589b8c0b09064f0a",
+    "design/SPEC_mr_codec_api.md": "75b56ad9190fa21c58d2b1e3ba0c4289476a0a384793522194a577b33c6d9cae",
+    "design/SPEC_refugium_mr1.md": "a63b83507c2306b57bbc43c101471270059c0a73195de9fbf87ef02fbdf21103",
+    "design/SPEC_w14_stage2_plan_analysis.md": "f80013c0e233bcb2dffb5567227ae282f3c4ecdc2955bda676c94927b8e850dc",
+    "design/TRACE_mr_v0_1.md": "0521d54240fa98beeb029e518341c6f5827c24ef0a83aaa05df117843609a002",
+    "design/w14s2-plan-coverage.tsv": "f435538b5b1f494bf4280aba440ac18df526a164d234463abf3fd7d5319bbc5e",
+    "design/w14s2-plan-existing-tests.json": "b74cc32ab06cb6103aa94ed20d574f7339c7e772817ea3c5a8e10f1788349222",
+    "design/w14s2-plan-legs.json": "3065472f54be6bbb3357e9748ad4a9b04670497817bcef358e53aad93a4464e7",
+    "design/w14s2-plan-schema.json": "eeeeb876033d7427652e964731a7b788c5bc951af97be9da1621511b04541bc5",
+    "rust-toolchain.toml": "5c7982434ce7dbe3a4ab4f12593cb73eb90097332a0d68f0145c2b9d0dc9b988",
+    "scripts/api-stub/lib_stub.rs": "ce078cd9c451d36cd02f406d4b8a22f5eefed7b98277d1de77236a412ea06cbd",
+    "scripts/api-stub/plan.rs": "fe27a9cc532a72dea070694d5bdbe7d2d8e3b6911198af3d9c250c1d1944ede7",
+    "scripts/gate-w14s2-plan-spec.sh": "c85ec546fbf98d86b37ed3cf9bd30433882672650520c30b7d34330878044e32",
+    "scripts/gate-w14s2-plan.sh": "ed8c55fbcf92b07a2c5572e50c22b461c53846cd8be1f9678a7d22064c0f426f",
+    "scripts/plan-gate-w14-stage2.sh": "22ecdcfb33ae3175c04bc88782c047418cac0801a78d04824740aa48ae46f48a",
+    "scripts/w14s2-plan/check.py": "6b92b734723e08772a59df194755089e8c14b06d33148e40730508e35ea62596",
+    "scripts/w14s2-plan/clients.py": "d5937f48b10199dc7c101d8d4dc1ce43dd779ecff54c6a44557e3cd7ce2563fd",
+    "scripts/w14s2-plan/evidence.py": "ee09c1148c7f600e46ed4721e319f6bbf89aab477e32e6c1b7ce5e3012477943",
+    "scripts/w14s2-plan/fixtures.json": "fe02854bb5acb7cd99aa072b7d7a92eb82b2974bd94c93547ef580645e21b198",
+    "scripts/w14s2-plan/inventory.py": "534eafa601143bacd8932689206a322ed9e5ac77e13c803b19edeca7382b6251",
+    "scripts/w14s2-plan/oracle.rs": "680717d46b71d4d774ab31753a81c1c7a7ecb7ef5b204bcae7ba2a61a2bef078",
+    "scripts/w14s2-plan/signature.sh": "e7505d9810735c9b8e6f56fbe1316ee091c503b1fbab2429d4117604ca7ddb12",
+    "scripts/w14s2-plan/test_evidence.py": "5e50d241ecbb2a9fc71162e7a744db2734b56d133bbe2f32bccd21c25de993fe",
+    "scripts/w14s2-plan/test_inventory.py": "07e38e6a636c21195630c7b09cb1d1661a1b27e2c460909d016e8e329cc39f6a"
+  },
+  "plan_body_after_preamble_sha256": "4d5c223a7d1333cb0f2a669929314121f91c9a492388cd2a263c67393ed12636",
+  "archive_uncompressed_sha256": {
+    "s1-review-probes.txt.gz": "1b3d2b1e07185675ba6bb5413a057450d721f087a27ff64e34f8e766cd2dd840",
+    "s2-probe.py.gz": "544a7ecef18a34691049b902911d9dc6580f0659c199eca585bd83f3c5bedd76",
+    "s2-probe.log.gz": "31469abbc3a20c8a2bbaa3272d408d87b5f8d6afcf6a15ecd69c464b87c3dbdb",
+    "s2-audit.log.gz": "2fdb9c05d8597ae99ca0c856b50919c623bc257c9f37db7736735f71302c8123"
+  },
+  "validation_reused": "0325c664 revised local gate and exactCI41217040737; no executable/runtime/normative body changes after review. Static metadata checks below, finalheadCI still required.",
+  "limits": "Plan acceptance only; analyzer,20public/3private RED,23GREEN,route proof,product mutants and GUI remain owed. Mutation path restrictions cannot establish untouched inline tests or causal relevance; parent/build review owns these.",
+  "metadata_checks": "PASS: static23/102/44/127/7, tracked code-docs guard, staged/working whitespace"
+}

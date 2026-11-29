@@ -1,0 +1,5 @@
+{
+ "file": "paths.rs",
+ "old": "if a.len().saturating_mul(b.len()) > MAX_PATHS {\n        return Err(CountingFailure::Limit);",
+ "new": "if a.len().saturating_mul(b.len()) >= MAX_PATHS {\n        return Err(CountingFailure::Limit);"
+}

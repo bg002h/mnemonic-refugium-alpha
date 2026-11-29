@@ -1,0 +1,583 @@
+{
+ "timeline": [
+  {
+   "step": 1,
+   "phase": "plan",
+   "actor": "creator, mr-gui",
+   "action": "list persons, roles, one key per (person, role), each key's kind",
+   "plates_out": [
+    "plan file I1"
+   ],
+   "holder": "creator's mr-gui machine"
+  },
+  {
+   "step": 2,
+   "phase": "export",
+   "actor": "mr-gui",
+   "action": "open mr-sitting sit on the stick",
+   "plates_out": [],
+   "holder": "-"
+  },
+  {
+   "step": 3,
+   "phase": "sitting: root",
+   "actor": "creator",
+   "action": "draws, passphrase twice, root made [today: mr root, words on paper]",
+   "plates_out": [
+    "root ms1 in I3 (RAM)"
+   ],
+   "holder": "nobody"
+  },
+  {
+   "step": 4,
+   "phase": "sitting: keys",
+   "actor": "each key's person",
+   "action": "draws / brought words / grown from root / hot child [today: mr child, unlettered words]",
+   "plates_out": [
+    "ms1 per key in I3",
+    "words on screen headed 'seed D'"
+   ],
+   "holder": "nobody"
+  },
+  {
+   "step": 5,
+   "phase": "sitting: engrave",
+   "actor": "creator at SeedHammer (W6)",
+   "action": "cut each ms1 with its title; creator's grown seed gets no plate [today: root cut after create]",
+   "plates_out": [
+    "root plate",
+    "seed plates",
+    "hot plate"
+   ],
+   "holder": "root: creator, own place; seed plate: its person; hot: creator's kit"
+  },
+  {
+   "step": 6,
+   "phase": "sitting: verify",
+   "actor": "each holder",
+   "action": "type plate back from steel; tool names the block it found; skip = typed ack, verified no",
+   "plates_out": [
+    "verify code (screen)"
+   ],
+   "holder": "-"
+  },
+  {
+   "step": 7,
+   "phase": "hand-back",
+   "actor": "mr-sitting",
+   "action": "write I2, wipe RAM",
+   "plates_out": [
+    "hand-back I2"
+   ],
+   "holder": "creator's mr-gui machine"
+  },
+  {
+   "step": 8,
+   "phase": "mint",
+   "actor": "mr-gui",
+   "action": "mr create --keys-file I2 --root-record I2 [today: --seeds / --root -]",
+   "plates_out": [
+    "mr1 card",
+    "kit notes",
+    "mk encode lines",
+    "bag label + sheets",
+    "closing checklist"
+   ],
+   "holder": "report: creator"
+  },
+  {
+   "step": 9,
+   "phase": "set-id label (opt-in)",
+   "actor": "mr-gui, creator",
+   "action": "offer B39; on yes re-run create with --root-label-set-id, byte-equal card required",
+   "plates_out": [
+    "set-id plate SEED-SET ROOT 1"
+   ],
+   "holder": "creator, beside root plate"
+  },
+  {
+   "step": 10,
+   "phase": "public plates",
+   "actor": "creator (W6)",
+   "action": "cut card plate per kit, kit mk1 plates, extra mk1 plates",
+   "plates_out": [
+    "card plates",
+    "kit mk1 plates",
+    "extra mk1 plates"
+   ],
+   "holder": "each kit (seat @j's mk1 to the OTHER party's kit / heir bag); extras' place"
+  },
+  {
+   "step": 11,
+   "phase": "paper",
+   "actor": "creator",
+   "action": "print kit notes, bag sheet, re-mint sheet, Recovery-without-mr sheet; start journal",
+   "plates_out": [
+    "kit notes",
+    "bag sheet",
+    "re-mint sheet",
+    "Recovery-without-mr sheet",
+    "journal"
+   ],
+   "holder": "each kit"
+  },
+  {
+   "step": 12,
+   "phase": "closing checks",
+   "actor": "each holder at own kit",
+   "action": "mr verify CARD --digest; --seeds OWN --keys KIT_MK1 --seat-check; sealed heir --seat-lines; root mr-sitting child --check",
+   "plates_out": [],
+   "holder": "-"
+  },
+  {
+   "step": 13,
+   "phase": "close",
+   "actor": "creator",
+   "action": "seal heir bag, write serial, hand out kits, destroy draws/paper, wipe",
+   "plates_out": [
+    "sealed heir bag"
+   ],
+   "holder": "heir: bag + own plate apart"
+  },
+  {
+   "step": 14,
+   "phase": "first deposit",
+   "actor": "creator, hot owner",
+   "action": "signer registration and signer-screen line; hot first-receive compare",
+   "plates_out": [],
+   "holder": "hot device"
+  },
+  {
+   "step": 15,
+   "phase": "later",
+   "actor": "any holder",
+   "action": "re-check with step-12 lines; verified-no plate via mr-sitting verify + code; addendum/supersede new card plate; mr lost-or-stolen journal line",
+   "plates_out": [
+    "new card plate"
+   ],
+   "holder": "as step 10"
+  },
+  {
+   "step": 16,
+   "phase": "recovery",
+   "actor": "heir",
+   "action": "open bag: mr verify --digest, --seeds OWN --keys BAG_MK1, then mr member / heir file scan",
+   "plates_out": [],
+   "holder": "heir"
+  }
+ ],
+ "plates": [
+  {
+   "name": "Root plate",
+   "status": "SHIPPED",
+   "encodes": "ms1 of root: letter A, 15-bit mask, 237 bits",
+   "label": "title KEEP; DO NOT LOAD (sentence stays a kit line)",
+   "ids": [],
+   "verify": "mr-sitting child --check CARD [today mr child --check]: 'this plate names letters B and D' ... 'letter B: matched' rc0 / 'not a child of this root' rc1",
+   "holder": "creator, own place"
+  },
+  {
+   "name": "Seed plate (drawn, creator's own non-root, root-grown, seat-seed-grown 5a, brought if re-cut)",
+   "status": "SHIPPED",
+   "encodes": "ms1 24 words (brought: 12 or 24)",
+   "label": "title SEED D",
+   "ids": [
+    "letter"
+   ],
+   "verify": "mr verify CARD --seeds PLATE --keys KIT_MK1 --seat-check: verify: passed / rc1; sealed heir --seat-lines; ms verify checksum; session content-identified",
+   "holder": "its person; heir beside the bag"
+  },
+  {
+   "name": "Brought seed kept as is",
+   "status": "PROPOSED",
+   "encodes": "holder's own BIP-39/ms1 backup",
+   "label": "unchanged (no title)",
+   "ids": [
+    "letter"
+   ],
+   "verify": "as seed plate",
+   "holder": "its owner"
+  },
+  {
+   "name": "--no-plate grown seed (5a)",
+   "status": "PROPOSED",
+   "encodes": "nothing engraved",
+   "label": "none; kit line G15",
+   "ids": [
+    "parent letter",
+    "BIP-85 index"
+   ],
+   "verify": "mr child --parent - --check (5a, unbuilt)",
+   "holder": "nobody"
+  },
+  {
+   "name": "Hot child plate",
+   "status": "SHIPPED",
+   "encodes": "ms1 12/24 words, BIP-85 child",
+   "label": "title HOT SEED P; parent/index in kit line",
+   "ids": [
+    "letter"
+   ],
+   "verify": "first-receive compare; I2 hot verified yes|no; mr verify --seeds",
+   "holder": "creator's kit; hot device"
+  },
+  {
+   "name": "Set-id plate (B39 opt-in)",
+   "status": "PROPOSED",
+   "encodes": "613-char plain label, set id",
+   "label": "free-text plate, title SEED-SET ROOT 1, body plain_label text (mr child -> mr-sitting child)",
+   "ids": [
+    "set id"
+   ],
+   "verify": "compare with mr verify CARD --set-id",
+   "holder": "creator, beside root"
+  },
+  {
+   "name": "Transient secrets (paper/screen words, I3, mr-gui sitting files)",
+   "status": "SHIPPED",
+   "encodes": "words / ms1",
+   "label": "words headed 'seed D'; I3 label -> title",
+   "ids": [],
+   "verify": "session verify",
+   "holder": "destroyed at close"
+  },
+  {
+   "name": "mr1 card plate",
+   "status": "SHIPPED",
+   "encodes": "template, deltas, seat map, fingerprints",
+   "label": "text plate: title REFUGIUM CARD k/n; body SET <set id> / DIGEST <digest>; footer NETWORK <net> (none on mainnet)",
+   "ids": [
+    "set id",
+    "card digest"
+   ],
+   "verify": "mr verify CARD --network N --digest <plate>: card digest: matches / 'this is not that engraving' rc1",
+   "holder": "every kit"
+  },
+  {
+   "name": "(0,0) md1 card",
+   "status": "SHIPPED",
+   "encodes": "keyless template + fingerprints",
+   "label": "not a plate: 'not a kit item; reprint with mr member --as md1'",
+   "ids": [
+    "template id",
+    "policy id"
+   ],
+   "verify": "md verify --template",
+   "holder": "nobody"
+  },
+  {
+   "name": "Kit mk1 plate",
+   "status": "SHIPPED",
+   "encodes": "xpub, origin fp/path, stub",
+   "label": "text plate: title KEY @j SEED L; footer <set id 16 hex>; body SC:<g1-g4>- / <g5-g8>",
+   "ids": [
+    "stub",
+    "origin fingerprint",
+    "set id",
+    "seat check"
+   ],
+   "verify": "mr verify CARD --seeds OWN --keys PLATE --seat-check SET:@j=SC:...: verify: passed / stub mismatch rc1",
+   "holder": "the OTHER party's kit; heir bag"
+  },
+  {
+   "name": "Extra mk1 plate",
+   "status": "SHIPPED",
+   "encodes": "as kit mk1",
+   "label": "as kit mk1, title EXTRA @j SEED L",
+   "ids": [
+    "stub",
+    "origin fingerprint",
+    "set id",
+    "seat check"
+   ],
+   "verify": "as kit mk1; checklist line gains --seat-check",
+   "holder": "extras' place"
+  },
+  {
+   "name": "Kit notes",
+   "status": "SHIPPED",
+   "encodes": "all ids, letters, indexes, seat checks",
+   "label": "first line REFUGIUM KIT NOTES: SET <id>, KIT <name> (<role>)",
+   "ids": [
+    "set id",
+    "card digest",
+    "seat check",
+    "letter",
+    "BIP-85 index"
+   ],
+   "verify": "none; feeds verify",
+   "holder": "each kit"
+  },
+  {
+   "name": "Heir bag label, bag sheet, re-mint sheet, Recovery-without-mr sheet, journal",
+   "status": "SHIPPED",
+   "encodes": "set id, digest, seat check, tip",
+   "label": "unchanged",
+   "ids": [
+    "set id",
+    "card digest",
+    "seat check"
+   ],
+   "verify": "mr verify --seeds OWN --seat-lines SHEET",
+   "holder": "heir; creator"
+  },
+  {
+   "name": "Seat check sc: / seat lines",
+   "status": "SHIPPED",
+   "encodes": "32 hex",
+   "label": "unchanged; also on mk1 plate body",
+   "ids": [
+    "seat check"
+   ],
+   "verify": "--seat-check",
+   "holder": "kits, mk1 plates"
+  },
+  {
+   "name": "Cheap hot wallet lines",
+   "status": "SHIPPED",
+   "encodes": "descriptor",
+   "label": "unchanged (kit notes)",
+   "ids": [
+    "origin fingerprint"
+   ],
+   "verify": "first address compare",
+   "holder": "creator's kit"
+  },
+  {
+   "name": "Heir file; mr member output; lost-or-stolen line",
+   "status": "SHIPPED",
+   "encodes": "descriptors / keys / journal line",
+   "label": "unchanged",
+   "ids": [
+    "set id",
+    "card digest"
+   ],
+   "verify": "none (Core scan)",
+   "holder": "heir; screen; journal"
+  },
+  {
+   "name": "GUI save file v0 + hidden tiers",
+   "status": "SHIPPED",
+   "encodes": "AEAD records",
+   "label": "none by design",
+   "ids": [
+    "save-file salt",
+    "hidden slot",
+    "save item id"
+   ],
+   "verify": "password open",
+   "holder": "creator's computer"
+  },
+  {
+   "name": "Plan I1 / hand-back I2",
+   "status": "PROPOSED",
+   "encodes": "plan; fps, records, verified",
+   "label": "headers refugium-plan 1 / refugium-handback 1",
+   "ids": [
+    "plan-id",
+    "plan-sha256"
+   ],
+   "verify": "mr-gui refuses a foreign I2",
+   "holder": "creator's machine only"
+  },
+  {
+   "name": "Verify code",
+   "status": "PROPOSED",
+   "encodes": "8 hex",
+   "label": "screen only, verify code XXXX-XXXX",
+   "ids": [
+    "verify code"
+   ],
+   "verify": "mr-gui recomputes",
+   "holder": "nobody"
+  },
+  {
+   "name": "Outside Refugium (ms1 entr/share/hashlock, hash: sidecar, toolkit mk1/md1 + card block, word card, mt1/tx:, SLIP-39, Seed XOR, SeedQR, BIP-39 word plate, passphrase plate, free-text, md1 12-word phrase, me artifacts)",
+   "status": "SHIPPED",
+   "encodes": "various",
+   "label": "unchanged now",
+   "ids": [
+    "see formats/engrave catalogs"
+   ],
+   "verify": "as the formats and engrave catalogs ran it",
+   "holder": "as today"
+  }
+ ],
+ "ids": [
+  {
+   "name": "set id",
+   "length": "16 hex (8 B)",
+   "derivation": "SHA-256('mr1/set'||payload)[0..8], identity.rs:256; moves with fingerprints",
+   "on": [
+    "card plate body",
+    "mk1 plate footer",
+    "kit notes",
+    "bag label",
+    "set-id plate"
+   ]
+  },
+  {
+   "name": "card digest",
+   "length": "16 hex (8 B)",
+   "derivation": "SHA-256('mr1/card'||...)[0..8], identity.rs:189; moves with fingerprints",
+   "on": [
+    "card plate body",
+    "kit notes",
+    "bag label"
+   ]
+  },
+  {
+   "name": "seat check sc:",
+   "length": "32 hex, 8 groups of 4",
+   "derivation": "mr1/sc-key + mr1/sc-wallet hashes, render.rs:624",
+   "on": [
+    "mk1 plate body",
+    "kit notes",
+    "bag sheet",
+    "extra-plate kit line"
+   ]
+  },
+  {
+   "name": "seed letter",
+   "length": "1 char A..P",
+   "derivation": "top 4 bits of entropy (word-1 block of 128)",
+   "on": [
+    "seed plate title",
+    "mk1 plate title",
+    "hot plate title",
+    "card seat map"
+   ]
+  },
+  {
+   "name": "policy-id stub",
+   "length": "8 hex",
+   "derivation": "first 4 B of md template id (keyless) or wallet policy id, plates.rs:858",
+   "on": [
+    "inside mk1 string"
+   ]
+  },
+  {
+   "name": "origin/master fingerprint",
+   "length": "8 hex",
+   "derivation": "BIP-32 master fp with passphrase",
+   "on": [
+    "inside mk1 string",
+    "card Fingerprints TLV",
+    "I2"
+   ]
+  },
+  {
+   "name": "root letter mask",
+   "length": "15 bits",
+   "derivation": "root entropy bits 4-18, root.rs:193",
+   "on": [
+    "inside root plate"
+   ]
+  },
+  {
+   "name": "BIP-85 child index",
+   "length": "6 digits",
+   "derivation": "270028+4096*coin base + walk 2b, bip85.rs:200-231",
+   "on": [
+    "kit notes",
+    "I2"
+   ]
+  },
+  {
+   "name": "plan-id",
+   "length": "8 hex",
+   "derivation": "chosen by mr-gui per export (random)",
+   "on": [
+    "I1",
+    "I2"
+   ]
+  },
+  {
+   "name": "plan-sha256",
+   "length": "64 hex",
+   "derivation": "SHA-256 of I1 bytes",
+   "on": [
+    "I2"
+   ]
+  },
+  {
+   "name": "verify code",
+   "length": "8 hex",
+   "derivation": "SHA-256('refugium-verify 1'||plan-sha256||block id||block fp)[0..4] (AW)",
+   "on": [
+    "mr-sitting screen",
+    "mr-gui entry"
+   ]
+  },
+  {
+   "name": "root fingerprint",
+   "length": "8 hex",
+   "derivation": "BIP-32 root fp with passphrase",
+   "on": [
+    "screen only (never on a plate)"
+   ]
+  }
+ ],
+ "product_points": [
+  {
+   "id": "P1",
+   "question": "Labels on the steel in the title row (<=18, refused if longer), needing a title field in me sealed records and the fork?",
+   "recommendation": "yes"
+  },
+  {
+   "id": "P2",
+   "question": "Seed plate title: SEED D, D, or D <tag>? Names/roles on secret plates?",
+   "recommendation": "SEED D; no names or roles"
+  },
+  {
+   "id": "P3",
+   "question": "Root plate title: KEEP; DO NOT LOAD, KEEP NONSTD PATHS, ENTR, or A <tag>?",
+   "recommendation": "KEEP; DO NOT LOAD (wording is Brian's)"
+  },
+  {
+   "id": "P4",
+   "question": "Root 99-char sentence: kit notes only or a companion free-text plate?",
+   "recommendation": "kit notes only"
+  },
+  {
+   "id": "P5",
+   "question": "Card plate carries set id, digest and network?",
+   "recommendation": "yes"
+  },
+  {
+   "id": "P6",
+   "question": "mk1 plate carries title KEY @j SEED L, set id footer and seat check body?",
+   "recommendation": "yes"
+  },
+  {
+   "id": "P7",
+   "question": "Hot plate title: HOT SEED P, HOT P FROM A #0, or P?",
+   "recommendation": "HOT SEED P"
+  },
+  {
+   "id": "P8",
+   "question": "Is the (0,0) md1 card a kit item?",
+   "recommendation": "no; say so on the line"
+  },
+  {
+   "id": "P9",
+   "question": "Record a later mr-sitting verify: 8-hex code typed into mr-gui, or nothing?",
+   "recommendation": "8-hex code"
+  },
+  {
+   "id": "P10",
+   "question": "Brought seed as hot parent: refuse in v1 or allow with a floor table?",
+   "recommendation": "refuse"
+  },
+  {
+   "id": "P11",
+   "question": "B39 set-id label medium: free-text plate or paper?",
+   "recommendation": "free-text plate"
+  },
+  {
+   "id": "P12",
+   "question": "Random plate tags on secret plates?",
+   "recommendation": "no"
+  }
+ ]
+}

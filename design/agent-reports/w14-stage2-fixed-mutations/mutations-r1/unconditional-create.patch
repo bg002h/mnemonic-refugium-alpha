@@ -1,0 +1,41 @@
+--- a/crates/mr-codec/src/app/create.rs
++++ b/crates/mr-codec/src/app/create.rs
+@@ -4800,36 +4800,8 @@
+         close.push(JADE_16.to_owned());
+     }
+     close.push(mr_codec::handout::COLDCARD_FIRST_MATCH.to_owned());
+-    // The checklist uses this card's current metadata and each shape's axis.
+-    // Fixed shapes come first; unmarked shapes share one qualified item.
+-    let mut rollover_shapes = Vec::new();
+-    for (k, shape_ev) in std::iter::once(&ev).chain(more_evs.iter()).enumerate() {
+-        if !shape_ev.axis().has_axis() {
+-            continue;
+-        }
+-        if kc.fixed_refuges.contains(&k) {
+-            close.push(format!("refuge {k} is fixed: no routine rollover. Leave other unspent outputs at their intended epoch. Any change kept in this refuge stays at the source member's epoch and policy; for birthday gifts, that is the epoch of the birthday being spent. Ordinary payments and recovery from compromise are still possible (§7a)."));
+-        } else {
+-            rollover_shapes.push(k);
+-        }
+-    }
+-    if !rollover_shapes.is_empty() {
+-        let advice = mr_codec::handout::MIGRATE_ON_SPEND;
+-        if kc.fixed_refuges.is_empty() {
+-            close.push(advice.to_owned());
+-        } else {
+-            let noun = if rollover_shapes.len() == 1 {
+-                "refuge"
+-            } else {
+-                "refuges"
+-            };
+-            let shapes = rollover_shapes
+-                .iter()
+-                .map(usize::to_string)
+-                .collect::<Vec<_>>()
+-                .join(", ");
+-            close.push(format!("{noun} {shapes}: {advice}"));
+-        }
++    if ev.axis().has_axis() || more_evs.iter().any(|e| e.axis().has_axis()) {
++        close.push(mr_codec::handout::MIGRATE_ON_SPEND.to_owned());
+     }
+     close.extend(checklist);
+     // Spec §5c (journeys r6 R6-1): on a card with an untied seat possible,

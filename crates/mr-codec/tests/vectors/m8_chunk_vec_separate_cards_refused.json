@@ -1,0 +1,27 @@
+{
+  "chunk_headers": [
+    {
+      "ok": false,
+      "refusal": "chunk format version 0 is not one this release reads (it reads version 15)"
+    },
+    {
+      "ok": false,
+      "refusal": "chunk format version 0 is not one this release reads (it reads version 15)"
+    }
+  ],
+  "decode_strings": {
+    "testnet": {
+      "ok": false,
+      "refusal": "these 2 strings are 2 separate single-string cards, not one chunk set: give one card per run (`export` takes the others with `--card`)"
+    }
+  },
+  "name": "m8_chunk_vec_separate_cards_refused",
+  "note": "two single-string cards given together: not one chunk set, and named as two separate cards",
+  "strings": [
+    "mr1qzc4lcq5ratmxgqyppqqxpxpgnxjakqqn88sq2tkde54y0ysyz",
+    "mr1qzssgpatmxgqyzpqqxppcgscmzps0dr39na9d"
+  ],
+  "trace_rows": [
+    "m8_chunk_split_reassemble"
+  ]
+}

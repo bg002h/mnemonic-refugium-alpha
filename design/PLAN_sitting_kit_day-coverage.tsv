@@ -1,0 +1,151 @@
+# kind	key	where	target  (ID: a K11 id -> the K13 rows whose text names it, or K14, or plan:<row>, or unpinned, or withdrawn)
+ID	ST-PL-01	K11	ms_kit_order_steel_after_wallet_check
+ID	ST-PL-01b	K11	ms_kit_ram_none_no_steel
+ID	ST-PL-21	K11	withdrawn
+ID	ST-HARD-03	K11	K14
+ID	ST-PW-01	K11	ms_kit_order_steel_after_wallet_check,ms_kit_ram_none_no_steel,ms_kit_practice_emulator
+ID	ST-PW-09	K11	ms_kit_order_steel_after_wallet_check,ms_kit_practice_emulator
+ID	ST-SH-01	K11	ms_kit_order_steel_after_wallet_check,ms_kit_back_erases_first,ms_kit_back_change_recut,ms_kit_change_marks_steel,ms_kit_ram_none_no_steel,ms_kit_practice_emulator
+ID	ST-SH-02	K11	ms_kit_order_steel_after_wallet_check,ms_kit_decline_before_write,ms_kit_write_failure,ms_kit_picotool_unusable,ms_kit_back_erases_first,ms_kit_back_change_recut,ms_kit_stuck_escape_back
+ID	ST-SH-03	K11	ms_kit_decline_before_write,ms_kit_stuck_escape_back,ms_kit_practice_emulator_not_served
+ID	ST-SH-04	K11	ms_kit_practice_emulator_not_served
+ID	ST-SH-05	K11	ms_kit_picotool_unusable
+ID	ST-SH-06	K11	ms_kit_order_steel_after_wallet_check
+ID	ST-SH-07	K11	ms_kit_write_failure
+ID	ST-SH-08	K11	ms_kit_order_steel_after_wallet_check,ms_kit_readback,ms_kit_readback_skip,ms_kit_stop_names_erase_sealed,ms_kit_back_erases_first,ms_kit_back_change_recut,ms_kit_stuck_escape_back,ms_kit_quit_names_custody,ms_kit_practice_emulator,ms_kit_practice_emulator_file_errors,ms_kit_practice_emulator_server_stops,ms_kit_practice_emulator_wiped
+ID	ST-SH-09	K11	ms_kit_readback
+ID	ST-SH-10	K11	ms_kit_readback
+ID	ST-SH-11	K11	ms_kit_order_steel_after_wallet_check,ms_kit_readback,ms_kit_practice_emulator
+ID	ST-SH-12	K11	ms_kit_readback
+ID	ST-SH-13	K11	ms_kit_readback_skip
+ID	ST-SH-14	K11	plan:ms_kit_plan_two_payloads
+ID	ST-SH-15	K11	ms_kit_order_steel_after_wallet_check,ms_kit_readback_skip,ms_kit_decline_before_write,ms_kit_erase_not_blank,ms_kit_erase_failure,ms_kit_back_erases_first,ms_kit_back_change_recut,ms_kit_stuck_escape_end,ms_kit_stuck_escape_back
+ID	ST-SH-16	K11	ms_kit_order_steel_after_wallet_check,ms_kit_erase_not_blank,ms_kit_erase_failure,ms_kit_stop_after_erase_no_device_clause,ms_kit_back_erases_first
+ID	ST-SH-17	K11	ms_kit_erase_failure,ms_kit_stuck_escape_end,ms_kit_stuck_escape_back
+ID	ST-SH-18	K11	ms_kit_erase_not_blank
+ID	ST-SH-19	K11	ms_kit_order_steel_after_wallet_check,ms_kit_readback_skip,ms_kit_decline_before_write,ms_kit_stop_after_erase_no_device_clause,ms_kit_stuck_escape_end,ms_kit_stuck_escape_back,ms_kit_practice_emulator,ms_kit_practice_emulator_not_served
+ID	ST-SH-20	K11	ms_kit_picotool_unusable,ms_kit_practice_emulator
+ID	ST-SH-21	K11	ms_kit_back_erases_first
+ID	ST-SH-22	K11	ms_kit_stuck_escape_end,ms_kit_stuck_escape_back
+ID	ST-SH-30	K11	ms_kit_practice_emulator,ms_kit_practice_emulator_file_errors,ms_kit_practice_emulator_served,ms_kit_practice_emulator_port_busy,ms_kit_practice_emulator_not_served
+ID	ST-SH-31	K11	ms_kit_practice_emulator_file_errors,ms_kit_practice_emulator_not_served
+ID	ST-SH-32	K11	ms_kit_practice_emulator,ms_kit_practice_emulator_file_errors,ms_kit_practice_emulator_not_served,ms_kit_practice_emulator_wiped
+ID	ST-SH-33	K11	ms_kit_practice_emulator,ms_kit_practice_emulator_file_errors,ms_kit_practice_emulator_not_served
+ID	ST-SH-34	K11	ms_kit_practice_emulator_file_errors
+ID	ST-SH-35	K11	ms_kit_practice_emulator
+ID	ST-SH-36	K11	ms_kit_practice_emulator_file_errors
+ID	ST-SH-37	K11	ms_kit_practice_emulator,ms_kit_practice_emulator_served,ms_kit_practice_emulator_port_busy,ms_kit_practice_emulator_not_served
+ID	ST-SH-38	K11	ms_kit_practice_emulator_not_served
+ID	ST-T-20	K11	plan:ms_w1t_step_marks
+ID	ST-Q-02	K11	ms_kit_quit_names_custody
+ID	ST-END-04	K11	ms_kit_stop_names_erase_sealed,ms_kit_stop_after_erase_no_device_clause,ms_kit_practice_emulator_server_stops,ms_kit_practice_emulator_wiped
+ID	ST-END-02	K11	ms_kit_order_steel_after_wallet_check,ms_kit_stuck_escape_end,ms_kit_stuck_escape_back,ms_kit_practice_emulator,ms_kit_practice_emulator_not_served
+ID	ST-PF-11	K11	K14
+ID	ST-PF-28	K11	K14
+ID	ST-G-E15	K11	plan:ms_w1t_glossary_all
+ID	ST-G-E22	K11	plan:ms_w1t_glossary_all
+ID	ST-KIT-01	K11	ms_kit_write_refusals
+ID	ST-KIT-02	K11	ms_kit_write_refusals
+ID	ST-KIT-03	K11	ms_kit_write_refusals
+ID	ST-KIT-04	K11	unpinned
+ID	ST-KIT-05	K11	ms_kit_erase_sealed
+ID	ST-KIT-06	K11	ms_kit_write_ok
+ID	ST-KIT-07	K11	ms_kit_write_device_failure,ms_kit_erase_sealed
+ID	ST-KIT-08	K11	ms_kit_wipe
+ID	ST-KIT-09	K11	ms_kit_erase_sealed
+ID	ST-KIT-10	K11	ms_kit_stop_names_erase_sealed,ms_kit_erase_sealed
+ID	ST-KIT-11	K11	ms_kit_erase_sealed
+ID	ST-KIT-12	K11	unpinned
+ID	ST-KIT-13	K11	unpinned
+# SEC: a spec section heading id -> rows (K13 rows, plan row, K14 for the Tests table, step:<E|M|F>) or not-this-plan:<owner>
+SEC	K0	K0	not-this-plan:overview (decisions are K3 to K9)
+SEC	K1	K1	not-this-plan:ruling table (each ruling's text is its section's)
+SEC	K2	K2	not-this-plan:walk narrative (its refusals are K7's rows)
+SEC	K3	K3	ms_kit_order_steel_after_wallet_check,ms_kit_no_payload_at_paper_step
+SEC	K4	K4	not-this-plan:parent heading (K4.1 to K4.4 are listed)
+SEC	K4.1	K4.1	ms_kit_payload_holds_the_steel_set
+SEC	K4.2	K4.2	ms_kit_split,ms_kit_plan_two_payloads
+SEC	K4.3	K4.3	ms_kit_blob_vectors,ms_kit_region_image,ms_kit_write_failure
+SEC	K4.4	K4.4	ms_kit_blob_vectors,ms_kit_blob_refuses_what_open_refuses,ms_kit_blob_open_refusals,ms_kit_public_pack_vectors
+SEC	K5	K5	not-this-plan:decision record (the argv is K5.2's)
+SEC	K5.1	K5.1	ms_kit_picotool_unusable
+SEC	K5.2	K5.2	ms_kit_order_steel_after_wallet_check,ms_kit_write_ok,ms_kit_erase_sealed
+SEC	K6	K6	ms_kit_order_steel_after_wallet_check
+SEC	K7	K7	not-this-plan:parent heading (K7.1 to K7.9 are listed)
+SEC	K7.1	K7.1	ms_kit_ram_none_no_steel,ms_kit_picotool_unusable
+SEC	K7.2	K7.2	ms_kit_decline_before_write,ms_kit_write_failure,ms_kit_plan_two_payloads
+SEC	K7.3	K7.3	ms_kit_readback,ms_kit_readback_skip
+SEC	K7.4	K7.4	ms_kit_plan_two_payloads
+SEC	K7.5	K7.5	ms_kit_erase_not_blank,ms_kit_erase_failure
+SEC	K7.6	K7.6	ms_kit_back_erases_first,ms_kit_back_change_recut,ms_kit_change_marks_steel
+SEC	K7.7	K7.7	ms_kit_stop_names_erase_sealed,ms_kit_stuck_escape_end
+SEC	K7.8	K7.8	ms_kit_practice_emulator,ms_kit_practice_emulator_file_errors,ms_kit_practice_emulator_served,ms_kit_practice_emulator_port_busy,ms_kit_practice_emulator_server_stops,ms_kit_practice_emulator_not_served,ms_kit_practice_emulator_wiped
+SEC	K7.9	K7.9	ms_kit_stuck_escape_end,ms_kit_stuck_escape_back
+SEC	K8	K8	ms_kit_stop_names_erase_sealed,ms_kit_stop_after_erase_no_device_clause,ms_kit_quit_names_custody,ms_kit_stuck_escape_end
+SEC	K9	K9	ms_kit_write_ok,ms_kit_erase_sealed
+SEC	K9.1	K9.1	ms_kit_write_ok,ms_kit_write_refusals,ms_kit_write_device_failure
+SEC	K9.2	K9.2	ms_kit_wipe
+SEC	K9.3	K9.3	ms_kit_erase_sealed
+SEC	K9.4	K9.4	ms_kit_help
+SEC	K10	K10	ms_kit_order_steel_after_wallet_check
+SEC	K11	K11	ID lines above
+SEC	K12	K12	ms_kit_write_refusals,ms_kit_write_device_failure,ms_kit_erase_sealed
+SEC	K12a	K12a	ms_kit_write_ok
+SEC	K13	K13	Rows table
+SEC	K14	K14	K14
+SEC	K15	K15	step:E
+SEC	K15a	K15a	not-this-plan:coordinator (S4's sentence change)
+SEC	K16	K16	not-this-plan:spec gate (quote rows)
+SEC	K17	K17	not-this-plan:coordinator (secret list rows)
+SEC	K18	K18	K18 map
+SEC	K19	K19	not-this-plan:rulings folded in K7.9 and K8 and K11
+SEC	K20	K20	not-this-plan:spec gate coverage note
+# Q: a verbatim spec sentence (whitespace-normalised) -> the section it is in -> rows that pin it
+Q	is every plate of base §11.1 that has a payload	K4.1	ms_kit_payload_holds_the_steel_set
+Q	a payload takes the next plate while both limits hold	K4.2	ms_kit_split
+Q	The 23-record limit cannot bind before the byte limit	K4.2	ms_kit_split
+Q	each time the plates file is written	K4.3	ms_kit_write_failure,ms_kit_back_erases_first
+Q	The titles record is always written (Q-4).	K4.3	ms_kit_blob_vectors
+Q	then `0xFF` bytes to exactly 65,536 bytes	K4.3	ms_kit_region_image
+Q	a `version` 1 blob is `BlobError::Version(1)`	K4.4	ms_kit_blob_open_refusals
+Q	and `pw_form` outside 6 ..= 12 as `BlobError::PwForm(u8)`	K4.4	ms_kit_blob_refuses_what_open_refuses
+Q	(reads a padded image too)	K4.4	ms_kit_public_pack_vectors
+Q	Before every write, erase or read, and once at the Start screen (K7.1), `mr-sitting` runs `picotool version`	K5.1	ms_kit_order_steel_after_wallet_check
+Q	Every run: stdin `/dev/null`	K5.2	ms_kit_order_steel_after_wallet_check
+Q	Never run: `-f`/`-F`, `-x`, `reboot`, `erase` without `-r`, any other address or verb.	K5.2	ms_kit_order_steel_after_wallet_check
+Q	It is listed exactly when `Steel plates` is (K7.1).	K6	ms_kit_ram_none_no_steel
+Q	then an empty line, directly before ST-START-06	K7.1	ms_kit_picotool_unusable
+Q	ST-SH-19 with `no plate of this sitting goes to the SeedHammer`	K7.2	ms_kit_decline_before_write
+Q	`none`: ST-SH-03 naming the plates not yet done	K7.2	ms_kit_decline_before_write
+Q	anything else: ST-SH-04, then ST-SH-02 again	K7.2	ms_kit_decline_before_write
+Q	Exit not 0: ST-SH-07, then step 1.	K7.2	ms_kit_write_failure
+Q	and the row goes to K7.5 when the device may hold the payload	K7.2	ms_kit_write_failure
+Q	a compare by string, not entropy	K13	ms_kit_readback
+Q	No limit on tries.	K7.3	ms_kit_readback
+Q	writing payload x + 1 replaces the whole region, so no erase is needed between payloads	K7.4	ms_kit_plan_two_payloads
+Q	There is no `none` and no skip here	K7.5	ms_kit_stuck_escape_end
+Q	`<b>` > 0: ST-SH-18	K7.5	ms_kit_erase_not_blank
+Q	there is no lock	K7.6	ms_kit_back_erases_first
+Q	Enter on `Steel plates` while its work is under way	K7.6	ms_kit_back_erases_first
+Q	plates whose steel copy is current are never cut again	K7.6	ms_kit_back_change_recut
+Q	A passphrase change does not	K7.6	ms_kit_change_marks_steel
+Q	The end of input at any prompt of the two rows is a stop (K8).	K7.7	ms_kit_stop_names_erase_sealed
+Q	ST-SH-07, ST-SH-17 or ST-SH-18 is ever shown in practice	K7.8	ms_kit_practice_emulator
+Q	It serves one connection at a time and prints nothing	K7.8	ms_kit_practice_emulator_served
+Q	and listens on `127.0.0.1` port 8270, or, if that bind fails for any reason, on `127.0.0.1:0`	K7.8	ms_kit_practice_emulator_port_busy
+Q	the emulator file is never served	K7.8	ms_kit_practice_emulator_served
+Q	At the not-served form Enter is refused	K7.8	ms_kit_practice_emulator_not_served
+Q	The server stops when the practice session ends	K7.8	ms_kit_practice_emulator_server_stops
+Q	and ST-SH-08 has **no pre-fill**	K7.8	ms_kit_practice_emulator
+Q	each overwritten in place with zero bytes of its length	K7.8	ms_kit_practice_emulator_wiped
+Q	and the phrase is refused (ST-SH-15 again) before the first failed try	K7.9	ms_kit_stuck_escape_end
+Q	going back asks nothing (K7.6) until the next write	K7.9	ms_kit_stuck_escape_back
+Q	No new exit code: a stop is exit 1 (base §3.2).	K8	ms_kit_stop_names_erase_sealed
+Q	unlinked before the exit whatever the result	K9	ms_kit_erase_sealed
+Q	the grammar (below; ST-KIT-02); the digest (ST-KIT-03)	K9.1	ms_kit_write_refusals
+Q	a full-region image of 65,536 random bytes	K9.2	ms_kit_wipe
+Q	`<b>` > 0: ST-KIT-11, exit 1; `<b>` = 0: ST-KIT-10, exit 0.	K9.3	ms_kit_erase_sealed
+Q	Clap's, with these doc lines	K9.4	ms_kit_help
+Q	`sit` never writes the kit payload	K10	ms_kit_order_steel_after_wallet_check
+Q	always before any picotool run but `version`	K12	ms_kit_write_refusals
+Q	any other argv prints `ERROR: unexpected option` and exits 255	K12a	ms_kit_write_ok

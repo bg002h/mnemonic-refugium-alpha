@@ -1,0 +1,33 @@
+{
+  "status": "Incomplete normalization implementation checkpoint; not build acceptance.",
+  "source_parent": "9558d5d9239dacdfed25c5303570ed04e32611bd",
+  "inputs": {
+    "crates/mr-codec/src/app/create.rs": "21497b8148839ac59896578dbf9beb3dd8cb500a0cf8b416d346c2f9406cfd37",
+    "crates/mr-codec/src/app/create/shapes.rs": "43843ba82f04b5772c8a957dff786e7b5beffadefa7e3ddbac0e30d1d126be6b",
+    "crates/mr-codec/src/guard.rs": "2caefd19d9da831d33edf46393c72a0c0f48fa01488db8e28273fa22c1c70941",
+    "crates/mr-codec/src/plan_analysis.rs": "08fa15ef116d797f5e7a11b1e940ae7193faeee8502e629cde0233179a12af60",
+    "crates/mr-codec/src/rows.rs": "86103b783249df84e81e7dc1cc1cd293147622aecdea251a00c4be5979933b1c",
+    "crates/mr-codec/src/plan_analysis/issues.rs": "ded65ad546e116b01d0c3b48f5132d0e96933f61b72e46fb967e9090696d671b",
+    "crates/mr-codec/src/plan_analysis/normalize.rs": "0270022b38d9481c0c21f5fd2b1ea7659b261254daf26dd25e922b9de2a292ad"
+  },
+  "artifacts": {
+    "public-plan-normalization-check.log": "25227c698a36b6462fa56bb1b1c29e04b77058d3b47710fc6c3b60940c15eff3",
+    "public-plan-normalization-check-r2.log": "01f8ebce0e4791f69d7e98d928e33965db19131c7ed99f26532a0b902e166f5c",
+    "public-plan-normalization-two.log.gz": "5d487aa2aa60d4e12a080875252b3874a6fc990ec7fb5cfa815c0d0642766121",
+    "public-plan-normalization-six.log.gz": "f28acd2510e9ba86a04bc1639fb2a839637d742f097cfd657d50c59496713557"
+  },
+  "check": "Rust1.85 locked workspace/tests PASS;2temporary unused-field warnings because spending/holder consumers are not implemented.",
+  "earlier_focused": "2selected: no-epoch PASS, policy reached assertion1998 and failed only on intentionally unfinished aggregate paths. Earlier source precedes independent-input refinement; log retained as incremental evidence.",
+  "latest_focused": {
+    "log": "target/public-plan-normalization-six.log",
+    "exec_session": 32276,
+    "finished": true,
+    "selection": "no_epoch,policy plus four existing numbering/shapes/callback owners",
+    "exit_code": 100,
+    "passed": 5,
+    "failed": 1,
+    "cause": "policy only: aggregate paths still intentionally unimplemented; four existing owners and no_epoch PASS",
+    "source_commit": "fb99f07487b4d247772479886fbc927689bd9044"
+  },
+  "remaining": "Normalize remaining dependencies/locations, exact paths/counts, graph/holders/closure/needs/creator, privateRED, proof, mutants, full gates/reviews/CI, integration, separate Stage2GUI."
+}

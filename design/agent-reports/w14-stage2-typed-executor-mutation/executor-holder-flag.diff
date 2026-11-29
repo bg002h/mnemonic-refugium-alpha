@@ -1,0 +1,13 @@
+diff --git i/crates/mr-codec/src/kits/refuges.rs w/crates/mr-codec/src/kits/refuges.rs
+index 55eaf265..cb8b0785 100644
+--- i/crates/mr-codec/src/kits/refuges.rs
++++ w/crates/mr-codec/src/kits/refuges.rs
+@@ -1068,7 +1068,7 @@ pub(crate) fn refuge_views(
+                 }
+                 seats.extend(
+                     held.into_iter()
+-                        .map(|x| row(Some((x.name.clone(), x.typed_role())))),
++                        .map(|x| row(Some((x.name.clone(), match x.typed_role() { tv::RoleKind::Executor { .. } => tv::RoleKind::Executor { letters: false }, other => other })))),
+                 );
+             }
+             Ok(tv::RefugeView {

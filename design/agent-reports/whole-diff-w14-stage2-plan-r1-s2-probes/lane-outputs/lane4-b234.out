@@ -1,0 +1,60 @@
+## cat-swap-Gift-GiftTr
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.718s] 38 tests run: 38 passed, 0 skipped']
+## i-no-dedup
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.054s] 38 tests run: 38 passed, 0 skipped']
+## g-dup-hot-index
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.704s] 38 tests run: 38 passed, 0 skipped']
+## g-hot-multi-ok
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.549s] 38 tests run: 38 passed, 0 skipped']
+## g-creator-count
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.093s] 38 tests run: 38 passed, 0 skipped']
+## g-rootchild-unlisted-ok
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.467s] 40 tests run: 40 passed, 0 skipped']
+## g-rootchild-index-lower
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   2.126s] 40 tests run: 40 passed, 0 skipped']
+## h-union-check-removed
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.706s] 46 tests run: 46 passed, 0 skipped']
+## n-horizon-10
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   1.477s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-name-no-leading-space
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   1.244s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-delta-blocks-zero-ok
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.382s] 46 tests run: 46 passed, 0 skipped']
+## n-person-eq-name
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.605s] 46 tests run: 46 passed, 0 skipped']
+## n-later-typed-as-local
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_signs_nothing_when_holding_only_other_refuge_seats', 'mr-codec::w14s2 w14s2_plan_invalid', 'mr-codec::w14s2 w14s2_plan_mapping', 'mr-codec::w14s2 w14s2_plan_root_hot']
+     ['Summary [   1.449s] 46 tests run: 42 passed, 4 failed, 0 skipped']
+## n-total-257
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.551s] 46 tests run: 46 passed, 0 skipped']
+## p-cond-time-false
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_time_lock_reached_at_tip_time']
+     ['Summary [   0.634s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## p-no-prereq-unique
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.395s] 46 tests run: 46 passed, 0 skipped']
+## q-rows
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.301s] 3 tests run: 3 passed, 20 skipped']
+## q-map-contig
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.322s] 3 tests run: 3 passed, 20 skipped']
+## q-lock-domain
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.195s] 3 tests run: 3 passed, 20 skipped']
+## r-budget-gt
+  lib: rc=100 compile_error=False fails=['mr-codec plan_analysis::tests::w14s2_plan_collaborator_budget']
+     ['Summary [   0.155s] 3 tests run: 2 passed, 1 failed, 20 skipped']

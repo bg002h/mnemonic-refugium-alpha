@@ -1,0 +1,8 @@
+PASS specification
+PASS inventory-tests
+PASS inventory
+PASS compiled
+PASS baseline-accounting
+BASELINE ONLY: 12 TRACE RED + 2 TRACE GREEN; companion RED. Review each actual failure cause.
+PASS W14S2FIX baseline gate; logs: /scratch/code/shibboleth/w14-stage2-fixed-evidence/build-baseline-r1
+Not covered: assertion/fixture/advice correctness, failure causes, mutants, toolkit full CI/PDF/prose, remote platform CI, independent review.

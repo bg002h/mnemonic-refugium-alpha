@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "        .in_refuge((req.refuges.iter().filter(|r| r.id == id).count() == 1).then_some(id))",
+ "new": "        .in_refuge(Some(id))"
+}

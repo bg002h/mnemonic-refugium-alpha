@@ -1,0 +1,49 @@
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-mutants/crates/mr-cli)
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-mutants/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 18.41s
+────────────
+ Nextest run ID 9f80c205-4bba-440e-8952-9ae8be0ef16c with nextest profile: default
+    Starting 2 tests across 5 binaries (4508 tests skipped)
+        FAIL [   0.530s] (1/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3225 filtered out; finished in 0.53s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:697:5:
+    assertion failed: page.contains("This retired-card recovery rule takes precedence over the ordinary FIXED/ETERNAL return-funds and migrate-on-spend advice")
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.615s] (2/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_owner_destination_runs
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_owner_destination_runs ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_owner_destination_runs
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3225 filtered out; finished in 0.61s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_owner_destination_runs' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:697:5:
+    assertion failed: page.contains("This retired-card recovery rule takes precedence over the ordinary FIXED/ETERNAL return-funds and migrate-on-spend advice")
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+────────────
+     Summary [   0.618s] 2 tests run: 0 passed, 2 failed, 4508 skipped
+        FAIL [   0.530s] (1/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs
+        FAIL [   0.615s] (2/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_owner_destination_runs
+error: test run failed

@@ -1,0 +1,12 @@
+PASS specification
+PASS inventory-tests
+PASS inventory
+PASS compiled
+PASS exact
+PASS debts
+PASS signature-stub
+PASS typed-inventory-tests
+PASS typed-inventory
+PASS full
+PASS W14S2FIX implementation gate; logs: /scratch/code/shibboleth/w14-stage2-fixed-evidence/build-implementation-r3
+Not covered: assertion/fixture/advice correctness, failure causes, mutants, toolkit full CI/PDF/prose, remote platform CI, independent review.

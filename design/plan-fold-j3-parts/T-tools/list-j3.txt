@@ -1,0 +1,7 @@
+something-is-lost-or-stolen-first-steps: Something is lost or stolen: first steps
+a-seed-plate-or-signer-is-stolen: A seed plate or signer is stolen
+the-root-plate-is-stolen: The root plate is stolen
+a-card-copy-or-an-mk1-plate-copy-is-lost-or-stolen: A card copy or an mk1 plate copy is lost or stolen
+a-lost-item-kept-as-lost: A lost item, kept as lost
+an-heir-finds-a-chain-in-the-kit: An heir finds a chain in the kit
+the-journal-first-pages: The journal: first pages

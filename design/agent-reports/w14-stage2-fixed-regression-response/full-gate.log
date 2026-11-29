@@ -1,0 +1,24 @@
+[gate] PASS 1: clippy 0.1.85 (4d91de4e48 2025-02-17); cargo-nextest 0.9.140 (a9fef2964 2026-07-05)
+[gate] FAIL 2: exit 100; Summary [  95.739s] 4476 tests run: 4466 passed, 10 failed, 34 skipped; mr-cli::cli_tests fj1_guard::fj1_first_card_outputs_gain_only_j1_lines;mr-cli::cli_tests fj2_guard::fj2_root_outputs_gain_only_j2_lines;mr-cli::cli_tests gs_items::gs_create_height31_output_unchanged;mr-cli::cli_tests jf6_items::jf6_s50r1_i1_for_spend_bindings_are_filled_never_confirmed;mr-cli::cli_tests jf6_items::jf6_s50r1_i1_seat_check_at_a_bound_seat_ties_or_refuses;mr-cli::cli_tests m13a_fold_r5::m13a_fold_r5_block_table_not_masked;mr-cli::cli_tests m13a_fold_r5::m13a_fold_r5_golden_create_unchanged;mr-cli::cli_tests m13a_fold_r5::m13a_fold_r5_role_beside_phrase_word;mr-cli::cli_tests m13a_fold_r5::m13a_fold_r5_word1_block_line_kept;mr-cli::cli_tests pe_items::pe_create_height_table_output_unchanged;
+[gate] PASS 4: doc tests: 3 passed, 0 failed
+[gate] PASS 5: cargo fmt --check
+[gate] PASS 6: cargo clippy -D warnings
+[gate] PASS 7: cargo doc -D warnings
+[gate] PASS 8: vendor-freshness: vendor-freshness: OK -- vendor/ satisfies Cargo.lock and both git sources are grounded.
+[gate] PASS 13: decide job: 5 checks
+[gate] PASS 14: toolkit manual lint of the mr chapter at 23a110a2 (TOOLKIT_LINT_REV)
+[gate] PASS 15: regtest (Bitcoin Core daemon version v31.1.0 bitcoind): Summary [  45.676s] 31 tests run: 31 passed, 0 skipped
+
+== plan-gate-w14-stage2 summary (9e8c2b50; logs in /scratch/code/shibboleth/w14-stage2-fixed-evidence/build-implementation-r1/full)
+PASS   1  clippy 0.1.85 (4d91de4e48 2025-02-17); cargo-nextest 0.9.140 (a9fef2964 2026-07-05)
+FAIL   2  exit 100; Summary [  95.739s] 4476 tests run: 4466 passed, 10 failed, 34 skipped; mr-cli::cli_tests fj1_guard::fj1_first_card_outputs_gain_only_j1_lines;mr-cli::cli_tests fj2_guard::fj2_root_outputs_gain_only_j2_lines;mr-cli::cli_tests gs_items::gs_create_height31_output_unchanged;mr-cli::cli_tests jf6_items::jf6_s50r1_i1_for_spend_bindings_are_filled_never_confirmed;mr-cli::cli_tests jf6_items::jf6_s50r1_i1_seat_check_at_a_bound_seat_ties_or_refuses;mr-cli::cli_tests m13a_fold_r5::m13a_fold_r5_block_table_not_masked;mr-cli::cli_tests m13a_fold_r5::m13a_fold_r5_golden_create_unchanged;mr-cli::cli_tests m13a_fold_r5::m13a_fold_r5_role_beside_phrase_word;mr-cli::cli_tests m13a_fold_r5::m13a_fold_r5_word1_block_line_kept;mr-cli::cli_tests pe_items::pe_create_height_table_output_unchanged;
+PASS   4  doc tests: 3 passed, 0 failed
+PASS   5  cargo fmt --check
+PASS   6  cargo clippy -D warnings
+PASS   7  cargo doc -D warnings
+PASS   8  vendor-freshness: vendor-freshness: OK -- vendor/ satisfies Cargo.lock and both git sources are grounded.
+PASS  13  decide job: 5 checks
+PASS  14  toolkit manual lint of the mr chapter at 23a110a2 (TOOLKIT_LINT_REV)
+PASS  15  regtest (Bitcoin Core daemon version v31.1.0 bitcoind): Summary [  45.676s] 31 tests run: 31 passed, 0 skipped
+NOT COVERED: whether each row's test asserts its TRACE Rule cell and the plan's text (review); the mutants (plan §5, by hand); a RED's rows failing for the plan's reason; a golden commit's values being the spec's (plan D5, by hand); CI's Windows and macOS jobs; the toolkit's own CI; printed text in the toolkit chapter; the API stub (typed-results PR); FOLLOWUPS statuses (plan step 10); step 16 once crates/ moves.
+RESULT: FAIL (1 failed, 0 owed)

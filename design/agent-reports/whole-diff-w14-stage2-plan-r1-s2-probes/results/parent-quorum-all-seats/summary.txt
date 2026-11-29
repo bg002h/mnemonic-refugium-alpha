@@ -1,0 +1,3 @@
+## parent-quorum-all-seats
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_limits']
+     ['Summary [   1.135s] 56 tests run: 55 passed, 1 failed, 0 skipped']

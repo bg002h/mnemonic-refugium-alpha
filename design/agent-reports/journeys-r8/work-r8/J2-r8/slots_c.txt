@@ -1,0 +1,6 @@
+# custom family table
+off set-wait:26280 keep
+off set-wait:13140 keep
+
+keep to-deadline:0 keep
+add-wait:4320 keep keep

@@ -1,0 +1,83 @@
+# source	quote	section	kind	row(s)
+SPEC	w14s2_g17_revocable	§14 Tests that change: Deleted	delete	w14s2_g17_revocable
+SPEC	w14s2_gift_every_seat_recovery_runs	§14 Tests that change: Deleted	delete	w14s2_gift_every_seat_recovery_runs
+SPEC	w14s2_gift_hot_child_note	§14 Tests that change: Deleted	delete	w14s2_gift_hot_child_note
+SPEC	w14s2_gift_later_no_plate_check_runs	§14 Tests that change: Deleted	delete	w14s2_gift_later_no_plate_check_runs
+SPEC	w14s2_gift_later_plate_check_runs	§14 Tests that change: Deleted	delete	w14s2_gift_later_plate_check_runs
+SPEC	w14s2_gift_preset_lag	§14 Tests that change: Deleted	delete	w14s2_gift_preset_lag
+SPEC	w14s2_gift_presets	§14 Tests that change: Deleted	delete	w14s2_gift_presets
+SPEC	w14s2_gift_root_plate_check_runs	§14 Tests that change: Deleted	delete	w14s2_gift_root_plate_check_runs
+SPEC	w14s2_gift_spends_today_seat_map_tail	§14 Tests that change: Deleted	delete	w14s2_gift_spends_today_seat_map_tail
+SPEC	w14s2_gift_upgrade_md1_copy	§14 Tests that change: Deleted	delete	w14s2_gift_upgrade_md1_copy
+SPEC	w14s2_heir_card_gift_modes	§14 Tests that change: Deleted	delete	w14s2_heir_card_gift_modes
+SPEC	w14s2_role_gift_hot_parent	§14 Tests that change: Deleted	delete	w14s2_role_gift_hot_parent
+SPEC	w14s2_role_gift_hot_refused	§14 Tests that change: Deleted	delete	w14s2_role_gift_hot_refused
+SPEC	w14s2_role_gift_kit	§14 Tests that change: Deleted	delete	w14s2_role_gift_kit
+SPEC	w14s2_role_gift_no_every_seat	§14 Tests that change: Deleted	delete	w14s2_role_gift_no_every_seat
+SPEC	w14s2_role_gift_spends_today	§14 Tests that change: Deleted	delete	w14s2_role_gift_spends_today
+SPEC	w14s2_gift_kit_notes_heir_forms_codec	§14 Tests that change: Deleted	delete	w14s2_gift_kit_notes_heir_forms_codec
+SPEC	w14s2_plan_gift_never	§14 Tests that change: Deleted	delete	w14s2_plan_gift_never
+SPEC	w14s2_fixed_epoch0_destination_runs	§14 Tests that change: Renamed	control	w14s2_fixed_epoch0_destination_runs
+SPEC	w14s2_fixed_seatless_creator_runs	§14 Tests that change: Renamed	control	w14s2_fixed_seatless_creator_runs
+SPEC	w14s2_fixed_epoch1_destination_runs	§14 Tests that change: Renamed	control	w14s2_fixed_epoch1_destination_runs
+SPEC	fi_create_root_t6_no_role_form	§14 Tests that change: Rewritten	red	fi_create_root_t6_no_role_form
+SPEC	m13a_create_flag_role	§14 Tests that change: Rewritten	fixture	m13a_create_flag_role
+SPEC	pr43_remint_heir_card_modes	§14 Tests that change: Rewritten	red	pr43_remint_heir_card_modes
+SPEC	w14s2_at52_executor	§14 Tests that change: Rewritten	fixture	w14s2_at52_executor
+SPEC	w14s2_carry_over_no_names	§14 Tests that change: Rewritten	fixture	w14s2_carry_over_no_names
+SPEC	w14s2_closing_checklist_new_roles	§14 Tests that change: Rewritten	red	w14s2_closing_checklist_new_roles
+SPEC	w14s2_heir_card_executor_target	§14 Tests that change: Rewritten	fixture	w14s2_heir_card_executor_target
+SPEC	w14s2_help_lines	§14 Tests that change: Rewritten	red	w14s2_help_lines
+SPEC	w14s2_preset_menu	§14 Tests that change: Rewritten	red	w14s2_preset_menu
+SPEC	w14s2_refuges_block_multi	§14 Tests that change: Rewritten	fixture	w14s2_refuges_block_multi
+SPEC	w14s2_role_executor_kits	§14 Tests that change: Rewritten	fixture	w14s2_role_executor_kits
+SPEC	w14s2_role_multi_bag_lines	§14 Tests that change: Rewritten	red	w14s2_role_multi_bag_lines
+SPEC	w14s2_role_multi_kits	§14 Tests that change: Rewritten	fixture	w14s2_role_multi_kits
+SPEC	w14s2_role_no_role_refusal	§14 Tests that change: Rewritten	red	w14s2_role_no_role_refusal
+SPEC	w14s2_role_trailing_colons	§14 Tests that change: Rewritten	fixture	w14s2_role_trailing_colons
+SPEC	w14s2_role_unknown_text	§14 Tests that change: Rewritten	red	w14s2_role_unknown_text
+SPEC	w14s2_shapes_name_not_on_card	§14 Tests that change: Rewritten	fixture	w14s2_shapes_name_not_on_card
+SPEC	w14s2_shapes_name_refusals	§14 Tests that change: Rewritten	fixture	w14s2_shapes_name_refusals
+SPEC	w14s2_t6_new_tokens	§14 Tests that change: Rewritten	red	w14s2_t6_new_tokens
+SPEC	w14s2_upgrade_flag_accept_creator_cannot_spend	§14 Tests that change: Rewritten	fixture	w14s2_upgrade_flag_accept_creator_cannot_spend
+SPEC	w14s2_wloud_flag	§14 Tests that change: Rewritten	fixture	w14s2_wloud_flag
+SPEC	w14s2_wloud_flag_two_refuges	§14 Tests that change: Rewritten	fixture	w14s2_wloud_flag_two_refuges
+SPEC	w14s2_wloud_order	§14 Tests that change: Rewritten	fixture	w14s2_wloud_order
+SPEC	w14s2_wloud_refused	§14 Tests that change: Rewritten	red	w14s2_wloud_refused
+SPEC	w14s2_wloud_wregrow_mixed_order	§14 Tests that change: Rewritten	red	w14s2_wloud_wregrow_mixed_order
+SPEC	w14s2_typed_matches_print	§14 Tests that change: Rewritten	fixture	w14s2_typed_matches_print
+SPEC	w14s2_role_parse_codec	§14 Tests that change: Rewritten	red	w14s2_role_parse_codec
+SPEC	w14s2_plan_catalogue	§14 Tests that change: Rewritten	fixture	w14s2_plan_catalogue
+SPEC	w14s2_plan_timing	§14 Tests that change: Rewritten	fixture	w14s2_plan_timing
+FOLLOWUPS	gift-excision-r1-m1	minor r1-M1: rewritten 29 becomes 32	fixture	w14s2_wregrow_one_root
+FOLLOWUPS	gift-excision-r1-m1	minor r1-M1: rewritten 29 becomes 32	fixture	w14s2_bare_creator_kit
+FOLLOWUPS	gift-excision-r1-m1	minor r1-M1: rewritten 29 becomes 32	red	w14s2_delta_default
+TRACE	w14s2_executor_hot_child_note	PR 138 TRACE diff: wording only, not in the spec 29	control	w14s2_executor_hot_child_note
+TRACE	w14s2_fixed_address_refusal	PR 138 TRACE diff: wording only, not in the spec 29	control	w14s2_fixed_address_refusal
+SPEC	`--role` value 2: unknown role (creator, heir, cosigner, executor or helper)	§14 Build impact 3 / 2 / 1	new	w23_role_value_refused
+SPEC	mr create --template-preset gift	§14 Build impact 3 / 2 / 1	new	w23_preset_value_refused
+SPEC	print no "gift"	§14 Build impact 3 / 2 / 1	new	w23_help_text_clean
+SPEC	Fixtures and helpers that name a gift role or preset, 70	§14 Tests that change: Fixtures and helpers (70)	data	P1-fixtures; check:residue-src
+SPEC	`crates/mr-cli/tests/fj1_base/runs.json` and	§14 Tests that change: Data (runs.json x2)	data	P2-data; check:residue-src
+SPEC	`m13a_fold_r5__oh_tr_create.txt` (the preset menu)	§14 Tests that change: Data (snapshots x2)	data	P2-data; check:residue-src
+SPEC	the unknown-role text); `design/w14s2-plan-existing-tests.json`	§14 Tests that change: Data (m10a vector, plan json)	data	P2-data; check:plan-count
+SPEC	Help and doc text:	§14 Build impact 1	item	w14s2_help_lines; w23_help_text_clean; check:residue-src
+SPEC	Presets: `crates/mr-codec/src/app/create.rs@fb3fbfcc:L80-83`	§14 Build impact 2	item	w14s2_preset_menu; w23_preset_value_refused; m13a_create_vec_presets_six; check:residue-src
+SPEC	Roles in `create`:	§14 Build impact 3	item	w14s2_role_unknown_text; w14s2_role_no_role_refusal; w23_role_value_refused; w14s2_role_parse_codec; w14s2_wloud_order; w14s2_closing_checklist_new_roles; check:residue-src
+SPEC	Errors: `crates/mr-codec/src/error.rs@fb3fbfcc:L452`	§14 Build impact 4	item	w14s2_t6_new_tokens; fi_create_root_t6_no_role_form; w14s2_wloud_order; check:residue-src
+SPEC	Closing checklist:	§14 Build impact 5	item	w14s2_closing_checklist_new_roles; check:residue-src
+SPEC	Kits: `crates/mr-codec/src/kits.rs@fb3fbfcc:L108-145`	§14 Build impact 6	item	w14s2_role_executor_kits; w14s2_role_multi_kits; w14s2_role_multi_bag_lines; w14s2_wloud_refused; w14s2_wloud_wregrow_mixed_order; check:residue-src; check:dead-branches
+SPEC	Public API: `crates/mr-codec/src/api/plan.rs@fb3fbfcc:L118-125`	§14 Build impact 7	item	w14s2_typed_matches_print; w14s2_plan_catalogue; check:api-stub
+SPEC	Plan analysis (V1,	§14 Build impact 8	item	w14s2_plan_catalogue; w14s2_plan_timing; check:plan-inventory; check:w14s2-plan-live; check:residue-src
+SPEC	Deleted and renamed tests (*Tests that change*):	§14 Build impact 9	item	delete rows; control rows; check:fixed-inventory
+SPEC	The 32 rewritten tests, the 70 fixtures and helpers	§14 Build impact 10	item	red rows; check:residue-src; check:residue-src; check:plan-count
+SPEC	The toolkit manual's `mr` chapter	§14 Build impact 11	item	P4 toolkit manual PR; check:manual-lint; check:manual-residue; check:manual-heading
+SPEC	TRACE: every row this PR rewrote or renamed	§14 Build impact 12	item	check:trace-quote; check:trace-runs; check:red-green
+SPEC	E63 item 1.	§14 The items 1	item	w14s2_role_unknown_text; w14s2_role_no_role_refusal; w14s2_role_parse_codec; w23_role_value_refused
+SPEC	E63 item 2.	§14 The items 2	item	w14s2_preset_menu; w23_preset_value_refused
+SPEC	E63 item 3.	§14 The items 3	item	w14s2_wloud_order; w14s2_heir_card_executor_target; w14s2_closing_checklist_new_roles
+SPEC	E63 item 4.	§14 The items 4	item	w14s2_wloud_refused; w14s2_help_lines; w14s2_upgrade_flag_accept_creator_cannot_spend
+SPEC	E63 item 5.	§14 The items 5	item	w14s2_fixed_epoch1_destination_runs; check:residue-src
+SPEC	E63 item 6.	§14 The items 6	item	w14s2_plan_catalogue; w14s2_plan_timing; w14s2_plan_gift_never deleted; the 3 control rows
+SPEC	E63 item 7.	§14 The items 7	item	spec-only: void text, no build row
+SPEC	E63 item 8.	§14 The items 8	item	check:wire-untouched; w14s2_delta_default

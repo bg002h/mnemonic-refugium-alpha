@@ -1,0 +1,68 @@
+   Compiling mr-cli v0.1.0-alpha.1 (/scratch/cache/arch-w1r2-clone/crates/mr-cli)
+   Compiling mr-sitting v0.1.0-alpha.1 (/scratch/cache/arch-w1r2-clone/crates/mr-sitting)
+    Finished `test` profile [optimized + debuginfo] target(s) in 23.02s
+────────────
+ Nextest run ID 4eb90c1a-31a7-446b-a4ea-4831990a42c3 with nextest profile: default
+    Starting 60 tests across 2 binaries
+        PASS [   0.056s] ( 1/60) mr-sitting::sitting_tests net::ms_net_main_refused
+        PASS [   0.063s] ( 2/60) mr-sitting::sitting_tests sit_core::ms_plan_letter_a_warns
+        PASS [   0.066s] ( 3/60) mr-sitting::sitting_tests net::ms_net_main_wrong_sentence
+        PASS [   0.069s] ( 4/60) mr-sitting::sitting_tests rootchild::ms_root_dice_hand_letters_none_mixed
+        PASS [   0.081s] ( 5/60) mr-sitting::sitting_tests sit_core::ms_sit_eof_stops
+        PASS [   0.092s] ( 6/60) mr-sitting::sitting_tests net::ms_net_main_override
+        PASS [   0.091s] ( 7/60) mr-sitting::sitting_tests rootchild::ms_root_dice_hand
+        PASS [   0.092s] ( 8/60) mr-sitting::sitting_tests net::ms_net_eof_at_warning_stops
+        PASS [   0.067s] ( 9/60) mr-sitting::sitting_tests rootchild::ms_start_hardening_real
+        PASS [   0.084s] (10/60) mr-sitting::sitting_tests sit_core::ms_sit_all_equal
+        PASS [   0.104s] (11/60) mr-sitting::sitting_tests sit_core::ms_sit_bad_yn_answer
+        PASS [   0.053s] (12/60) mr-sitting::sitting_tests sit_core::ms_sit_handback_write_failure
+        PASS [   0.109s] (13/60) mr-sitting::sitting_tests sit_core::ms_payload_one_block
+        PASS [   0.082s] (14/60) mr-sitting::sitting_tests rootchild::ms_root_dice_hand_counts
+        PASS [   0.115s] (15/60) mr-sitting::sitting_tests net::ms_net_signet_warns
+        PASS [   0.110s] (16/60) mr-sitting::sitting_tests sit_core::ms_sit_handback_atomic
+        PASS [   0.104s] (17/60) mr-sitting::sitting_tests sit_core::ms_sit_engrave_no_resends
+        PASS [   0.125s] (18/60) mr-sitting::sitting_tests net::ms_net_none_silent
+        PASS [   0.062s] (19/60) mr-sitting::sitting_tests sit_core::ms_sit_passphrase_prompts
+        PASS [   0.093s] (20/60) mr-sitting::sitting_tests sit_core::ms_handback_roundtrip
+        PASS [   0.130s] (21/60) mr-sitting::sitting_tests sit_core::ms_sit_drawn_coins
+        PASS [   0.119s] (22/60) mr-sitting::sitting_tests sit_core::ms_sit_check_screen_named
+        PASS [   0.068s] (23/60) mr-sitting::sitting_tests sit_core::ms_sit_published_drawn
+        PASS [   0.056s] (24/60) mr-sitting::sitting_tests sit_draws::ms_sit_dice_hand_too_many
+        PASS [   0.079s] (25/60) mr-sitting::sitting_tests sit_core::ms_sit_skip_ack
+        PASS [   0.071s] (26/60) mr-sitting::sitting_tests sit_core::ms_sit_transcript_drawn
+        PASS [   0.159s] (27/60) mr-sitting::sitting_tests sit_core::ms_sit_coins_count
+        PASS [   0.114s] (28/60) mr-sitting::sitting_tests sit_core::ms_sit_plate_mistyped
+        PASS [   0.160s] (29/60) mr-sitting::sitting_tests rootchild::ms_root_dice_hand_equals_coins
+        PASS [   0.134s] (30/60) mr-sitting::sitting_tests sit_core::ms_sit_plates_write_failure
+        PASS [   0.073s] (31/60) mr-sitting::sitting_tests start::ms_sit_start_screen_hotq
+        PASS [   0.105s] (32/60) mr-sitting::sitting_tests sit_draws::ms_sit_dice_hand_too_few
+        PASS [   0.104s] (33/60) mr-sitting::sitting_tests sit_draws::ms_sit_drawn_dice_hashed
+        PASS [   0.074s] (34/60) mr-sitting::sitting_tests start::ms_sit_start_screen_names
+        PASS [   0.095s] (35/60) mr-sitting::sitting_tests start::ms_line_mode_history_off
+        PASS [   0.015s] (36/60) mr-sitting::bin/mr-sitting hardening::tests::ms_start_hardening_warning
+        PASS [   0.013s] (37/60) mr-sitting::bin/mr-sitting net::tests::ms_net_retest_new_name
+        PASS [   0.144s] (38/60) mr-sitting::sitting_tests sit_core::ms_sit_stop_at_end_prompt
+        PASS [   0.028s] (39/60) mr-sitting::bin/mr-sitting net::tests::ms_stick_detection
+        PASS [   0.029s] (40/60) mr-sitting::bin/mr-sitting net::tests::ms_net_unreadable_fail_closed
+        PASS [   0.043s] (41/60) mr-sitting::bin/mr-sitting closing::tests::ms_closing_i8_parse
+        PASS [   0.131s] (42/60) mr-sitting::sitting_tests sit_draws::ms_sit_method_default
+        PASS [   0.031s] (43/60) mr-sitting::bin/mr-sitting version::tests::ms_made_by_stamp
+        PASS [   0.047s] (44/60) mr-sitting::bin/mr-sitting wipe::tests::ms_hard_wipe_failure_text
+        PASS [   0.144s] (45/60) mr-sitting::sitting_tests start::ms_ram_none_warns
+        PASS [   0.178s] (46/60) mr-sitting::sitting_tests sit_core::ms_sit_skip_ack_wrong
+        PASS [   0.163s] (47/60) mr-sitting::sitting_tests sit_draws::ms_sit_drawn_dice_hand_equals_coins
+        PASS [   0.103s] (48/60) mr-sitting::sitting_tests start::ms_start_lock_held
+        PASS [   0.103s] (49/60) mr-sitting::sitting_tests start::ms_start_stale_wipe
+        PASS [   0.112s] (50/60) mr-sitting::sitting_tests start::ms_start_closing_flags_first
+        PASS [   0.172s] (51/60) mr-sitting::sitting_tests sit_draws::ms_sit_pills_counts_and_words
+        PASS [   0.154s] (52/60) mr-sitting::sitting_tests start::ms_sit_wipe_on_sigterm
+        PASS [   0.191s] (53/60) mr-sitting::sitting_tests sit_draws::ms_sit_draws_bad_character
+        PASS [   0.137s] (54/60) mr-sitting::sitting_tests start::ms_start_file_refusals
+        PASS [   0.207s] (55/60) mr-sitting::sitting_tests sit_draws::ms_sit_drawn_pills_equals_coins
+        PASS [   0.171s] (56/60) mr-sitting::sitting_tests start::ms_start_closing_flags
+        PASS [   0.143s] (57/60) mr-sitting::sitting_tests start::ms_start_unreadable_inputs
+        PASS [   0.384s] (58/60) mr-sitting::sitting_tests rootchild::ms_logger_detected
+        PASS [   0.422s] (59/60) mr-sitting::sitting_tests start::ms_file_refusals_exit_2
+        PASS [   9.139s] (60/60) mr-sitting::sitting_tests rootchild::ms_cli_args_and_version
+────────────
+     Summary [   9.141s] 60 tests run: 60 passed, 0 skipped

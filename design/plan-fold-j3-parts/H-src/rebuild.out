@@ -1,0 +1,10 @@
+plan-edits: applied 20 edit(s) of step R to 2 file(s)
+plan-edits: applied 3 edit(s) of step H to 3 file(s)
+19 rows synced
+synced
+MM crates/mr-cli/src/lost_or_stolen/sweep.rs
+MM crates/mr-cli/tests/fj3_at47.rs
+MM crates/mr-cli/tests/fj3_common/mod.rs
+MM crates/mr-codec/src/lost.rs
+MM crates/mr-codec/src/lost_text.rs
+clippy exit 0

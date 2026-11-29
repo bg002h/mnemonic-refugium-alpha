@@ -1,0 +1,37 @@
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/crates/mr-codec)
+warning: variant `Limit` is never constructed
+    --> crates/mr-codec/src/paths.rs:1264:5
+     |
+1263 | pub(crate) enum CountingFailure {
+     |                 --------------- variant in this enum
+1264 |     Limit,
+     |     ^^^^^
+     |
+     = note: `CountingFailure` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `template`, `rows`, `axis`, and `evaluator` are never read
+  --> crates/mr-codec/src/plan_analysis/normalize.rs:25:9
+   |
+24 | pub(super) struct Shape {
+   |                   ----- fields in this struct
+25 |     pub template: Template,
+   |         ^^^^^^^^
+26 |     pub rows: Vec<crate::eval::Row>,
+   |         ^^^^
+27 |     pub axis: EpochAxis,
+   |         ^^^^
+28 |     pub evaluator: Evaluator,
+   |         ^^^^^^^^^
+
+warning: field `shapes` is never read
+  --> crates/mr-codec/src/plan_analysis/normalize.rs:33:9
+   |
+31 | pub(super) struct Normalized {
+   |                   ---------- field in this struct
+32 |     pub analysis: PlanAnalysis,
+33 |     pub shapes: Vec<Option<Shape>>,
+   |         ^^^^^^
+
+warning: `mr-codec` (lib test) generated 3 warnings
+    Finished `test` profile [optimized + debuginfo] target(s) in 2.69s

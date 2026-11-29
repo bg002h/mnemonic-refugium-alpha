@@ -1,0 +1,190 @@
+{
+  "source_commit": "caa90bf8290a7fe3c985862cefc0f338dc711665",
+  "worktree": "/scratch/code/shibboleth/mr-w14s2-fixed-mutants",
+  "target": "/scratch/cache/w14-stage2-fixed-mutant-target",
+  "source_sha256": {
+    "crates/mr-codec/src/app/create.rs": "f8f43005ffd453a2cc1e48298b4f09811bf713de20a53c56596e8f6b4102941b",
+    "crates/mr-codec/src/handout.rs": "4e1769e3a5ce5e979d0af88a83e25e768feadd31971a1150a4a92ed3b9a28039",
+    "crates/mr-codec/src/fold_j_pages.in": "6d0540961521fc842cb6fa002f3550dfd9813592f7c50df8fd3db19f60f7a73b"
+  },
+  "cases": [
+    {
+      "name": "control-15",
+      "selected": 15,
+      "result": 0,
+      "tests": [
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_compromised_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_gift_destination_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_address_refusal"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_card_current_unchanged"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_eternal"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_all_fixed"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_mixed"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_recipient_gift_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_epochless"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_later_metadata"
+        ],
+        [
+          "PASS",
+          "api::w14s2_fixed_typed_parity"
+        ],
+        [
+          "PASS",
+          "api_parity::fixed_advice_cli_parity"
+        ]
+      ],
+      "log_sha256": "2c1faf7b4339c76e992e55ee91c4a9d2361cb3d49bf9e017073c8bcaa149d2f8"
+    },
+    {
+      "name": "unconditional-create",
+      "selected": 2,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_all_fixed"
+        ],
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_mixed"
+        ]
+      ],
+      "log_sha256": "943d3af370e03029d6f86832bb867e126e424f1060a75d0745ac94980f1b88c8"
+    },
+    {
+      "name": "owner-restriction",
+      "selected": 1,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs"
+        ]
+      ],
+      "log_sha256": "d3fe6f675fcf110fb989a4421488a6d3cc756e426fe59b0e488ff3654df6c710"
+    },
+    {
+      "name": "unknown-restriction",
+      "selected": 1,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs"
+        ]
+      ],
+      "log_sha256": "ccb4c4e2c2be38a4f700a65487368b567e262581db2932a26880d82598c759f5"
+    },
+    {
+      "name": "source-zero",
+      "selected": 1,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs"
+        ]
+      ],
+      "log_sha256": "52d67e594cba77b8cab49890a58d1c202a482a12b58046998339e53f45d1483b"
+    },
+    {
+      "name": "source-current",
+      "selected": 2,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs"
+        ],
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs"
+        ]
+      ],
+      "log_sha256": "41141030743493597a6e152405926b95632361cf3a5910384e94e994380ec1ce"
+    },
+    {
+      "name": "deadline-unconditional",
+      "selected": 1,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_address_refusal"
+        ]
+      ],
+      "log_sha256": "430649d6add3a682d1692575a88eb641c88250790f6416e28bcea53a8a19e18f"
+    },
+    {
+      "name": "retired-old-selector",
+      "selected": 1,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs"
+        ]
+      ],
+      "log_sha256": "13e1bdb41af2cdd8e583a220cbd299830753d29ecf1dcd6f33f56bbe36f6d5dd"
+    },
+    {
+      "name": "retired-no-precedence",
+      "selected": 2,
+      "result": 100,
+      "tests": [
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs"
+        ],
+        [
+          "FAIL",
+          "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs"
+        ]
+      ],
+      "log_sha256": "a161f7c8f1070033d5b36b9aa3bfe0df5bf6836d5e74e793d6737a4f27ad665c"
+    }
+  ],
+  "status": "complete",
+  "restored_clean": true
+}

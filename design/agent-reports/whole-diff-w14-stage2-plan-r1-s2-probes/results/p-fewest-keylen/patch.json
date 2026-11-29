@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/paths.rs",
+ "old": "let count = signs.fewest_precise();",
+ "new": "let count = signs.fewest_precise().map(|c| c.map(|_| path.keys.len()));"
+}

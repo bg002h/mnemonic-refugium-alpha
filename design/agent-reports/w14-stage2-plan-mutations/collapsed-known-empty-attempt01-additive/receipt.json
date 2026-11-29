@@ -1,0 +1,41 @@
+{
+  "id": "collapsed-known-empty",
+  "base_commit": "51ed0859caf71f97439dfd6877384064f0716ca1",
+  "control": {
+    "names": [
+      "w14s2_plan_invariant_faults"
+    ],
+    "exit_code": 0,
+    "discovery": {
+      "path": "control-discovery.json.gz",
+      "sha256": "788d109f6c74a60e5f8cfe56d30dd12947c110e5e8ab8aac8db527ab08140667"
+    },
+    "log": {
+      "path": "control.log.gz",
+      "sha256": "867f2bf68b5bd52bd5a59f7592d9ceb08d47fe8a0af9edafb27629e62b83c1a8"
+    }
+  },
+  "patch": {
+    "path": "source.patch.gz",
+    "sha256": "05d2a92186c569e11fbaf4391e5919f0712bb7094c2ec7001d0275e2fd972270"
+  },
+  "mutant": {
+    "names": [
+      "w14s2_plan_invariant_faults"
+    ],
+    "exit_code": 100,
+    "discovery": {
+      "path": "mutant-discovery.json.gz",
+      "sha256": "788d109f6c74a60e5f8cfe56d30dd12947c110e5e8ab8aac8db527ab08140667"
+    },
+    "log": {
+      "path": "mutant.log.gz",
+      "sha256": "36e04e62cf7e7f4600e57c1a6b8d984b9e560dbc71533d739f3b7eae24af5ac8"
+    },
+    "assertions": {
+      "mr-codec plan_analysis::tests::w14s2_plan_invariant_faults": "\n\n    thread '<unnamed>' panicked at crates/mr-codec/src/plan_analysis/tests.rs:120:17:\n    assertion failed: Collapsed must withhold paths: KnownUnderPlan([])\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n    thread 'plan_analysis::tests::w14s2_plan_invariant_faults' panicked at crates/mr-codec/src/plan_analysis/tests.rs:160:10:\n    called `Result::unwrap()` on an `Err` value: Any { .. }\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+    }
+  },
+  "discriminator": "w14s2_plan_invariant_faults",
+  "decisive_assertion": "\n\n    thread '<unnamed>' panicked at crates/mr-codec/src/plan_analysis/tests.rs:120:17:\n    assertion failed: Collapsed must withhold paths: KnownUnderPlan([])\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n    thread 'plan_analysis::tests::w14s2_plan_invariant_faults' panicked at crates/mr-codec/src/plan_analysis/tests.rs:160:10:\n    called `Result::unwrap()` on an `Err` value: Any { .. }\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+}

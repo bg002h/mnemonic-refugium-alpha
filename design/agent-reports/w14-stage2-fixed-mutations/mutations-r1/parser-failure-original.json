@@ -1,0 +1,84 @@
+{
+  "source_commit": "caa90bf8290a7fe3c985862cefc0f338dc711665",
+  "worktree": "/scratch/code/shibboleth/mr-w14s2-fixed-mutants",
+  "target": "/scratch/cache/w14-stage2-fixed-mutant-target",
+  "source_sha256": {
+    "crates/mr-codec/src/app/create.rs": "f8f43005ffd453a2cc1e48298b4f09811bf713de20a53c56596e8f6b4102941b",
+    "crates/mr-codec/src/handout.rs": "4e1769e3a5ce5e979d0af88a83e25e768feadd31971a1150a4a92ed3b9a28039",
+    "crates/mr-codec/src/fold_j_pages.in": "6d0540961521fc842cb6fa002f3550dfd9813592f7c50df8fd3db19f60f7a73b"
+  },
+  "cases": [
+    {
+      "name": "control-15",
+      "selected": 15,
+      "result": 0,
+      "tests": [
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_compromised_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_gift_destination_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_address_refusal"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_card_current_unchanged"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_eternal"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_all_fixed"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_mixed"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_recipient_gift_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_epochless"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_owner_destination_runs"
+        ],
+        [
+          "PASS",
+          "w14s2_fixed_advice::w14s2_fixed_later_metadata"
+        ],
+        [
+          "PASS",
+          "api::w14s2_fixed_typed_parity"
+        ],
+        [
+          "PASS",
+          "api_parity::fixed_advice_cli_parity"
+        ]
+      ],
+      "log_sha256": "2c1faf7b4339c76e992e55ee91c4a9d2361cb3d49bf9e017073c8bcaa149d2f8"
+    }
+  ],
+  "status": "failed",
+  "active": "unconditional-create",
+  "error": "AssertionError(('unconditional-create', 'selection/compile failure', 100, [('FAIL', 'w14s2_fixed_advice::w14s2_fixed_all_fixed'), ('FAIL', 'w14s2_fixed_advice::w14s2_fixed_mixed'), ('FAIL', 'w14s2_fixed_advice::w14s2_fixed_all_fixed'), ('FAIL', 'w14s2_fixed_advice::w14s2_fixed_mixed')]))",
+  "restored_clean": true
+}

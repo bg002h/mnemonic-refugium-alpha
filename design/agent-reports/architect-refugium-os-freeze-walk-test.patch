@@ -1,0 +1,30 @@
+--- a/crates/mr-cli/tests/fi7_kits.rs
++++ b/crates/mr-cli/tests/fi7_kits.rs
+@@ -1543,3 +1543,27 @@
+     );
+     lacks_note(&n, "root 1's plate (seed B is its child)");
+ }
++
++#[test]
++fn arch_freeze_walk_set_id_flag_changes_no_card_byte() {
++    // Architect check (refugium-os freeze walk, I-3): a re-run of the same
++    // create with `--root-label-set-id` added mints the same card.
++    let a = run_main(root_fixtures::j1(), "");
++    let mut j = root_fixtures::j1();
++    j.extra_args = vec!["--root-label-set-id".into()];
++    let b = run_main(j, "");
++    assert_eq!(set_id_of(&a), set_id_of(&b));
++    let (oa, ob) = (out(&a), out(&b));
++    let la: Vec<&str> = oa.lines().collect();
++    let lb: Vec<&str> = ob.lines().collect();
++    let only_a: Vec<&&str> = la.iter().filter(|l| !lb.contains(l)).collect();
++    let only_b: Vec<&&str> = lb.iter().filter(|l| !la.contains(l)).collect();
++    for l in &only_a { eprintln!("ONLY-WITHOUT: {}", &l[..l.len().min(160)]); }
++    for l in &only_b { eprintln!("ONLY-WITH: {}", &l[..l.len().min(160)]); }
++    eprintln!("stdout lines {} vs {}; differing {} / {}", la.len(), lb.len(), only_a.len(), only_b.len());
++    let mr1 = |v: &Vec<&str>| v.iter().filter(|l| l.contains("mr1")).map(|s| s.to_string()).collect::<Vec<_>>();
++    let (ma, mb) = (mr1(&la), mr1(&lb));
++    eprintln!("lines containing mr1: {} vs {}", ma.len(), mb.len());
++    assert_eq!(ma, mb);
++    assert!(!only_b.is_empty());
++}

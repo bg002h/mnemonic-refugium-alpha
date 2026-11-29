@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "    for i in witness.clone() {\n        let mut fewer = witness.clone();",
+ "new": "    for i in witness.clone().into_iter().rev() {\n        let mut fewer = witness.clone();"
+}

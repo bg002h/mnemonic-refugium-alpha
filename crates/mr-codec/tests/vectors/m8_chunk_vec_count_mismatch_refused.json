@@ -1,0 +1,57 @@
+{
+  "chunk_headers": [
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 42,
+      "count": 5,
+      "index": 0,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 42,
+      "count": 4,
+      "index": 1,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 42,
+      "count": 4,
+      "index": 2,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 41,
+      "count": 4,
+      "index": 3,
+      "ok": true,
+      "version": 15
+    }
+  ],
+  "chunks": [
+    "mr1l900yzqqqk9u34gv2p74anypqggqpsfs2ye5hdsqyeeuq9uyfwjrvq7xlexe5zhqjf28yrsqvmyjmqh3awwwvmvq",
+    "mr1l900ypsw2jqr75mkgvvp6cdn6l6jf3x5c4x5z7pdcp4ymm54sq9yp0pvtp22pv57sthnykxetxysckqcnq9lww5g",
+    "mr1l900yps4cqsxyl4cv4dh9m6px28w9r3sksnlmupqdugdknygdf97m9t9nlpd6d355yank4h34yu88fpu8d6mau0m",
+    "mr1l900ypslpdxh4gtqc2eqv2s877uw4970p2cf3cvct0lrhdd2a96pkqmlqrt8at4da26xxxhuqdy7lzmret9k0d"
+  ],
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "string 1 (strings count from 0, as in `mr repair`) says the card has 4 chunks, but string 0 says 5"
+    }
+  },
+  "name": "m8_chunk_vec_count_mismatch_refused",
+  "note": "chunk 0 says the card has one chunk more than the others do (md-codec's T2e): refused",
+  "repair": {
+    "exit": 2,
+    "refusal": "string 1 (strings count from 0, as in `mr repair`) says the card has 4 chunks, but string 0 says 5"
+  },
+  "trace_rows": [
+    "m8_chunk_repair_count_mismatch"
+  ]
+}

@@ -1,0 +1,60 @@
+M1 crates/mr-codec/src/handout.rs: OK (replace)
+M2 crates/mr-codec/src/handout.rs: OK (replace)
+M3 crates/mr-codec/src/handout.rs: OK (replace)
+M4 crates/mr-codec/src/handout.rs: OK (replace)
+M5 crates/mr-codec/src/handout.rs: OK (replace)
+M6 crates/mr-codec/src/handout.rs: OK (replace)
+M7 crates/mr-codec/src/handout.rs: OK (replace)
+M8 crates/mr-codec/src/handout.rs: OK (replace)
+M9 crates/mr-codec/src/handout.rs: OK (replace)
+M10 crates/mr-codec/src/handout.rs: OK (replace)
+M11 crates/mr-codec/src/handout.rs: OK (replace)
+M12 crates/mr-cli/src/member.rs: OK (replace)
+M13 crates/mr-cli/src/member.rs: OK (replace)
+M14 crates/mr-cli/src/member.rs: OK (replace)
+M15 crates/mr-cli/src/member.rs: OK (replace)
+M16 crates/mr-cli/src/member.rs: OK (replace)
+M17 crates/mr-cli/src/member.rs: OK (replace)
+M18 crates/mr-cli/src/address.rs: OK (replace)
+M19 crates/mr-codec/tests/jf2_items.rs: OK (replace)
+M20 crates/mr-codec/tests/jf3_items.rs: OK (replace)
+M21 crates/mr-codec/src/export.rs: OK (replace)
+M22 crates/mr-cli/src/export.rs: OK (replace)
+M23 crates/mr-cli/src/member.rs: OK (replace)
+M24 crates/mr-cli/src/member.rs: OK (replace)
+M25 crates/mr-cli/src/member.rs: OK (replace)
+M26 crates/mr-cli/src/member.rs: OK (replace)
+M27 crates/mr-cli/src/member.rs: OK (replace)
+M28 crates/mr-cli/src/address.rs: OK (replace)
+M29 crates/mr-cli/src/address.rs: OK (replace)
+M30 crates/mr-cli/src/address.rs: OK (replace)
+M31 crates/mr-cli/src/address.rs: OK (replace)
+M32 crates/mr-cli/src/current.rs: OK (replace)
+M33 crates/mr-cli/src/current.rs: OK (replace)
+M34 crates/mr-cli/src/decode.rs: OK (replace)
+M35 crates/mr-cli/src/decode.rs: OK (replace)
+M36 crates/mr-cli/src/decode.rs: OK (replace)
+M37 crates/mr-cli/src/decode.rs: OK (replace)
+M38 crates/mr-cli/src/create.rs: OK (replace)
+M39 crates/mr-cli/src/create.rs: OK (replace)
+M40 crates/mr-cli/src/create.rs: OK (replace)
+M41 crates/mr-cli/src/create.rs: OK (replace)
+M42 crates/mr-cli/src/create.rs: OK (replace)
+M43 crates/mr-cli/src/create.rs: OK (replace)
+plan-edits: applied 43 edit(s) of step M to 10 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.612s] 4200 tests run: 4014 passed, 186 failed, 36 skipped
+4140 rows with a Quote column: 3519 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before M that fail: none
+other failing tests: none
+later rows failing: 186
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD 4e74fb30] GREEN M: fold J slice J3, member (lead's replay)
+ 10 files changed, 207 insertions(+), 63 deletions(-)

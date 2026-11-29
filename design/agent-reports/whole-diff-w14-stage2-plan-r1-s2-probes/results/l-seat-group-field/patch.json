@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/graph.rs",
+ "old": "if let Some(group) = input(&seat.group, At::field(\"seats.group\").at(i), &mut problems) {",
+ "new": "if let Some(group) = input(&seat.group, At::field(\"seats\").at(i), &mut problems) {"
+}

@@ -1,0 +1,84 @@
+W-14 stage 2 typed-results initial RED increment
+
+Runtime baseline: ac87bc01. Contract/plan accepted at 2b2c2f5c.
+Spec r2 preserved in 4d86d575; plan r2 in f3140f76 (both 0C/0I).
+Command: cargo nextest run --locked --workspace --all-targets --all-features --no-fail-fast -E FILTER
+FILTER: python3 -I scripts/w14s2-api-inventory.py --filter (ten exact names)
+Toolchain: Rust 1.85.0. Target: /scratch/cache/w14-stage2-typed-target.
+Result: exit 101, compilation fails with eight missing API/type/Io-method errors.
+No runtime assertion ran. No production function changed.
+
+This is the first test increment, NOT full acceptance coverage. Remaining matrix,
+root/hot/secret-note/renumbering, late-shape precedence and retention legs are
+listed in the handoff/progress checkpoint. A green compilation or ten passing
+functions alone must not close the phase before those legs and mutants are done.
+
+Log SHA-256: 2c322568f479660a6c13e6bb04c74c7943bfd448dc9526099c1764b8f79d1972
+
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-results/crates/mr-cli)
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-results/crates/mr-codec)
+error[E0432]: unresolved import `mr_codec::api::typed`
+ --> crates/mr-codec/tests/api.rs:5:5
+  |
+5 | use mr_codec::api::typed as tv;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^ no `typed` in `api`
+
+error[E0407]: method `record_kits` is not a member of trait `Io`
+   --> crates/mr-codec/tests/api.rs:102:5
+    |
+102 | /     fn record_kits(&mut self, kits: &[tv::KitView]) {
+103 | |         self.events.push("kits");
+104 | |         self.kits.push(kits.to_vec());
+105 | |     }
+    | |_____^ not a member of trait `Io`
+
+error[E0407]: method `record_failure` is not a member of trait `Io`
+   --> crates/mr-codec/tests/api.rs:106:5
+    |
+106 | /     fn record_failure(&mut self, failure: &tv::FailureKind) {
+107 | |         self.events.push("failure");
+108 | |         self.failures.push(failure.clone());
+109 | |     }
+    | |_____^ not a member of trait `Io`
+
+error[E0407]: method `record_other_plate_lines` is not a member of trait `Io`
+   --> crates/mr-codec/tests/api.rs:110:5
+    |
+110 | /     fn record_other_plate_lines(&mut self, lines: &[String]) {
+111 | |         self.events.push("other");
+112 | |         self.others.push(lines.to_vec());
+113 | |     }
+    | |_____^ not a member of trait `Io`
+
+error[E0407]: method `record_closing_checklist` is not a member of trait `Io`
+   --> crates/mr-codec/tests/api.rs:114:5
+    |
+114 | /     fn record_closing_checklist(&mut self, lines: &[String]) {
+115 | |         self.events.push("closing");
+116 | |         self.closing.push(lines.to_vec());
+117 | |     }
+    | |_____^ not a member of trait `Io`
+
+error[E0412]: cannot find type `TypedOutcome` in module `api`
+   --> crates/mr-codec/tests/api.rs:196:73
+    |
+196 | fn typed_parity(make: impl Fn() -> CreateRequest, input: &str) -> (api::TypedOutcome, TypedIo) {
+    |                                                                         ^^^^^^^^^^^^ not found in `api`
+
+error[E0425]: cannot find function `create_typed` in module `api`
+   --> crates/mr-codec/tests/api.rs:198:22
+    |
+198 |     let typed = api::create_typed(make(), Network::Signet, &mut observed);
+    |                      ^^^^^^^^^^^^ not found in `api`
+
+error[E0412]: cannot find type `TypedOutcome` in module `api`
+   --> crates/mr-codec/tests/api.rs:234:36
+    |
+234 | fn typed_public_strings(out: &api::TypedOutcome) {
+    |                                    ^^^^^^^^^^^^ not found in `api`
+
+Some errors have detailed explanations: E0407, E0412, E0425, E0432.
+For more information about an error, try `rustc --explain E0407`.
+error: could not compile `mr-codec` (test "codec_tests") due to 8 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: command `/home/bcg/.rustup/toolchains/1.85.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --message-format json-render-diagnostics --workspace --all-targets --all-features --locked` exited with code 101

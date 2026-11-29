@@ -1,0 +1,24 @@
+[gate] PASS 1: clippy 0.1.85 (4d91de4e48 2025-02-17); cargo-nextest 0.9.140 (a9fef2964 2026-07-05)
+[gate] PASS 2: Summary [ 251.125s] 4476 tests run: 4476 passed, 34 skipped
+[gate] PASS 4: doc tests: 3 passed, 0 failed
+[gate] PASS 5: cargo fmt --check
+[gate] PASS 6: cargo clippy -D warnings
+[gate] PASS 7: cargo doc -D warnings
+[gate] PASS 8: vendor-freshness: vendor-freshness: OK -- vendor/ satisfies Cargo.lock and both git sources are grounded.
+[gate] PASS 13: decide job: 5 checks
+[gate] PASS 14: toolkit manual lint of the mr chapter at 23a110a2 (TOOLKIT_LINT_REV)
+[gate] PASS 15: regtest (Bitcoin Core daemon version v31.1.0 bitcoind): Summary [  94.578s] 31 tests run: 31 passed (2 slow), 0 skipped
+
+== plan-gate-w14-stage2 summary (caa90bf8; logs in /scratch/code/shibboleth/w14-stage2-fixed-evidence/build-implementation-r3/full)
+PASS   1  clippy 0.1.85 (4d91de4e48 2025-02-17); cargo-nextest 0.9.140 (a9fef2964 2026-07-05)
+PASS   2  Summary [ 251.125s] 4476 tests run: 4476 passed, 34 skipped
+PASS   4  doc tests: 3 passed, 0 failed
+PASS   5  cargo fmt --check
+PASS   6  cargo clippy -D warnings
+PASS   7  cargo doc -D warnings
+PASS   8  vendor-freshness: vendor-freshness: OK -- vendor/ satisfies Cargo.lock and both git sources are grounded.
+PASS  13  decide job: 5 checks
+PASS  14  toolkit manual lint of the mr chapter at 23a110a2 (TOOLKIT_LINT_REV)
+PASS  15  regtest (Bitcoin Core daemon version v31.1.0 bitcoind): Summary [  94.578s] 31 tests run: 31 passed (2 slow), 0 skipped
+NOT COVERED: whether each row's test asserts its TRACE Rule cell and the plan's text (review); the mutants (plan §5, by hand); a RED's rows failing for the plan's reason; a golden commit's values being the spec's (plan D5, by hand); CI's Windows and macOS jobs; the toolkit's own CI; printed text in the toolkit chapter; the API stub (typed-results PR); FOLLOWUPS statuses (plan step 10); step 16 once crates/ moves.
+RESULT: PASS

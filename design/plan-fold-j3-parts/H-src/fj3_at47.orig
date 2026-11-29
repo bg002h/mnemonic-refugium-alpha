@@ -1,0 +1,9 @@
+//! Fold J slice J3 rows (TRACE section "Fold J, slice J3"; plan
+//! `design/PLAN_build_fold-j3.md` §4.3).
+
+#[allow(unused_imports)]
+use crate::fj1_common::*;
+#[allow(unused_imports)]
+use crate::fj2_common::*;
+#[allow(unused_imports)]
+use crate::fj3_common::*;

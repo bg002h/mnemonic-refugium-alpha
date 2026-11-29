@@ -1,0 +1,18 @@
+# Reviewer r1-s2 raw commands (all under /scratch/code/shibboleth/mr-w14s2-r1s2-scratch; nothing in the reviewed worktree was edited)
+# Reviewed head: f133867225fd0fb0f86e927fded5f1a3a557438c (git rev-parse HEAD verified; worktree clean before this folder was added)
+# 1. Scratch copies (no .git): git archive HEAD | tar -x -C <scratch>/base ; lane1..lane7 = cp -r base, targetN = cp -r target-base (own CARGO_TARGET_DIR each)
+#    sha256 of crates/mr-codec/tests/w14s2_plan.rs in every lane == reviewed worktree: b31601df02ca24e5c7d590cd53eb97d9a5287cc58f18467bddc66e3ff5dc6e8b
+# 2. Toolchain on PATH: /home/bcg/.rustup/toolchains/1.85.0-x86_64-unknown-linux-gnu/bin (rustc 1.85.0 4d91de4e4 2025-02-17); default profiles (opt-level 2 + debug assertions); no --release
+# 3. Scratch-only manifest additions to crates/mr-codec/Cargo.toml (so a mutant rebuilds only the lib + two small test crates):
+#      [[test]] name = "w14s2" path = "tests/w14s2_plan.rs"       # byte-identical copy of the reviewed file
+#      [[test]] name = "r1s2"  path = "tests/r1s2_probe.rs"       # probes/r1s2_probe.rs in this folder
+#    The first batch (mutants/m1.py) ran against the real `codec_tests` binary (all 1221 tests filtered to w14s2_plan); later batches used the two small targets.
+# 4. One mutant = harness/mutate.py <lane> <mutants/mX.py> <name>... : asserts the old text occurs exactly once, substitutes, runs
+#      cargo nextest run --locked --offline -p mr-codec --test w14s2 --test r1s2 -E 'test(/w14s2_plan/) | test(/probe_/)' --no-fail-fast      (scope pub)
+#      cargo nextest run --locked --offline -p mr-codec --lib -E 'test(/plan_analysis/)' --no-fail-fast                                            (scope lib: the 3 private tests)
+#      cargo nextest run --locked --offline -p mr-codec --test codec_tests -E 'all()' --no-fail-fast                                               (scope extra: *-broad rows)
+#    then restores the file. A mutant counts as killed only when a test FAILS; compile errors count for nothing (0 compile errors occurred).
+# 5. harness/killmap2.py classifies every results/<mutant>/ : KILLED (a reviewed test fails), PROBE-ONLY (only a reviewer probe fails), SURVIVED.
+# 6. probes/r1s2_probe.rs: 38 tests; all 38 PASS on the unmodified head (cargo nextest run --locked --offline -p mr-codec --test r1s2), so each is a valid expectation of the spec.
+# 7. probes/seam-nowitness.patch: scratch-only prototype of a Fault::NoWitness seam (applied to lane7); with it the three private tests pass on the head and
+#    results/seam-q-count-none-default shows w14s2_plan_invariant_faults failing on the Ok(None)->path.keys.len() fallback.

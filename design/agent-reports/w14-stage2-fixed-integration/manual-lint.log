@@ -1,0 +1,21 @@
+
+[lint] === 1/7 markdownlint ===
+[lint] WARN: markdownlint-cli2 not on PATH; skipping
+
+[lint] === 2/7 cspell ===
+[lint] WARN: cspell not on PATH; skipping
+
+[lint] === 3/7 lychee ===
+[lint] WARN: lychee not on PATH; skipping
+
+[lint] === 4/7 flag-coverage ===
+[lint] flag-coverage: 0 flag exemption(s) for unreleased flags
+
+[lint] === 5/7 glossary-coverage ===
+
+[lint] === 6/7 index bidirectional ===
+
+[lint] === 7/7 root-shaped ===
+[root-shaped-test] OK: 17 cases
+
+[lint] OK

@@ -1,0 +1,105 @@
+{
+  "scope": "Additional inherited hot-refusal fixture diagnosis; not final build review",
+  "source_identity": {
+    "baseline": {
+      "commit": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+      "sha256": {
+        "Cargo.toml": "8f3587a7d1fa87abd9dddcb52298b4b6d2e5e0c85d17eeeb89b74c8fa3139f94",
+        "Cargo.lock": "321c58dc24673c04a18fa3684092eecd9ff2688506d164a17c512ed495b17bf6",
+        "crates/mr-codec/src/template.rs": "29160bc149c7d344d0248fd05fa2b0e9fc091e162d83bd3bfb41674120567d31",
+        "crates/mr-codec/src/eval.rs": "5c3919213cf8cba6469f5ea643d7216e1ca7f89862dcb1cb74d5222fe0051078",
+        "crates/mr-codec/src/guard.rs": "b67d3a02c88e11610dc8eafc01eb3f58690bf9be0c62bdfb0d67fa65fd77abd8",
+        "crates/mr-codec/src/hot.rs": "3baa82e13be10f1dd3bb7637da0a6e5518c0f1477ec4075481ad9a827d72b3ea",
+        "crates/mr-codec/src/walk.rs": "b22fbfe32a1649dda9bb2efd30693fde68874fd06b10712cb65acfee6b05f714",
+        "crates/mr-codec/src/cost.rs": "4a172436f51cf0912c0faf7578163e8561e7225d4e41b3f56db376b6c4ad6b37"
+      }
+    },
+    "frozen": {
+      "commit": "1cf599e51e53e608c126bffe8ac480305a97d5ca",
+      "sha256": {
+        "Cargo.toml": "8f3587a7d1fa87abd9dddcb52298b4b6d2e5e0c85d17eeeb89b74c8fa3139f94",
+        "Cargo.lock": "321c58dc24673c04a18fa3684092eecd9ff2688506d164a17c512ed495b17bf6",
+        "crates/mr-codec/src/template.rs": "29160bc149c7d344d0248fd05fa2b0e9fc091e162d83bd3bfb41674120567d31",
+        "crates/mr-codec/src/eval.rs": "5c3919213cf8cba6469f5ea643d7216e1ca7f89862dcb1cb74d5222fe0051078",
+        "crates/mr-codec/src/guard.rs": "2caefd19d9da831d33edf46393c72a0c0f48fa01488db8e28273fa22c1c70941",
+        "crates/mr-codec/src/hot.rs": "3baa82e13be10f1dd3bb7637da0a6e5518c0f1477ec4075481ad9a827d72b3ea",
+        "crates/mr-codec/src/walk.rs": "b22fbfe32a1649dda9bb2efd30693fde68874fd06b10712cb65acfee6b05f714",
+        "crates/mr-codec/src/cost.rs": "4a172436f51cf0912c0faf7578163e8561e7225d4e41b3f56db376b6c4ad6b37",
+        "crates/mr-codec/tests/w14s2_plan.rs": "11988246a6644ae06d89e468baabb3d280fa1ada207dad9e5ce293c0eaa25090",
+        "crates/mr-codec/src/plan_analysis/normalize.rs": "480c026f16570e2f9e246436bfdb4aaae15c7dffb84a8d46ea9c279f2b957dac",
+        "crates/mr-codec/src/plan_analysis/graph.rs": "376826a62bff1d2d95f6f37473c441ea56bfce78acec2ac15a51c0e6a5cca211"
+      }
+    },
+    "collaborators": {
+      "commit": "a6cf8784d94f255c6d3ce191e27b41ce305abe6e",
+      "sha256": {
+        "Cargo.toml": "8f3587a7d1fa87abd9dddcb52298b4b6d2e5e0c85d17eeeb89b74c8fa3139f94",
+        "Cargo.lock": "321c58dc24673c04a18fa3684092eecd9ff2688506d164a17c512ed495b17bf6",
+        "crates/mr-codec/src/template.rs": "29160bc149c7d344d0248fd05fa2b0e9fc091e162d83bd3bfb41674120567d31",
+        "crates/mr-codec/src/eval.rs": "5c3919213cf8cba6469f5ea643d7216e1ca7f89862dcb1cb74d5222fe0051078",
+        "crates/mr-codec/src/guard.rs": "2caefd19d9da831d33edf46393c72a0c0f48fa01488db8e28273fa22c1c70941",
+        "crates/mr-codec/src/hot.rs": "3baa82e13be10f1dd3bb7637da0a6e5518c0f1477ec4075481ad9a827d72b3ea",
+        "crates/mr-codec/src/walk.rs": "b22fbfe32a1649dda9bb2efd30693fde68874fd06b10712cb65acfee6b05f714",
+        "crates/mr-codec/src/cost.rs": "4a172436f51cf0912c0faf7578163e8561e7225d4e41b3f56db376b6c4ad6b37",
+        "crates/mr-codec/tests/w14s2_plan.rs": "11988246a6644ae06d89e468baabb3d280fa1ada207dad9e5ce293c0eaa25090",
+        "crates/mr-codec/src/plan_analysis/normalize.rs": "480c026f16570e2f9e246436bfdb4aaae15c7dffb84a8d46ea9c279f2b957dac",
+        "crates/mr-codec/src/plan_analysis/graph.rs": "376826a62bff1d2d95f6f37473c441ea56bfce78acec2ac15a51c0e6a5cca211"
+      }
+    }
+  },
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01) (Arch Linux rust 1:1.98.1-1)",
+  "counts": {
+    "compiled_clients": 5,
+    "expected_pass_clients": 4,
+    "expected_original_failure_clients": 1,
+    "baseline_and_frozen_primitive_cases": 10,
+    "explicit_public_api_cases": 8
+  },
+  "runs": [
+    {
+      "client": "baseline-hot-probe",
+      "compile_exit": 0,
+      "run_exit": 0
+    },
+    {
+      "client": "frozen-hot-probe",
+      "compile_exit": 0,
+      "run_exit": 0
+    },
+    {
+      "client": "original-root-hot",
+      "compile_exit": 0,
+      "run_exit": 101
+    },
+    {
+      "client": "replacement-root-hot",
+      "compile_exit": 0,
+      "run_exit": 0
+    },
+    {
+      "client": "api-hot-boundaries",
+      "compile_exit": 0,
+      "run_exit": 0
+    }
+  ],
+  "actual_cost_caveat": "Original threshold-hidden or_i control passes tree_costs despite failing member sanity. Cost success is not sanity admission. Existing hot guard rejects original and replacement under rule2.",
+  "artifact_sha256": {
+    "api-hot-boundaries-compile.log": "a506605fc0bdcf069ae57f3e2db56f18c581d041babdb98b8dcb1c8fc6601558",
+    "api-hot-boundaries.log": "089a68ae0c57289d9f699d5973196b738a5fb39db411415200ae5a3638ebab18",
+    "api_probe.rs": "20c59decf5fe412a40b43218023a707ca8165ec520f47963f39936a165fc5fbb",
+    "api_probe_append.rs": "655381eb018306f746053b7f10e0bf9149a4591c55ff8217771401cd57c836e4",
+    "baseline-hot-probe-compile.log": "c13e0cb6c23457aaff5bbe0592f0975d8a0c09c6aa72e95f530f03dffb65b4de",
+    "baseline-hot-probe.log": "a3ca5218d90a02826a6813c8ecc8716d0c22b3870c068230faaccd9158a454cb",
+    "collaborators-build.log": "58ffe8be609d9a35e5adf430dd06e08c573a40589bbf6b12ccef49bf40aa9c5e",
+    "frozen-hot-probe-compile.log": "524f726366867aac491cbc22da764ebc34396c2b1ad9cfdf629e6ee0c6cbec17",
+    "frozen-hot-probe.log": "3b13202c470b5aaabe0f133500a923b1e7f301990c8c32c28b959b20865fe417",
+    "hot_probe.rs": "55163b7a6287d45c5001bf378ff75ac711d22341382d098f8eb038c62c390dcd",
+    "original-root-hot-compile.log": "63dc48d0f2ab701fd42627a747410e79e7538fb29af0ff012e12fd6a184e6ee2",
+    "original-root-hot.log": "9bd62543a8b1e8c2e21984759a5f1c3e762a12b0a6eadc85177a112bf4bc080e",
+    "original_root_hot.rs": "11988246a6644ae06d89e468baabb3d280fa1ada207dad9e5ce293c0eaa25090",
+    "replacement-root-hot-compile.log": "03f0cf6b76c457c76eff84bfb77d7a720c03be7f8e9868d649d789f711fb7919",
+    "replacement-root-hot.log": "5680216621ffd83de727cbc61d7be0a2df7e2933e5cee0b2c5e4d3590ce4a025",
+    "replacement.patch": "f2fa9716b58574558d01613a567e118aa7405a271b87d4a6eb3fcf77f64234a5",
+    "replacement_root_hot.rs": "4bc84df33426bd923ee0c24a64086a9b841753bef93a4905599c352190927ae1"
+  }
+}

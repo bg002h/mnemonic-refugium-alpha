@@ -1,0 +1,5 @@
+{"build_items": 4, "catalogue": 10, "deliberate_static_failures": 7, "rows": 18}
+Scope: wiring/signatures only; not fixture behavior, analysis proof, runtime/GUI acceptance or review.
+4410 rows with a Quote column: 3783 quote spec text, 627 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+841 printed-command rows (listed "printed"): 225 run a printed command, 615 run nothing printed, 1 name a test not found; 616 misses: 0 new, 616 allowlisted; 0 stale allowlist entries; 63 rows listed "not printed"; 0 stale rows entries; advisory check: 884 rows flagged (141 by their quote, 267 by a run note, 464 by a hint, 562 by their test), 0 not listed; 0 unparsed
+code-docs check: ok (437 files scanned, 1436 docs files)

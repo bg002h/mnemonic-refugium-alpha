@@ -1,0 +1,6 @@
+{
+  "source_commit": "caa90bf8290a7fe3c985862cefc0f338dc711665",
+  "exit_code": 0,
+  "log_sha256": "2c1faf7b4339c76e992e55ee91c4a9d2361cb3d49bf9e017073c8bcaa149d2f8",
+  "provenance": "Actual process exit observed before parser failed; control in original receipt, mutant100 in original driver traceback."
+}

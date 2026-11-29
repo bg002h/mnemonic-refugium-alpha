@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-31",
+  "runtime_baseline": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+  "source_parent": "52c2668238dd952893f61f007662c893668e8fa9",
+  "reports_persisted_before_response": [
+    "7b426d55",
+    "52c26682"
+  ],
+  "gate_exit_code": 0,
+  "tracked_inputs_staged_before_gate": true,
+  "oracle_passed": 6,
+  "static_negatives": 7,
+  "wrong_fixture_rejected": 1,
+  "compile_fail_calls_rejected": 2,
+  "signature": "Rust1.85check/clippy/doc PASS",
+  "CI_patch_preflight": "exact patch matches isolated41guard/52decision selftests0fail;sharedCI hashesPASS",
+  "static_refresh_after_metadata": "PASS: checker/quote/runs/code-docs/whitespace after staging final status texts; compiled Rust/fixture inputs unchanged after gate",
+  "inputs": {
+    "ci/code-docs-exempt.txt": "27e9da8cde93d713f8a97a24ec76a8380234245f415398ed7e8187468d57f1a8",
+    "scripts/gate-w14s2-plan-spec.sh": "c85ec546fbf98d86b37ed3cf9bd30433882672650520c30b7d34330878044e32",
+    "scripts/w14s2-plan/check.py": "6b92b734723e08772a59df194755089e8c14b06d33148e40730508e35ea62596",
+    "scripts/w14s2-plan/oracle.rs": "680717d46b71d4d774ab31753a81c1c7a7ecb7ef5b204bcae7ba2a61a2bef078",
+    "scripts/w14s2-plan/fixtures.json": "fe02854bb5acb7cd99aa072b7d7a92eb82b2974bd94c93547ef580645e21b198",
+    "scripts/api-stub/plan.rs": "fe27a9cc532a72dea070694d5bdbe7d2d8e3b6911198af3d9c250c1d1944ede7",
+    "scripts/api-stub/lib_stub.rs": "ce078cd9c451d36cd02f406d4b8a22f5eefed7b98277d1de77236a412ea06cbd",
+    "design/SPEC_w14_stage2_plan_analysis.md": "e0fedff96156d9a870cdcf118f5d2e6099e75d4b60fbeff8f2966788c0770333",
+    "design/TRACE_mr_v0_1.md": "0521d54240fa98beeb029e518341c6f5827c24ef0a83aaa05df117843609a002"
+  },
+  "uncompressed_logs": {
+    "gate-clippy-failed.log": "589ec50c1b607614af066221b8229ef0b5c19674fef0f1c21f91c177fcc14846",
+    "gate-pass.log": "d49845ba734333a89613deb44364f6efdc55b07766c924384e64c34d043ecc52",
+    "wrong-fixture.log": "7e3b5c2f33b4e87ca54a0839730f4286d77a56ce3f302379287d05cebd15ee18",
+    "secret-request-compile-fail.log": "5fc0c3df1fd519172a041d449e8d7485096036f99539bccac9b67343d35b8ed1",
+    "missing-network-compile-fail.log": "2df3ffa587f12a2a96d6b0d5c6b68d01708f8630ab12aab1430adb870655a945",
+    "oracle-list.txt": "3db134ede6882694ac8ff677d41bfed8648b2e276a58140972ad52a983d1bb41"
+  },
+  "initial_response_failure": "Clippy needless_range_loop in added fixture preflight; changed to enumerate;failed log retained. No runtime RED claim.",
+  "not_covered": "new API runtime, graph/closure/new-route proof, full production suite on response, actual parity, GUI consent, independent review; finalCI pending"
+}

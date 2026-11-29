@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "            issues.invalid(\n                At::field(field).at(i),\n                PlanIssueCode::DuplicateId,",
+ "new": "            issues.invalid(\n                At::field(field).at(0),\n                PlanIssueCode::DuplicateId,"
+}

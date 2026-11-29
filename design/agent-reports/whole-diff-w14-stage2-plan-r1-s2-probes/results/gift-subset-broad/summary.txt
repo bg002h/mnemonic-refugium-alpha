@@ -1,0 +1,3 @@
+## gift-subset-broad
+  extra: rc=100 compile_error=False fails=['mr-codec::codec_tests every_test_file_is_listed']
+     ['Summary [ 100.741s] 1221 tests run: 1220 passed, 1 failed, 1 skipped']

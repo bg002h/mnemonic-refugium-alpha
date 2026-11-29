@@ -1,0 +1,3 @@
+## alone-no-disjoint-never
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_actual_parity', 'mr-codec::codec_tests w14s2_plan::w14s2_plan_root_hot']
+     ['Summary [   1.551s] 19 tests run: 17 passed, 2 failed, 1203 skipped']

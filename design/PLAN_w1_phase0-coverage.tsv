@@ -1,0 +1,189 @@
+quote	section	row or owner
+Phase 0 is the first phase of W1 (B46	§14	not this plan's: spec provenance (B46)
+it is built, reviewed and merged before any `mr-sitting` phase	§14	gate --built: no crates/mr-sitting directory; C1-C11 touch only mr-codec, mr-cli, tests, design and the toolkit manual
+the I2 reader (§2.2's `text.rs` and `handback.rs`, nothing else of `mr_codec::sitting`)	§14	gate --built: crates/mr-codec/src/sitting holds exactly mod.rs, text.rs, handback.rs; C1, C2
+the texts ST-RR-01 … ST-RR-19	§14	covered by ms_rr_file_refusals, ms_rr_record_holds_together, ms_rr_record_check, ms_rr_matches_root_run, ms_rr_root_not_verified, ms_rr_has_no_key_tail, ms_rr_hot_search_refused, ms_rr_help_text, ms_rr_grown_passphrase_minted
+erratum E84 and the manual row (§21 item 16)	§14	step C10 (toolkit manual, STOP-1)
+`mr child`'s seed-passphrase prompt (§14.9, B48: texts ST-C-03, ST-C-04 and	§14	covered by ms_child_pass_check_matches, ms_child_pass_wrong
+The secret-free twin of `--root -`: `create` reads each root's public block	§14	covered by ms_rr_matches_root_run
+and a grown seed with its own passphrase (B29) is minted as its root's child (§14.4)	§14	covered by ms_rr_grown_passphrase_minted
+`--root-record <file>`: one value, one file, given at most once	§14.1	ms_rr_flag_conflicts
+`<file>` is an I2 file (§5) that `mr-sitting sit` wrote	§14.1	covered by ms_rr_matches_root_run
+With `--root -`: refused by clap's conflict text (exit 2), whichever comes first	§14.1	ms_rr_flag_conflicts
+nothing about a run without `--root-record` changes, but the two clap requirement texts of	§14.1	ms_rr_group_requirement; test change fj2_flag_root_first_card_needs_root (C3)
+With `--addendum-to` or `--supersedes`: refused by clap's conflict text (exit 2)	§14.1	ms_rr_flag_conflicts
+`--root-first-card` is required as with `--root -`: without it, AT23 (K49) verbatim, exit 2	§14.1	ms_rr_needs_first_card
+its root count the hand-back's number of `root` blocks	§14.1	ms_rr_needs_first_card (plan leg 1: two roots)
+one clap group,	§14.1	ms_rr_group_requirement
+`<--root <->|--root-record <file>>`, exit 2	§14.1	ms_rr_group_requirement
+`--root-label-set-id` is accepted with	§14.1	ms_rr_label_set_id
+without either source it keeps its refusal text unchanged	§14.1	ms_rr_label_set_id
+`--seat-map` is required (T16's text unchanged, exit 2)	§14.1	ms_rr_usage_checks_as_root_run
+`--no-fingerprints` refused (T2's text	§14.1	ms_rr_usage_checks_as_root_run
+a `--passphrase` value that starts with `root` refused	§14.1	ms_rr_usage_checks_as_root_run
+Help text (clap, and the manual's flag-table row, §21 item 16): ST-RR-14	§14.1	ms_rr_help_text; step C10
+A run with `--root-record` is a **root-mode run**	§14.1	ms_rr_matches_root_run
+The file is read once, at the start of K29's step 1, before AT23	§14.2	ms_rr_file_refusals (plan leg 1: unreadable file before AT23)
+`mr_codec::sitting::handback::parse`	§14.2	ms_rr_handback_reader
+header: `network`;	§14.2	ms_rr_reads_only_its_fields
+every `root <n>` block: `root`, `letters`, every `child <L> <index> <fp>`, `verified`;	§14.2	ms_rr_reads_only_its_fields
+every `key <L>` block: `key`, `fingerprint`, every `record @<j>=	§14.2	ms_rr_reads_only_its_fields
+Parsed and not read by `create`: `plan-id`	§14.2	ms_rr_reads_only_its_fields
+the `hot` block (mr-gui gives it to `create` by the shipped hot record route	§14.2	ms_rr_hot_record_route
+the file cannot be read (ST-RR-01)	§14.2	ms_rr_file_refusals
+it does not parse (ST-RR-02, the parser's line and reason)	§14.2	ms_rr_file_refusals; ms_rr_handback_strict
+its `network` is not the run's (ST-RR-03)	§14.2	ms_rr_file_refusals
+it has no `root` block (ST-RR-04)	§14.2	ms_rr_file_refusals
+the first of these in file order of the line named; on a tie, the lowest-numbered item below	§14.2	ms_rr_record_holds_together (tie case; plan leg 1: first in file order)
+a root with letters lists a letter that has no `child` line in that root (form a	§14.2	ms_rr_record_holds_together
+a `child <L>` line whose letter that root's `letters` do not list, `letters none` excepted	§14.2	ms_rr_record_holds_together; ms_rr_letters_none_root
+a `letters none` root with no `child` line (form c	§14.2	ms_rr_record_holds_together
+a `child <L>` line whose letter has no `key <L>` block (form d	§14.2	ms_rr_record_holds_together
+a `key <L>` block whose `fingerprint` is not the fingerprint of the `child <L>` line naming it	§14.2	ms_rr_record_holds_together
+two `child` lines of one letter (form f, the second `child` line)	§14.2	ms_rr_record_holds_together
+`create` cannot check a `child` line's index or fingerprint against the root	§14.2	not this plan's: sitting build (§11.2 verified); no behaviour to test
+Each `root <n>` block gives one root of the run, numbered `<n>`	§14.3	ms_rr_two_roots_in_order
+Its **mask** is its `letters` (`none` = the empty mask	§14.3	ms_rr_letters_none_root
+it has no entropy, no passphrase and no root fingerprint (Q8)	§14.3	ms_rr_matches_root_run
+a record root uses the child's fingerprint	§14.3	ms_rr_same_refusals_as_root_run
+a record root of letters none has children at its `child` letters only	§14.3	ms_rr_letters_none_root
+the same checks (§14.1, K28's flag beside); the first line is ST-RR-12 in K40's place	§14.4	ms_rr_matches_root_run; ms_rr_usage_checks_as_root_run
+none of it: no root and no root passphrase is read from stdin	§14.4	ms_rr_matches_root_run
+T24's warning (K52) prints per root, in root order	§14.4	ms_rr_two_roots_in_order; ms_rr_label_set_id
+not run: the hand-back holds no root fingerprint (Q8, §5)	§14.4	ms_rr_matches_root_run
+the four warnings as shipped, on the record roots' masks; no walk 2b	§14.4	ms_rr_same_refusals_as_root_run
+the `--seeds` warning compares the seed's master fingerprint	§14.4	ms_rr_same_refusals_as_root_run
+the same, where "is root n's child" is: the key's fingerprint equals	§14.4	ms_rr_same_refusals_as_root_run; ms_rr_record_check
+not reached (§14.1: no `--supersedes`)	§14.4	ms_rr_flag_conflicts
+the same, with the `child` lines' fingerprints	§14.4	ms_rr_same_refusals_as_root_run
+the same refusal (K47's caller); its root tail is ST-RR-11 in K47's place	§14.4	ms_rr_has_no_key_tail
+not run (no child seed). In its place the **record check**, ST-RR-06 (§14.5)	§14.4	ms_rr_record_check
+the same, on the seat to root map above	§14.4	ms_rr_same_refusals_as_root_run
+not done: `create` holds no child seed	§14.4	ms_rr_matches_root_run
+the same, except the next row; stdin carries no root lines	§14.4	ms_rr_matches_root_run
+refused after the record check, exit 1, ST-RR-19, no card	§14.4	ms_rr_hot_search_refused (plan leg 1: record check first)
+it is minted as the root's child (seats lines, kits, the index line)	§14.4	ms_rr_grown_passphrase_minted
+The shipped `--root -` run refuses the same set	§14.4	ms_rr_root_dash_refuses_grown_passphrase
+`create` never learns whether a grown seed has a passphrase; no text it prints says so (B44)	§14.4	ms_rr_grown_passphrase_minted
+The sitting gives a passphrase only to a creator's own	§14.4	not this plan's: W1 sit build (B51, FOLLOWUPS w1-bi-22)
+Run where K35 runs, on every non-hot seat with a key whose letter `<L>` has a `child <L>` line	§14.5	ms_rr_record_check
+in ascending seat order	§14.5	ms_rr_record_check (plan leg 1: first failing seat)
+a `--seeds` seed's letter: K59, the shipped	§14.5	ms_rr_record_check (plan leg 2: excluded seats)
+The seat passes iff key `<L>`'s block holds a `record @<j>=…` line	§14.5	ms_rr_record_check
+The first seat that	§14.5	ms_rr_record_check (plan leg 1)
+(a) the fingerprints differ (a key given with	§14.5	ms_rr_record_check
+(b) the fingerprint matches and the path or xpub differs	§14.5	ms_rr_record_check
+(c) key `<L>`'s	§14.5	ms_rr_record_check
+Nothing in this check reads a signer	§14.5	not this plan's: signer registration (M9, E80), W2
+Every line `create` prints in a `--root-record` run is the line the shipped `--root -` run of the	§14.6	ms_rr_matches_root_run; ms_rr_matches_root_run_seven
+prompts "root <n>: type its 24 words …", "root <n>'s passphrase …" (stderr, K30)	§14.6	ms_rr_matches_root_run
+the root-fingerprint line (stderr, K51)	§14.6	ms_rr_matches_root_run
+G10a's warning (stderr, K30)	§14.6	ms_rr_matches_root_run
+each "kit <name>, ms1 plate of <L>: engrave this ms1 string: …" of a root-made seed	§14.6	ms_rr_matches_root_run
+each root's "root <n>'s plate: engrave this ms1 string: …"	§14.6	ms_rr_matches_root_run
+the report's first line K40	§14.6	ms_rr_matches_root_run
+a root whose block says `verified yes`: not printed	§14.6	ms_rr_matches_root_run
+`verified no`: ST-RR-07, in each of the two places	§14.6	ms_rr_root_not_verified; ms_rr_two_roots_in_order
+T20's `verify` line (K42, from `guard.rs`, K54)	§14.6	ms_rr_matches_root_run
+the heir-plate re-run branch (K43, from K38)	§14.6	ms_rr_matches_root_run
+"export each root child's key with no passphrase" (K44, kit notes)	§14.6	ms_rr_matches_root_run
+"for <name>'s kit: letter <L>, no passphrase" (K46)	§14.6	ms_rr_matches_root_run; ms_rr_grown_passphrase_minted
+the destroy line (K45; closing checklist K55, kit notes K61)	§14.6	ms_rr_matches_root_run
+the "has no key" refusal's root tail (K47)	§14.6	ms_rr_has_no_key_tail
+the root rehearsal line of each root (K63, kit notes, K71)	§14.6	ms_rr_matches_root_run; ms_rr_grown_passphrase_minted
+the J11 line (K66, kit notes, K72), either form	§14.6	ms_rr_matches_root_run; ms_rr_grown_passphrase_minted
+the re-mint sheet's mismatch line (K68, kit notes, K73)	§14.6	ms_rr_matches_root_run; ms_rr_grown_passphrase_minted
+each "child of root <n>: …" seat source of the re-mint sheet	§14.6	ms_rr_matches_root_run; ms_rr_grown_passphrase_minted
+Every other line is unchanged, among them	§14.6	ms_rr_matches_root_run
+equals the `--root -` run's with the rows above applied	§14.6	ms_rr_matches_root_run
+so those four lines are unchanged in a `--root -` run	§14.6	covered by the unchanged existing suite (step C4 gate: cli_tests passes unchanged); ms_stop7_first_card_unchanged
+0 the card is made; 1 a refusal (ST-RR-01 … ST-RR-06, ST-RR-19	§14.7	covered by the exit code of every row above (ms_rr_file_refusals, ms_rr_record_holds_together, ms_rr_record_check, ms_rr_hot_search_refused, ms_rr_has_no_key_tail)
+2 usage (clap's conflict and requirement texts of §14.1, AT23	§14.7	ms_rr_flag_conflicts; ms_rr_group_requirement; ms_rr_needs_first_card; ms_rr_label_set_id; ms_rr_usage_checks_as_root_run
+`mr child` with a card, "on a letter whose bare child fails the seat fingerprint, asks ONCE	§14.9	ms_child_pass_check_matches
+reads the same stdin and prints the same bytes on stdout and stderr, with	§14.9	ms_child_pass_unchanged; ms_child_pass_no_card
+The root is read, its passphrase asked twice and the root	§14.9	ms_child_pass_unchanged
+A walked letter `<L>` is asked when both hold	§14.9	ms_child_pass_check_matches; ms_child_pass_both_letters_own
+(a) at least one seat	§14.9	ms_child_pass_check_matches; ms_child_pass_two_seats_one_differs
+(b) `--letters` names	§14.9	ms_child_pass_check_matches; ms_child_pass_default_walk
+A letter with a matching seat is never asked	§14.9	ms_child_pass_unchanged; ms_child_pass_default_walk
+A run without a card asks nothing	§14.9	ms_child_pass_no_card
+a letter of	§14.9	ms_child_pass_default_walk
+each asked letter in ascending order B … P: ST-C-03	§14.9	ms_child_pass_both_letters_own; ms_child_pass_default_walk
+read as the root's passphrase is	§14.9	not row-testable (needs a terminal): build review greps that the prompt calls ask_secret (K69); owner: phase-0 build review
+Asked once: no repeat, no second chance, and no warning	§14.9	ms_child_pass_wrong (plan leg 1)
+A piped run gives `ROOT`, an empty line	§14.9	ms_child_pass_check_matches; ms_child_pass_empty
+`--check` reads the	§14.9	ms_child_pass_check_matches
+The typed passphrase is printed and written nowhere, and	§14.9	ms_child_pass_check_matches (own-pass-D in no output); zeroising: not row-testable, owner: phase-0 build review
+A non-empty answer is checked: the master fingerprint of `<L>`'s child words	§14.9	ms_child_pass_check_matches; ms_child_pass_wrong
+**Match** (every checked seat of `<L>` equals it)	§14.9	ms_child_pass_check_matches; ms_child_pass_two_seats_one_differs
+its words on the seed-print channel ending with ST-C-01	§14.9	ms_child_pass_words; ms_child_words_end_text
+No line says a passphrase	§14.9	ms_child_pass_check_matches
+**Still no match** (a checked seat of `<L>` differs)	§14.9	ms_child_pass_wrong; ms_child_pass_two_seats_one_differs
+**Empty answer** (or end of input)	§14.9	ms_child_pass_empty
+**Exit codes** (the shipped scheme, unchanged; computed after every re-check)	§14.9	ms_child_pass_check_matches; ms_child_pass_empty; ms_child_pass_wrong; ms_child_pass_both_letters_own
+T23's "this root made no seat of this card" only	§14.9	ms_child_pass_default_walk; ms_child_pass_both_letters_own
+2 usage, every usage refusal coming before any	§14.9	ms_child_pass_unchanged (usage refusals: the shipped usage tests of cli_tests run unchanged)
+The kit lines that send a holder to `mr child` with a card in a `--root-record` run name the	§14.9	ms_rr_grown_passphrase_minted
+and that a re-mint gives it to `create`	§14.6	ms_rr_remint_grown_passphrase; ms_rr_grown_passphrase_minted
+B29 lets a seed that `mr-sitting` grows have its own passphrase	§14.10	covered by ms_stop7_at29_text, ms_stop7_at28_text, ms_stop7_successor_line_text, ms_stop7_refuge_regrow_text, ms_stop7_procedures_text
+So each changes in **every** run, not only in a `--root-record` run	§14.10	ms_stop7_at29_text; ms_stop7_at28_text; ms_stop7_successor_line_text; ms_stop7_refuge_regrow_text
+What stays as shipped is a text a run can tell	§14.10	ms_stop7_first_card_unchanged
+The new texts are ST-C-05 … ST-C-19 (§15)	§14.10	ms_stop7_at29_text; ms_stop7_at28_text; ms_stop7_successor_line_text; ms_stop7_refuge_regrow_text; ms_stop7_procedures_text
+| AT29 (K75) | a later card's `create` run	§14.10	ms_stop7_at29_text
+| AT28 (K76) | a later card's move check	§14.10	ms_stop7_at28_text
+| the successor's root rehearsal line (K77)	§14.10	ms_stop7_successor_line_text
+| the regrow warning (K78)	§14.10	ms_stop7_refuge_regrow_text
+| "Choosing a root passphrase", item 4 (K79)	§14.10	ms_stop7_procedures_text
+| "Re-minting a lost card", steps 1-2 (K85)	§14.10	ms_stop7_procedures_text
+| "An heir spending", step 3 (K89)	§14.10	ms_stop7_procedures_text
+Examined and **not changed**	§14.10	ms_stop7_first_card_unchanged
+Line breaks: a changed procedure sentence is re-wrapped greedily at 76 columns	§14.10	gate --built: wrap check on root_procedures.in (touched sentences only, 76 columns, greedy); ms_stop7_procedures_text compares whitespace-normalised
+Toolkit manual lockstep (owed to the build, §21 item 20	§14.10	step C10 (toolkit manual)
+Text rules §4.1. Written once, atomically	§5	not this plan's: sit build (writing is `sit`'s; phase 0 `handback::write` is the codec writer: ms_rr_handback_reader)
+refugium-handback 1	§5	ms_rr_handback_reader
+8 lowercase hex. A key's `fingerprint` is its master fingerprint with its own passphrase	§5	ms_rr_handback_reader; ms_rr_grown_passphrase_minted
+`record`: a valid `--keys-file` line (Q13)	§5	ms_rr_handback_reader; ms_rr_record_check
+mr-gui refuses a hand-back whose `plan-id`	§5	not this plan's: W2 (mr-gui) and sitting `verify`
+UTF-8; LF line ends; the file ends with one LF	§4.1	ms_rr_handback_strict
+a major above the reader's is ST-FILE-03, any other first line	§4.1	ms_rr_handback_reader; ms_rr_handback_strict
+an unknown key ST-FILE-04, a repeated one ST-FILE-05	§4.1	ms_rr_handback_strict
+a line the grammar puts before a line already given in its block ST-FILE-10	§4.1	ms_rr_handback_strict
+a bad value ST-FILE-09 with the value's rule	§4.1	ms_rr_handback_strict (line only; reason wording is STOP-2)
+`write(parse(b)) == b` for every valid file	§2.2	ms_rr_handback_reader
+`FileError`	§2.2	ms_rr_handback_reader; ms_rr_handback_strict
+the tests of §19 marked "phase 0"	§14	covered by the step C3, C5, C7 test-change rules (plan section Tests that change)
+`crates/mr-cli/tests/fj2_root.rs` L51 (`fj2_flag_root_first_card_needs_root`, K62)	§19	step C3 (rewritten in the RED commit)
+`--root-first-card` (K56) and `--accept-grown-cosigner` (K57)	§19	ms_rr_group_requirement; step C4
+`--addendum-to`'s `conflicts_with_all` (K60) gains	§19	ms_rr_flag_conflicts; step C4
+a test outside	§19	step C4/C6/C8 gate: any changed test outside the Tests-that-change list is a STOP (never edited to pass); gate --built checks the diff file list
+The `mr create --help` tests (`fjf_create.rs` L204	§19	unchanged: full suite; ms_rr_help_text holds ST-RR-14
+`design/TRACE_mr_v0_1.md`: no row quotes K62's text	§19	gate --built: python3 scripts/trace-quote-check.py passes
+ST-RR-15 … ST-RR-18 print only in a `--root-record` run	§19	ms_rr_matches_root_run; ms_rr_grown_passphrase_minted; unchanged `--root -` suite
+`crates/mr-cli/tests/fi3_root_child.rs` L67 `WORDS_END`	§19	step C5 (rewritten in the RED commit)
+`crates/mr-cli/tests/w14s2_cli.rs` L1778, L1785, L1789	§19	step C5
+A run with a card that asks a letter (§14.9 item 2) now prints ST-C-03	§19	ms_child_pass_wrong; ms_child_pass_empty; full cli_tests unchanged
+`api_parity.rs` compares `mr` with the library through the same `child` code: unchanged	§19	unchanged: full suite
+AT28 (K76): `crates/mr-cli/tests/fj2_root.rs`	§19	step C7 (rewritten in the RED commit); ms_stop7_at28_text
+AT29 (K75): `crates/mr-cli/tests/fj2_t21.rs` L88 -> ST-C-05	§19	step C7; ms_stop7_at29_text
+`crates/mr-cli/tests/fj1_guard.rs` L206 (`g_successor_rehearsal_head`, which `fj3_kits.rs` uses)	§19	step C7; ms_stop7_successor_line_text
+is the frozen J3 base's fold-J form of that line	§19	unchanged: gate --built checks the G_RS_REHEARSAL_BASE line of fj3_kits.rs is BASE's
+`crates/mr-cli/tests/fi10_pointer.rs` L395 (the loop that holds each `ROOT_PROCEDURES` body equal	§19	step C7; ms_stop7_procedures_text
+`crates/mr-cli/tests/fj1_proc.rs` and `fj2_pages.rs` compare `mr procedure`	§19	unchanged: full suite
+The tests that compare a page or the help with the spec's section word for word put each	§19	step C8 (STOP-1 RED commit); ms_stop7_procedures_text
+No golden `runs.json` holds AT28, AT29 or the	§19	gate --built: no runs.json, .snap or fj3_base/kits.json in the diff (step C9 is empty)
+map that base line to ST-C-16's two lines (`g_st_c16`)	§19	step C8 (STOP-1 RED commit); full suite
+A `create --root -` first card's kit	§14.10	step C8 (STOP-1 RED commit); fi_no_mr_sheet_word_for_word_in_the_creator_kit_only (full suite)
+(ST-C-01's tests moved to phase 0, above.)	§19	step C5
+`crates/mr-cli/tests/fi6_create_root.rs` (`fi_create_root_passphrase_line_every_root_run`),	§19	not this plan's: W1 sitting build (FOLLOWUPS w1-bi-12, ST-C-02, K16)
+mr spec errata are E79-E86	§20	E79: ms_child_words_end_text; E81: ms_rr_label_set_id; E84: ms_rr_flag_conflicts; E85: ms_child_pass_check_matches; E86: ms_stop7_procedures_text; E80, E82, E83: not this plan's: W1 sitting build
+1a. (phase 0) `mr_codec::sitting::{text, handback}`	§21	step C1, C2; closes w1-bi-01a
+16. (phase 0) `create --root-record` (§14)	§21	steps C3, C4, C10; closes w1-bi-16 and w1-bi-21
+19. (phase 0) `mr child`'s seed passphrase (§14.9, B48, E85)	§21	steps C5, C6, C10; closes w1-bi-19
+20. (phase 0) the texts a run cannot tell (§14.10, B49, E86)	§21	steps C7, C8, C10; closes w1-bi-20
+14. `design/TRACE_mr_sitting.md` with §18's rows	§21	step C1 creates the file with phase 0's rows; each RED commit appends its rows
+Phase 0 first: items 1a and 16, and items 19 and 20	§21	plan section Phases and step order
+Test functions carry these names exactly	§18	every RED row; gate --built filters
+(listed in `crates/mr-cli/tests/all.rs`)	§18	steps C3, C5, C7 (all.rs lines; every_test_file_is_listed passes)
+**J1's hand-back** is the I2 the test	§18.1	ms_rr_handback_reader; test seams (plan section)
+**D's own passphrase** is `own-pass-D`	§18.1	ms_rr_grown_passphrase_minted; ms_child_pass_check_matches
+12. E79 text ST-C-02 in `error.rs` (K16)	§21	not this plan's: W1 sitting build (w1-bi-12); phase 0 builds ST-C-01 only (C6)

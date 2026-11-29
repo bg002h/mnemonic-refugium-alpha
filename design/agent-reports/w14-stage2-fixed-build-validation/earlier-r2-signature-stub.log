@@ -1,0 +1,34 @@
+Preparing worktree (detached HEAD 66d1707b)
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/target/api-stub-wt/crates/mr-cli)
+    Checking mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/target/api-stub-wt/crates/mr-codec)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 1.24s
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/target/api-stub-wt/crates/mr-cli)
+    Checking mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/target/api-stub-wt/crates/mr-codec)
+error: use of `format!` to build up a string from an iterator
+   --> crates/mr-cli/tests/advice_runs/mod.rs:97:5
+    |
+97  | /     text.split_inclusive('\n')
+98  | |         .map(|part| {
+99  | |             let (line, ending) = if let Some(line) = part.strip_suffix("\r\n") {
+100 | |                 (line, "\r\n")
+...   |
+107 | |         })
+108 | |         .collect()
+    | |__________________^
+    |
+help: call `fold` instead
+   --> crates/mr-cli/tests/advice_runs/mod.rs:98:10
+    |
+98  |         .map(|part| {
+    |          ^^^
+help: ... and use the `write!` macro here
+   --> crates/mr-cli/tests/advice_runs/mod.rs:106:13
+    |
+106 |             format!("{}{ending}", expected_rollover_line(line))
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = note: this can be written more efficiently by appending to a `String` directly
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#format_collect
+    = note: `-D clippy::format-collect` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::format_collect)]`
+
+error: could not compile `mr-cli` (test "cli_tests") due to 1 previous error

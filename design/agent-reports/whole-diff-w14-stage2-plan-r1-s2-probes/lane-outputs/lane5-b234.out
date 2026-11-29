@@ -1,0 +1,60 @@
+## cat-swap-GiftSolo-GiftSoloTr
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.727s] 38 tests run: 38 passed, 0 skipped']
+## i-rank-missing-low
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_gift_never', 'mr-codec::w14s2 w14s2_plan_invalid', 'mr-codec::w14s2 w14s2_plan_no_epoch', 'mr-codec::w14s2 w14s2_plan_partial', 'mr-codec::w14s2 w14s2_plan_people_groups', 'mr-codec::w14s2 w14s2_plan_root_hot']
+     ['Summary [   0.713s] 38 tests run: 32 passed, 6 failed, 0 skipped']
+## g-root-masks-overlap-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_root_masks_overlap_two_roots_same_letter']
+     ['Summary [   0.759s] 38 tests run: 37 passed, 1 failed, 0 skipped']
+## g-rootchild-letter-A-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_root_child_letter_a_refused']
+     ['Summary [   1.442s] 38 tests run: 37 passed, 1 failed, 0 skipped']
+## g-creator-count-two
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_invalid']
+     ['Summary [   0.769s] 40 tests run: 39 passed, 1 failed, 0 skipped']
+## g-seat-undeclared-group-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_invalid']
+     ['Summary [   1.856s] 40 tests run: 39 passed, 1 failed, 0 skipped']
+## h-creator-roots-empty-ok
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.621s] 40 tests run: 40 passed, 0 skipped']
+## h-needs-person-order-rev
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_needs', 'mr-codec::w14s2 w14s2_plan_pending_indices', 'mr-codec::w14s2 w14s2_plan_root_hot']
+     ['Summary [   1.297s] 40 tests run: 37 passed, 3 failed, 0 skipped']
+## n-horizon-64
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   1.757s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-name-no-control
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   0.718s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-unused-delta-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   0.958s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-person-comma-name
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.487s] 46 tests run: 46 passed, 0 skipped']
+## n-notes-dropped
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_main_tip_refusal_needs_accept', 'mr-codec::w14s2 w14s2_plan_timing']
+     ['Summary [   0.760s] 46 tests run: 44 passed, 2 failed, 0 skipped']
+## n-total-255
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   0.700s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## p-cond-min
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_two_waits_use_larger_wait_in_opens']
+     ['Summary [   1.203s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## q-tree-eq-walk
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.340s] 3 tests run: 3 passed, 20 skipped']
+## q-unique-limit
+  lib: rc=100 compile_error=False fails=['mr-codec plan_analysis::tests::w14s2_plan_invariant_faults']
+     ['Summary [   0.172s] 3 tests run: 2 passed, 1 failed, 20 skipped']
+## q-map-ids-unique
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.190s] 3 tests run: 3 passed, 20 skipped']
+## q-enum-other-err
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.448s] 3 tests run: 3 passed, 20 skipped']
+## r-budget-after
+  lib: rc=100 compile_error=False fails=['mr-codec plan_analysis::tests::w14s2_plan_collaborator_budget']
+     ['Summary [   0.207s] 3 tests run: 2 passed, 1 failed, 20 skipped']

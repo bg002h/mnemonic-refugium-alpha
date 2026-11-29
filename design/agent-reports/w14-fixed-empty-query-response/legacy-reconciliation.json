@@ -1,0 +1,362 @@
+{
+  "baseline": "914b2db3d4bed3687a5920743fc3d84533a0ce0f",
+  "tests": [
+    {
+      "test": "fi_final_checklist_migrate_on_spend_any_shape",
+      "disposition": "no_exception",
+      "changes": [
+        "body_sha256"
+      ],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "fj3_member_renumbered_shape_paths",
+      "disposition": "execute_remove",
+      "changes": [
+        "body_sha256",
+        "trace_sha256",
+        "exceptions"
+      ],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "fj3_proc_page_heir_chain",
+      "disposition": "no_exception",
+      "changes": [
+        "body_sha256"
+      ],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf3_3_owner_recipe_destination_current",
+      "disposition": "no_exception",
+      "changes": [
+        "body_sha256"
+      ],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf3_3_plates_only_recipe_destination_both",
+      "disposition": "no_exception",
+      "changes": [],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf3_nit_epochless_card_prints_no_epoch_lines",
+      "disposition": "execute_remove",
+      "changes": [
+        "body_sha256",
+        "exceptions"
+      ],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf4_22_deadline_refusal_names_mr_current",
+      "disposition": "execute_remove",
+      "changes": [
+        "body_sha256",
+        "trace_sha256",
+        "exceptions"
+      ],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf5_13_open_row_refusal_names_no_current_line",
+      "disposition": "not_printed_remove",
+      "changes": [
+        "body_sha256",
+        "classes",
+        "exceptions"
+      ],
+      "current_classes": [
+        "not printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf5_q3r1_m6_member_open_row_refusal_names_no_current_line",
+      "disposition": "not_printed_remove",
+      "changes": [
+        "body_sha256",
+        "classes",
+        "exceptions"
+      ],
+      "current_classes": [
+        "not printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf6_r6_11_ended_slot_refusal_names_no_current_line",
+      "disposition": "not_printed_remove",
+      "changes": [
+        "body_sha256",
+        "classes",
+        "exceptions"
+      ],
+      "current_classes": [
+        "not printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf6_r6_11_receivable_slot_keeps_the_current_line",
+      "disposition": "no_exception",
+      "changes": [
+        "body_sha256",
+        "classes"
+      ],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf15_member_forspend_migrate_every_run",
+      "disposition": "execute_remove",
+      "changes": [
+        "body_sha256",
+        "trace_sha256",
+        "exceptions"
+      ],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf15_member_forspend_heir_sweep_line",
+      "disposition": "execute_remove",
+      "changes": [
+        "body_sha256",
+        "trace_sha256",
+        "exceptions"
+      ],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf15_member_forspend_cosigner_no_heir_line",
+      "disposition": "execute_remove",
+      "changes": [
+        "body_sha256",
+        "trace_sha256",
+        "exceptions"
+      ],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "m11_address_migrating_no_rows_no_commands",
+      "disposition": "not_printed_remove",
+      "changes": [
+        "body_sha256",
+        "trace_sha256",
+        "classes",
+        "exceptions"
+      ],
+      "current_classes": [
+        "not printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "m11_golden_pinned_constants",
+      "disposition": "no_exception",
+      "changes": [],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "m11_member_forspend_migrate_advice",
+      "disposition": "no_exception",
+      "changes": [
+        "body_sha256"
+      ],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "m11_member_migrate_on_spend_text",
+      "disposition": "execute_remove",
+      "changes": [
+        "body_sha256",
+        "trace_sha256",
+        "exceptions"
+      ],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "m13a_create_print_coldcard_first_match",
+      "disposition": "unchanged_keep",
+      "changes": [],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": [
+        [
+          "m13a_create_print_coldcard_first_match",
+          "runs nothing printed"
+        ]
+      ]
+    },
+    {
+      "test": "m13a_create_print_migrate_on_spend",
+      "disposition": "no_exception",
+      "changes": [],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "pr34_heir_shape_hot_child_words_set_aside",
+      "disposition": "no_exception",
+      "changes": [],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "pr34_heir_shape_parent_counts_child",
+      "disposition": "no_exception",
+      "changes": [],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "pr3435m_heir_shape_parent_and_child_words_counts_child",
+      "disposition": "no_exception",
+      "changes": [],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "pr34_heir_shape_hot_child_alone_not_heir",
+      "disposition": "no_exception",
+      "changes": [],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf3_3_spend_recipe_destination_texts",
+      "disposition": "not_printed_remove",
+      "changes": [
+        "body_sha256",
+        "classes",
+        "exceptions"
+      ],
+      "current_classes": [
+        "not printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "m11_golden_member",
+      "disposition": "no_exception",
+      "changes": [],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "fi_help_prints_the_thirteen_procedures_word_for_word",
+      "disposition": "no_exception",
+      "changes": [],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "fj3_proc_list_and_help",
+      "disposition": "unchanged_keep",
+      "changes": [],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": [
+        [
+          "fj3_proc_list_and_help",
+          "runs nothing printed"
+        ]
+      ]
+    },
+    {
+      "test": "m14_regtest_migration_per_member",
+      "disposition": "execute_remove",
+      "changes": [
+        "body_sha256",
+        "trace_sha256"
+      ],
+      "current_classes": [],
+      "current_exceptions": []
+    },
+    {
+      "test": "m11_member_print_migration_deadline",
+      "disposition": "execute_remove",
+      "changes": [
+        "body_sha256",
+        "trace_sha256",
+        "classes"
+      ],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf15_member_forspend_heir_line_any_min_lead",
+      "disposition": "execute_remove",
+      "changes": [
+        "body_sha256",
+        "trace_sha256",
+        "classes"
+      ],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf8_badv_m2_address_and_member_spell_days_and_take_them_back",
+      "disposition": "no_exception",
+      "changes": [],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": []
+    },
+    {
+      "test": "jf8_pr63_6_address_repeats_the_scan_refusal",
+      "disposition": "unchanged_keep",
+      "changes": [],
+      "current_classes": [
+        "printed"
+      ],
+      "current_exceptions": [
+        [
+          "jf8_pr63_6_address_repeats_the_scan_refusal",
+          "runs nothing printed"
+        ]
+      ]
+    }
+  ],
+  "limits": "Named bodies/TRACE/classes/debts only; review the full test/TRACE diff, helpers, imports and expectations before GREEN."
+}

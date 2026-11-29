@@ -1,0 +1,18 @@
+$ /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/negative-wrong-witness --exact w14s2_plan_needs --nocapture
+
+running 1 test
+test w14s2_plan_needs ... FAILED
+
+failures:
+
+failures:
+    w14s2_plan_needs
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.02s
+
+
+thread 'w14s2_plan_needs' (3326025) panicked at /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/negative-wrong-witness.rs:1686:5:
+assertion `left == right` failed
+  left: [PlanNeeds { path: 1, quorum: 2, person: PlanId(301), held_groups: [PlanId(200), PlanId(201)], from_roots: [] }, PlanNeeds { path: 1, quorum: 2, person: PlanId(300), held_groups: [PlanId(201), PlanId(202)], from_roots: [] }, PlanNeeds { path: 2, quorum: 2, person: PlanId(301), held_groups: [PlanId(200), PlanId(201)], from_roots: [] }, PlanNeeds { path: 2, quorum: 2, person: PlanId(300), held_groups: [PlanId(201), PlanId(202)], from_roots: [] }]
+ right: [PlanNeeds { path: 1, quorum: 2, person: PlanId(301), held_groups: [PlanId(201), PlanId(200)], from_roots: [] }, PlanNeeds { path: 1, quorum: 2, person: PlanId(300), held_groups: [PlanId(201), PlanId(202)], from_roots: [] }, PlanNeeds { path: 2, quorum: 2, person: PlanId(301), held_groups: [PlanId(201), PlanId(200)], from_roots: [] }, PlanNeeds { path: 2, quorum: 2, person: PlanId(300), held_groups: [PlanId(201), PlanId(202)], from_roots: [] }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

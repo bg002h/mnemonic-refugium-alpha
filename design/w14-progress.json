@@ -1,0 +1,722 @@
+{
+  "updated_local_date": "2026-10-31",
+  "timezone": "America/Phoenix",
+  "objective": "Complete remaining W14 Stage2 only with resumable checkpoints; user2026-10-31 excludes stages3\u20135. Stop beforeStage3.",
+  "active_repository": "bg002h/mnemonic-refugium",
+  "active_branch": "build/w14-stage2-plan-analysis",
+  "local_worktree": "/scratch/code/shibboleth/mr-w14s2-plan-analysis-build",
+  "runtime_baseline": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+  "handoff": "design/HANDOFF_w14.md",
+  "resume_entry": "/scratch/code/shibboleth/refugium-coordinator/coordinator/handoffs/coordinator-continuity.md",
+  "coordinator_status": "coordinator/status/mr-w14-stage2-plan-analysis.md",
+  "active_task": "Open draft build PR,complete exact-head platform CI and two independent whole-diff reviews.",
+  "next_action": "Create draft PR to master,record CI completion/reasons,fill and dispatch both prepared Sol/xhigh briefs.",
+  "contract_status": "Spec128 merged633a6160; plan129 accepted and merged11b851a6 after exactheadCI/mergecheck.",
+  "runtime_changes": true,
+  "running_jobs": [],
+  "agents": [],
+  "stages": {
+    "1": "merged",
+    "2_cli_manual": "merged",
+    "2_typed_results": "merged and installed: 8bd88d90",
+    "2_gui": "not_started",
+    "3_root": "readiness_reviewed",
+    "4_sitting": "not_started",
+    "5a_grown": "not_started",
+    "5b_nesting": "not_started",
+    "2_public_plan_analysis": "Implementation in progress; all3privatePASS; full23/gates/proof/mutants/reviews owed",
+    "2_fixed_advice": "merged and installed5b9a17bb; inherited FIXED Critical and owned debts closed"
+  },
+  "completed_typed_results": {
+    "full_local_gate": {
+      "source_commit": "e13ad9974c1190ab54b01831ab8d89cbd55a1d53",
+      "exit_code": 0,
+      "tests_passed": 4461,
+      "tests_skipped": 34,
+      "doctests_passed": 3,
+      "core_regtests_passed": 31,
+      "manifest": "design/agent-reports/w14-stage2-typed-gate-e13ad997.json"
+    },
+    "mutation_validation": {
+      "source_commit": "b1699d2114390944bd3dda98adc60aff483247b6",
+      "control_passed": 10,
+      "compiled_mutants_killed": 7,
+      "artifacts": "design/agent-reports/w14-stage2-typed-mutations",
+      "worktree_clean": true,
+      "additional_executor_probe": {
+        "source_commit": "e13ad9974c1190ab54b01831ab8d89cbd55a1d53",
+        "control_passed": 10,
+        "compiled_mutants_killed": 1,
+        "artifacts": "design/agent-reports/w14-stage2-typed-executor-mutation"
+      }
+    },
+    "implementation_reviews": [
+      {
+        "slice": 1,
+        "commit": "db308160",
+        "counts": "0C/0I/0M/0N",
+        "report": "design/agent-reports/whole-diff-w14-stage2-typed-r1-s1.md"
+      },
+      {
+        "slice": 2,
+        "commit": "06b01de8",
+        "counts": "0C/0I/0M/0N",
+        "report": "design/agent-reports/whole-diff-w14-stage2-typed-r1-s2.md"
+      }
+    ],
+    "fresh_runtime_validation": [
+      {
+        "kind": "capture_only_RED",
+        "exit_code": 100,
+        "run": 11,
+        "passed": 1,
+        "failed": 10,
+        "evidence": "design/agent-reports/w14-stage2-typed-capture-red.txt"
+      },
+      {
+        "kind": "full_21_case_matrix_increment",
+        "run": 11,
+        "passed": 11,
+        "exit_code": 0,
+        "log": "full-matrix-increment.log",
+        "scope": "preceded additional acceptance legs"
+      },
+      {
+        "kind": "expanded_acceptance",
+        "run": 11,
+        "passed": 10,
+        "failed": 1,
+        "exit_code": 100,
+        "log": "acceptance-expanded.log",
+        "scope": "stdout row exposed fixture/oracle corrections"
+      },
+      {
+        "kind": "corrected_stdout_row",
+        "run": 1,
+        "passed": 1,
+        "exit_code": 0,
+        "log": "stdout-expanded-r4.log",
+        "scope": "includes hidden note, renumbering, repeated plates and actual child plate"
+      },
+      {
+        "kind": "clippy_all_targets_all_features",
+        "exit_code": 0,
+        "log": "pre-gate-clippy-r2.log",
+        "scope": "after moving capture unit and root-input loop lint fixes"
+      },
+      {
+        "kind": "strengthened_exact_rows",
+        "run": 10,
+        "passed": 10,
+        "exit_code": 0,
+        "log": "strengthened-exact.log",
+        "clippy": "strengthened-clippy.log; exit 0"
+      }
+    ],
+    "merge_commit": "8bd88d90920cfcdea3447b6b8b6866dd3525c0b0",
+    "pull_request": 124,
+    "final_head": "0c1eeff517c4f53b70971b2879b2024236a4d7a4",
+    "final_ci": "PASS; macOS SKIPPED with run decision SUCCESS",
+    "installed_version": "mr 0.1.0-dev (8bd88d90)",
+    "remote_head_deleted_after_ancestry": true,
+    "local_worktree_preserved": true
+  },
+  "fixed_advice_architect": {
+    "commit": "044904fa",
+    "counts": "inherited1C; new0C/0I/0M/0N",
+    "prior_architect_rulings_changed": 1,
+    "owner_product_rulings_changed": 0,
+    "report": "coordinator/agent-reports/architect-w14-fixed-migration-ownership.md"
+  },
+  "inherited_followups": [
+    "Stage 3 owns wrong-root recovery advice and gift/executor AT22/AT29 corrections.",
+    "Admitted typed-results STOP-A has a bounded source proof; this new public-plan route owes its own proof and must not borrow acceptance.",
+    "Separate public-plan analysis API must merge after typed results and before GUI spec; architect report 4375b697, FOLLOWUPS w14-stage2-presitting-analysis-api."
+  ],
+  "fixed_build_validation": {
+    "source_commit": "caa90bf8290a7fe3c985862cefc0f338dc711665",
+    "full_runtime_passed": 4476,
+    "skipped": 34,
+    "doctests_passed": 3,
+    "core_regtest_passed": 31,
+    "exact_new_passed": 15,
+    "legacy_owners": 49,
+    "inventory_self_tests_passed": 38,
+    "compiled_mutants_killed": 9,
+    "artifacts": [
+      "design/agent-reports/w14-stage2-fixed-build-validation",
+      "design/agent-reports/w14-stage2-fixed-mutations",
+      "design/agent-reports/w14-stage2-fixed-ci-portability"
+    ],
+    "remote_ci": {
+      "source_commit": "ad9601891be318e762fd6fcdf583d537b11b64dd",
+      "checks": "10SUCCESS/1SKIP",
+      "windows": "4457runtime/38inventory/15selection/3doc PASS",
+      "artifact": "design/agent-reports/w14-stage2-fixed-ci-portability/acceptance.json"
+    },
+    "independent_review": [
+      {
+        "report": "design/agent-reports/whole-diff-w14-stage2-fixed-r1-s1.md",
+        "commit": "f9612824",
+        "counts": "0C/0I/0M/0N"
+      },
+      {
+        "report": "design/agent-reports/whole-diff-w14-stage2-fixed-r1-s2.md",
+        "commit": "a1d46587",
+        "counts": "0C/0I/0M/1N"
+      }
+    ]
+  },
+  "fixed_phase_history": {
+    "current_phase_validation": {
+      "kind": "preflight only",
+      "evidence": "coordinator/evidence/w14-fixed-advice-baseline/",
+      "scope": "Published signet CLI contradiction and descriptor-lock reproduction; no correction code/test acceptance.",
+      "spec_gate": {
+        "command": "bash scripts/gate-w14s2-fixed-spec.sh",
+        "exit_code": 0,
+        "scope": "Round1 response static gate: 8 checker tests, 7 exact text blocks, frozen history, 14 named rows; quote/runs checks have no new/stale/unreadable misses. No implementation acceptance.",
+        "log": "/scratch/code/shibboleth/w14-stage2-fixed-evidence/spec-gate-r1-fold-final.log"
+      },
+      "review_r1": {
+        "candidate": "7d83143a3b418b47d3c903ee460dffeeb394362f",
+        "reports": [
+          "design/agent-reports/w14-stage2-fixed-spec-r1-s1.md",
+          "design/agent-reports/w14-stage2-fixed-spec-r1-s2.md"
+        ],
+        "persist_commits": [
+          "0dd60f65",
+          "4d3b49e7"
+        ],
+        "combined": "1C/1I/2M/0N",
+        "status": "specification C/I resolved by independent r2 of233103f9; runtime correction remains owed"
+      },
+      "response_ci": {
+        "candidate": "cc4f957ca6cf86c2fb6c04af59cef04fb9c31090",
+        "pull_request": 125,
+        "ci_run": 41184238093,
+        "classification": "Expected spec-before-build page/spec disagreement; must pass in implementation. Not a green runtime gate.",
+        "authority": "coordinator report architect-2026-10-28-pr112-landing.md, commit389b1ab2; applied by existing W14 stage2 author/review briefs.",
+        "jobs": {
+          "linux": {
+            "job": 124487785497,
+            "failed": [
+              "fi10_pointer::fi_help_prints_the_thirteen_procedures_word_for_word",
+              "fj3_pages::fj3_proc_list_and_help",
+              "fj3_pages::fj3_proc_page_heir_chain"
+            ],
+            "summary": {
+              "run": 4461,
+              "passed": 4458,
+              "failed": 3,
+              "skipped": 34
+            },
+            "sanitized_log_sha256": "600002c7f2b1fef62e11331d097ff964db86cf5cc4bbc91abffeb8cb753b8b0f"
+          },
+          "windows": {
+            "job": 124487785548,
+            "failed": [
+              "fi10_pointer::fi_help_prints_the_thirteen_procedures_word_for_word",
+              "fj3_pages::fj3_proc_list_and_help",
+              "fj3_pages::fj3_proc_page_heir_chain"
+            ],
+            "summary": {
+              "run": 4442,
+              "passed": 4439,
+              "failed": 3,
+              "skipped": 34
+            },
+            "sanitized_log_sha256": "afea80b450f4bff20625c6aa9ca31ab259164600c38346348b31c8b000b6ea22"
+          }
+        },
+        "checks": [
+          {
+            "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785568",
+            "name": "cargo fmt",
+            "state": "SUCCESS"
+          },
+          {
+            "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785539",
+            "name": "regtest (Bitcoin Core 31.1)",
+            "state": "SUCCESS"
+          },
+          {
+            "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785524",
+            "name": "cargo clippy",
+            "state": "SUCCESS"
+          },
+          {
+            "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785497",
+            "name": "cargo test (linux)",
+            "state": "FAILURE"
+          },
+          {
+            "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785470",
+            "name": "cargo doc",
+            "state": "SUCCESS"
+          },
+          {
+            "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785482",
+            "name": "toolkit manual lint of the mr chapter",
+            "state": "SUCCESS"
+          },
+          {
+            "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785548",
+            "name": "cargo test (windows)",
+            "state": "FAILURE"
+          },
+          {
+            "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487786311",
+            "name": "cargo test (macos)",
+            "state": "SKIPPED"
+          },
+          {
+            "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487744610",
+            "name": "run decision",
+            "state": "SUCCESS"
+          },
+          {
+            "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238078/job/124487744232",
+            "name": "TRACE quote check",
+            "state": "SUCCESS"
+          },
+          {
+            "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487744406",
+            "name": "vendor/ satisfies Cargo.lock; git sources grounded",
+            "state": "SUCCESS"
+          }
+        ]
+      },
+      "plan_gate": {
+        "mode": "plan",
+        "exit_code": 0,
+        "rows": 14,
+        "cli_companion": 1,
+        "coverage_paragraphs": 67,
+        "existing_tests": 33,
+        "inventory_tests_passed": 37,
+        "log_directory": "/scratch/code/shibboleth/w14-stage2-fixed-evidence/plan-gate-r1-response",
+        "limits": "Static plan acceptance only; no runtime/fixture/mutation or independent review acceptance."
+      },
+      "plan_missing_test_probe": {
+        "mode": "baseline",
+        "exit_code": 1,
+        "compilation": "success",
+        "required_tests_found": 0,
+        "expected_tests": 15,
+        "failure": "w14s2_fixed_all_fixed: expected 1 compiled test, got 0",
+        "logs": "/scratch/code/shibboleth/w14-stage2-fixed-evidence/plan-absent-runtime-r1",
+        "scope": "Negative gate probe only; no correction runtime tests exist or ran."
+      },
+      "build_partial": {
+        "receipt": "design/agent-reports/w14-stage2-fixed-build-partial/receipt.json",
+        "written": 9,
+        "genuine_failures": 9,
+        "full_baseline": false
+      },
+      "build_partial_2": {
+        "new_tests": 15,
+        "expected_selection": "13RED/2GREEN observed piecemeal; full baseline gate still owed",
+        "legacy_selection": "32run10pass22fail at legacy-r1;20expected corrections/page failures and2author helper setup errors, one resolved by explicit placeholder filling, one exposes false accepted plan premise",
+        "static": "quote/runs/inventory/debt checks PASS before latest helper placeholder completion",
+        "limits": "Later legs after first failure unexecuted. No runtime/mutant/manual/review acceptance."
+      },
+      "build_baseline": {
+        "receipt": "design/agent-reports/w14-stage2-fixed-build-baseline/receipt.json",
+        "discovered": 15,
+        "run": 15,
+        "failed": 13,
+        "passed": 2,
+        "causes_reviewed": true
+      },
+      "runtime_checkpoint": "081d0a2c",
+      "snapshots_checkpoint": "9e8c2b50",
+      "regression_response": {
+        "receipt": "design/agent-reports/w14-stage2-fixed-regression-response/receipt.json",
+        "owners": 49,
+        "inventory_self_tests": 38,
+        "full_gate": "owed on response"
+      }
+    },
+    "specification": "design/SPEC_w14_stage2_fixed_advice.md",
+    "plan": "design/PLAN_build_w14-stage2-fixed-advice.md",
+    "fixed_advice_spec_review": {
+      "candidate": "233103f910db51bf195bc4faa936a7e7e9833c5e",
+      "report_commit": "0cb30a62",
+      "counts": "0C/0I/0M/0N",
+      "report": "design/agent-reports/w14-stage2-fixed-spec-r2.md"
+    },
+    "fixed_advice_plan_review": {
+      "candidate": "066cffe810900dfe340e9b97ddfcd39264d0afd9",
+      "round": 2,
+      "counts": "0C/0I/0M/0N",
+      "report": "design/agent-reports/w14-stage2-fixed-plan-r2.md",
+      "persist_commit": "f0241a86",
+      "report_sha256": "f27c019701c55530949120c36fc80bb96d4402e35777d138866147e4538e396a",
+      "status": "accepted at plan boundary; runtime Critical stays open"
+    },
+    "accepted_plan_checkpoint": "5166a22d4769e6d5efab45d473306674702f2f85",
+    "fixed_empty_query_response": {
+      "architect_commit": "d8e32feb",
+      "response_commit": "c8399e18",
+      "status": "accepted0C/0I/0M/0N; report preservedd04e90c9",
+      "report": "design/agent-reports/architect-w14-fixed-empty-migration-query.md"
+    },
+    "previous_contract_status": "Specification accepted: whole-artifact r2 of233103f9 returned0C/0I/0M/0N, report persisted0cb30a62. Inherited runtime Critical stays build-owned.",
+    "build_pull_request": 127,
+    "toolkit_companion": {
+      "head": "3d6cc7fc4b675056c2f3d90ed57e47116b3d4627",
+      "source": "76c2698c",
+      "pr": 121,
+      "ci": "finalhead25SUCCESS/6expectedSKIP",
+      "local": "audit/158guard/15flag-mutants/PDF544/HTML PASS",
+      "independent_review": "both0C/0I/0M/0N",
+      "master_pin": "c0a99dfba5382e1b4cf533e6486b377cc39eb21a",
+      "merge_commit": "c0a99dfba5382e1b4cf533e6486b377cc39eb21a"
+    }
+  },
+  "specification": "design/SPEC_w14_stage2_plan_analysis.md",
+  "plan": "design/PLAN_build_w14-stage2-plan-analysis.md",
+  "planned_specification": "design/SPEC_w14_stage2_plan_analysis.md",
+  "completed_fixed_integration": {
+    "status": "merged and installed; owned FIXED correction debts closed",
+    "mr_merge": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+    "mr_final_head": "07029b4f6698c0b9f9429a572d95cd9c68a53cc4",
+    "toolkit_merge": "c0a99dfba5382e1b4cf533e6486b377cc39eb21a",
+    "ci": "10SUCCESS/1SKIP; macOS skip has CI run decision SUCCESS",
+    "merge_check": "PASS on exact final head",
+    "reviews": "two complementary whole-diff reviews0C/0I; one evidence-wording Nit deferred",
+    "held_prs": [
+      125,
+      126
+    ],
+    "ancestry_verified": true,
+    "remote_merged_heads_deleted": true,
+    "local_branches_worktrees_preserved": true,
+    "installed_version": "mr 0.1.0-dev (5b9a17bb)",
+    "validation_reused_from": "caa90bf8; runtime/test/workflow inputs unchanged after41ee012f review, except earlier reviewed portability workflowad960189",
+    "not_complete": "W14 stage2 public-plan analysis and GUI, stages3\u20135 remain",
+    "install_uncompressed_sha256": "894f9c06200903dffb94f90ec8c1643a4405e4316d4e89b9cbbeeab05ca43769",
+    "artifacts": {
+      "install.log.gz": "a5e36a28245d526515b510e5a4d83c758b9517e1dd90a53fec23beec8fb65075",
+      "mr-fixed-ancestry.json": "2649aa15a399ac33194d8a59ae849a3d9c7568f01dc6397ac5c0d5c6768de214",
+      "mr-fixed-install-receipt.json": "cbb662216f31a04ebb45abcd58e02eab423b16b1cf8f653b909792e08be736cb",
+      "mr-integration-pr127.json": "a5c79396b78194e6c8b489577e871c509f098381a7cac9c62b2c93e80f68b465",
+      "mr-pr127-mergecheck-07029b4f.log": "3712f29a3da9b648cc532a372cffb85f038bcf3af08e4ba6a4dea0a1e1358e4e",
+      "mr-pr127-merged.json": "00c224f32c86beca1826a997a7b8265c6173dce9c93e1c112eef056863eae024",
+      "completion-static.log": "c912e5d4d0cab13b87848ce1530e31eb7e0b63ce52883b05cedc0c5fa06cbed5"
+    },
+    "completion_metadata_gate": "PASS static spec/TRACE/inventory38/coverage67; no runtime rerun for metadata"
+  },
+  "current_phase": "full local implementation gate PASS; platformCI/reviews next",
+  "spec_review_r1": {
+    "candidate": "e1fce03164568df3954df55164d8d2c5d42395db",
+    "reports": [
+      {
+        "commit": "7b426d55",
+        "counts": "0C/3I/1M/0N",
+        "slice": "s1"
+      },
+      {
+        "commit": "52c26682",
+        "counts": "0C/3I/1M/0N",
+        "slice": "s2"
+      }
+    ],
+    "unique_important": 4,
+    "deferred_minor": "w14-plan-spec-r1-trace-totals",
+    "severity_overlap": "S1-M1 needs projection is the same issue as S2-I3; parent verified Important because the current comparison contract otherwise leaves an ordinary case undecided."
+  },
+  "spec_review_r2": {
+    "candidate": "8bd52aedea14f0c372cd702ab53ba7c6b2734172",
+    "reports": [
+      {
+        "slice": "s1",
+        "commit": "0d75e992",
+        "path": "design/agent-reports/w14-stage2-plan-spec-r2-s1.md",
+        "sha256": "2cd2786c065f2a34e0c57945512ba239f2b1deeff61b8ac928abc30157e776d5",
+        "counts": "0C/0I/0M/0N"
+      },
+      {
+        "slice": "s2",
+        "commit": "32636c84",
+        "path": "design/agent-reports/w14-stage2-plan-spec-r2-s2.md",
+        "sha256": "8f0bea179b5accc9c090580f282f991600466822509ae73c9ad666bc79caab0b",
+        "counts": "0C/0I/0M/0N"
+      }
+    ],
+    "read_verified_preserved_before_acceptance": true,
+    "agents_closed": true,
+    "normative_fold_needed": false,
+    "deferred": "w14-plan-spec-r1-trace-totals"
+  },
+  "spec_integration": {
+    "pr": 128,
+    "head": "e12e956e9dee6dc3ad786148bb88e0ea40593358",
+    "merge": "633a616029f2c8daefe86342bc90ad5ee436257e",
+    "checks": "10SUCCESS/1SKIP; successful decision justifies macOS",
+    "merge_check": "PASS exact head",
+    "head_merge_master_ancestry": true,
+    "merged_tree_equals_head": true,
+    "remote_head_deleted": true,
+    "local_preserved": true,
+    "runtime_reinstalled": false,
+    "coordinator_evidence": "coordinator/evidence/w14-stage2-plan-spec-integration/"
+  },
+  "active_pr": null,
+  "plan_review_r1": {
+    "candidate": "2fc6bb7338d7a74e41c57cc7f9ac678c5e06dd3a",
+    "reports": [
+      {
+        "slice": "s1",
+        "commit": "ea2a7aff",
+        "counts": "0C/1I/0M/0N"
+      },
+      {
+        "slice": "s2",
+        "commit": "a2472548",
+        "counts": "0C/3I/0M/0N"
+      }
+    ],
+    "unique_important": 3,
+    "overlap": "S1-I1=S2-I2",
+    "parent_read_and_reproduced_before_response": true,
+    "agents_closed": true
+  },
+  "scope_update": "User: do not work on stages3\u20135; remainingStage2 only.",
+  "initial_plan_gate_history": {
+    "kind": "full local plan gate passed; independent acceptance/platform CI pending",
+    "inventory": {
+      "planned_tests": 23,
+      "public_baseline": 20,
+      "private_companions": 3,
+      "spec_paragraphs": 102,
+      "public_schema_items": 44,
+      "preserved_test_bodies": 127,
+      "explicit_plan_legs": 7
+    },
+    "checker_selftests": {
+      "inventory": 14,
+      "evidence": 8,
+      "result": "PASS; synthetic checker cases only"
+    },
+    "signature_preflight": "2e8e12f8; 44schema items,1positive/5intended compile failures, no analyzer invoked",
+    "not_covered": "remote CI, independent acceptance, analyzer/runtime-signature/proof/mutants/GUI",
+    "receipt": "design/agent-reports/w14-stage2-plan-gate-r1/receipt.json",
+    "source_candidate": "1036a7ac5dcfba1262fad803a1b0eef4c7553273",
+    "compiled_missing_test_probe": "Compilation succeeded,0of23new tests, ordinary inventory correctly rejected; explicit absence check passed",
+    "full_linux": "4476PASS/34SKIP,3doctests,31Core31.1 and all selected lint/doc/vendor/TRACE/CIselftests/manual PASS",
+    "negative_command_probes": 6
+  },
+  "plan_response_r1": {
+    "status": "accepted by both whole-artifactR2 reviews; no further normative fold",
+    "unique_reviewer_important": 3,
+    "additional_parent_finding": "P1: plural-only Summary rejected real one-test run; original failed probe retained and same captured runtime rechecked.",
+    "report": "design/agent-reports/w14-stage2-plan-response-r1.md",
+    "source_runtime_changed": false
+  },
+  "plan_review_r2": {
+    "candidate": "0325c6649d434962a15b6a806ae437d71386c5b7",
+    "reports": [
+      {
+        "slice": "s1",
+        "commit": "ece24c3c74af2bea8ce26a68b8941a4c38d223ae",
+        "path": "design/agent-reports/w14-stage2-plan-review-r2-s1.md",
+        "sha256": "9fd2c01bca6c05c6aa66a5daa3cdf470b087254130024dc9d076c07549d63f84",
+        "counts": "0C/0I/0M/0N",
+        "fold_attribution": "0C/0I/0M/0N",
+        "pre_existing": "0C/0I/0M/0N"
+      },
+      {
+        "slice": "s2",
+        "commit": "328772b6e7cb2d37b8026ce2a682e93a4464f72a",
+        "path": "design/agent-reports/w14-stage2-plan-review-r2-s2.md",
+        "sha256": "f05e795e5ce27f37ee7ba72b56d7d8611db9d5ec3a412648075395baaccf9c07",
+        "counts": "0C/0I/0M/0N",
+        "fold_attribution": "0C/0I/0M/0N",
+        "pre_existing": "0C/0I/0M/0N"
+      }
+    ],
+    "parent_read_full_reports": true,
+    "agents_closed": true,
+    "acceptance_receipt": "design/agent-reports/w14-stage2-plan-acceptance/receipt.json",
+    "normative_fold_needed": false
+  },
+  "plan_integration": {
+    "pr": 129,
+    "head": "af4109e56b0867291c9093dabee4c87071b03b55",
+    "merge": "11b851a63a4d994ded5a3ac2bf44decc69c9b840",
+    "ci_run": 41218818748,
+    "ci": "9SUCCESS/1justifiedmacOSSKIP",
+    "mergecheck": "PASS",
+    "ancestry_and_equal_tree": true,
+    "remote_merged_head_deleted": true,
+    "local_preserved": true,
+    "reinstalled": false,
+    "coordinator_receipt": "coordinator/evidence/w14-stage2-plan-integration/receipt.json"
+  },
+  "accepted_plan_validation_history": {
+    "kind": "R1 response local gate and exact0325c664CI PASS; both R2 reviews0C/I; final metadata-headCI pending",
+    "receipt": "design/agent-reports/w14-stage2-plan-response-r1/receipt.json",
+    "inventory": {
+      "planned_tests": 23,
+      "public_baseline": 20,
+      "private_companions": 3,
+      "spec_paragraphs": 102,
+      "public_schema_items": 44,
+      "preserved_test_bodies": 127,
+      "preserved_compiled": 127,
+      "preserved_passed": 127,
+      "explicit_plan_legs": 7
+    },
+    "checker_selftests": {
+      "inventory": 20,
+      "evidence": 10,
+      "result": "PASS"
+    },
+    "actual_checker_controls": "20asserting public failures and1private failure accepted; reviewer1assert+19setup-panics rejected. Not analyzer evidence.",
+    "full_linux": "4476PASS/34SKIP,3doctests,31Core31.1; lint/doc/vendor/TRACE/CIselftests/manual PASS",
+    "signature_preflight": "44schema items,1positive/5intended compile failures, no analyzer invoked",
+    "not_covered": "analyzer/runtime-signature/proof/mutants/GUI; final delivery-headCI pending",
+    "remote_ci": {
+      "head": "0325c6649d434962a15b6a806ae437d71386c5b7",
+      "run": 41217040737,
+      "result": "9SUCCESS/1justifiedmacOSSKIP"
+    }
+  },
+  "current_phase_validation": {
+    "kind": "Incomplete normalization checkpoint",
+    "receipt": "design/agent-reports/w14-stage2-plan-normalization-checkpoint/receipt.json",
+    "workspace_test_check": "PASS",
+    "temporary_unused_warnings": 2,
+    "earlier_focused": "1PASS no_epoch;1expectedFAIL policy at unfinished counts.paths",
+    "latest_focused": "5PASS/1expectedFAIL policy counts.paths;exit100, four existing owners and no_epochPASS",
+    "complete_build": false
+  },
+  "public_red_authoring": {
+    "receipt": "design/agent-reports/w14-stage2-plan-public-red-authoring/receipt.json",
+    "public_compiled": 20,
+    "public_assertion_failures": 20,
+    "preserved_compiled": 127,
+    "complete_case_audit": false,
+    "implementation_started": false
+  },
+  "hot_needs_architect": {
+    "report": "design/agent-reports/architect-w14-plan-hot-needs.md",
+    "persist_commit": "9cb6092b",
+    "counts": "0C/1I/0M/0N inherited acceptance-fixture contradiction",
+    "prior_rulings_changed": 0,
+    "status": "Normative correction accepted; separate inherited range test fixed and accepted"
+  },
+  "correction_r1": {
+    "commit": "304115d3",
+    "report": "design/agent-reports/w14-stage2-plan-hot-needs-correction-r1.md",
+    "counts": "0C/1I/0M/0N pre-existing;0fold",
+    "finding": "No-epoch member-range case stopped at width; exact fix applied, re-review pending"
+  },
+  "prepared_extraction": "Restored and consumed by normalization; no patch reapply needed",
+  "correction_r2": {
+    "report": "design/agent-reports/w14-stage2-plan-hot-needs-correction-r2.md",
+    "commit": "aa421189",
+    "candidate": "cac32fac",
+    "counts": "0C/0I/0M/0N"
+  },
+  "usage_resilience": "User reiterated impending usage limit; push every meaningful step and exact resume status.",
+  "private_counting_red": {
+    "receipt": "design/agent-reports/w14-stage2-plan-private-counting-red/receipt.json",
+    "compiled": 1,
+    "own_assertion_failures": 1,
+    "exit_code": 100,
+    "implementation_started": true
+  },
+  "private_counting_green": {
+    "receipt": "design/agent-reports/w14-stage2-plan-counting-checkpoint/receipt.json",
+    "passed": 1,
+    "exit_code": 0,
+    "complete_build": false,
+    "preserved_tests": 4
+  },
+  "private_invariant_red": {
+    "receipt": "design/agent-reports/w14-stage2-plan-private-invariant-red/receipt.json",
+    "compiled": 1,
+    "own_assertion_failures": 1,
+    "exit_code": 100,
+    "implemented": true
+  },
+  "shared_paths_checkpoint": {
+    "receipt": "design/agent-reports/w14-stage2-plan-paths-checkpoint/receipt.json",
+    "private_passed": 2,
+    "public_passed": 6,
+    "preserved": "127compiled/127PASS/exit0; no jobs",
+    "complete_build": false
+  },
+  "graph_checkpoint": {
+    "receipt": "design/agent-reports/w14-stage2-plan-graph-checkpoint/receipt.json",
+    "public": "15PASS/4FAIL",
+    "collaborators": "explicit unfinished scaffold",
+    "unexpected": "Needs ordering fixture sanity refusal; diagnosis required",
+    "complete_build": false
+  },
+  "private_budget_red": {
+    "receipt": "design/agent-reports/w14-stage2-plan-private-budget-red/receipt.json",
+    "compiled": 1,
+    "own_assertion_failures": 1,
+    "exit_code": 100,
+    "implemented": false
+  },
+  "collaborators_checkpoint": {
+    "private_companions_passed": 3,
+    "receipt": "design/agent-reports/w14-stage2-plan-collaborators-checkpoint/receipt.json",
+    "full_acceptance": false
+  },
+  "needs_ordering_response": {
+    "report_commit": "b311e8ad",
+    "result": "1 compiled/PASS onRust1.85",
+    "receipt": "design/agent-reports/w14-stage2-plan-needs-ordering-response/receipt.json"
+  },
+  "hot_refusal_response": {
+    "report_commit": "c4349aae",
+    "compiled": 23,
+    "passed": 23,
+    "exit_code": 0,
+    "clippy_exit": 101,
+    "receipt": "design/agent-reports/w14-stage2-plan-hot-refusal-response/receipt.json"
+  },
+  "candidate_checkpoint": {
+    "clippy_exit": 0,
+    "receipt": "design/agent-reports/w14-stage2-plan-candidate-checkpoint/receipt.json",
+    "proof": "design/agent-reports/w14-stage2-plan-implementation-proof.md",
+    "mutation_runner": "design/agent-reports/w14-stage2-plan-mutations/runner.py",
+    "all23_preceding_source": "1b5b17f6",
+    "source_commit": "51ed0859"
+  },
+  "mutations_progress": {
+    "source_commit": "51ed0859",
+    "killed_with_passing_controls": [
+      "collaborator-exhaustion-never",
+      "quorum-all-seats",
+      "collapsed-known-empty",
+      "missing-map-identity",
+      "no-epoch-zero",
+      "root-child-index-only",
+      "regrow-first-nonempty",
+      "needs-parent-or-letter-order"
+    ],
+    "remaining": [],
+    "receipt_root": "design/agent-reports/w14-stage2-plan-mutations",
+    "controls_passed": 9,
+    "mutant_assertion_failures": 9,
+    "evidence_receipt": "design/agent-reports/w14-stage2-plan-implementation-evidence/receipt.json"
+  },
+  "implementation_gate": {
+    "runtime_commit": "51ed0859caf71f97439dfd6877384064f0716ca1",
+    "exit_code": 0,
+    "new_tests_passed": 23,
+    "preserved_compiled_passed": 127,
+    "runtime_passed": 4499,
+    "runtime_skipped": 34,
+    "doctests_passed": 3,
+    "core_regtests_passed": 31,
+    "receipt": "design/agent-reports/w14-stage2-plan-full-gate/receipt.json"
+  }
+}

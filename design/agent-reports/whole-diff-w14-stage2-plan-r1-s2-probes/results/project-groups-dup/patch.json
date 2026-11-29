@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "                if !groups.contains(&group) {\n                    groups.push(group);\n                }",
+ "new": "                groups.push(group);"
+}

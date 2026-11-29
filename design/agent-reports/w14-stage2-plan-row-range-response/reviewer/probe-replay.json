@@ -1,0 +1,34 @@
+{
+  "library": "target/w14s2-plan-runtime/debug/deps/libmr_codec-55a0cf341aafc65a.rlib",
+  "library_sha256": "4cfa1f85f618fca7d7c45e391d2c4723752e0c4f47dac91899dc01d8c7a54125",
+  "results": [
+    {
+      "probe": "plan_hot_parity_probe",
+      "source_sha256": "722fe9c4253d16c509d4a922b975824432059a65998c87d19d7875cd233d4e1a",
+      "compile_exit": 0,
+      "runtime_exit": 0,
+      "log_sha256": "addf52d7bbeb212b98c41b84bbc7033515885e6cf5aaae6c4974765b4859d164"
+    },
+    {
+      "probe": "plan_needs_projection_probe",
+      "source_sha256": "55f45a9dd0ab4aa2c6b2757ec81b99e5a1f6c6bcfed34ff2726136819076a787",
+      "compile_exit": 0,
+      "runtime_exit": 0,
+      "log_sha256": "af867932c265d171fbc8ca2a322af03accac9f3527b9b9ea866b18aba48a8d0e"
+    },
+    {
+      "probe": "plan_needs_path_probe",
+      "source_sha256": "17e28291661c8442d306345b54f276e2224578874d37d062ecb4c63881d8859a",
+      "compile_exit": 0,
+      "runtime_exit": 0,
+      "log_sha256": "e56d1ffb68f77eeb859e7756c38fd1780f648128ab4e6ce7a0808dbe6d6efda0"
+    },
+    {
+      "probe": "plan_boundary_probe",
+      "source_sha256": "3b5037a8074ca6b3c5d3da822911467b17cce45791a0845a82176aa74fd27847",
+      "compile_exit": 0,
+      "runtime_exit": 0,
+      "log_sha256": "cfeb2a1a50300a112cdc9629c12ae960f01b3d510aa2d4b527bf3f2edce3903f"
+    }
+  ]
+}

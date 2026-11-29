@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "result.sort_by_key(|m| m.stored);",
+ "new": "result.sort_by_key(|m| m.typed);"
+}

@@ -1,0 +1,29 @@
+M1: killed by fj3_at50_source_root_plate, fj3_carriers_held_hot_seat, fj3_carriers_held_signer, fj3_destroyed_at44_at46_forms, fj3_destroyed_held_is_carrier, fj3_destroyed_plate_only, fj3_destroyed_rerun_adding_held, fj3_destroyed_root, fj3_destroyed_root_letters_rerun, fj3_held_hot_seat_not_parent, fj3_hot_counted_as_gone_line, fj3_hot_gone_three_conditions
+M2: killed by fj3_destroyed_at43_path_words, fj3_destroyed_successor_line_empty, fj3_hot_counted_as_gone_line
+M3: killed by fj3_destroyed_at43_time_forms
+M4: killed by fj3_destroyed_successor_line_empty
+M5: killed by NONE (survives)
+M6: killed by fj3_destroyed_gone_why_forms
+M7: killed by fj3_destroyed_gone_why_forms
+M8: killed by fj3_carriers_held_signer, fj3_destroyed_gone_why_forms, fj3_destroyed_lines_order, fj3_destroyed_never, fj3_destroyed_root_letters_clause, fj3_hot_counted_as_gone_line
+M9: killed by fj3_destroyed_hot_parent_compromised, fj3_destroyed_lines_order
+M10: killed by fj3_destroyed_at44_at46_forms, fj3_destroyed_item_lines
+M11: killed by fj3_destroyed_at44_at46_forms
+M12: killed by fj3_destroyed_at44_at46_forms, fj3_destroyed_lines_order
+M13: killed by fj3_destroyed_at44_at46_forms, fj3_destroyed_lines_order
+M14: killed by fj3_at50_forms_order
+M15: killed by fj3_at50_forms_order, fj3_held_hot_seat_not_parent
+M16: killed by fj3_hot_gone_three_conditions
+M17: killed by fj3_at50_forms_order, fj3_carriers_held_signer, fj3_destroyed_held_is_carrier, fj3_destroyed_plate_only, fj3_destroyed_root
+M18: killed by fj3_at50_forms_order
+M19: killed by fj3_at50_source_root_plate, fj3_destroyed_root_letters_rerun
+M20: killed by fj3_destroyed_at43_several_cards, fj3_destroyed_successor_line_empty
+M21: killed by fj3_destroyed_at43_time_forms
+M22: killed by fj3_destroyed_at43_time_forms
+M23: killed by fj3_destroyed_at43_time_forms
+M24: killed by NONE (survives)
+M25: killed by fj3_at50_forms_order, fj3_at50_source_root_plate, fj3_destroyed_remedies_run
+M26: killed by fj3_destroyed_at43_path_words
+M27: killed by fj3_destroyed_at43_path_words
+M28: killed by fj3_destroyed_at43_path_words
+M29: killed by NONE (survives)

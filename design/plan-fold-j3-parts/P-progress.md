@@ -1,0 +1,25 @@
+# P progress
+- Worktree /scratch/code/shibboleth/mr-j3-sec-P created at c54b294f (detached). Nothing else done.
+- Next: read spec 5f, TRACE J3 rows for P, J2 step 7 (plan), the generator script.
+- Read: briefs, spec 5f pages + status entry + Build impact, TRACE J3 P rows (scratch copy), J2 step 7. Next: read code (generator, error.rs, RPI, tests).
+- Read code: generator script, error.rs, RPI (2 sections differ from spec: 7, 12; scratch tool P-src/rpi_vs_spec.py), fj2_pages.rs (fj2_proc_later_cards_text pins J2's "Loss and theft" sentence: must be rewritten too), fi10 fi_help, fh_1. Replacing-a-seat clause: generator must apply §5f item 2 to §5e page.
+- Next: probe test in worktree fj3_pages.rs (temporary) to measure run legs.
+- Measured at base (probe, removed later): first-steps/root/kept-as-lost los runs exit 0; AT33/AT34 texts OK; export S+N names live/retired/carried; member K=1/K=0/RV texts OK; K=1+H-plate exits 0 with "warning: plate at m/270028'/1'/34': no seat of this card" (TRACE says exit 1: E800 needed). export with no keys refuses "mr: export needs the keys: --keys MK1_PLATES or --seeds SEEDS" (r3 M-3).
+- Plan: GREEN = generator (+7 pages from 5f, §5f item 2 rewording of Replacing a seat), error.rs size 13, RPI edits (sec 7, 12), un-ignore fh_1/fi_help. RED = 12 rows + new rows fj3_proc_ms_encode_runs (r1 M-8), fj3_proc_first_steps_live_card (r3 M-3); rewritten fj1_proc_list, fj1_proc_help_appends_pages, fj2_proc_list_and_help, fj2_proc_page_replacing_a_seat, fj2_proc_later_cards_text, fi_help body. Candidate Q: heir page prints "(§7a)" and "(review r4 I-3)" (recommend A verbatim).
+- Next: edit generator in worktree.
+- DONE (scratch commit, see `git -C /scratch/code/shibboleth/mr-j3-sec-P log`): generator extended, pages regenerated (13; sha256 27f4b44c… fold_j_pages.in), error.rs [..;13], RPI edits (rpi_vs_spec.py: 0 sections differ).
+- Next: write rows (RED) in fj3_pages.rs + p_ helpers in fj3_common; rewritten tests.
+- Measured: RV's @0 plate in N's member K=1 run in the B-plate's place: exit 1 "mr: the mk1 plates are not bound to this card: ..." (the page's parenthesis holds at a seat's path). E800: H-plate leg -> exit 0 + warning; add RV@0 leg -> exit 1.
+- DONE: P-red.md written (R800-R811, E800), applied on the GREEN-sources scratch commit: 34 tests (P rows + rewritten + fh_1/fi_help run-ignored) pass, fmt 0. Scratch commit "P scratch: RED blocks applied". Tools: P-src/blocks.py (check / sync-append), P-src/rpi_vs_spec.py.
+- Next: write P-green.md edit blocks (P1.. from `git diff c54b294f 6c8c23b7` + un-ignore P edits), then clean replay on fresh worktree copy: RED on c54b294f must fail all P rows; then GREEN; full nextest; mutations.
+- DONE: scratch commit 1effd6ed = final state (GREEN+RED+E). P-planowned.md written (2 TRACE rows + 3 FOLLOWUPS lines; untested yet). P-src/green_blocks.py -> P-src/green-blocks.md (17 GREEN edits P1-P17).
+- IN PROGRESS: replay in the worktree: files reset to c54b294f (`git checkout c54b294f -- crates scripts design`), RED+E applied, RED full nextest running -> target/gate/RED.log. Then: apply P-src/green-blocks.md --step P, regenerate pages, `git diff 1effd6ed` must be empty, full gate -> target/gate/P.log.
+- DONE: P-green.md drafted (placeholders <!-- P-BLOCKS --> for P-src/green-blocks.md and <!-- P-CHECKS --> for measured checks); mutations M1-M7 still to run; Rows table mutation for ms_encode row: use M7 (drop "(`ms encode --phrase -`)" from RPI P14).
+- RED v1 measured (helpers in row file): 4082 run, 4059 passed, 23 failed (14 P rows + 5 rewritten + V's 4 later rows), 35 skipped; build/fmt/clippy 0. Then moved `J3_PAGES`/`tip_fill` into fj3_common as P_J3_PAGES/p_tip_fill (R800); RED re-run in progress (files = c54b294f + revised RED + E800), log target/gate/RED.log.
+- part_p tested on scratch copy: TRACE 4090 -> 4092 quoted rows, quote check 0 new 0 stale.
+- Next: apply P-src/green-blocks.md --step P, regenerate, diff vs final, full GREEN gate (target/gate/P.log), sec-check, mutations (P-src/mutate.sh), fill P-green.md placeholders, summary.
+- RED replay (revised blocks) commit 91c3a795: build/fmt/clippy 0; 4082 run, 4059 passed, 23 failed (same list as v1), 35 skipped. GREEN blocks applied from P-green.md (17 edits, 5 files), hashes match. Full GREEN gate running -> target/gate/P-gate.txt. Next: mutate.sh, fill P-CHECKS, summary.
+- GREEN replay commit 26a29ce7: all gates 0; 4084 run, 4080 passed, 4 failed (V's rows homed O/G/S only), 33 skipped; fh_1+fi_help PASS (2); quote 0 new; identities match; sec-check other failing none. Next: mutations.
+- DONE: mutations M1-M8 all killed; P-green.md complete; P-summary.md written. Section P finished.
+- Lead decided P-Q1 = B. design reset to cea58b14 + planowned all parts; RED commit aecece9c: 4082/4059/23 failed (same list), 35 skipped. GREEN applied; next full GREEN gate.
+- GREEN commit 43f2248d on the new base: gates 0; 4084/4080/4 failed (V's O/G/S rows), 33 skipped; checker 19 rows, other failing none; new hashes b39cc9e3…/05dd9865… (416/451 lines); mutations same kills. P-green.md (P-D12) and P-summary.md updated. Done.

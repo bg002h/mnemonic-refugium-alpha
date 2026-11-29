@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "PlanTemplate::Custom(text) => at0.text(text.id, Some(1)),",
+ "new": "PlanTemplate::Custom(text) => at0.text(text.id, Some(2)),"
+}

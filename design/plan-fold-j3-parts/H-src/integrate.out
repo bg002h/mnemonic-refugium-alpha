@@ -1,0 +1,23 @@
+O a6296a8ccd7b7782132f72558ed02d9d82acb021  G 245f96807f36a05b874f15a3c5587c9a8ea3a4d9  S c91a1eece448ddf228ca3167d2327466a32d9013
+plan-edits: applied 20 edit(s) of step R to 2 file(s)
+plan-edits: applied 3 edit(s) of step H to 3 file(s)
+        PASS fj3_at47::fj3_at48_chain_cards_order
+        PASS fj3_at47::fj3_at48_member_no_plates
+        PASS fj3_at47::fj3_at48_member_runs
+        PASS fj3_at47::fj3_at48_no_path
+        PASS fj3_at47::fj3_at48_not_gone
+        PASS fj3_at47::fj3_at48_older_epoch_once
+        PASS fj3_at47::fj3_at48_r_empty
+        PASS fj3_at47::fj3_at48_r_empty_destroyed_rerun
+        PASS fj3_at47::fj3_at48_shortfall
+        PASS fj3_at47::fj3_at48_text
+        PASS fj3_at47::fj3_at48_time_and_both_forms
+        PASS fj3_at47::fj3_compute_renumbered_shape
+        PASS fj3_at47::fj3_held_binds_by_seed
+        PASS fj3_at47::fj3_held_hot_seat
+        PASS fj3_at47::fj3_od_at43_compromised_older_epoch
+        PASS fj3_at47::fj3_od_at43_reads_e_s
+        PASS fj3_at47::fj3_od_at48_reads_e_s
+        PASS fj3_at47::fj3_od_e_s_past_slot_end
+        PASS fj3_at47::fj3_om_at43_not_compromised_older_epoch
+     Summary [   0.374s] 19 tests run: 19 passed, 2865 skipped

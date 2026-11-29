@@ -1,0 +1,6 @@
+('frozen-member-probe', 'compile', 0)
+('frozen-member-probe', 'run', 101)
+('original-needs', 'compile', 0)
+('original-needs', 'run', 101)
+('replacement-needs', 'compile', 0)
+('replacement-needs', 'run', 0)

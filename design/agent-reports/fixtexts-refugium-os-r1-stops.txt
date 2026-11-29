@@ -1,0 +1,158 @@
+# Fix texts: refugium-os note r1 fold STOPs (architect, Claude Opus 5.5, claude-opus-5-5)
+# Base 1781408f. Report: design/agent-reports/architect-refugium-os-r1-fold-stops.md
+# Format: coordinator scripts/fold-check.sh. A design note has no RED rows.
+gate: git diff --check 1781408f HEAD
+allow: design/agent-reports/*
+
+# 5. Rulings record (header Status line; absorbs N-1's header point for B35-B39)
+@@ file design/DESIGN_refugium_os.md
+@@ anchor
+Brian's rulings B28-B34 and M1-M17 (fold by Claude Sonnet 5.5, claude-sonnet-5-5).
+@@ old
+Brian's rulings B28-B34 and M1-M17 (fold by Claude Sonnet 5.5, claude-sonnet-5-5).
+@@ new
+Brian's rulings B28-B34 and M1-M17 (fold by Claude Sonnet 5.5, claude-sonnet-5-5). The fold of
+review r1 records B35-B39: B35 confirms the TUI form (§2.2); B36 rules O4, `ID=mr-sitting-stick` in
+`/etc/os-release` and the kernel release suffix `-mr-sitting` (§1.5, §2.9 and §3 O4 do not carry the
+values yet: FOLLOWUPS `os-note-r1-n1`); B37 puts `hot-parent-passphrase` in I2 (§2.6, §2.12); B38
+adds `mr-sitting verify` (§2.3, §2.8); B39 offers the root plate's set-id label after `create`
+(§2.13).
+@@ end
+
+@@ file design/DESIGN_refugium_os.md
+@@ anchor
+B1-B34, N1-N5;
+@@ old
+B1-B34, N1-N5;
+@@ new
+B1-B39, N1-N5;
+@@ end
+
+# 7. §2.3 synopsis for `mr-sitting verify` (B38)
+@@ file design/DESIGN_refugium_os.md
+@@ anchor
+  `mr child`'s job, same flags and texts (B16).
+@@ old
+@@ new
+- `mr-sitting verify --plan <file> --hand-back <file>`: the §2.8 verify step alone, for a plate the
+  hand-back marks `verified no`; writes nothing (B38).
+@@ end
+
+# 8. §2.6: restore the period (and point at the section the bullet lives in)
+@@ file design/DESIGN_refugium_os.md
+@@ anchor
+- I2 carries no 'has a passphrase' flag, except `hot-parent-passphrase` (above)
+@@ old
+- I2 carries no 'has a passphrase' flag, except `hot-parent-passphrase` (above)
+@@ new
+- I2 carries no 'has a passphrase' flag, except `hot-parent-passphrase` (§2.12).
+@@ end
+
+# 2a. §2.8 session order: the hot child after every existing key's letter
+@@ file design/DESIGN_refugium_os.md
+@@ anchor
+**Order of the session**: make every key -> record each
+@@ old
+**Order of the session**: make every key -> record each
+@@ new
+**Order of the session**: make every key (the hot child is derived after every `existing` key's
+  letter is read, with those letters in `taken`: `hot-taken` plus the letters read, §2.11) -> record each
+@@ end
+
+# 1 + 2b. §2.11 descriptions of hot-seat, hot-floor, hot-taken
+@@ file design/DESIGN_refugium_os.md
+@@ anchor
+- `hot <letter> <12|24>` (optional): the hot child's parent and length; `hot-path` lines are the
+@@ old
+- `hot <letter> <12|24>` (optional): the hot child's parent and length; `hot-path` lines are the
+  BIP 86, 84, 49, 44 accounts and the hot seat's path, as `create --hot-key` wants them.
+@@ new
+- `hot <letter> <12|24>` (optional): the hot child's parent and length; `hot-path` lines are the
+  BIP 86, 84, 49, 44 accounts and the hot seat's path, as `create --hot-key` wants them. A `hot`
+  line requires the three lines below.
+- `hot-seat @<j>`: the seat the hot child fills, as `create --hot @j` takes it (mr-gui computes it,
+  as it does every seat); `mr-sitting` copies it unchanged into I2's `hot` block (§2.12).
+- `hot-floor <none|0..15>`: the parent's floor (spec §5c 'One floor per parent', L18543-18561),
+  which mr-gui computes from the history input it will give `create`, and then gives `create` that
+  same input: the highest index, at either length, that the child entry of a `--sibling` or
+  `--bundle-card` card names for this parent, or that a `--retire-child <letter>/<len>/<i>` names;
+  `none` when no input names one (as with `--first-hot-child` and no other card naming the
+  parent). mr-gui cannot confirm or disprove a card (that needs seed <letter>), so it counts every
+  card whose child entry names this parent; a card `create` disproves then only raises this floor
+  above `create`'s, which skips indexes and never yields one that `create`'s floor check (spec
+  L19495-19500) refuses.
+- `hot-taken <L,…>`: the letters the search counts as taken on this card (spec L18505-18515), comma
+  separated: every seat letter of the plan and every lettered bundle entry's letter (on a
+  successor, also every letter a card given to the run names, spec L21405-21406). The parent's own
+  letter is never free and is not listed; an `existing` key's letter, unknown at export, is added
+  once read (§2.8). `mr-sitting` takes the first index above `hot-floor`, through 15, whose child's
+  letter is neither the parent's nor taken (the search of `hot::hot_child_search`, which is
+  `history::search_above` given the floor), and records it in I2.
+@@ end
+
+# 3b. §2.13 consumer sentence: the label line, not always the letter
+@@ file design/DESIGN_refugium_os.md
+@@ anchor
+Consumers: W6 (builds the SeedHammer job; the letter is engraved as a plain label beside the ms1
+@@ old
+Consumers: W6 (builds the SeedHammer job; the letter is engraved as a plain label beside the ms1
+plate, spec L14614-14617) and `mr-sitting`'s own screens.
+@@ new
+Consumers: W6 (builds the SeedHammer job; beside each ms1 plate it engraves, as a plain label, what
+the plate's `label` line names: for `label default` the spec's default root label, exactly "may hold
+funds at nonstandard derivation paths; keep it; never load it on a signer or online device" (spec
+L15173-15174); for `label <L>` the letter, spec L14614-14617) and `mr-sitting`'s own screens.
+@@ end
+
+# 3a. §2.13 B39: the set-id label after `create`
+@@ file design/DESIGN_refugium_os.md
+@@ anchor
+string's entropy, so W6 derives them for the SeedQR.
+@@ old
+@@ new
+
+Root plates engraved in the session carry the default label (B39). The set-id plain label
+(`create --root-label-set-id`, spec L15196-15206, with T24's warning) names the card's set id, which
+exists only after `create`; it is therefore offered after `create` accepts the card, by mr-gui, as a
+separate optional label beside the root plate, never in place of the default label (B39). The spec
+prints it in place of the default label and only with `--root -`: an erratum (§4).
+@@ end
+
+# 4. I-5: the parity suite's network namespace, a paragraph after the parity paragraph
+@@ file design/DESIGN_refugium_os.md
+@@ anchor
+`grep -c` at 4e927cc7.
+@@ old
+@@ new
+
+In the parity suite both binaries run inside a fresh network namespace with sysfs remounted, so
+`/sys/class/net` holds only `lo` and the network test prints nothing:
+`unshare -rnm sh -c 'mount -t sysfs sysfs /sys && exec <binary> <args>'`
+(Linux, unprivileged user namespaces; a bare `unshare -rn` still shows the host's interfaces in
+`/sys/class/net`). The shipped binary has no switch, env var or cfg that skips the network test. Separate rows, outside the parity suite, run `mr-sitting`
+with real netdevs and check the signet warning and the mainnet refusal.
+@@ end
+
+# 3 (erratum B39 makes). §4
+@@ file design/DESIGN_refugium_os.md
+@@ anchor
+- Spec and DN §2.8 "a grown seed carries no passphrase" (L30433): superseded by B29.
+@@ old
+@@ new
+- Spec L15196-15206, `create --root-label-set-id` (prints the plain label in place of the default,
+  with `--root -` only): under B39 it is a separate optional label beside a root plate that keeps
+  the default label, offered after `create` (§2.13).
+@@ end
+
+# 6. §3 O3: I2's one passphrase flag (B37)
+@@ file design/DESIGN_refugium_os.md
+@@ anchor
+(I2 carries no flag, for
+@@ old
+(I2 carries no flag, for
+  deniability)
+@@ new
+(I2 carries no
+  such flag for a key, for deniability, except the hot parent's `hot-parent-passphrase`, which
+  `create` and the kit notes need, B37, §2.12)
+@@ end

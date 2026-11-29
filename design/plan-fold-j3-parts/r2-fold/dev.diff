@@ -1,0 +1,219 @@
+diff --git i/crates/mr-cli/src/lost_or_stolen/sweep.rs w/crates/mr-cli/src/lost_or_stolen/sweep.rs
+index 451da018..ba88ca08 100644
+--- i/crates/mr-cli/src/lost_or_stolen/sweep.rs
++++ w/crates/mr-cli/src/lost_or_stolen/sweep.rs
+@@ -153,10 +153,7 @@ fn at48_line(run: &Run, c: usize, k: usize, pieces: &[Piece]) -> Option<Line> {
+         .filter_map(|p| p.short.as_ref())
+         .min_by_key(|x| (x.alternatives.first().map_or(0, |a| a.len()), x.slot));
+     let letters = &card.seat_letters;
+-    let shape = card.shape(k).ok()?;
+-    let map = shape.card_seat_map();
+-    let root = &shape.evaluator().walk().root;
+-    let words = |p: &mr_codec::paths::Path| lost_text::h_path_words(root, &p.leaves, &map, letters);
++    let words = |slot: usize, p: &mr_codec::paths::Path| lost::path_key_words(card, k, slot, p);
+     let digest = (run.cards.len() > 1).then(|| card.digest().to_hex());
+     let name = lost_text::h_shape(k, digest.as_deref());
+     let mut command_printed = false;
+@@ -170,7 +167,7 @@ fn at48_line(run: &Run, c: usize, k: usize, pieces: &[Piece]) -> Option<Line> {
+             lost_text::at48_old_deposits(
+                 &name,
+                 &lost_text::h_relative(r),
+-                &words(&o.path),
++                &words(o.slot, &o.path),
+                 &command(run, c, k, true),
+             )
+         }
+@@ -184,7 +181,7 @@ fn at48_line(run: &Run, c: usize, k: usize, pieces: &[Piece]) -> Option<Line> {
+         };
+         command_printed = true;
+         text.push_str(&lost_text::at48_opens(
+-            &words(&o.path),
++            &words(o.slot, &o.path),
+             &when,
+             &command(run, c, k, true),
+         ));
+@@ -192,7 +189,7 @@ fn at48_line(run: &Run, c: usize, k: usize, pieces: &[Piece]) -> Option<Line> {
+     match short {
+         Some(x) => text.push_str(&lost_text::at48_with(
+             &lost_text::h_letters(&x.alternatives, letters),
+-            &words(&x.path),
++            &words(x.slot, &x.path),
+             first,
+         )),
+         None if opening.is_none() => text.push_str(lost_text::AT48_NO_PATH),
+diff --git i/crates/mr-cli/tests/fj3_at47.rs w/crates/mr-cli/tests/fj3_at47.rs
+index 288d87a7..49a25233 100644
+--- i/crates/mr-cli/tests/fj3_at47.rs
++++ w/crates/mr-cli/tests/fj3_at47.rs
+@@ -1739,6 +1739,32 @@ fn fj3_compute_renumbered_shape() {
+         )
+         .is_none()
+     );
++    // AT48's <path> is AT43's walk (`lost::path_key_words`): a `thresh` with
++    // a lock child reads its remaining quorum (review r2 HK-tail I-1).
++    // `two_seats`' arguments (fj3_common), over one thresh block.
++    let mut a = s(&[
++        "--shapes",
++        &shapes(&[
++            "template wsh(thresh(2,pk(@0),s:pk(@1),sln:after(1001000)))\nslots none\ndelta-blocks 52560",
++        ]),
++        "--seat-map",
++        "B,C",
++        "--keys",
++    ]);
++    a.extend([key('B', 0, 0), key('C', 1, 0)]);
++    a.extend(roles(&N2_ROLES));
++    let th = create(&a);
++    let o = los_on(&[&th], "ms1@1 --held @0");
++    exit(&o, 0);
++    assert_eq!(
++        h_at48_lines(&o),
++        vec![format!(
++            "you cannot sweep shape 0 now with the seeds you hold. Its 1 of {{B, C}} path opens to you at height 1,001,000; then sweep it with `mr member {} --network testnet --epoch E --slot S --for-spend --compromised --height H --time T --seeds THEIR_SEEDS --keys KIT_PLATES KIT_SEAT_CHECKS`.",
++            th.strings.join(" ")
++        )],
++        "{}",
++        out(&o)
++    );
+ }
+ 
+ #[test]
+diff --git i/crates/mr-cli/tests/fj3_los.rs w/crates/mr-cli/tests/fj3_los.rs
+index 3d84379f..5c8f43b2 100644
+--- i/crates/mr-cli/tests/fj3_los.rs
++++ w/crates/mr-cli/tests/fj3_los.rs
+@@ -810,6 +810,29 @@ fn fj3_retired_hot_no_line() {
+         "`hot`: this card has no hot seat; name the signer by the seat whose seed it held, as `signer@<i>`",
+     );
+     assert!(v_retired_lines(&o).is_empty(), "stderr:\n{}", err(&o));
++    // The live successor keeps the hot child (fj1_kits.rs's kept-hot-seat
++    // card: HN's successor replacing @1 with K): no `hot` line.
++    let hn = hn();
++    let k1 = crate::root_fixtures::own_seed('K', 1, "");
++    let (x0, _, _) = hot_children();
++    let mut v = s(&["--supersedes", &hn.value(), "--no-other-addenda"]);
++    v.extend(roles(&["alice=creator:B,K", "bob=heir:K"]));
++    v.extend(s(&[
++        "--replace",
++        "@1",
++        "--word1",
++        &format!("@1={}", k1.word1()),
++        "--keys",
++    ]));
++    v.extend([
++        key('B', 0, 0),
++        key('K', 1, 1),
++        format!("@2={}", record_of(&x0, "m/270028'/1'/2'", NET)),
++    ]);
++    let kept = create(&v);
++    let o = los_on(&[&hn, &kept], "hot --held @0");
++    exit(&o, 0);
++    assert!(v_retired_lines(&o).is_empty(), "stderr:\n{}", err(&o));
+ }
+ 
+ #[test]
+@@ -2166,6 +2189,14 @@ fn fj3_at50_source_root_plate() {
+ #[test]
+ fn fj3_destroyed_item_lines() {
+     let hn = hn();
++    for items in ["--destroyed hot --held @0", "hot --held @0,@1"] {
++        let o = los_on(&[&hn], items);
++        exit(&o, 0);
++        lacks(
++            &out(&o),
++            "seat @2 (hot): assumed safe, since you did not name it",
++        );
++    }
+     let o = los_on(&[&hn], "--destroyed hot --held @0");
+     g_in_order(
+         &o,
+diff --git i/crates/mr-codec/src/lost_text.rs w/crates/mr-codec/src/lost_text.rs
+index f977dd85..3371d835 100644
+--- i/crates/mr-codec/src/lost_text.rs
++++ w/crates/mr-codec/src/lost_text.rs
+@@ -796,85 +796,6 @@ pub fn h_shape(k: usize, digest: Option<&str>) -> String {
+     }
+ }
+ 
+-/// §5f *AT48*, "\<path\> is that path's keys in summary words" (§7
+-/// `address`, *A path in words* and *Lists and groups*: "B", "2 of {B, C,
+-/// F}", "1 of {B, D} and E"): the path's keys only, read from the shape's
+-/// template tree `root` over the path's leaves `leaves` (node ids), each
+-/// key by the letter of its card seat (`map` the shape's mapping, `letters`
+-/// the card's seat map, the hot seat's child letter at the hot seat). A key
+-/// is its letter; a `multi` (any of its four forms) "\<k\> of {…}" with its
+-/// keys' letters; a `thresh` "\<k\> of {…}" with each of its branches on
+-/// the path, a branch of two or more parts in parentheses; a `tr()` key
+-/// path its internal key's letter; any other node its parts on the path
+-/// (an `and` both, an `or` the branch on the path); locks and hashes add
+-/// no word. The parts are joined by " and ".
+-pub fn h_path_words(
+-    root: &crate::tree::ENode,
+-    leaves: &std::collections::BTreeSet<u32>,
+-    map: &crate::paths::CardSeatMap,
+-    letters: &[u8],
+-) -> String {
+-    h_parts(root, leaves, map, letters).join(" and ")
+-}
+-
+-/// [`h_path_words`]' parts of node `n` on the path.
+-fn h_parts(
+-    n: &crate::tree::ENode,
+-    leaves: &std::collections::BTreeSet<u32>,
+-    map: &crate::paths::CardSeatMap,
+-    letters: &[u8],
+-) -> Vec<String> {
+-    use crate::tree::EBody;
+-    let letter = |j: u8| {
+-        letters
+-            .get(usize::from(map.to_card(j)))
+-            .map_or('?', |x| crate::header::letter_char(*x))
+-            .to_string()
+-    };
+-    let on = leaves.contains(&n.id);
+-    match &n.body {
+-        EBody::KeyArg { index } if on => vec![letter(*index)],
+-        EBody::MultiKeys { k, indices } if on => {
+-            let keys: Vec<String> = indices.iter().map(|j| letter(*j)).collect();
+-            vec![format!("{k} of {{{}}}", keys.join(", "))]
+-        }
+-        EBody::Tr { internal_key, tree } => {
+-            let mut v = Vec::new();
+-            if let (true, md_codec::tree::InternalKey::Slot(i)) = (on, internal_key) {
+-                v.push(letter(*i));
+-            }
+-            if let Some(t) = tree {
+-                v.extend(h_parts(t, leaves, map, letters));
+-            }
+-            v
+-        }
+-        EBody::Variable { k, children } => {
+-            let members: Vec<String> = children
+-                .iter()
+-                .map(|c| h_parts(c, leaves, map, letters))
+-                .filter(|p| !p.is_empty())
+-                .map(|p| {
+-                    if p.len() >= 2 {
+-                        format!("({})", p.join(" and "))
+-                    } else {
+-                        p.join(" and ")
+-                    }
+-                })
+-                .collect();
+-            if members.is_empty() {
+-                Vec::new()
+-            } else {
+-                vec![format!("{k} of {{{}}}", members.join(", "))]
+-            }
+-        }
+-        EBody::Children(c) => c
+-            .iter()
+-            .flat_map(|x| h_parts(x, leaves, map, letters))
+-            .collect(),
+-        _ => Vec::new(),
+-    }
+-}
+-
+ /// §5f *Paths*, a relative part's words: "\<n\> blocks" (n without
+ /// separators, as §5f's texts write it) or "\<d\> days" (`v · 512 s` rounded
+ /// down to days).

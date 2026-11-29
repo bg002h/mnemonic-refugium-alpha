@@ -1,0 +1,49 @@
+{
+  "chunk_headers": [
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 42,
+      "count": 4,
+      "index": 0,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "ok": false,
+      "refusal": "chunk format version 1 is not one this release reads (it reads version 15)"
+    },
+    {
+      "ok": false,
+      "refusal": "the mr1 checksum does not verify (mr repair corrects up to 4 substituted characters)"
+    },
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 41,
+      "count": 4,
+      "index": 3,
+      "ok": true,
+      "version": 15
+    }
+  ],
+  "chunks": [
+    "mr1l900ypsqqk9u34gv2p74anypqggqpsfs2ye5hdsqyeeuq9uyfwjrvq7xlexe5zhqjf28yrsqvmyl4ggcrv8tl6td",
+    "mr1r900ypsw2jqr75mkgvvp6cdn6l6jf3x5c4x5z7pdcp4ymm54sq9yp0pvtp22pv57sthnykxetxy346e4pc6elmx6",
+    "mr1l900yps4cqsxyl4cv4dhxm6px28w9r3sksnlmupqdugdknygdf97m9t9nlpd6d355yank4h34yu88fpu8d6mau0m",
+    "mr1l900ypslpdxh4gtqc2eqv2s877uw4970p2cf3cvct0lrhdd2a96pkqmlqrt8at4da26xxxhuqdy7lzmret9k0d"
+  ],
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "string 2: the mr1 checksum does not verify (mr repair corrects up to 4 substituted characters)"
+    }
+  },
+  "name": "m8_chunk_vec_step0_string_layer_first",
+  "note": "chunk 1 at chunk version 1 and a substitution in chunk 2: every string's string layer runs first, so refused at string 2's checksum",
+  "repair": {
+    "exit": 2,
+    "refusal": "string 1: chunk format version 1 is not one this release reads (it reads version 15)"
+  },
+  "trace_rows": [
+    "m8_chunk_decode_step0_order"
+  ]
+}

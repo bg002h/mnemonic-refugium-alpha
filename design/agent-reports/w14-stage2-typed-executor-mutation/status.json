@@ -1,0 +1,49 @@
+{
+  "base": "e13ad9974c1190ab54b01831ab8d89cbd55a1d53",
+  "worktree": "/scratch/code/shibboleth/mr-w14s2-typed-mutations",
+  "target": "/scratch/cache/w14-stage2-typed-mutations-b1699d21",
+  "pid": 3797282,
+  "active": null,
+  "completed": {
+    "executor-holder-flag": {
+      "exit_code": 100,
+      "command": [
+        "cargo",
+        "nextest",
+        "run",
+        "--locked",
+        "-p",
+        "mr-codec",
+        "--test",
+        "codec_tests",
+        "--all-features",
+        "--no-fail-fast",
+        "-E",
+        "test(/(^|::)w14s2_typed_matches_print$/)"
+      ],
+      "log": "executor-holder-flag.log",
+      "sha256": "95b1b45bb53993ba500f61d9c65b363a1ad042d995f87c8d4fe4eec19f1f078a",
+      "diff_sha256": "f1aa9199b4bfae49983d1f416d0152047acc67e9b5d36a1e6b9c04c371691a1a"
+    }
+  },
+  "control": {
+    "exit_code": 0,
+    "command": [
+      "cargo",
+      "nextest",
+      "run",
+      "--locked",
+      "-p",
+      "mr-codec",
+      "--test",
+      "codec_tests",
+      "--all-features",
+      "--no-fail-fast",
+      "-E",
+      "test(/(^|::)(w14s2_typed_kitview_refuges|w14s2_typed_alone_spend|w14s2_typed_creator_verdict|w14s2_typed_failure_kind|w14s2_typed_band|w14s2_typed_matches_print|w14s2_typed_callback_order|w14s2_typed_late_unlock|w14s2_typed_shapes_errors|w14s2_typed_stdout_fields)$/)"
+    ],
+    "log": "control.log",
+    "sha256": "c7099234029ef5132dc46a3254708cfdefb8cb776b6d5f993337d82fe499a3c5"
+  },
+  "finished": true
+}

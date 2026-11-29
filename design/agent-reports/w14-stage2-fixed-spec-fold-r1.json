@@ -1,0 +1,20 @@
+{
+  "baseline": "8bd88d90920cfcdea3447b6b8b6866dd3525c0b0",
+  "review_candidate": "7d83143a3b418b47d3c903ee460dffeeb394362f",
+  "persisted_reports": [
+    "0dd60f65",
+    "4d3b49e7"
+  ],
+  "static_gate_exit": 0,
+  "runtime_acceptance": false,
+  "sha256": {
+    "design/SPEC_w14_stage2_fixed_advice.md": "82f07a8dbd215e21d6359918b3ccf6b7d890654249757f242fdaefada47a0b80",
+    "design/SPEC_refugium_mr1.md": "e4346212773c79104fffaf0254c43346f847d4d97e9179aff94cde4e6fca8d27",
+    "design/TRACE_mr_v0_1.md": "5d62ab38fbade37c30e1b2c302b006ad8b2f36fcd5309cc609b55c2b1978b1e7",
+    "scripts/check-w14s2-fixed-spec.py": "a99cae1bde6d2fd55389db0da43c6a43d93c8d89bda917525cc69dca38126f87",
+    "scripts/test_w14s2_fixed_spec.py": "5525d25db004ae73f491da90baaa962854cab882848c1a6df8f336f3a969e8c6",
+    "scripts/trace-quote-allowlist.txt": "23af019dfab06d581a5768060a915754f1bb927a18f196765b3756fc93c999b8",
+    "scripts/trace-runs-rows.txt": "bb8d6a4be7ef5ad51d7f976349efaacbbb75866e9119497bb7de176a2e433579",
+    "scripts/trace-runs-allowlist.txt": "d75edebda49bdb9de9347b2866b6927f0bd792aaa5de26c65389e7cb9dc3c321"
+  }
+}

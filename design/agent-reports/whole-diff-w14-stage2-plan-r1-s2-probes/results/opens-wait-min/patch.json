@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "        .max();\n    if let Some(w) = wait {",
+ "new": "        .min();\n    if let Some(w) = wait {"
+}

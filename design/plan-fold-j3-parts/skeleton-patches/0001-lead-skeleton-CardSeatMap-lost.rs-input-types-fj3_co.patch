@@ -1,0 +1,966 @@
+From bfc83ec79483f59f2f282c07ea2b91606084d00a Mon Sep 17 00:00:00 2001
+From: bg <noreply@example.invalid>
+Date: Sun, 18 Oct 2026 00:21:09 -0700
+Subject: [PATCH 1/2] lead skeleton: CardSeatMap, lost.rs input types,
+ fj3_common, row files, plan-owned Q1-Q3
+
+---
+ crates/mr-cli/tests/all.rs            |  13 +
+ crates/mr-cli/tests/fj3_at47.rs       |   9 +
+ crates/mr-cli/tests/fj3_common/mod.rs | 349 ++++++++++++++++++++++++++
+ crates/mr-cli/tests/fj3_kits.rs       |   9 +
+ crates/mr-cli/tests/fj3_los.rs        |   9 +
+ crates/mr-cli/tests/fj3_lost.rs       |   9 +
+ crates/mr-cli/tests/fj3_member.rs     |   9 +
+ crates/mr-cli/tests/fj3_pages.rs      |   9 +
+ crates/mr-codec/src/card.rs           |   7 +
+ crates/mr-codec/src/lib.rs            |   1 +
+ crates/mr-codec/src/lost.rs           | 181 +++++++++++++
+ crates/mr-codec/src/paths.rs          |  92 +++++++
+ design/SPEC_refugium_mr1.md           |  48 +++-
+ design/TRACE_mr_v0_1.md               |  19 +-
+ 14 files changed, 754 insertions(+), 10 deletions(-)
+ create mode 100644 crates/mr-cli/tests/fj3_at47.rs
+ create mode 100644 crates/mr-cli/tests/fj3_common/mod.rs
+ create mode 100644 crates/mr-cli/tests/fj3_kits.rs
+ create mode 100644 crates/mr-cli/tests/fj3_los.rs
+ create mode 100644 crates/mr-cli/tests/fj3_lost.rs
+ create mode 100644 crates/mr-cli/tests/fj3_member.rs
+ create mode 100644 crates/mr-cli/tests/fj3_pages.rs
+ create mode 100644 crates/mr-codec/src/lost.rs
+
+diff --git a/crates/mr-cli/tests/all.rs b/crates/mr-cli/tests/all.rs
+index d5bfd7aa..5dea875f 100644
+--- a/crates/mr-cli/tests/all.rs
++++ b/crates/mr-cli/tests/all.rs
+@@ -14,6 +14,7 @@
+ 
+ mod fj1_common;
+ mod fj2_common;
++mod fj3_common;
+ mod m11_common;
+ mod m12_common;
+ mod m13a_common;
+@@ -77,6 +78,18 @@ mod fj2_root;
+ mod fj2_seats;
+ #[path = "fj2_t21.rs"]
+ mod fj2_t21;
++#[path = "fj3_at47.rs"]
++mod fj3_at47;
++#[path = "fj3_kits.rs"]
++mod fj3_kits;
++#[path = "fj3_los.rs"]
++mod fj3_los;
++#[path = "fj3_lost.rs"]
++mod fj3_lost;
++#[path = "fj3_member.rs"]
++mod fj3_member;
++#[path = "fj3_pages.rs"]
++mod fj3_pages;
+ #[path = "flag_coverage.rs"]
+ mod flag_coverage;
+ #[path = "fx_export_epoch_axis.rs"]
+diff --git a/crates/mr-cli/tests/fj3_at47.rs b/crates/mr-cli/tests/fj3_at47.rs
+new file mode 100644
+index 00000000..b1b6bf90
+--- /dev/null
++++ b/crates/mr-cli/tests/fj3_at47.rs
+@@ -0,0 +1,9 @@
++//! Fold J slice J3 rows (TRACE section "Fold J, slice J3"; plan
++//! `design/PLAN_build_fold-j3.md` §4.3).
++
++#[allow(unused_imports)]
++use crate::fj1_common::*;
++#[allow(unused_imports)]
++use crate::fj2_common::*;
++#[allow(unused_imports)]
++use crate::fj3_common::*;
+diff --git a/crates/mr-cli/tests/fj3_common/mod.rs b/crates/mr-cli/tests/fj3_common/mod.rs
+new file mode 100644
+index 00000000..7a58acba
+--- /dev/null
++++ b/crates/mr-cli/tests/fj3_common/mod.rs
+@@ -0,0 +1,349 @@
++//! Fold J slice J3's CLI fixtures: TRACE section "Fold J, slice J3",
++//! **Fixtures** (plan `design/PLAN_build_fold-j3.md`, step 1, edit D2).
++//! Every card is made by `mr create` exactly as TRACE writes its command;
++//! J1's fixtures (N, A, AX, S, S′, X, N1P, S1P, HN, HN1, HS, U, AH, LX and
++//! their notations) are `fj1_common`'s, J2's (RN, N0, the roots)
++//! `fj2_common`'s. `mr lost-or-stolen` runs go through [`los`] (the
++//! network and the tip appended) or [`los_raw`] (exactly as given).
++
++#![allow(dead_code)]
++
++pub use crate::fj1_common::Made;
++use crate::fj1_common::{all, create, err, key, mr, out, roles, s, shapes};
++use crate::root_fixtures::tip_args;
++use mr_codec::seeds::Seed;
++use std::process::Output;
++
++/// TRACE's H, the tip's height (`root_fixtures::tip_args("testnet")`).
++pub const H: i64 = 1_000_000;
++
++/// TRACE's T, the tip's time.
++pub const T: i64 = 1_900_000_000;
++
++/// TRACE's `<date>`: the UTC date of T, as YYYY-MM-DD.
++pub const DATE: &str = "2030-03-17";
++
++/// `mr lost-or-stolen` with `args`, then `--network testnet` and the tip
++/// (TRACE: "every `mr lost-or-stolen` run below passes `--network testnet
++/// --height H --time T`"); the output, unchecked.
++pub fn los(args: &[String]) -> Output {
++    let mut a = vec!["lost-or-stolen".to_owned()];
++    a.extend(args.iter().cloned());
++    a.extend(s(&["--network", "testnet"]));
++    a.extend(tip_args("testnet"));
++    mr(&a)
++}
++
++/// `mr lost-or-stolen` with exactly `args` (a row that leaves out or
++/// changes the network or the tip); the output, unchecked.
++pub fn los_raw(args: &[String]) -> Output {
++    let mut a = vec!["lost-or-stolen".to_owned()];
++    a.extend(args.iter().cloned());
++    mr(&a)
++}
++
++/// The arguments of a run over `cards`: the first card's strings bare (the
++/// positional card), then `items` (each one argument, split on spaces),
++/// then `--card <value>` for each other card, in order.
++pub fn los_args(cards: &[&Made], items: &str) -> Vec<String> {
++    let mut a = cards[0].strings.clone();
++    a.extend(items.split_whitespace().map(str::to_owned));
++    for c in &cards[1..] {
++        a.push("--card".to_owned());
++        a.push(c.value());
++    }
++    a
++}
++
++/// [`los`] over [`los_args`]`(cards, items)`.
++pub fn los_on(cards: &[&Made], items: &str) -> Output {
++    los(&los_args(cards, items))
++}
++
++/// Stdout's lines.
++pub fn out_lines(o: &Output) -> Vec<String> {
++    out(o).lines().map(str::to_owned).collect()
++}
++
++/// Stderr's lines.
++pub fn err_lines(o: &Output) -> Vec<String> {
++    err(o).lines().map(str::to_owned).collect()
++}
++
++/// The UTC date of a unix time, as YYYY-MM-DD (civil-from-days).
++pub fn utc_date(t: i64) -> String {
++    let z = t.div_euclid(86_400) + 719_468;
++    let era = z.div_euclid(146_097);
++    let doe = z - era * 146_097;
++    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
++    let y = yoe + era * 400;
++    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
++    let mp = (5 * doy + 2) / 153;
++    let d = doy - (153 * mp + 2) / 5 + 1;
++    let m = if mp < 10 { mp + 3 } else { mp - 9 };
++    let y = if m <= 2 { y + 1 } else { y };
++    format!("{y:04}-{m:02}-{d:02}")
++}
++
++/// The display ids `mr decode <m> --network testnet` prints, in shape
++/// order (TRACE's `<idN0>`, `<idN1>`, …): each line `shape <k> (id <id>)`.
++pub fn ids(m: &Made) -> Vec<String> {
++    let mut a = vec!["decode".to_owned()];
++    a.extend(m.strings.iter().cloned());
++    a.extend(s(&["--network", "testnet"]));
++    let o = mr(&a);
++    assert_eq!(o.status.code(), Some(0), "decode:\n{}", all(&o));
++    let mut v = Vec::new();
++    for l in out(&o).lines() {
++        let l = l.trim_start();
++        if let Some(rest) = l.strip_prefix("shape ") {
++            if let Some(at) = rest.find("(id ") {
++                let id = &rest[at + 4..at + 12];
++                if !v.contains(&id.to_owned()) {
++                    v.push(id.to_owned());
++                }
++            }
++        }
++    }
++    assert!(!v.is_empty(), "no display id in decode's output");
++    v
++}
++
++/// Seed A's seat-`i` seed. TRACE: "seed A is `root_fixtures::own_seed('A',
++/// i, "")` for its seat i", and "a collision fails the fixture: the build
++/// then changes `own_seed`'s label for that seed, never a row". Measured
++/// for the J3 plan: child 24/0 of `own_seed('A', 0, "")` has letter E, a
++/// collision (HS's hot parent), so seed A is built as `own_seed` builds a
++/// seed (sha256 of its label, the first four bits the letter's) from the
++/// label "root_fixtures own seed A @<i> (fold J slice J3, 0)": child 24/0
++/// of seat 0's then has letter M (plan §3.1, decision D6).
++pub fn seed_a(i: usize) -> Seed {
++    use bitcoin::hashes::{Hash, sha256};
++    let mut e = sha256::Hash::hash(
++        format!("root_fixtures own seed A @{i} (fold J slice J3, 0)").as_bytes(),
++    )
++    .to_byte_array();
++    e[0] &= 0x0f;
++    Seed::from_entropy(mr_codec::seeds::SeedLanguage::English, &e, "").expect("seed A")
++}
++
++/// Seed A's seat-`i` words (TRACE `<seed A's words>`; the H-N row's seed
++/// A, which fills no seat, is seat 0's: plan decision D6).
++pub fn awords(i: usize) -> String {
++    seed_a(i).words_text().to_string()
++}
++
++/// TRACE `A1` for seat `i`: seed A's first word.
++pub fn aword1(i: usize) -> String {
++    seed_a(i).word1().to_owned()
++}
++
++/// TRACE `A<i>r<r>`: seed A's record at seat `i`'s path at round `r`.
++pub fn arec(i: u8, r: u32) -> String {
++    crate::fj1_common::record_at(&seed_a(usize::from(i)), i, r)
++}
++
++/// `@<i>=A<i>r<r>`, as a `--keys` value.
++pub fn akey(i: u8, r: u32) -> String {
++    format!("@{i}={}", arec(i, r))
++}
++
++/// TRACE's `<XA>`: the letter of child 24/0 of seed A (seat 0's, decision
++/// D6), with the fixture's assertions: X0, Y0 and `<XA>` are not A, and
++/// `<XA>` is none of B, D, E, X0 and Y0.
++pub fn xa() -> char {
++    let (x0, _x1, y0) = crate::fj1_common::hot_children();
++    let xa = crate::fj1_common::child(&seed_a(0), 0);
++    let l = |x: &Seed| (b'A' + x.letter()) as char;
++    assert_ne!(l(&x0), 'A', "X0 is A");
++    assert_ne!(l(&y0), 'A', "Y0 is A");
++    assert_ne!(l(&xa), 'A', "<XA> is A");
++    for o in ['B', 'D', 'E', l(&x0), l(&y0)] {
++        assert_ne!(l(&xa), o, "<XA> collides with {o}");
++    }
++    l(&xa)
++}
++
++/// The letter of a seed, as a capital.
++pub fn letter_of(x: &Seed) -> char {
++    (b'A' + x.letter()) as char
++}
++
++/// TRACE's X0, X1 and Y0 (the hot children's letters).
++pub fn hot_letters() -> (char, char, char) {
++    let (x0, x1, y0) = crate::fj1_common::hot_children();
++    (letter_of(&x0), letter_of(&x1), letter_of(&y0))
++}
++
++/// The roles RV, NS and OM share (N's).
++pub const N3_ROLES: [&str; 3] = ["alice=creator:B", "bob=heir:C", "carol=cosigner:F"];
++
++/// The roles NA and OD share.
++pub const N2_ROLES: [&str; 2] = ["alice=creator:B", "bob=heir:C"];
++
++/// A three-seat fixture over `blocks` (`--seat-map B,C,F`, records B0r0,
++/// C1r0, F2r0, N's roles, `--hot-cold-seed`).
++fn three_seats(blocks: &[&str]) -> Vec<String> {
++    let mut a = s(&["--shapes", &shapes(blocks), "--seat-map", "B,C,F", "--keys"]);
++    a.extend([key('B', 0, 0), key('C', 1, 0), key('F', 2, 0)]);
++    a.extend(roles(&N3_ROLES));
++    a.push("--hot-cold-seed".to_owned());
++    a
++}
++
++/// A two-seat fixture over `blocks` (`--seat-map B,C`, records B0r0, C1r0,
++/// roles alice creator B and bob heir C).
++fn two_seats(blocks: &[&str]) -> Vec<String> {
++    let mut a = s(&["--shapes", &shapes(blocks), "--seat-map", "B,C", "--keys"]);
++    a.extend([key('B', 0, 0), key('C', 1, 0)]);
++    a.extend(roles(&N2_ROLES));
++    a
++}
++
++/// RV's two blocks (review r4 I-1).
++pub const RV_BLOCKS: [&str; 2] = [
++    "template wsh(or_d(pk(@0),and_v(v:pkh(@1),after(999000))))\nslots none\ndelta-blocks 52560",
++    "template wsh(or_d(multi(2,@0,@2),and_v(v:pkh(@1),after(999000))))\nslots none\ndelta-blocks 52560",
++];
++
++/// RV's command's arguments.
++pub fn rv_args() -> Vec<String> {
++    three_seats(&RV_BLOCKS)
++}
++
++/// Fixture RV (review r4 I-1; J3 plan must-decide
++/// `mr-fold-j3-r4-renumbered-shape-mapping`): shape 1 stores the card's
++/// `multi(2,@0,@2) … pkh(@1)` as `multi(2,@0,@1) … pkh(@2)`. Asserts that
++/// `mr member <RV> --shape 1` prints "member @1 = card @2" and "member @2 =
++/// card @1".
++pub fn rv() -> Made {
++    let m = create(&rv_args());
++    let mut a = vec!["member".to_owned()];
++    a.extend(m.strings.iter().cloned());
++    a.extend(s(&[
++        "--network",
++        "testnet",
++        "--shape",
++        "1",
++        "--epoch",
++        "0",
++        "--slot",
++        "0",
++        "--for-spend",
++        "--seeds",
++    ]));
++    a.push(crate::fj1_common::words('B', 0));
++    a.push("--keys".to_owned());
++    a.push(m.plate(1));
++    a.push(m.plate(2));
++    a.extend(tip_args("testnet"));
++    let o = mr(&a);
++    assert_eq!(o.status.code(), Some(0), "RV's member run:\n{}", all(&o));
++    let t = all(&o);
++    for l in ["member @1 = card @2", "member @2 = card @1"] {
++        assert!(
++            t.lines().any(|x| x.trim() == l),
++            "RV: no line {l:?} in:\n{t}"
++        );
++    }
++    m
++}
++
++/// NA's two blocks (J3-OPEN Q3's sweep-order rows): member (0, 0)'s lock is
++/// height H + 1000.
++pub const NA_BLOCKS: [&str; 2] = [
++    "template wsh(or_d(pk(@0),and_v(v:pk(@1),after(1001000))))\nslots none\ndelta-blocks 52560",
++    "template wsh(or_d(pk(@0),and_v(v:pk(@1),older(52560))))\nslots none",
++];
++
++/// Fixture NA.
++pub fn na() -> Made {
++    create(&two_seats(&NA_BLOCKS))
++}
++
++/// NS's two blocks: N's two blocks in the other order.
++pub const NS_BLOCKS: [&str; 2] = [
++    "wsh(or_d(pk(@0),and_v(v:pk(@1),older(52560))))",
++    "wsh(multi(2,@0,@1,@2))",
++];
++
++/// Fixture NS.
++pub fn ns() -> Made {
++    create(&three_seats(&NS_BLOCKS))
++}
++
++/// OD's one block (review r1 I-5; J3-OPEN-R1 Q4, option A).
++pub const OD_BLOCK: &str =
++    "template wsh(or_d(pk(@0),and_v(v:pkh(@1),after(999000))))\nslots none\ndelta-blocks 52560";
++
++/// The `create` line OD and OM print for the C path's opening.
++pub const OD_C_LINE: &str = "slot 0: the @1 path opens at height 1,051,560 (≈ 2031-02-02)";
++
++/// Fixture OD: e_0 = 1. Asserts that `create` prints [`OD_C_LINE`].
++pub fn od() -> Made {
++    let m = create(&two_seats(&[OD_BLOCK]));
++    assert!(
++        m.lines().iter().any(|l| l.trim() == OD_C_LINE),
++        "OD: no line {OD_C_LINE:?} in:\n{}",
++        m.stdout
++    );
++    m
++}
++
++/// OM's shape 1 block (J3-OPEN-R3 Q1, option B).
++pub const OM_BLOCK_1: &str = "template wsh(or_d(multi(2,@0,@1),and_v(v:pkh(@2),after(999000))))\nslots none\ndelta-blocks 52560";
++
++/// The `create` line OM prints for shape 1's F path.
++pub const OM_F_LINE: &str = "slot 0: the @2 path opens at height 1,051,560 (≈ 2031-02-02)";
++
++/// Fixture OM. Asserts that `create` prints [`OD_C_LINE`] after its line
++/// starting "shape 0" and [`OM_F_LINE`] after its line starting "shape 1".
++pub fn om() -> Made {
++    let m = create(&three_seats(&[OD_BLOCK, OM_BLOCK_1]));
++    let ls: Vec<String> = m.lines().iter().map(|l| l.trim().to_owned()).collect();
++    let at = |p: &str| {
++        ls.iter()
++            .position(|l| l.starts_with(p))
++            .unwrap_or_else(|| panic!("OM: no line starting {p:?} in:\n{}", m.stdout))
++    };
++    let s0 = at("shape 0");
++    let s1 = at("shape 1");
++    let c = ls
++        .iter()
++        .position(|l| l == OD_C_LINE)
++        .expect("OM: the C path's line");
++    let f = ls
++        .iter()
++        .position(|l| l == OM_F_LINE)
++        .expect("OM: the F path's line");
++    assert!(
++        s0 < c && s1 < f && c < s1,
++        "OM's opening lines out of place:\n{}",
++        m.stdout
++    );
++    m
++}
++
++/// Fixture AY (J1's, `fj1_succ_overlap_with_new_seats_refused`):
++/// `--addendum-to N --no-other-addenda` over `wsh(multi(2,@1,@3))`, @3 seed
++/// K, roles as A with K for G.
++pub fn ay(n: &Made) -> Made {
++    let mut v = s(&[
++        "--addendum-to",
++        &n.value(),
++        "--no-other-addenda",
++        "--shapes",
++        &shapes(&["wsh(multi(2,@1,@3))"]),
++        "--word1",
++        &format!("@3={}", crate::fj1_common::word1('K', 3)),
++        "--keys",
++    ]);
++    v.extend([key('C', 1, 0), key('K', 3, 0)]);
++    v.extend(roles(&[
++        "alice=creator:B",
++        "bob=heir:C",
++        "carol=cosigner:F",
++        "dan=cosigner:K",
++    ]));
++    create(&v)
++}
+diff --git a/crates/mr-cli/tests/fj3_kits.rs b/crates/mr-cli/tests/fj3_kits.rs
+new file mode 100644
+index 00000000..b1b6bf90
+--- /dev/null
++++ b/crates/mr-cli/tests/fj3_kits.rs
+@@ -0,0 +1,9 @@
++//! Fold J slice J3 rows (TRACE section "Fold J, slice J3"; plan
++//! `design/PLAN_build_fold-j3.md` §4.3).
++
++#[allow(unused_imports)]
++use crate::fj1_common::*;
++#[allow(unused_imports)]
++use crate::fj2_common::*;
++#[allow(unused_imports)]
++use crate::fj3_common::*;
+diff --git a/crates/mr-cli/tests/fj3_los.rs b/crates/mr-cli/tests/fj3_los.rs
+new file mode 100644
+index 00000000..b1b6bf90
+--- /dev/null
++++ b/crates/mr-cli/tests/fj3_los.rs
+@@ -0,0 +1,9 @@
++//! Fold J slice J3 rows (TRACE section "Fold J, slice J3"; plan
++//! `design/PLAN_build_fold-j3.md` §4.3).
++
++#[allow(unused_imports)]
++use crate::fj1_common::*;
++#[allow(unused_imports)]
++use crate::fj2_common::*;
++#[allow(unused_imports)]
++use crate::fj3_common::*;
+diff --git a/crates/mr-cli/tests/fj3_lost.rs b/crates/mr-cli/tests/fj3_lost.rs
+new file mode 100644
+index 00000000..b1b6bf90
+--- /dev/null
++++ b/crates/mr-cli/tests/fj3_lost.rs
+@@ -0,0 +1,9 @@
++//! Fold J slice J3 rows (TRACE section "Fold J, slice J3"; plan
++//! `design/PLAN_build_fold-j3.md` §4.3).
++
++#[allow(unused_imports)]
++use crate::fj1_common::*;
++#[allow(unused_imports)]
++use crate::fj2_common::*;
++#[allow(unused_imports)]
++use crate::fj3_common::*;
+diff --git a/crates/mr-cli/tests/fj3_member.rs b/crates/mr-cli/tests/fj3_member.rs
+new file mode 100644
+index 00000000..b1b6bf90
+--- /dev/null
++++ b/crates/mr-cli/tests/fj3_member.rs
+@@ -0,0 +1,9 @@
++//! Fold J slice J3 rows (TRACE section "Fold J, slice J3"; plan
++//! `design/PLAN_build_fold-j3.md` §4.3).
++
++#[allow(unused_imports)]
++use crate::fj1_common::*;
++#[allow(unused_imports)]
++use crate::fj2_common::*;
++#[allow(unused_imports)]
++use crate::fj3_common::*;
+diff --git a/crates/mr-cli/tests/fj3_pages.rs b/crates/mr-cli/tests/fj3_pages.rs
+new file mode 100644
+index 00000000..b1b6bf90
+--- /dev/null
++++ b/crates/mr-cli/tests/fj3_pages.rs
+@@ -0,0 +1,9 @@
++//! Fold J slice J3 rows (TRACE section "Fold J, slice J3"; plan
++//! `design/PLAN_build_fold-j3.md` §4.3).
++
++#[allow(unused_imports)]
++use crate::fj1_common::*;
++#[allow(unused_imports)]
++use crate::fj2_common::*;
++#[allow(unused_imports)]
++use crate::fj3_common::*;
+diff --git a/crates/mr-codec/src/card.rs b/crates/mr-codec/src/card.rs
+index 5d1ca6b7..6b246a7a 100644
+--- a/crates/mr-codec/src/card.rs
++++ b/crates/mr-codec/src/card.rs
+@@ -1162,6 +1162,13 @@ impl<'a> CardShape<'a> {
+     pub fn in_card_seats(&self, text: &str) -> String {
+         in_card_seats(text, &self.seats())
+     }
++
++    /// The shape's [`crate::paths::CardSeatMap`] (its [`CardShape::seats`]):
++    /// the one mapping every reader of its key sets uses (J3 plan
++    /// must-decide `mr-fold-j3-r4-renumbered-shape-mapping`).
++    pub fn card_seat_map(&self) -> crate::paths::CardSeatMap {
++        crate::paths::CardSeatMap::new(self.seats())
++    }
+ }
+ 
+ /// `text` with each placeholder `@j` (decimal) written `@<seats[j]>`; a
+diff --git a/crates/mr-codec/src/lib.rs b/crates/mr-codec/src/lib.rs
+index a7b3f9cf..84b0ed0a 100644
+--- a/crates/mr-codec/src/lib.rs
++++ b/crates/mr-codec/src/lib.rs
+@@ -36,6 +36,7 @@ pub mod hotrecord;
+ pub mod identity;
+ pub mod kits;
+ pub mod layout;
++pub mod lost;
+ pub mod lower;
+ pub mod network;
+ pub mod par;
+diff --git a/crates/mr-codec/src/lost.rs b/crates/mr-codec/src/lost.rs
+new file mode 100644
+index 00000000..e6606202
+--- /dev/null
++++ b/crates/mr-codec/src/lost.rs
+@@ -0,0 +1,181 @@
++//! Fold J slice J3: what `mr lost-or-stolen` reads and computes (spec §5f
++//! *ITEMs*, *What it computes*). The input types and [`Item::parse`] are
++//! the J3 plan's lead skeleton (step 1, edit D4); [`Analysis`] and
++//! [`analyse`] are step L's.
++
++use std::collections::BTreeSet;
++
++use crate::card::Card;
++use crate::chain::Chain;
++use crate::eval::Tip;
++
++/// A seat ITEM's target: card seat `@<i>` of the positional card, or a
++/// letter `@<L>` (0 = A … 15 = P). After the verb's step 7 a letter names
++/// only the positional card's hot entry's parent, when that parent fills
++/// no seat (spec §5f *ITEMs*, the letter forms).
++#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
++pub enum SeatRef {
++    /// `@<i>`: card seat i.
++    Seat(u8),
++    /// `@<L>`: letter L (0 = A … 15 = P).
++    Letter(u8),
++}
++
++impl SeatRef {
++    /// `@<i>`, or `@<L>` with the letter a capital.
++    pub fn text(&self) -> String {
++        match self {
++            SeatRef::Seat(i) => format!("@{i}"),
++            SeatRef::Letter(l) => format!("@{}", (b'A' + l) as char),
++        }
++    }
++}
++
++/// One ITEM (spec §5f *ITEMs*, its table).
++#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
++pub enum Item {
++    /// `@<i>` or `@<L>`: some carrier of that seed.
++    Seed(SeatRef),
++    /// `ms1@<i>` or `ms1@<L>`: its ms1 plate.
++    Ms1(SeatRef),
++    /// `signer@<i>` or `signer@<L>`: a signer holding it.
++    Signer(SeatRef),
++    /// `hot`: the hot device, any device or backup synced with it, or the
++    /// hot child's own ms1 plate.
++    Hot,
++    /// `root`: the root plate.
++    Root,
++    /// `mk1@<i>`: an mk1 plate of seat i.
++    Mk1(u8),
++    /// `card`: a card copy.
++    Card,
++    /// `journal`: the journal.
++    Journal,
++}
++
++/// `<i>` as the verb reads it (J3 plan decision D7): one to three ASCII
++/// digits, no leading zero but "0" itself, at most 255.
++fn seat_number(s: &str) -> Option<u8> {
++    if s.is_empty() || s.len() > 3 || !s.bytes().all(|b| b.is_ascii_digit()) {
++        return None;
++    }
++    if s.len() > 1 && s.starts_with('0') {
++        return None;
++    }
++    s.parse::<u8>().ok()
++}
++
++/// `<i>` or `<L>` after an `@`: a seat number, or one letter A … P in
++/// either case.
++fn seat_ref(s: &str) -> Option<SeatRef> {
++    if let Some(i) = seat_number(s) {
++        return Some(SeatRef::Seat(i));
++    }
++    let mut cs = s.chars();
++    match (cs.next(), cs.next()) {
++        (Some(c), None) if ('A'..='P').contains(&c.to_ascii_uppercase()) => {
++            Some(SeatRef::Letter(c.to_ascii_uppercase() as u8 - b'A'))
++        }
++        _ => None,
++    }
++}
++
++impl Item {
++    /// Reads one ITEM (spec §5f *ITEMs*): the words `root`, `hot`, `card`
++    /// and `journal` and the prefixes `ms1@`, `signer@` and `mk1@` in lower
++    /// case, `<i>` a card seat number in decimal (plan decision D7), `<L>`
++    /// one letter A … P in either case; `mk1@` takes `<i>` only. `None`:
++    /// not an item.
++    pub fn parse(s: &str) -> Option<Item> {
++        match s {
++            "root" => return Some(Item::Root),
++            "hot" => return Some(Item::Hot),
++            "card" => return Some(Item::Card),
++            "journal" => return Some(Item::Journal),
++            _ => {}
++        }
++        if let Some(rest) = s.strip_prefix("ms1@") {
++            return seat_ref(rest).map(Item::Ms1);
++        }
++        if let Some(rest) = s.strip_prefix("signer@") {
++            return seat_ref(rest).map(Item::Signer);
++        }
++        if let Some(rest) = s.strip_prefix("mk1@") {
++            return seat_number(rest).map(Item::Mk1);
++        }
++        if let Some(rest) = s.strip_prefix('@') {
++            return seat_ref(rest).map(Item::Seed);
++        }
++        None
++    }
++
++    /// The item as `mr` prints it in a refusal or warning: "root", "hot",
++    /// "card", "journal", "@2", "ms1@2", "signer@B", "mk1@1" (a letter a
++    /// capital).
++    pub fn text(&self) -> String {
++        match self {
++            Item::Seed(r) => r.text(),
++            Item::Ms1(r) => format!("ms1{}", r.text()),
++            Item::Signer(r) => format!("signer{}", r.text()),
++            Item::Hot => "hot".to_owned(),
++            Item::Root => "root".to_owned(),
++            Item::Mk1(i) => format!("mk1@{i}"),
++            Item::Card => "card".to_owned(),
++            Item::Journal => "journal".to_owned(),
++        }
++    }
++
++    /// Whether it is a privacy item (`mk1@<i>`, `card`, `journal`): it
++    /// names no seat and compromises nothing.
++    pub fn is_privacy(&self) -> bool {
++        matches!(self, Item::Mk1(_) | Item::Card | Item::Journal)
++    }
++
++    /// The seat or letter a seat ITEM (`@`, `ms1@`, `signer@`) names.
++    pub fn seat_ref(&self) -> Option<SeatRef> {
++        match self {
++            Item::Seed(r) | Item::Ms1(r) | Item::Signer(r) => Some(*r),
++            _ => None,
++        }
++    }
++}
++
++/// `--held` (spec §5f *`--held`*): `none`, or seats of the positional card
++/// (the hot seat `@<h>` may be among them), each once.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub enum Held {
++    /// `--held none`.
++    None,
++    /// `--held @<i>,@<j>…`, merged over every value and flag.
++    Seats(BTreeSet<u8>),
++}
++
++/// What `mr lost-or-stolen` computes from, once its steps 1 to 7 pass.
++#[derive(Debug, Clone, Copy)]
++pub struct Input<'a> {
++    /// Every card given: the positional card first, then each `--card`, in
++    /// the order given.
++    pub cards: &'a [Card],
++    /// Their chain (read at step 6; the not-linked refusal has refused).
++    pub chain: &'a Chain,
++    /// The plain items, in the order given, each once.
++    pub plain: &'a [Item],
++    /// The `--destroyed` items, in the order given, each once.
++    pub destroyed: &'a [Item],
++    /// `--held`.
++    pub held: &'a Held,
++    /// `--root-letters` (letters 1 … 15), `None` when not given.
++    pub root_letters: Option<&'a BTreeSet<u8>>,
++    /// The tip (`--height`, `--time`).
++    pub tip: Tip,
++}
++
++/// What the verb computes (spec §5f *What it computes*): step L's.
++#[derive(Debug, Clone, Default)]
++pub struct Analysis {}
++
++/// Computes [`Analysis`] from `input` (step L).
++pub fn analyse(input: &Input<'_>) -> Analysis {
++    let _ = input;
++    Analysis::default()
++}
+diff --git a/crates/mr-codec/src/paths.rs b/crates/mr-codec/src/paths.rs
+index 516c3f10..ce840b7f 100644
+--- a/crates/mr-codec/src/paths.rs
++++ b/crates/mr-codec/src/paths.rs
+@@ -140,6 +140,98 @@ impl Path {
+     }
+ }
+ 
++/// A shape's mapping from its own `@j` to card seats, and back (J3 plan
++/// must-decide `mr-fold-j3-r4-renumbered-shape-mapping`, review r4 I-1;
++/// spec §3 *Shapes*: "shape k ≥ 1 carries a mapping from its local `@j`
++/// to card seats"). Every reader that compares a shape's
++/// [`crate::eval::Evaluator::member_key_sets`] or `member_paths` with card
++/// seats maps through this one helper, by one rule: compare in card seats,
++/// call the shape's evaluator in its local seats, print card seats.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct CardSeatMap {
++    /// The card seat of each local `@j`, by j.
++    seats: Vec<u8>,
++}
++
++impl CardSeatMap {
++    /// The map whose local `@j` is card seat `seats[j]` (a shape's
++    /// [`crate::card::CardShape::seats`]).
++    pub fn new(seats: Vec<u8>) -> CardSeatMap {
++        CardSeatMap { seats }
++    }
++
++    /// Whether every local `@j` is card seat j.
++    pub fn is_identity(&self) -> bool {
++        self.seats
++            .iter()
++            .enumerate()
++            .all(|(j, &i)| usize::from(i) == j)
++    }
++
++    /// The card seat of local `@j` (a `j` past the map is kept, as
++    /// [`crate::card::in_card_seats`] keeps it).
++    pub fn to_card(&self, j: u8) -> u8 {
++        self.seats.get(usize::from(j)).copied().unwrap_or(j)
++    }
++
++    /// The local `@j` of card seat `i`, `None` when the shape does not use
++    /// that seat.
++    pub fn to_local(&self, i: u8) -> Option<u8> {
++        self.seats
++            .iter()
++            .position(|&x| x == i)
++            .and_then(|j| u8::try_from(j).ok())
++    }
++
++    /// Each local seat of `s` as its card seat.
++    pub fn set_to_card(&self, s: &BTreeSet<u8>) -> BTreeSet<u8> {
++        s.iter().map(|&j| self.to_card(j)).collect()
++    }
++
++    /// Each card seat of `s` that the shape uses, as its local seat (a card
++    /// seat the shape does not use is left out).
++    pub fn set_to_local(&self, s: &BTreeSet<u8>) -> BTreeSet<u8> {
++        s.iter().filter_map(|&i| self.to_local(i)).collect()
++    }
++
++    /// `p` with its keys in card seats (its leaves and locks are node ids,
++    /// unchanged).
++    pub fn path_to_card(&self, p: &Path) -> Path {
++        Path {
++            keys: self.set_to_card(&p.keys),
++            ..p.clone()
++        }
++    }
++
++    /// `q` in card seats; [`Quorum::Sets`] sorted again by size, then by
++    /// card seats.
++    pub fn quorum_to_card(&self, q: &Quorum) -> Quorum {
++        match q {
++            Quorum::Sets(v) => {
++                let mut w: Vec<BTreeSet<u8>> = v.iter().map(|s| self.set_to_card(s)).collect();
++                w.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
++                Quorum::Sets(w)
++            }
++            Quorum::Groups { mand, groups } => Quorum::Groups {
++                mand: self.set_to_card(mand),
++                groups: groups
++                    .iter()
++                    .map(|(k, g)| (*k, self.set_to_card(g)))
++                    .collect(),
++            },
++            Quorum::Over => Quorum::Over,
++        }
++    }
++
++    /// [`crate::eval::Evaluator::member_key_sets`]' output in card seats,
++    /// each path in its order.
++    pub fn key_sets_to_card(&self, v: &[(Path, Quorum)]) -> Vec<(Path, Quorum)> {
++        v.iter()
++            .map(|(p, q)| (self.path_to_card(p), self.quorum_to_card(q)))
++            .collect()
++    }
++}
++
+ /// Keys as text, `@0, @2` (`no key` for none).
+ pub fn keys_text(keys: &BTreeSet<u8>) -> String {
+     if keys.is_empty() {
+diff --git a/design/SPEC_refugium_mr1.md b/design/SPEC_refugium_mr1.md
+index 7f21665c..5f10895a 100644
+--- a/design/SPEC_refugium_mr1.md
++++ b/design/SPEC_refugium_mr1.md
+@@ -10211,7 +10211,8 @@
+ > `--held` seat, review r3 I-2, row `fj3_held_binds_by_seed`), carriers and
+ > gone seats, the openings (members (0, s) over every slot for the
+ > thief's keys, members (e_s, s) for the surviving seats and <U>, review
+-> r1 I-5; through `Evaluator::member_key_sets`), the wait and the sweep order, the
++> r1 I-5; through `Evaluator::member_key_sets`, with each set mapped to
++> card seats by the shape's mapping (review r4 I-1)), the wait and the sweep order, the
+ > compromised and gone seats of the live chain; rows `fj3_compute_*`;
+ > (4) mr-cli `lost-or-stolen` output: the tip line, AT36, AT37, AT38 and
+ > AT39 (Q3, the oldest deposit's case), AT43 with the counted-as-gone
+@@ -10259,7 +10260,22 @@
+ > MAN:1391 at `1b788d7b`), and the later-card text's "Rotation,
+ > replacement and loss" sentence (MAN:3516), which J2 kept;
+ > (12) the rows J3 changes (TRACE section "Fold J, slice J3", *Rows J3
+-> changes*): their tests change with the J3 build. **Wire change: no.**
++> changes*): their tests change with the J3 build;
++> (13) mr-cli `member --for-spend` (`handout::spend_path_lines`,
++> `share_text`'s shortfall, `handout::single_key_lines_of`, the spend
++> recipe's per-path lines, and the heir test `handout::heir_shape` /
++> `handout::heir_shape_hot`, which picks step (3)'s <destination> and
++> the heir's line, §7a): on a shape k ≥ 1 each key set and seat that
++> `member_key_sets` gives in the shape's own `@j` is mapped to its card
++> seat (the shape's mapping, §3 *Shapes*) before it is compared with
++> the seats the seeds and plates fill (in the heir test, the seeds'
++> seats and the hot child's seat it sets aside), and every seat these
++> lines print is a card seat, as their header "seats in the card's
++> numbering" says; the `script:` line, the `member @<j> = card @<i>`
++> lines, the descriptor and the policy are unchanged (review r4 I-2;
++> the class FOLLOWUPS `mr-address-compromised-shape-seats` fixed in
++> `address`; J3 plan must-decide `mr-fold-j3-r4-member-renumbered-paths`,
++> option A+); row `fj3_member_renumbered_shape_paths`. **Wire change: no.**
+ > TRACE: section "Fold J, slice J3" (its rows are J3's RED rows). TRACE
+ > rows whose quotes this PR strands: those the quote check lists and the
+ > allowlist records, one per row (`--write-allowlist`).
+@@ -23281,7 +23297,13 @@ card `c`:
+   member may hold a deposit (`mr` keeps no state), and every lock value
+   is non-decreasing in e (§5), so epoch 0 holds each path's earliest
+   opening. A set of seats **signs** a path when one of its minimal
+-  signing sets is a subset of it. For the thief's keys `T_c` (the
++  signing sets is a subset of it. `member_key_sets` gives each set,
++  and each path's keys, in the shape's own `@j` (§3 *Shapes*: shape
++  k ≥ 1 maps its local `@j` to card seats); the triage maps every one
++  to its card seat, by that shape's mapping, before any comparison
++  with `T_c`, the gone seats, the surviving seats or <U>, and every
++  seat, letter and <path> it prints is a card seat's (review r4
++  I-1). For the thief's keys `T_c` (the
+   verdict, the sweep order), a path's opening is the least over the
+   members (0, s). For the surviving seats (AT43) and for <U> (AT48 and
+   its `With <letters>` clause), it is read instead at the members (e_s,
+@@ -23750,7 +23772,8 @@ the card that holds the shape, bare. `--shape <k>` prints only on a
+ card with two or more shapes. <chain cards> is `--card <strings>` for
+ each other card this run was given, in the order given. <letters> are
+ the fewest such seats that, with <U>, sign a path whose opening is now,
+-as `member --for-spend`'s shortfall text gives them: one set's letters
++in card seats, in the form `member --for-spend`'s shortfall text uses:
++one set's letters
+ joined as a list, several alternatives joined by " or " (§7 `member`).
+ 
+ After the first line that printed the `mr member` command (the
+@@ -23974,16 +23997,23 @@ passphrase", reworded (*Texts J3 retires*, below).
+   YOUR_SEED your seed's words or its ms1 plate and KIT_PLATES the kit's
+   mk1 plates (one quoted value each). 2. Read which card is live, which
+   are retired, and which shapes were carried: `export` names each. 3.
+-  Run its scans. A late deposit can sit on a retired card: sweep it to
+-  the live card: run `mr member CARD --network NET --shape K --epoch E
++  Run its scans. A late deposit can sit on a retired card: sweep it off
++  that card: run `mr member CARD --network NET --shape K --epoch E
+   --slot S --for-spend --seeds \"YOUR_SEED\" --keys KIT_PLATES --height
+   H --time T`, CARD the strings of the card that holds it, E, S and K
+   the epoch, slot and shape where `export` found it (`--shape K` only on
+   a card with two or more shapes), KIT_PLATES here the mk1 plates your
+   kit holds for that card (`member` refuses a plate of another card),
+-  and send it to an address `mr address` gives on the live card, never
+-  to the card that held it (its \"migrate on spend\" line does not
+-  apply). Retired cards and plates may still hold funds: check before
++  and send it where that run's step (3) says DESTINATION is: when it
++  names a wallet of your own (you sign by an heir's path, after the
++  owner), or offers one \"if you are an heir spending after the
++  owner\" (this page's reader is), sweep it there with no change, never
++  to a card of this set (§7a); when it names only the address `mr
++  address` gave (you sign on the owner's path, with the other keys),
++  send it to an address `mr address` gives on the live card, never to
++  the card that held it (its \"migrate on spend\" line does not
++  apply) (review r4 I-3). Retired cards and plates may still hold
++  funds: check before
+   you discard anything."
+ - **The journal: first pages** (design note §5; AT68, AT70 to AT73; walk
+   J-A7, J-E10, J-G3), body:
+diff --git a/design/TRACE_mr_v0_1.md b/design/TRACE_mr_v0_1.md
+index bcdfa18f..06dcf9bd 100644
+--- a/design/TRACE_mr_v0_1.md
++++ b/design/TRACE_mr_v0_1.md
+@@ -6755,6 +6755,21 @@ H-plate, are `fj1_common`'s and `fj2_common`'s):
+   commands of its "kit mk1 plate for seat @0" and "kit mk1 plate for
+   seat @2" lines print (Bob's kit holds both; the @0 plate has three
+   strings and the @2 plate two, each plate given as one quoted value).
++- RV (review r4 I-1; J3 plan must-decide
++  `mr-fold-j3-r4-renumbered-shape-mapping`): `mr create --network
++  testnet --shapes RV.shapes --seat-map B,C,F --keys @0=B0r0 @1=C1r0
++  @2=F2r0 --role alice=creator:B --role bob=heir:C --role
++  carol=cosigner:F --hot-cold-seed --no-other-cards-on-these-paths`
++  with the tip; `RV.shapes` two blocks: `template
++  wsh(or_d(pk(@0),and_v(v:pkh(@1),after(999000))))`, `slots none`,
++  `delta-blocks 52560`, and `template
++  wsh(or_d(multi(2,@0,@2),and_v(v:pkh(@1),after(999000))))`, `slots
++  none`, `delta-blocks 52560`; the fixture asserts `member … --shape
++  1` prints "member @1 = card @2" and "member @2 = card @1" (measured
++  by the J3 plan: digest `bf51a0595d812e0a`, set id
++  `bac1e49726d32cad`). <RV's strings> is its strings; RV's @0, @1 and
++  @2 plates are the plates the `mk encode` commands of its "kit mk1
++  plate for seat @0", "@1" and "@2" lines print.
+ 
+ **Rows J3 changes** (their tests change with the J3 build):
+ `fj1_proc_list` and `fj2_proc_list_and_help` (J3's seven pages make the
+@@ -6874,7 +6889,7 @@ rewritten by the J3 build): `m11_address_compromised_hot_off_row_refused`,
+ | §5f | L23550 | "A root plate found again is still treated as stolen: its words may have been copied." | `mr procedure the-root-plate-is-stolen` prints its four paragraphs exactly; (run what you print) its step 1 command for RN (LETTERS = B,D, no `--card`, SEATS = `@0`): exit 0 | O | FJ3 | fj3_proc_page_root_stolen | |
+ | §5f | L23563 | "A card copy or an mk1 plate copy is lost or stolen: this is privacy only" | `mr procedure a-card-copy-or-an-mk1-plate-copy-is-lost-or-stolen` prints its three paragraphs exactly | O | FJ3 | fj3_proc_page_copy | |
+ | §5f | L23599 | "If a signer dies before the sweep, run `mr lost-or-stolen` again with it named `--destroyed signer@I`" | `mr procedure a-lost-item-kept-as-lost` prints its five paragraphs exactly; (run what you print) its `--destroyed root` command for RN (LETTERS = B,D, SEATS = `@0`): exit 0; N with `--destroyed signer@1 --held @0`: exit 0 | O | FJ3 | fj3_proc_page_kept_as_lost | |
+-| §5f | L23606 | "An heir finds a chain in the kit: several cards of one set, one live and others retired." | `mr procedure an-heir-finds-a-chain-in-the-kit` prints its paragraph exactly; (run what you print) for Bob's kit after S: `mr export <S's strings> --card <N's strings> --network testnet --seeds "<seed C's words>" --keys <B-plate> <F-plate> <H-plate> --height H --time T`: exit 0; stdout names S live and N retired, and shape 1 carried; (run what you print, review r3 I-3) step 3's command for Bob's kit with CARD = N's strings, NET testnet, E = 0, S = 0, YOUR_SEED seed C's words and KIT_PLATES the B-plate and the F-plate (one quoted value each), the tip: with K = 1, exit 0, its path list holds "path @1: your seeds sign it; opens 328 days after each UTXO confirms"; with K = 0, exit 0, "path 2 of @0, @1, @2: your seeds give 1 of the 2 signatures it needs; the rest: @0 or @2; open now"; with K = 1 and the H-plate (a plate of S) added to KIT_PLATES, exit 1, stderr starts "mr: the mk1 plates are not bound to this card" | O | FJ3 | fj3_proc_page_heir_chain | |
++| §5f | L23606 | "An heir finds a chain in the kit: several cards of one set, one live and others retired." | `mr procedure an-heir-finds-a-chain-in-the-kit` prints its paragraph exactly; (run what you print) for Bob's kit after S: `mr export <S's strings> --card <N's strings> --network testnet --seeds "<seed C's words>" --keys <B-plate> <F-plate> <H-plate> --height H --time T`: exit 0; stdout names S live and N retired, and shape 1 carried; (run what you print, review r3 I-3) step 3's command for Bob's kit with CARD = N's strings, NET testnet, E = 0, S = 0, YOUR_SEED seed C's words and KIT_PLATES the B-plate and the F-plate (one quoted value each), the tip: with K = 1, exit 0, its path list holds "path @1: your seeds sign it; opens 328 days after each UTXO confirms"; with K = 0, exit 0, "path 2 of @0, @1, @2: your seeds give 1 of the 2 signatures it needs; the rest: @0 or @2; open now"; with K = 1 and the H-plate (a plate of S) added to KIT_PLATES, exit 1, stderr starts "mr: the mk1 plates are not bound to this card"; (review r4 I-3; J3 plan must-decide `mr-fold-j3-r4-heir-page-destination`, option B) the page holds "sweep it off that card: run" and "or offers one \"if you are an heir spending after the owner\" (this page's reader is), sweep it there with no change, never to a card of this set", and no line holds "sweep it to the live card"; (run what you print) the K = 1 run's stderr holds "DESTINATION is an address of a wallet of your own, never this card's", the K = 0 run's "DESTINATION is the address `mr address` gave", and the page's command on RV (Q1's fixture) with K = 0, E = 0, S = 0, YOUR_SEED seed C's words, KIT_PLATES RV's @0 and @2 plates and `--height 600000000 --time 1900000000`: exit 0, stderr holds "DESTINATION is the address `mr address` gave, or, if you are an heir spending after the owner, an address of a wallet of your own" | O | FJ3 | fj3_proc_page_heir_chain | |
+ | §5f | L23620 | "Pre-print three pages at the front of the journal." | `mr procedure the-journal-first-pages` prints its five paragraphs exactly | O | FJ3 | fj3_proc_page_journal_first | |
+ | §5f | L22772 | "`mr lost-or-stolen` prints a fresh letter for each seat it tells you to replace" | `mr procedure replacing-a-seat`'s first paragraph holds "(choose word 1 from a free letter's words; `mr lost-or-stolen` prints a fresh letter for each seat it tells you to replace, and `mr create` lists the free letters when it refuses a used one)" and no longer "`mr create` lists them when it refuses a used one" | O | FJ3 | fj3_proc_replacing_a_seat_clause | |
+ | §5c | L20130 | "If it is forgotten, run `mr lost-or-stolen` with every card in your kit (the live card as the card, each other with `--card`) and `--destroyed root`" | (AT66) `mr procedure a-forgotten-passphrase` opens with AT66 and holds the two routes (AT57 and the journal's page 1 give the same partial command; with two cards, the live card as the card is `fj3_at48_r_empty`'s re-run, review r2 I-1); (run what you print, r1 N3) `mr lost-or-stolen <RN's strings> --destroyed root --network testnet --height H --time T`: exit 2, AT33; with `--held @0`: exit 2, AT34; with `--root-letters B,D`: exit 0 | P | FJ3 | fj3_at66_completed_by_refusals | |
+@@ -6885,6 +6900,8 @@ rewritten by the J3 build): `m11_address_compromised_hot_off_row_refused`,
+ | §5f | L23648 | "appended after every line today's rules print, in this order" | (guard; Build impact (9)) every golden kit-notes output at the J3 build's base differs from HEAD's only by AT72, AT52 and AT73 lines at its end (literals copied at the base) | V | FJ3 | fj3_kit_outputs_gain_only_j3_lines | |
+ | §5f | L23700 | "a member of this card's successor (`mr lost-or-stolen` with `hot` prints its command)" | `mr member <HN's strings> --network testnet --epoch 0 --slot 0 --for-spend --compromised --seeds "<seed B's words>" "<seed D's words>" --height H --time T` (Alice's run: her role lists B and D, which fill every seat, the hot seat @2 by B's child, so no `--keys`; review r1 I-8; J3-OPEN-R1 Q5 option B): exit 0; its destination rule's (b) and (c) lines are §5f's, its other lines unchanged | O | FJ3 | fj3_destination_rule_lines | |
+ | §7a | L31661 | "Run `mr lost-or-stolen MR1_CARD hot`" | (run what you print) the recipe's command on HN, `hot` with `--held @0,@1` and the tip: exit 0, the AT47 H-K form of `fj3_at47_hk_text` | P | FJ3 | fj3_recipe_hot_command | |
++| §5f | L23278 | "A shape's paths are read as `member --for-spend` reads them" | (review r4 I-1) RV, `signer@1 --held @0`: exit 0; AT38 "EMERGENCY. Whoever holds the signer holding C can spend shape 0 now without anyone else: C alone meets its threshold. Sweep shape 0 first."; the next line "Whoever holds the signer holding C can also spend shape 1 now: C alone meets its threshold."; "sweep order: shape 0 and shape 1"; no AT48 line for shape 0; AT48 for shape 1 "you cannot sweep shape 1 now with the seeds you hold. With F as well (from their holders or the estate), you can sweep it now by its 2 of {B, F} path."; no line holds "With C"; (codec) `lost::openings` of RV's shape 1 for card seats {@1} is now, and for {@0} none | O | FJ3 | fj3_compute_renumbered_shape | |
++| status, "Fold J, slice J3" | L10261 | "each key set and seat that `member_key_sets` gives in the shape's own `@j` is mapped to its card seat" | (review r4 I-2; run what you print) RV (I-1's fixture), `mr member <RV's strings> --network testnet --shape 1 --epoch 0 --slot 0 --for-spend --compromised --height H --time T`, then: `--seeds "<seed B's words>" --keys <RV's @1 plate> <RV's @2 plate>`: exit 0, stderr holds "  path @0, @2: your seeds give 1 of the 2 signatures it needs; the rest: @2; open now" and "  path @1: nothing you gave signs it: it needs @1; open now"; `--seeds "<seed C's words>" --keys <RV's @0 plate> <RV's @2 plate>`: exit 0, "  path @0, @2: nothing you gave signs it: it needs @0, @2; open now", "  path @1: your seeds sign it; open now" and "warning: key @1 alone spends now"; `--seeds "<seed F's words>" --keys <RV's @0 plate> <RV's @1 plate>`: exit 0, no line holds "your seeds sign it" or "alone spends"; in all three, no line holds "the rest: @1"; (the heir test, J3 plan must-decide `mr-fold-j3-r4-member-renumbered-paths` option A+) the same command without `--compromised`: with `--seeds "<seed C's words>" --keys <RV's @0 plate> <RV's @2 plate>`: exit 0, stderr holds "DESTINATION is an address of a wallet of your own, never this card's" and a line starting "if you are an heir spending after the owner"; with `--seeds "<seed F's words>" --keys <RV's @0 plate> <RV's @1 plate>`: exit 0, stderr holds "DESTINATION is the address `mr address` gave" and no line starts "if you are an heir" | O | FJ3 | fj3_member_renumbered_shape_paths | |
+ 
+ ## Export per-shape epoch axis fix (after J1)
+ 
+-- 
+2.55.0
+

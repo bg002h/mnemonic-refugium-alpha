@@ -1,0 +1,63 @@
+## cat-swap-TwoOfThreeHeir-TwoOfThreeHeirTr
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.798s] 38 tests run: 38 passed, 0 skipped']
+## i-sort-index-first
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.266s] 38 tests run: 38 passed, 0 skipped']
+## i-add-fact-drop
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_root_hot']
+     ['Summary [   0.716s] 38 tests run: 37 passed, 1 failed, 0 skipped']
+## g-cosigner-rootchild-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_cosigner_cannot_hold_root_child']
+     ['Summary [   1.647s] 38 tests run: 37 passed, 1 failed, 0 skipped']
+## g-hot-index-16-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_pending_indices']
+     ['Summary [   1.025s] 38 tests run: 37 passed, 1 failed, 0 skipped']
+## g-held-dup-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_invalid']
+     ['Summary [   1.389s] 40 tests run: 39 passed, 1 failed, 0 skipped']
+## g-hot-letter-collision-ok
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.102s] 40 tests run: 40 passed, 0 skipped']
+## h-budget-default-huge
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.988s] 40 tests run: 40 passed, 0 skipped']
+## n-base-no-accum
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_catalogue', 'mr-codec::w14s2 w14s2_plan_mapping', 'mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   1.675s] 40 tests run: 37 passed, 3 failed, 0 skipped']
+## n-name-bytes
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   1.534s] 40 tests run: 39 passed, 1 failed, 0 skipped']
+## n-anchor-t-excl
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   1.754s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-classic-empty
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   1.226s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-person-dupname-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_invalid']
+     ['Summary [   1.680s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-shapes-9
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_invalid']
+     ['Summary [   1.563s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## p-cond-height-lt
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_timing']
+     ['Summary [   0.892s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## p-seats-unsorted
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.235s] 46 tests run: 46 passed, 0 skipped']
+## q-axis
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.183s] 3 tests run: 3 passed, 20 skipped']
+## q-map-contains
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.165s] 3 tests run: 3 passed, 20 skipped']
+## q-count-err-default
+  lib: rc=100 compile_error=False fails=['mr-codec plan_analysis::tests::w14s2_plan_invariant_faults']
+     ['Summary [   0.266s] 3 tests run: 2 passed, 1 failed, 20 skipped']
+## r-needs-count-default
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.167s] 3 tests run: 3 passed, 20 skipped']
+## r-cross-limit-off
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.126s] 3 tests run: 3 passed, 20 skipped']

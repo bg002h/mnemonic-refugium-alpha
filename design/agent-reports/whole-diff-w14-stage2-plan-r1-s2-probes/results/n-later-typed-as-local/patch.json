@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "map[usize::from(local)] = if i == 0 { local } else { typed as u8 };",
+ "new": "map[usize::from(local)] = local;"
+}

@@ -1,0 +1,12 @@
+## b-network-signet
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_comparison_basis']
+     ['Summary [   0.754s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## l-missing-held-field
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.210s] 46 tests run: 46 passed, 0 skipped']
+## l-template-line
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.674s] 46 tests run: 46 passed, 0 skipped']
+## l-detail-propagation
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_partial']
+     ['Summary [   0.902s] 46 tests run: 45 passed, 1 failed, 0 skipped']

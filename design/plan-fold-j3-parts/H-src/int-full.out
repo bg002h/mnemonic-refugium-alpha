@@ -1,0 +1,12 @@
+ M crates/mr-cli/src/lost_or_stolen/gone.rs
+ M crates/mr-cli/src/lost_or_stolen/succ.rs
+ M crates/mr-cli/src/lost_or_stolen/sweep.rs
+ M crates/mr-cli/src/lost_or_stolen/verdict.rs
+ M crates/mr-cli/tests/fj3_at47.rs
+ M crates/mr-cli/tests/fj3_common/mod.rs
+ M crates/mr-codec/src/chain_text.rs
+ M crates/mr-codec/src/lost.rs
+ M crates/mr-codec/src/lost_text.rs
+fmt exit 0
+clippy exit 0
+rustdoc exit 101

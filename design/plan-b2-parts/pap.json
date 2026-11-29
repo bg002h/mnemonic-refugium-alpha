@@ -1,0 +1,15 @@
+{
+ "p13s_upgrade_zero_key_text": "P",
+ "p13s_upgrade_zero_key_runs": "P",
+ "p13s_create_coin_lead_text": "P",
+ "p13s_create_coin_lead_runs": "P",
+ "p13s_hot_key_coin_text": "P",
+ "p13s_hot_key_coin_runs": "P",
+ "p13s_hot_key_coin1_text": "P",
+ "p13s_hot_key_coin1_runs": "P",
+ "p13s_upgrade_witness_right_key_runs": "P",
+ "p13s_at81_unkeepable_text": "P",
+ "p13s_at81_unkeepable_runs": "P",
+ "p13s_nofp_note_text": "P",
+ "p13s_nofp_note_remint_chain_runs": "P"
+}

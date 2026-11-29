@@ -1,0 +1,18 @@
+{
+  "review_commit": "aa421189",
+  "candidate": "cac32fac",
+  "counts": "0C/0I/0M/0N",
+  "artifacts": {
+    "audit.json": "55330dc511fe5d9f7a93ed03e66dfcb300f72ba03523ffc0221673bd127f9dd6",
+    "discovery.json": "d8b0f0c0da6f7bf48e41afed93d3cc48d7415227606c29c0b0a3ffb98940ee26",
+    "full-discovery.json": "9a7b54e446b754e8c77861db7812cf9c836352772fe5df2bff47f6d4af161471",
+    "runtime.log": "4e5612af5421ce9462084c476e2870540008a9f1c263901293112543db2081e0",
+    "probe-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "probe.log": "875a7d56f46d0c3c0d1bb0db5cb98f8712ad94a05ebc10cf687dfe7fe217f02c",
+    "selected-inventory.log": "b492b4e1339e1617f0925a80b2f9ca3ecc1b0e3dc50756b12e5525ad28e843a0",
+    "preserved-inventory.log": "7d8d4ec2aa4d389e9dc28840277a9ab279dd4955484a6c709d3e325f9d079ab3",
+    "outcomes.log": "362fd7be05d48e9eb6209a93dd44aea8998bf6367a247bde8173a612e318b840",
+    "assertions.json": "1cd36dead2dc0ae77704e0cf1a8ec05f483005a3f38c8929c02f69b9739e8393"
+  },
+  "scope": "Correction/public RED authoring only; final implementation remains owed."
+}

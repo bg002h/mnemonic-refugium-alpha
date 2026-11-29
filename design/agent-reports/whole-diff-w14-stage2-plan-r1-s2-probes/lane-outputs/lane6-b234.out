@@ -1,0 +1,60 @@
+## cat-swap-OwnerHeir-Gift
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_revocable_gift_negative_locked_creator_path', 'mr-codec::w14s2 w14s2_plan_actual_parity', 'mr-codec::w14s2 w14s2_plan_timing']
+     ['Summary [   1.822s] 38 tests run: 35 passed, 3 failed, 0 skipped']
+## i-rank-unavail-high
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_no_epoch', 'mr-codec::w14s2 w14s2_plan_partial', 'mr-codec::w14s2 w14s2_plan_root_hot']
+     ['Summary [   1.718s] 38 tests run: 35 passed, 3 failed, 0 skipped']
+## g-indep-vs-mask-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_independent_group_cannot_reuse_root_made_letter']
+     ['Summary [   1.597s] 40 tests run: 39 passed, 1 failed, 0 skipped']
+## g-root-window-upper
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_root_index_window_edges']
+     ['Summary [   2.048s] 40 tests run: 39 passed, 1 failed, 0 skipped']
+## g-helper-holds-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_invalid']
+     ['Summary [   2.268s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## g-person-unknown-ok
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.569s] 46 tests run: 46 passed, 0 skipped']
+## h-gift-const-false
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_revocable_gift_gift_holds_part_of_path', 'mr-codec::r1s2 probe_revocable_gift_negative_no_gift_seat_on_paths', 'mr-codec::r1s2 probe_revocable_gift_positive']
+     ['Summary [   1.370s] 46 tests run: 43 passed, 3 failed, 0 skipped']
+## n-custom-default-delta
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_heir_gift_cosigner_need_nonempty_holdings', 'mr-codec::r1s2 probe_needs_witness_groups_in_seat_order_not_id_order', 'mr-codec::r1s2 probe_revocable_gift_gift_holds_part_of_path', 'mr-codec::r1s2 probe_revocable_gift_negative_creator_holds_only_part', 'mr-codec::r1s2 probe_revocable_gift_negative_no_gift_seat_on_paths', 'mr-codec::r1s2 probe_revocable_gift_positive', 'mr-codec::r1s2 probe_root_index_window_edges', 'mr-codec::r1s2 probe_seat_holders_keep_every_role_of_one_person', 'mr-codec::r1s2 probe_signs_nothing_when_holding_only_other_refuge_seats', 'mr-codec::r1s2 probe_time_lock_reached_at_tip_time', 'mr-codec::r1s2 probe_two_hot_children_refused', 'mr-codec::r1s2 probe_two_waits_use_larger_wait_in_opens', 'mr-codec::w14s2 w14s2_plan_actual_parity', 'mr-codec::w14s2 w14s2_plan_catalogue', 'mr-codec::w14s2 w14s2_plan_collaborators', 'mr-codec::w14s2 w14s2_plan_comparison_basis', 'mr-codec::w14s2 w14s2_plan_holds_not_alone', 'mr-codec::w14s2 w14s2_plan_invalid', 'mr-codec::w14s2 w14s2_plan_invariants', 'mr-codec::w14s2 w14s2_plan_limits', 'mr-codec::w14s2 w14s2_plan_mapping', 'mr-codec::w14s2 w14s2_plan_needs', 'mr-codec::w14s2 w14s2_plan_pending_indices', 'mr-codec::w14s2 w14s2_plan_people_groups', 'mr-codec::w14s2 w14s2_plan_policy', 'mr-codec::w14s2 w14s2_plan_regrow', 'mr-codec::w14s2 w14s2_plan_root_hot', 'mr-codec::w14s2 w14s2_plan_timing']
+     ['Summary [   0.209s] 46 tests run: 18 passed, 28 failed, 0 skipped']
+## n-horizon-axis-skip
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   1.464s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-lead-143
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy', 'mr-codec::w14s2 w14s2_plan_timing']
+     ['Summary [   0.581s] 46 tests run: 44 passed, 2 failed, 0 skipped']
+## n-own-nodedup
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   0.709s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-person-colon-name
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.430s] 46 tests run: 46 passed, 0 skipped']
+## n-accept-tip-always
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_main_tip_refusal_needs_accept']
+     ['Summary [   0.821s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-ctx-nonfirst-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_partial']
+     ['Summary [   1.736s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## p-cond-wait-sec-1
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_timing']
+     ['Summary [   1.324s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## q-tree-eq-evwalk
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.138s] 3 tests run: 3 passed, 20 skipped']
+## q-unique-seen
+  lib: rc=100 compile_error=False fails=['mr-codec plan_analysis::tests::w14s2_plan_invariant_faults']
+     ['Summary [   0.192s] 3 tests run: 2 passed, 1 failed, 20 skipped']
+## q-map-stored-unique
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.191s] 3 tests run: 3 passed, 20 skipped']
+## r-holder-count-default
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.211s] 3 tests run: 3 passed, 20 skipped']
+## r-counting-limit-gt
+  lib: rc=100 compile_error=False fails=['mr-codec plan_analysis::tests::w14s2_plan_counting_boundaries']
+     ['Summary [   0.298s] 3 tests run: 2 passed, 1 failed, 20 skipped']

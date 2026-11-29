@@ -1,0 +1,6 @@
+## parent-collaborator-exhaustion-never
+  lib: rc=100 compile_error=False fails=['mr-codec plan_analysis::tests::w14s2_plan_collaborator_budget']
+     ['Summary [   0.106s] 3 tests run: 2 passed, 1 failed, 20 skipped']
+## parent-collapsed-known-empty
+  lib: rc=100 compile_error=False fails=['mr-codec plan_analysis::tests::w14s2_plan_invariant_faults']
+     ['Summary [   0.097s] 3 tests run: 2 passed, 1 failed, 20 skipped']

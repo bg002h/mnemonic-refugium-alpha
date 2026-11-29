@@ -1,0 +1,15 @@
+$ /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/frozen-member-probe
+CASE original: wsh(and_v(v:multi(2,@0,@1,@2),or_i(older(144),older(288))))
+typed_to_stored={0: 0, 1: 1, 2: 2}
+member_analysis=MemberAnalysis { type_error: None, size_error: None, size_kind: None, sanity_error: Some("Miniscript is malleable") }
+check_member_tree=Err(RowCheck { slot: 0, epoch: 0, reason: "not sane miniscript: Miniscript is malleable" })
+member_valid(0,0)=true
+
+thread '<unnamed>' (3319938) panicked at /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/member_probe.rs:24:9:
+assertion `left == right` failed
+  left: true
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'main' (3319937) panicked at /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/member_probe.rs:59:39:
+called `Result::unwrap()` on an `Err` value: Any { .. }

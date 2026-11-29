@@ -1,0 +1,11 @@
+--- a/crates/mr-codec/src/handout.rs
++++ b/crates/mr-codec/src/handout.rs
+@@ -1116,7 +1116,7 @@
+                 "an address of a wallet of your own, never this card's: as an heir spending after the owner, sweep with no change out of the card, not to the current epoch, whose paths open to the other keys before yours (§7a)"
+             }
+             SweepTo::Unknown => {
+-                "if you are an heir spending after the owner, an address of a wallet of your own, never this card's; otherwise, the address chosen for this spend; when returning funds to a refuge with epochs, keep FIXED funds at the source member's epoch and policy and use the current epoch only for ETERNAL rollover confirmed by the kit notes (§7a). For an ordinary owner/co-signer spend from a retired source card, §5f's live-card recovery destination takes precedence; never return funds to that retired card."
++                "if you are an heir spending after the owner, an address of a wallet of your own, never this card's; otherwise, the address chosen for this spend. For an ordinary owner/co-signer spend from a retired source card, §5f's live-card recovery destination takes precedence; never return funds to that retired card."
+             }
+             SweepTo::Compromised => {
+                 "a place the destination rule below names, never an address of this card"

@@ -1,0 +1,27 @@
+## cat-swap-ThreeOfFiveTwoHeirs-ThreeOfFiveTwoHeirsTr
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_catalogue_wrapper_identity']
+     ['Summary [   0.655s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## g-hot-letter-collision-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_hot_letter_collisions']
+     ['Summary [   0.779s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## gift-nolock
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_revocable_gift_negative_locked_creator_path']
+     ['Summary [   0.758s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## i-no-sort
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.374s] 51 tests run: 51 passed, 0 skipped']
+## l-missing-held-index
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_issue_locations']
+     ['Summary [   0.786s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## l-template-line
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_issue_locations']
+     ['Summary [   0.559s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## n-person-colon-name
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_role_name_grammar_each_forbidden_character']
+     ['Summary [   0.576s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## opens-wait-min
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_two_waits_use_larger_wait_in_opens']
+     ['Summary [   0.696s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## project-letters-skip-root
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.747s] 51 tests run: 51 passed, 0 skipped']

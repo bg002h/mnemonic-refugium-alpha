@@ -1,0 +1,12 @@
+## c-groups-by-letter
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_pending_indices', 'mr-codec::w14s2 w14s2_plan_people_groups', 'mr-codec::w14s2 w14s2_plan_root_hot']
+     ['Summary [   0.646s] 46 tests run: 43 passed, 3 failed, 0 skipped']
+## c-paths-unavailable-ignored
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.284s] 46 tests run: 46 passed, 0 skipped']
+## l-refuge-loc-always-id
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.407s] 46 tests run: 46 passed, 0 skipped']
+## l-groups-missing-field
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.459s] 46 tests run: 46 passed, 0 skipped']

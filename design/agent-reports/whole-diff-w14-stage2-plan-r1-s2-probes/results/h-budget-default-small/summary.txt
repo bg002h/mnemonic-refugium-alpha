@@ -1,0 +1,3 @@
+## h-budget-default-small
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_default_collaborator_budget_exact_at_65536_and_exhausted_beyond']
+     ['Summary [   0.711s] 57 tests run: 56 passed, 1 failed, 0 skipped']

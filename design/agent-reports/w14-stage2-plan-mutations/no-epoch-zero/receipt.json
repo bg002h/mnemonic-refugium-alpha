@@ -1,0 +1,41 @@
+{
+  "id": "no-epoch-zero",
+  "base_commit": "22f3c25827eeb889ca12acd2e086a5a90fbf5d4e",
+  "control": {
+    "names": [
+      "w14s2_plan_no_epoch"
+    ],
+    "exit_code": 0,
+    "discovery": {
+      "path": "control-discovery.json.gz",
+      "sha256": "7d9d24bf4046eeed19207a7e3369faa5c74aac3e7b3872b5d4c08c0ab83b99e9"
+    },
+    "log": {
+      "path": "control.log.gz",
+      "sha256": "3963ba41aac7622b9521c837b577f2377c082c485042c7c23714a8e02fc4d408"
+    }
+  },
+  "patch": {
+    "path": "source.patch.gz",
+    "sha256": "73be69b7e8cbc84f634b8c63fb90293cedd71c4bb94ba093b34692573f03e7fc"
+  },
+  "mutant": {
+    "names": [
+      "w14s2_plan_no_epoch"
+    ],
+    "exit_code": 100,
+    "discovery": {
+      "path": "mutant-discovery.json.gz",
+      "sha256": "7d9d24bf4046eeed19207a7e3369faa5c74aac3e7b3872b5d4c08c0ab83b99e9"
+    },
+    "log": {
+      "path": "mutant.log.gz",
+      "sha256": "71c0045dbb779a7bc63edc24e4251ed20c548c5dfe2f4bed2f7af84beeaf6c6d"
+    },
+    "assertions": {
+      "mr-codec::codec_tests w14s2_plan::w14s2_plan_no_epoch": "\n\n    thread 'w14s2_plan::w14s2_plan_no_epoch' panicked at crates/mr-codec/tests/w14s2_plan.rs:2351:5:\n    assertion `left == right` failed\n      left: Selected(0)\n     right: NoQualifyingEpoch\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+    }
+  },
+  "discriminator": "w14s2_plan_no_epoch",
+  "decisive_assertion": "\n\n    thread 'w14s2_plan::w14s2_plan_no_epoch' panicked at crates/mr-codec/tests/w14s2_plan.rs:2351:5:\n    assertion `left == right` failed\n      left: Selected(0)\n     right: NoQualifyingEpoch\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+}

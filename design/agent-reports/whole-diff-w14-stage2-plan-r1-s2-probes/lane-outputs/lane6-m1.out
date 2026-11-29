@@ -1,0 +1,18 @@
+## witness-desc
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_needs']
+     ['Summary [   0.602s] 19 tests run: 18 passed, 1 failed, 1203 skipped']
+## opens-reached-ge
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_timing']
+     ['Summary [   0.657s] 19 tests run: 18 passed, 1 failed, 1203 skipped']
+## project-groups-sorted
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.573s] 19 tests run: 19 passed, 1203 skipped']
+## project-root-nofilter
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_needs', 'mr-codec::codec_tests w14s2_plan::w14s2_plan_pending_indices']
+     ['Summary [   0.711s] 19 tests run: 17 passed, 2 failed, 1203 skipped']
+## revocable-opens-nonempty
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.745s] 19 tests run: 19 passed, 1203 skipped']
+## graph-cold-nocreator
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_needs', 'mr-codec::codec_tests w14s2_plan::w14s2_plan_pending_indices', 'mr-codec::codec_tests w14s2_plan::w14s2_plan_regrow', 'mr-codec::codec_tests w14s2_plan::w14s2_plan_root_hot']
+     ['Summary [   0.690s] 19 tests run: 15 passed, 4 failed, 1203 skipped']

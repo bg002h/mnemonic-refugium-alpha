@@ -1,0 +1,208 @@
+{
+  "date": "2026-10-31",
+  "candidate": "1036a7ac5dcfba1262fad803a1b0eef4c7553273",
+  "command": "bash scripts/gate-w14s2-plan.sh plan",
+  "exit_code": 0,
+  "inventory": {
+    "paragraphs": 102,
+    "schema_items": 44,
+    "preserved_bodies": 127,
+    "plan_legs": 7,
+    "planned_public_red": 20,
+    "planned_final": 23
+  },
+  "selftests": {
+    "inventory": 14,
+    "evidence": 8
+  },
+  "spec_preflight": {
+    "primitive_fixture_tests": 6,
+    "static_negatives": 7,
+    "wrong_fixture_assertions": 1,
+    "compile_fail_clients": 2
+  },
+  "external_signature": {
+    "schema_items": 44,
+    "positive": 1,
+    "intended_compile_failures": 5,
+    "analyzer_invoked": false
+  },
+  "real_missing_test_probe": {
+    "compilation": "success",
+    "discovered_new_tests": 0,
+    "expected": 23,
+    "ordinary_inventory_exit": 1,
+    "failure": "w14s2_plan_catalogue: expected 1 compiled test, got 0",
+    "explicit_absence_exit": 0
+  },
+  "linux": {
+    "nextest_pass": 4476,
+    "nextest_skip": 34,
+    "doctests": 3,
+    "core31_1": 31,
+    "other_gates": "fmt/clippy/rustdoc/vendor/TRACE quote+runs+their selftests/CI-decision+guard+mergechecker selftests/manual pin lint all PASS"
+  },
+  "failure_probes": [
+    {
+      "tool": "runner",
+      "command": [
+        "bash",
+        "scripts/gate-w14s2-plan.sh",
+        "broken"
+      ],
+      "exit": 2,
+      "expected": 2
+    },
+    {
+      "tool": "signature",
+      "command": [
+        "bash",
+        "scripts/w14s2-plan/signature.sh",
+        "broken"
+      ],
+      "exit": 2,
+      "expected": 2
+    },
+    {
+      "tool": "evidence",
+      "command": [
+        "python3",
+        "-I",
+        "scripts/w14s2-plan/evidence.py"
+      ],
+      "exit": 1,
+      "expected": 1
+    },
+    {
+      "tool": "client",
+      "command": [
+        "python3",
+        "-I",
+        "scripts/w14s2-plan/clients.py",
+        "--mode",
+        "broken"
+      ],
+      "exit": 2,
+      "expected": 2
+    },
+    {
+      "tool": "baseline-without-red",
+      "command": [
+        "bash",
+        "scripts/gate-w14s2-plan.sh",
+        "baseline"
+      ],
+      "exit": 1,
+      "expected": 1,
+      "required_failure": "TRACE Rule/plan legs differ"
+    },
+    {
+      "tool": "implementation-no-receipt",
+      "command": [
+        "bash",
+        "scripts/gate-w14s2-plan.sh",
+        "implementation"
+      ],
+      "exit": 2,
+      "expected": 2,
+      "required_failure": "requires archived"
+    }
+  ],
+  "inputs": {
+    "Cargo.lock": "321c58dc24673c04a18fa3684092eecd9ff2688506d164a17c512ed495b17bf6",
+    "Cargo.toml": "8f3587a7d1fa87abd9dddcb52298b4b6d2e5e0c85d17eeeb89b74c8fa3139f94",
+    "ci/toolkit-manual.rev": "325da98a98712956690c6f193c7911ec04d031d5e2a7d24c589b8c0b09064f0a",
+    "design/PLAN_build_w14-stage2-plan-analysis.md": "e8bd151008ac62425c3b3270fa76a4c954e03d93d25829651bd6617a42e50cd0",
+    "design/SPEC_mr_codec_api.md": "75b56ad9190fa21c58d2b1e3ba0c4289476a0a384793522194a577b33c6d9cae",
+    "design/SPEC_refugium_mr1.md": "a63b83507c2306b57bbc43c101471270059c0a73195de9fbf87ef02fbdf21103",
+    "design/SPEC_w14_stage2_plan_analysis.md": "f80013c0e233bcb2dffb5567227ae282f3c4ecdc2955bda676c94927b8e850dc",
+    "design/TRACE_mr_v0_1.md": "0521d54240fa98beeb029e518341c6f5827c24ef0a83aaa05df117843609a002",
+    "design/w14s2-plan-coverage.tsv": "f435538b5b1f494bf4280aba440ac18df526a164d234463abf3fd7d5319bbc5e",
+    "design/w14s2-plan-existing-tests.json": "8bf857a1a1dabd6f957da64b39102fede6a1e711fd52aa5afad2a9ec08ad339b",
+    "design/w14s2-plan-legs.json": "3065472f54be6bbb3357e9748ad4a9b04670497817bcef358e53aad93a4464e7",
+    "design/w14s2-plan-schema.json": "eeeeb876033d7427652e964731a7b788c5bc951af97be9da1621511b04541bc5",
+    "rust-toolchain.toml": "5c7982434ce7dbe3a4ab4f12593cb73eb90097332a0d68f0145c2b9d0dc9b988",
+    "scripts/api-stub/lib_stub.rs": "ce078cd9c451d36cd02f406d4b8a22f5eefed7b98277d1de77236a412ea06cbd",
+    "scripts/api-stub/plan.rs": "fe27a9cc532a72dea070694d5bdbe7d2d8e3b6911198af3d9c250c1d1944ede7",
+    "scripts/gate-w14s2-plan-spec.sh": "c85ec546fbf98d86b37ed3cf9bd30433882672650520c30b7d34330878044e32",
+    "scripts/gate-w14s2-plan.sh": "5dd2f9538788c444f10259fb9f6f08d668faf0ba24ab04b6b46b81694f0a4953",
+    "scripts/plan-gate-w14-stage2.sh": "22ecdcfb33ae3175c04bc88782c047418cac0801a78d04824740aa48ae46f48a",
+    "scripts/w14s2-plan/check.py": "6b92b734723e08772a59df194755089e8c14b06d33148e40730508e35ea62596",
+    "scripts/w14s2-plan/clients.py": "d5937f48b10199dc7c101d8d4dc1ce43dd779ecff54c6a44557e3cd7ce2563fd",
+    "scripts/w14s2-plan/evidence.py": "e8efe4061fa45b151173d8d93c4f7c773a26dab7f15cdb39179ac0c79d283ec6",
+    "scripts/w14s2-plan/fixtures.json": "fe02854bb5acb7cd99aa072b7d7a92eb82b2974bd94c93547ef580645e21b198",
+    "scripts/w14s2-plan/inventory.py": "e256e80a0fa842df66e7ec4db29a887bfde97f35eedf21ff584f5bb89e4027d6",
+    "scripts/w14s2-plan/oracle.rs": "680717d46b71d4d774ab31753a81c1c7a7ecb7ef5b204bcae7ba2a61a2bef078",
+    "scripts/w14s2-plan/signature.sh": "e7505d9810735c9b8e6f56fbe1316ee091c503b1fbab2429d4117604ca7ddb12",
+    "scripts/w14s2-plan/test_evidence.py": "1d7fd7d191c281764efa4a03401eff8345f1c6a335e66629e0e15d0697c0403c",
+    "scripts/w14s2-plan/test_inventory.py": "6666d19e76e0294cf3f3241136f22378d2e75e4150f99a6e8b78f6ffab431935"
+  },
+  "logs_uncompressed_sha256": {
+    "plan-gate-r1/absent.log.gz": "6cb87123509f7a0d37faf539df33878a49e82e814104222e5d1d5bae0ab53f4f",
+    "plan-gate-r1/clients/negative-Card.log.gz": "9286c6b81ee97cfebad235e1c85aacbbc2466a218e16b8432e70212cf67a541d",
+    "plan-gate-r1/clients/negative-Card.rs.gz": "acc1830ad62f2e9446a669f90322546c42b4dc7ff2bc3b3d3b87d85e106431ff",
+    "plan-gate-r1/clients/negative-CreateRequest.log.gz": "3ba1bedd52bf2aa770c3fc94ccf472c48fed48fd5c8cb72fba7932b4340633e2",
+    "plan-gate-r1/clients/negative-CreateRequest.rs.gz": "9c917179b3f3907c642489bb9c09c41980ee38d4b71b8b5b0454b09b1414198d",
+    "plan-gate-r1/clients/negative-Path.log.gz": "e67b32cf102da2947de9ebae94c77c068983420e7e6e2ceb054c2426d4501bc8",
+    "plan-gate-r1/clients/negative-Path.rs.gz": "8dc08aa71c8355e26ea94ea38a5f532e9ddb9e05bd0f9bd260382f42adeb76d4",
+    "plan-gate-r1/clients/negative-Walk.log.gz": "a61d47f28ff240039463fcbd43d4485755239576c2e1968198bbe1d584da965c",
+    "plan-gate-r1/clients/negative-Walk.rs.gz": "85a97c81f07bfc2b3ad187b20cbc87a442ed758aaf6996cdf603a7b06f43e721",
+    "plan-gate-r1/clients/negative-network.log.gz": "00e0bfcf4ca168bf629381865031d521dcad0064cb7787b83904015fd773750b",
+    "plan-gate-r1/clients/negative-network.rs.gz": "a15a28b2ad24ff30c2c1762d4411812edd85f66d510b43b79ede26ef07897d05",
+    "plan-gate-r1/clients/positive.log.gz": "7c8385790e7c144fb760b55fad2b6489aa964dbe07246b163bc236a789057001",
+    "plan-gate-r1/clients/positive.rs.gz": "8f413e515f3b4fb59beccf23df11a2b1723ad08bf3602a9c201d819f63a531ce",
+    "plan-gate-r1/clients/worktree.log.gz": "b7f8f0f22a1c1929fb25daa73983ea8ffc53d5a054602172db6a863c751a6627",
+    "plan-gate-r1/discovery.json.gz": "0ddfde208cda530efb75d65a6a0ad94f67c2ab3d388bd989d0456a9a8f2f3314",
+    "plan-gate-r1/discovery.log.gz": "56e61939e0183461f032c5e3cfe41f9be9e915883990e978a7650e6a5741c351",
+    "plan-gate-r1/evidence-selftests.log.gz": "55c186a7c91b07575187437a10c5a62ce2057c8e400bda6d4324eb8d90f537e3",
+    "plan-gate-r1/full-linux/build-mr.log.gz": "442fde03d7682c7ded2e07f5f5b847eaf72e717dec38d0656251ed902ded3811",
+    "plan-gate-r1/full-linux/clippy.log.gz": "2ab98b90981e010d1da6dc4fd7bd73c23d87a76e93bc39e6b54542b6a53234b4",
+    "plan-gate-r1/full-linux/code-docs-test.log.gz": "42c655fb6fd2c5ff105800b39386c81857c42aebedf7459cffb6a60947da529d",
+    "plan-gate-r1/full-linux/code-docs.log.gz": "e2224480497acdb0646bb5109d3c08e004d12ac43e88f69bbea9f6f9973cf460",
+    "plan-gate-r1/full-linux/doc.log.gz": "f7591a6d59dd5dcae8dd74d05d814fe3501476bfac10245a14e159c434c83f4a",
+    "plan-gate-r1/full-linux/doctest.log.gz": "4fd2443e1c5908824ff15aa3aac0a60412eb60df59f8fb5cedf3263e85b5f980",
+    "plan-gate-r1/full-linux/fmt.log.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plan-gate-r1/full-linux/nextest.log.gz": "6679c37b864d6e7b14749425a2274af051094fb9b4cfacea8131f17c27bcc78f",
+    "plan-gate-r1/full-linux/pr-merge-test.log.gz": "82b7f5a431da3f4c56230b82795927275d87ddc1dfd82483aa2d1aed26e36b96",
+    "plan-gate-r1/full-linux/regtest.log.gz": "0ddecf7ba6266d65f53dd3fb6207867073968c9db3937e41d44712bd3af20eae",
+    "plan-gate-r1/full-linux/run-decision-test.log.gz": "7f7797868ad723905027f5996740ced695151f4fe4866fdac7e99931bb43eb69",
+    "plan-gate-r1/full-linux/shared-ci.log.gz": "06ef6d7b5eb63910ecda63648f4ce224f038f5e4dceaf4dc5ae18f07c95e7320",
+    "plan-gate-r1/full-linux/test_trace_quote_check.py.log.gz": "630fcf58db47351f782714dd676abbd928aefd43f8d45599883b5ea871e06f5f",
+    "plan-gate-r1/full-linux/test_trace_runs_check.py.log.gz": "406d38a336cc1938fd1e81bdfa83a6fb5005245ec479f56b96f019cd91673d9c",
+    "plan-gate-r1/full-linux/toolkit-fetch.log.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plan-gate-r1/full-linux/toolkit-first-parent.txt.gz": "285f9559cb667848a9f7173d3475273dda4d3a7914059be1b9ad5ecb23307689",
+    "plan-gate-r1/full-linux/toolkit-lint.log.gz": "8f401b1b456bb8694075a84d624c20fe9d8502379b9fe396bd814d6cbab92a21",
+    "plan-gate-r1/full-linux/trace-quote-check.py.log.gz": "0a307c8f3a57b4f7243b95ecabbc2875ddd251c288447b3d8af0a499580e2d05",
+    "plan-gate-r1/full-linux/trace-runs-check.py.log.gz": "eb61e747058b7c258f33a6c07ea9cba56b96168a22969952cdb2d34c2f76e80f",
+    "plan-gate-r1/full-linux/vendor.log.gz": "3e670fdce87e70f172c3e756d1f7478abda069f47f9c9d80a2b224a01b5c3301",
+    "plan-gate-r1/full-linux.log.gz": "9694c05e78279b313825aff37387d7650abec7a4367362cd73bdb5999bb4cc91",
+    "plan-gate-r1/inventory-selftests.log.gz": "1ee019a3da74b024dff4e8aaa8498bf0b6973bc9af1e163230c00bed6cb6ac39",
+    "plan-gate-r1/inventory.log.gz": "75792302759f5dca63cab76dd6cc0fade8a5cc506194c5b4499336807162a7dd",
+    "plan-gate-r1/missing-test.log.gz": "5879e95fc019f1614759861545c0c0be0d9a9dcd801cf3ffdcf657e92f094ce1",
+    "plan-gate-r1/signature.log.gz": "793e946b7284363c55b0125d0086e4e62ba5c6e607c9a5cd8cc1444818673d37",
+    "plan-gate-r1/spec.log.gz": "f90afeb05ffdb8b0de9df911f06bd76490f8bdcbfa0c1c90311a1d2cac001ccb",
+    "plan-gate-r1/status.tsv.gz": "9ca9d4581c87832bcb64a38389123aa2fbb9bc4a0a375debb6e40d585aad7325",
+    "plan-gate-r1/toolchain.log.gz": "8b146e8b52156f761a0981cbb12f8bd3bff8dc528f16cfcddc8791d55a1acb6f",
+    "plan-gate-r1/whitespace.log.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plan-runner-preflight-r1/baseline-without-red/evidence-selftests.log.gz": "a3368a96609729e1369d057dfefa6cbe072afa751335d84019542cf280c86090",
+    "plan-runner-preflight-r1/baseline-without-red/inventory-selftests.log.gz": "c11f720eb8c97dddeba7c2291096c4b24920bf4405ec3da754705e0521162e31",
+    "plan-runner-preflight-r1/baseline-without-red/inventory.log.gz": "75792302759f5dca63cab76dd6cc0fade8a5cc506194c5b4499336807162a7dd",
+    "plan-runner-preflight-r1/baseline-without-red/spec-bindings.log.gz": "6dea341cba4dcba6d5f6f725862c2ce5e5aeaf7813fb78f7eb106087fc55f1bc",
+    "plan-runner-preflight-r1/baseline-without-red/status.tsv.gz": "c0cb96529f1fe165aa75c4fc0b07f5fde896e3ca93a2101a73469047f1bd165d",
+    "plan-runner-preflight-r1/baseline-without-red/toolchain.log.gz": "8b146e8b52156f761a0981cbb12f8bd3bff8dc528f16cfcddc8791d55a1acb6f",
+    "plan-runner-preflight-r1/baseline-without-red/trace-legs.log.gz": "948320c466984fcef522fce511d85f4a833fd0b35551a2d8fb3717c0d206f388",
+    "plan-runner-preflight-r1/baseline-without-red.log.gz": "9c358e5f1eb5bafefed12aadf7fbfab6c2706c41505082012439b0b3e2ece667",
+    "plan-runner-preflight-r1/client.log.gz": "f5e4475eddd9c0284bebe2b1d209189cca9cf30741cad9a9e70701feaaf5c687",
+    "plan-runner-preflight-r1/evidence.log.gz": "4fdc9cb172b828d9b64ed36c84f3f200097dbf4b479d87e4acd94766c5fced68",
+    "plan-runner-preflight-r1/implementation-no-receipt.log.gz": "0be4e57d45a9867f9895156e00554bfce3e0c6e24756e51fb791ac4da15d06e8",
+    "plan-runner-preflight-r1/receipt.json.gz": "118454af7b251e3aae72dbf5065822b734b3e29fb78b6f58fa6b58c6f79cb82e",
+    "plan-runner-preflight-r1/runner.log.gz": "9bdae0b73c4bf30343e9a368411fec3da2f89a74d8a412685892d492bd77d7a2",
+    "plan-runner-preflight-r1/signature.log.gz": "1d3eb41c85e6cea0f83adaab49ebeb84ebe1ffa6deb8870649993b894a01534e",
+    "plan-gate-r1-runner.log.gz": "23719ca390f6e7d73160669b41f76d2c121bf41a7ae665eb6b0ff24ea7a3c15e",
+    "spec-w14-plan-preflight-list.txt.gz": "3db134ede6882694ac8ff677d41bfed8648b2e276a58140972ad52a983d1bb41",
+    "spec-w14-plan-wrong-fixture.log.gz": "7949187e6ee4fe102cd81f81a874808440f76b88240bad2380283a045d7b3435",
+    "spec-w14-plan-secret-signature.log.gz": "be7f2a35304c9b6feb3901caa12929dec05ec5be81fbc1aa112f0435a314c231",
+    "spec-w14-plan-network-signature.log.gz": "3203fed05b01890ae32c29cfab6b2add59dcb8bc2282eb02f00e1f97ab84afd0"
+  },
+  "limits": "Plan gate only. No real analyzer tests exist; no runtime signature mode or algorithm proof, compiled product mutation, GUI behavior or independent acceptance. Artifact/hash/receipt checks are mechanical; reviewers judge obligations/causes/proof. Platform CI pending on draft PR129."
+}

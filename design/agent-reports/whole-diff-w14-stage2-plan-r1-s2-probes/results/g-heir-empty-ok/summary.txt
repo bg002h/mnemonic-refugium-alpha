@@ -1,0 +1,3 @@
+## g-heir-empty-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_heir_gift_cosigner_need_nonempty_holdings']
+     ['Summary [   1.247s] 51 tests run: 50 passed, 1 failed, 0 skipped']

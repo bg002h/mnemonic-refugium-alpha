@@ -1,0 +1,15 @@
+[package]
+name = "refugium-api-items"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Throwaway (spec SPEC_mr_codec_api.md, Appendix P): prints the top-level
+# items of one Rust file with their line ranges, for scripts/api-moves.py.
+# Not part of the workspace; builds offline from the local registry cache.
+[dependencies]
+syn = { version = "=2.0.119", features = ["full", "visit", "extra-traits"] }
+proc-macro2 = { version = "=1.0.107", features = ["span-locations"] }
+quote = "1"
+
+[workspace]

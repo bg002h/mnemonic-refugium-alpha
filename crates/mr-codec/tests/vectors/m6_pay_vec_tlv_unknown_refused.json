@@ -1,0 +1,14 @@
+{
+  "card": "mr1qqssgq5zfds3cff9kz8rjjtvyw2j5qqcy8pzrzjarvmclgdenmvkc",
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "md1 TLV tag 0x05 is outside this version's closed set (0x01 Fingerprints, 0x02 Pubkeys, 0x03 OriginPathOverrides): a new tag needs a new mr version"
+    }
+  },
+  "name": "m6_pay_vec_tlv_unknown_refused",
+  "note": "a payload carrying TLV tag 0x05, outside the closed set: refused",
+  "trace_rows": [
+    "m6_pay_tlv_unknown_refused"
+  ]
+}

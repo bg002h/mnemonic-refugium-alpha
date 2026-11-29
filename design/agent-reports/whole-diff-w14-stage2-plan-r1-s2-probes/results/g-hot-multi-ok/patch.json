@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/graph.rs",
+ "old": "if hot_groups.len() > 1 {",
+ "new": "if false {"
+}

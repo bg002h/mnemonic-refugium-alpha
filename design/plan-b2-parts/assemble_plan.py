@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Assemble design/PLAN_build_batch-2.md from the parts (the author's).
+
+Usage: python3 -I assemble_plan.py <out plan path>
+Reads this folder: head.md, scope.md, items.md, decisions.md, open.md,
+minors.md, planowned.md, tests.md, runs.md, mutations.md, step0.md,
+step7.md, step8.md, step9.md, tail.md, table.json, recheck.sh,
+countrow.py, blocks/<X>.md and fill.json (the measured values). Every
+count and expected line it writes is a measurement (the author's build,
+the measure logs) or the replay's, filled in fill.json.
+"""
+import json
+import pathlib
+import re
+import sys
+
+P = pathlib.Path(__file__).parent
+PLAN = "design/PLAN_build_batch-2.md"
+ORDER = "OFNUC"
+STEPNUM = {"O": 2, "F": 3, "N": 4, "U": 5, "C": 6}
+
+
+def r(n):
+    return (P / n).read_text()
+
+
+def blocks(x):
+    f = P / "blocks" / f"{x}.md"
+    return f.read_text().rstrip("\n") + "\n" if f.exists() else ""
+
+
+def nblocks(x):
+    return len(re.findall(r"^#### Edit ", blocks(x), re.M))
+
+
+def nfiles(x):
+    return len(set(re.findall(r"^#### Edit [A-Z]\d+: `([^`]+)`", blocks(x), re.M)))
+
+
+FILL = json.load(open(P / "fill.json")) if (P / "fill.json").exists() else {}
+TABLE = json.load(open(P / "table.json")) if (P / "table.json").exists() else []
+HOMES = {}
+for n, f, h, k in TABLE:
+    HOMES.setdefault(h, []).append(n)
+
+ITEMROWS = [
+    ("(1)", "mr-codec `app/create/sibling.rs` `order_of_move`, step (2): at each kit the `--digest` run, then the closing checklist's `mr verify` line at a kit that holds a seed, or the seedless `--keys` form at one that holds none, with the new card's plates only", "O"),
+    ("(2)", "`kits::closed_heirs_holding`; `app/create.rs`'s loop over `letters.unverified` ends a line with §5c's clause for the closed heirs who share the seat's seed with an open holder (one heir, or two or more in `--role` order)", "O"),
+    ("(3)", "`chain_text::order_of_an_addition` and `order_of_a_successor` gain `net` (the skeleton, D2) and print step 2's `mr verify MR1_CARD --network <net> --digest <d>`", "1 (D), O"),
+    ("(4)", "`chain_text::at4`: the `--seeds` clause (r3 I-1's \"KIT_SEEDS is empty\") and the passphrase clause with <FP_SEATS>; `fp_seats` from `chainrun::at4_lines` (D2)", "1 (D), F"),
+    ("(5)", "`chain_text::at53`'s two exceptions, \"mr1\" and \"never an md1 card\"; `fold_j_pages.in` regenerated (D6); the 12 snapshots, `fj2_base/runs.json` (D5) and `fj3_base/kits.json`'s hashes (D4)", "1 (R), N"),
+    ("(6)", "`error::SEAT_KEY_PROCEDURE`, step 3: NETWORK's gloss, the spec's four lines in place of two (D10)", "U"),
+    ("(7)", "`app/create/uprun.rs`, \"has no key\" at a `00000000` seat: KEY's plate minted with `--origin-fingerprint 00000000`, or the record `[00000000/<path>]XPUB`", "U"),
+    ("(8)", "`plates::create_coin_lead` and `plates::hot_key_coin_remedy` (D2: today's texts; C: §4's leads and §5c (d)'s `create` texts); `hotrecord::check_paths`' `create` (D2)", "1 (D), C"),
+    ("(9)", "`upgrade::check_witness`: the remedy for a key from `--keys`, its two forms, the pointer from `SEAT_KEY_POINTER` (D8)", "U"),
+    ("(10)", "`handout::row_path_words` (D2: today's words; C: `literal_simplify`, then \"\\<L\\> alone\", \"anyone\" or `count_words`) called by `row_paths_line`; `crates/mr-codec/tests/b2_row_paths.rs`", "1 (D, R), C"),
+    ("(11)", "`chain_text::at81_unkeepable`; `SuccessorHotIn::predecessor_unkeepable`, set in `chainrun::successor`; `successor_hot`'s step 6", "N"),
+    ("(12)", "`kits::NOFP_LETTER_NOTE`'s new text", "O"),
+    ("(13)", "the toolkit manual's `mr` chapter in lockstep", "T (step 8)"),
+    ("(14)", "TRACE: the B2 rows GREEN ({{NROWS}}: the spec's 32{{PLANROWS}}); the 4 stranded rows re-quoted and their entries dropped; every test of *Tests that change* rewritten; the B2 count row", "1 (E), every GREEN"),
+]
+EXTRAROWS = [
+    ("`mr-batch-2-runs-owed`", "the 29 owed run lines: gone at RED (D3), each item closed at its row's home", "1 (E)"),
+    ("`mr-pre1013-sweep-importants`", "the twelve items, each closed with its Build impact item (1) to (12)", "O, F, N, U, C"),
+]
+
+STEPDESC = {
+    "O": ("the orders and the kit notes", "Build impact **(1)**, **(2)**, **(3)** and **(12)**: `order_of_move`'s step (2) (§7 `create` *Siblings*); `kits::closed_heirs_holding` and the clause on the \"seat map unverified\" line (§5c, D9); the orders' step 2 with `net` (§5d); `NOFP_LETTER_NOTE` (§6)."),
+    "F": ("AT4", "Build impact **(4)**: `chain_text::at4` prints §5d AT4's `--seeds` clause, as the plan-owned r3 I-1 edit reads it, and its passphrase clause, <FP_SEATS> from `fp_seats` (\"@0\", \"@0 and @3\", … with `seeds::and_list`, or \"none\"), `<card strings>`, `<net>` and `<chain cards>` filled as in the same line's `mr address`."),
+    "N": ("AT53, the \"For a co-signer\" page and AT81", "Build impact **(5)** and **(11)**: `chain_text::at53`'s card clause and plate clause replaced whole by §5d's (the two exceptions, \"mr1\", \"never an md1 card\"); `fold_j_pages.in` regenerated by the spec's command (D6); `chain_text::at81_unkeepable`, `SuccessorHotIn::predecessor_unkeepable` and `successor_hot`'s step 6 (§5d *AT81*)."),
+    "U": ("the seat-key procedure and `upgrade`", "Build impact **(6)**, **(7)** and **(9)**: `SEAT_KEY_PROCEDURE`'s step 3 (D10); `uprun.rs`' KEY at a `00000000` seat (§7 `upgrade`); `check_witness`' two arms for a key from `--keys` (D8)."),
+    "C": ("the coin texts and the row-path words", "Build impact **(8)** and **(10)**: `plates::create_coin_lead`'s two leads (§4 *Admission*) and `hot_key_coin_remedy`'s two `create` texts (§5c (d), B2-MD1); `handout::row_path_words` through `literal_simplify` (§7 `address` *Its words*, B2-MD3)."),
+}
+EXTRA = {
+    "N": ("python3 -I scripts/fold-i-clean-procedures.py --fold-j design/SPEC_refugium_mr1.md crates/mr-codec/src/fold_j_pages.in > target/gate/N-pages.log 2>&1; echo \"pages exit $?\"\n"
+          "sha256sum crates/mr-codec/src/fold_j_pages.in\n"
+          "git diff --stat -- crates/mr-codec/src/fold_j_pages.in | tail -1\n",
+          "`pages exit 0`; the SHA-256 `{{PAGESSHA}}  crates/mr-codec/src/fold_j_pages.in`; `{{PAGESSTAT}}`; "),
+}
+
+
+def table_md():
+    out = ["| Row | File | Home | Kills |", "|---|---|---|---|"]
+    for n, f, h, k in TABLE:
+        out.append(f"| `{n}` | `{f}` | {h} | {k} |")
+    return "\n".join(out)
+
+
+def green(s):
+    num = STEPNUM[s]
+    title, items = STEPDESC[s]
+    rows = sorted(HOMES.get(s, []))
+    extra_cmd, extra_exp = EXTRA.get(s, ("", ""))
+    n = nblocks(s)
+    run = (f"python3 scripts/plan-edits.py {PLAN} --step {s}\n" + extra_cmd +
+           f"cargo build --locked --all-targets > target/gate/{s}-build.log 2>&1; echo \"build exit $?\"\n"
+           f"cargo fmt --check > target/gate/{s}-fmt.log 2>&1; echo \"fmt exit $?\"\n"
+           f"cargo clippy --locked --all-targets -- -D warnings > target/gate/{s}-clippy.log 2>&1; echo \"clippy exit $?\"\n"
+           f"RUSTDOCFLAGS=\"-D warnings\" cargo doc --locked --workspace --no-deps --document-private-items --all-features > target/gate/{s}-rustdoc.log 2>&1; echo \"rustdoc exit $?\"\n"
+           f"cargo test --locked --doc > target/gate/{s}-doctest.log 2>&1; echo \"doctest exit $?\"\n"
+           f"cargo nextest run --locked --no-fail-fast > target/gate/{s}.log 2>&1; echo \"nextest exit $?\"\n"
+           f"grep -E '^ +Summary' target/gate/{s}.log\n"
+           f"python3 scripts/trace-quote-check.py | tail -1\n"
+           f"python3 scripts/trace-runs-check.py | tail -1\n"
+           f"python3 design/b2-tools/b2steps.py {s} target/gate/{s}.log\n")
+    nexit = "0" if s == "C" else "100"
+    exp = (f"Expected: `plan-edits: applied {n} edit(s) of step {s} to {nfiles(s)} file(s)`; " + extra_exp +
+           f"`build exit 0`, `fmt exit 0`, `clippy exit 0`, `rustdoc exit 0`, `doctest exit 0`; `nextest exit {nexit}`; "
+           f"`{{{{SUM_{s}}}}}`; the two TRACE lines `{{{{QUOTEAFTER}}}}` and `{{{{RUNSAFTER}}}}` (unchanged since step 1); then "
+           f"`rows homed at or before {s} that fail: none`, `other failing tests: none`, `later rows failing: {{{{LATER_{s}}}}}`, "
+           f"`rows that did not run: none`, `step-ok`. Any other output: stop and ask (§6).")
+    commit = (f"git add -A crates scripts design\n"
+              f"git status --short | grep -vE '^(A|M|D)  (crates|scripts|design)/' ; echo \"unexpected: $?\"\n"
+              f"git commit -F target/gate/{s}-msg.txt\n")
+    msg = (f"GREEN {s}: mr-batch-2, {title}\n\nPlan design/PLAN_build_batch-2.md, step {num}: edits {s}1-{s}{n}.\n\n"
+           f"<the Summary line of target/gate/{s}.log>\n<the checker's last line>\n")
+    return f"""### Step {num}: GREEN {s}, {title} (letter {s})
+
+#### Items
+
+{items}
+
+#### Rows homed here
+
+{len(rows)} tests (§4.3, Home {s}): {", ".join(f"`{x}`" for x in rows)}.
+
+#### The run
+
+```sh
+{run}```
+
+{exp} Then:
+
+```sh
+{commit}```
+
+`git status --short` lists only staged paths under `crates/`, `scripts/` and
+`design/` (`unexpected: 1`). `target/gate/{s}-msg.txt` (written with your
+file-editing tool, its two placeholders filled from the logs, the
+attribution lines of your session's system reminder last):
+
+```text
+{msg}```
+
+#### The edits of step {num} (letter {s})
+
+{blocks(s)}"""
+
+
+def step1():
+    return f"""### Step 1: RED (the skeleton, every row, the test data, TRACE)
+
+One commit. It adds the skeleton (letter **D**, §3.1 D2), every B2 row's
+test, every existing test the build rewrites, the AT53 test data (D4, D5)
+and the steps' checker (letter **R**), the TRACE row texts and the lint
+lists (letter **E**), and TRACE's B2 count row (1.4); it changes no
+behaviour of `mr` (measured: the base's suite on the skeleton alone is the
+base's). Its edit blocks are in §8; apply them only with the commands
+below, in this order.
+
+**1.1 New files.**
+
+```sh
+mkdir -p design/b2-tools
+touch crates/mr-cli/tests/p13s_items.rs crates/mr-codec/tests/b2_row_paths.rs design/b2-tools/b2steps.py
+```
+
+**1.2 The skeleton** (edits D1 to D{nblocks("D")}, §8):
+
+```sh
+python3 scripts/plan-edits.py {PLAN} --step D
+cargo build --locked --all-targets > target/gate/d-build.log 2>&1; echo "build exit $?"
+```
+
+Expected: `plan-edits: applied {nblocks("D")} edit(s) of step D to {nfiles("D")} file(s)`; `build exit 0`.
+
+**1.3 The tests and the test data** (edits R1 to R{nblocks("R")}, §8:
+the B2 rows, the rewritten tests, both crates' `all.rs` lines, the 12
+snapshot files, `fj2_base/runs.json`, `fj3_base/kits.json`'s hashes, the
+checker), then a count of the new AT53 texts in the test data:
+
+```sh
+python3 scripts/plan-edits.py {PLAN} --step R
+{{{{AT53COUNTCMD}}}}
+```
+
+Expected: `plan-edits: applied {nblocks("R")} edit(s) of step R to {nfiles("R")} file(s)`; {{{{AT53COUNTEXP}}}}.
+
+**1.4 TRACE and the lint lists** (edits E1 to E{nblocks("E")}, §8: the
+re-quoted rows, the Rule cells the sections fixed, the rows the plan adds,
+the runs and quote lists; §4.4), then the B2 count row (it counts the B2
+rows of TRACE's own table by Kind):
+
+```sh
+python3 scripts/plan-edits.py {PLAN} --step E
+python3 - <<'PY'
+{r("countrow.py").rstrip()}
+PY
+grep -cE '\\| B2 \\| p13s_[a-z0-9_]+ \\|' design/TRACE_mr_v0_1.md
+```
+
+Expected: `plan-edits: applied {nblocks("E")} edit(s) of step E to {nfiles("E")} file(s)`; {{{{COUNTROW}}}}; then `{{{{NROWS}}}}`.
+
+**1.5 Checks, then the RED run.**
+
+```sh
+cargo build --locked --all-targets > target/gate/red-build.log 2>&1; echo "build exit $?"
+cargo fmt --check; echo "fmt exit $?"
+cargo clippy --locked --all-targets -- -D warnings > target/gate/red-clippy.log 2>&1; echo "clippy exit $?"
+RUSTDOCFLAGS="-D warnings" cargo doc --locked --workspace --no-deps --document-private-items --all-features > target/gate/red-rustdoc.log 2>&1; echo "rustdoc exit $?"
+python3 scripts/trace-quote-check.py | tail -1
+python3 scripts/trace-runs-check.py | tail -1
+cat crates/mr-cli/tests/p13s_items.rs crates/mr-codec/tests/b2_row_paths.rs | grep -oE '^fn p13s_[a-z0-9_]+\\(\\)' | sort | uniq -d
+cat crates/mr-cli/tests/p13s_items.rs crates/mr-codec/tests/b2_row_paths.rs | grep -cE '^fn p13s_[a-z0-9_]+\\(\\)'
+cargo nextest run --locked --no-fail-fast > target/gate/red.log 2>&1; echo "red exit $?"
+grep -E '^ +Summary' target/gate/red.log
+python3 - target/gate/red.log <<'PY'
+import re, sys
+t = open("{PLAN}").read()
+t = t[t.index("\\n| Row | File | Home | Kills |\\n|---") + 1:]
+t = t[: t.index("\\n\\n")]
+table = set(re.findall(r"^\\| `([a-z][a-z0-9_]+)` \\|", t, re.M))
+name = lambda l: re.sub(r".*\\) ", "", l).strip().split("::")[-1]
+lines = open(sys.argv[1]).read().splitlines()
+fails = {{name(l) for l in lines if re.match(r"^ +FAIL \\[", l)}}
+print("table rows:", len(table), "failing:", len(fails))
+print("failing tests the table does not hold:", sorted(fails - table) or "none")
+print("table rows passing at RED:", sorted(table - fails) or "none")
+PY
+```
+
+Expected: `build exit 0`; `fmt exit 0`; `clippy exit 0`; `rustdoc exit 0`;
+`{{{{QUOTEAFTER}}}}`; `{{{{RUNSAFTER}}}}`; the `uniq -d` line prints nothing; `{{{{NROWS}}}}`;
+`red exit 100`; `{{{{SUM_RED}}}}`; `table rows: {{{{NTABLE}}}} failing: {{{{NREDFAIL}}}}`; `failing tests the
+table does not hold: none`; `table rows passing at RED: {{{{REDPASS}}}}`. Any other passing row: stop and ask (its test does not check its
+rule).
+
+```sh
+git add -A crates scripts design
+git status --short | grep -vE '^(A|M|D)  (crates|scripts|design)/' ; echo "unexpected: $?"
+git commit -F target/gate/red-msg.txt
+```
+
+`git status --short` lists only staged paths under `crates/`, `scripts/`
+and `design/` (`unexpected: 1`). `target/gate/red-msg.txt` (written with
+your file-editing tool, the attribution lines last):
+
+```text
+RED: mr-batch-2 (spec §12)
+
+Plan design/PLAN_build_batch-2.md, step 1: edits D1-D{nblocks("D")} (the
+skeleton), edits R1-R{nblocks("R")} (every B2 row, the rewritten tests, the
+AT53 test data, the checker), edits E1-E{nblocks("E")} (TRACE, the lint
+lists), the B2 count row.
+
+<the Summary line of target/gate/red.log>
+table rows passing at RED: <its line>
+```
+"""
+
+
+def main():
+    out_path = pathlib.Path(sys.argv[1])
+    items = "\n".join(f"| **{a}** | {b} | {c} | {{{{CLOSE{a.strip('()')}}}}} |" for a, b, c in ITEMROWS)
+    items += "\n" + "\n".join(f"| {a} | {b} | {c} | C |" for a, b, c in EXTRAROWS)
+    parts = [r("head.md"), r("scope.md"), r("items.md").replace("{{ITEMROWS}}", items),
+             r("decisions.md"), r("open.md"), r("minors.md"), r("planowned.md")]
+    t = r("tests.md")
+    t += "\n### 4.3 The row table\n\nOne line per test the build writes or changes ({{NTABLE}}): {{TABLEINTRO}} **Home** is the GREEN step after which it passes (§4.2); **Kills** names the one-line mutations of §4.5 it fails under (measured on the author's build).\n\n"
+    t += table_md() + "\n\n" + r("runs.md") + "\n\n" + r("mutations.md")
+    parts.append(t)
+    rc = r("recheck.sh").rstrip("\n")
+    s0 = r("step0.md").replace("{{RECHECK}}", rc).replace("{{NRECHECK}}", str(len(rc.split("\n"))))
+    s0 = s0.replace("{{ND}}", str(nblocks("D"))).replace("{{NE}}", str(nblocks("E")))
+    parts.append(s0)
+    parts.append(step1())
+    for s in ORDER:
+        parts.append(green(s))
+    parts.append(r("step7.md").replace("{{BBLOCKS}}", blocks("B")).replace("{{NB}}", str(nblocks("B"))))
+    parts.append(r("step8.md").replace("{{TBLOCKS}}", blocks("T")).replace("{{NT}}", str(nblocks("T"))).replace("{{NTFILES}}", str(nfiles("T"))))
+    parts.append(r("step9.md").replace("{{ZBLOCK}}", blocks("Z")))
+    parts.append(r("tail.md"))
+    parts.append("## 8. Step 1's edit blocks\n\n### 8.1 The skeleton (letter D)\n\n" + blocks("D") + "\n### 8.2 The tests and the test data (letter R)\n\n" + blocks("R") + "\n### 8.3 TRACE and the lint lists (letter E)\n\n" + blocks("E"))
+    text = "\n".join(p.rstrip("\n") + "\n" for p in parts)
+    for _ in range(3):
+        for k, v in FILL.items():
+            text = text.replace("{{" + k + "}}", v)
+    out_path.write_text(text)
+    left = sorted(set(re.findall(r"\{\{[A-Z0-9_]+\}\}", text)))
+    print(f"assemble: {len(text.splitlines())} lines; placeholders left: {left}")
+
+
+if __name__ == "__main__":
+    main()

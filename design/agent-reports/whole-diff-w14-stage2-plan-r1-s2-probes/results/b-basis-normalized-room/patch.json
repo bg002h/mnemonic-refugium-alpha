@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "basis: req.clone(),",
+ "new": "basis: { let mut b = req.clone(); if let PlanInput::Declared(p) = &mut b.policy { p.room = p.room.or(Some(16)); } b },"
+}

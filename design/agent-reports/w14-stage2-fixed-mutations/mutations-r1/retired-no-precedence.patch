@@ -1,0 +1,13 @@
+--- a/crates/mr-codec/src/fold_j_pages.in
++++ b/crates/mr-codec/src/fold_j_pages.in
+@@ -393,9 +393,7 @@
+ to a card of this set (§7a); when it gives the ordinary owner/co-signer destination
+ without the heir alternative (you sign on the owner's path, with the other keys),
+ send it to an address `mr address` gives on the live card, never to the retired
+-card that held it. This retired-card recovery rule takes precedence over the
+-ordinary FIXED/ETERNAL return-funds and migrate-on-spend advice; those instructions
+-do not authorize returning funds to the retired card. Retired cards and plates may
++card that held it. Retired cards and plates may
+ still hold funds: check before
+ you discard anything."####),
+     ("The journal: first pages", r####"Pre-print three pages at the front of the journal. Page 1: "If I'm

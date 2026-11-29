@@ -1,0 +1,41 @@
+{
+  "id": "root-child-index-only",
+  "base_commit": "22f3c25827eeb889ca12acd2e086a5a90fbf5d4e",
+  "control": {
+    "names": [
+      "w14s2_plan_pending_indices"
+    ],
+    "exit_code": 0,
+    "discovery": {
+      "path": "control-discovery.json.gz",
+      "sha256": "0179edf7ea0434b3bbbca5bb22f7828df0103973ec859705e505f445515f1ada"
+    },
+    "log": {
+      "path": "control.log.gz",
+      "sha256": "c31fd0c5bd9a3e54d3a4962930fd81aacf0670cc47a62a7e529dcebcd7b46e74"
+    }
+  },
+  "patch": {
+    "path": "source.patch.gz",
+    "sha256": "d030a57d89a776daf6cd0e0fb45e0d27658de40daa5eef6e90b7b6318c5698ef"
+  },
+  "mutant": {
+    "names": [
+      "w14s2_plan_pending_indices"
+    ],
+    "exit_code": 100,
+    "discovery": {
+      "path": "mutant-discovery.json.gz",
+      "sha256": "0179edf7ea0434b3bbbca5bb22f7828df0103973ec859705e505f445515f1ada"
+    },
+    "log": {
+      "path": "mutant.log.gz",
+      "sha256": "309094c92108c6adabddf44a8101c4ef6ccf7f24bfe8cc3605327b7b288ad646"
+    },
+    "assertions": {
+      "mr-codec::codec_tests w14s2_plan::w14s2_plan_pending_indices": "\n\n    thread 'w14s2_plan::w14s2_plan_pending_indices' panicked at crates/mr-codec/tests/w14s2_plan.rs:128:5:\n    assertion failed: expected invalid InvalidRoot, got KnownUnderPlan(Regrow { path: 1, roots: [PlanRootLetters { root: PlanId(700), letters: ['B'] }] })\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+    }
+  },
+  "discriminator": "w14s2_plan_pending_indices",
+  "decisive_assertion": "\n\n    thread 'w14s2_plan::w14s2_plan_pending_indices' panicked at crates/mr-codec/tests/w14s2_plan.rs:128:5:\n    assertion failed: expected invalid InvalidRoot, got KnownUnderPlan(Regrow { path: 1, roots: [PlanRootLetters { root: PlanId(700), letters: ['B'] }] })\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+}

@@ -1,0 +1,174 @@
+# source	quote	section	kind	row(s)
+SPEC	fixed_advice_cli_parity	§15 Tests that change: Deleted	delete	fixed_advice_cli_parity
+SPEC	w14s2_fixed_address_refusal	§15 Tests that change: Deleted	delete	w14s2_fixed_address_refusal
+SPEC	w14s2_fixed_all_fixed	§15 Tests that change: Deleted	delete	w14s2_fixed_all_fixed
+SPEC	w14s2_fixed_card_current_unchanged	§15 Tests that change: Deleted	delete	w14s2_fixed_card_current_unchanged
+SPEC	w14s2_fixed_compromised_runs	§15 Tests that change: Deleted	delete	w14s2_fixed_compromised_runs
+SPEC	w14s2_fixed_epoch0_destination_runs	§15 Tests that change: Deleted	delete	w14s2_fixed_epoch0_destination_runs
+SPEC	w14s2_fixed_epoch1_destination_runs	§15 Tests that change: Deleted	delete	w14s2_fixed_epoch1_destination_runs
+SPEC	w14s2_fixed_epochless	§15 Tests that change: Deleted	delete	w14s2_fixed_epochless
+SPEC	w14s2_fixed_eternal	§15 Tests that change: Deleted	delete	w14s2_fixed_eternal
+SPEC	w14s2_fixed_later_metadata	§15 Tests that change: Deleted	delete	w14s2_fixed_later_metadata
+SPEC	w14s2_fixed_mixed	§15 Tests that change: Deleted	delete	w14s2_fixed_mixed
+SPEC	w14s2_fixed_owner_destination_runs	§15 Tests that change: Deleted	delete	w14s2_fixed_owner_destination_runs
+SPEC	w14s2_fixed_seatless_creator_runs	§15 Tests that change: Deleted	delete	w14s2_fixed_seatless_creator_runs
+SPEC	w14s2_fixed_typed_parity	§15 Tests that change: Deleted	delete	w14s2_fixed_typed_parity
+SPEC	w14s2_fixed_unknown_destination_runs	§15 Tests that change: Deleted	delete	w14s2_fixed_unknown_destination_runs
+SPEC	fi_final_checklist_migrate_on_spend_any_shape	§15 Tests that change: Text reverted	red	fi_final_checklist_migrate_on_spend_any_shape
+SPEC	fi_help_prints_the_thirteen_procedures_word_for_word	§15 Tests that change: Text reverted	red	fi_help_prints_the_thirteen_procedures_word_for_word
+SPEC	fj1_first_card_outputs_gain_only_j1_lines	§15 Tests that change: Text reverted	red	fj1_first_card_outputs_gain_only_j1_lines
+SPEC	fj2_root_outputs_gain_only_j2_lines	§15 Tests that change: Text reverted	red	fj2_root_outputs_gain_only_j2_lines
+FOLLOWUPS	fj3_kit_at72	FOLLOWUPS	red	fj3_kit_at72
+SPEC	fj3_member_renumbered_shape_paths	§15 Tests that change: Text reverted	red	fj3_member_renumbered_shape_paths
+SPEC	fj3_proc_list_and_help	§15 Tests that change: Text reverted	red	fj3_proc_list_and_help
+SPEC	fj3_proc_page_heir_chain	§15 Tests that change: Text reverted	red	fj3_proc_page_heir_chain
+SPEC	gs_create_height31_output_unchanged	§15 Tests that change: Text reverted	red	gs_create_height31_output_unchanged
+SPEC	jf3_3_owner_recipe_destination_current	§15 Tests that change: Text reverted	red	jf3_3_owner_recipe_destination_current
+SPEC	jf3_3_plates_only_recipe_destination_both	§15 Tests that change: Text reverted	red	jf3_3_plates_only_recipe_destination_both
+SPEC	jf3_3_spend_recipe_destination_texts	§15 Tests that change: Text reverted	red	jf3_3_spend_recipe_destination_texts
+SPEC	jf3_nit_epochless_card_prints_no_epoch_lines	§15 Tests that change: Text reverted	red	jf3_nit_epochless_card_prints_no_epoch_lines
+SPEC	jf4_22_deadline_refusal_names_mr_current	§15 Tests that change: Text reverted	red	jf4_22_deadline_refusal_names_mr_current
+SPEC	jf6_r6_11_receivable_slot_keeps_the_current_line	§15 Tests that change: Text reverted	red	jf6_r6_11_receivable_slot_keeps_the_current_line
+SPEC	jf6_s50r1_i1_for_spend_bindings_are_filled_never_confirmed	§15 Tests that change: Reverted with them and passing before and after	red	jf6_s50r1_i1_for_spend_bindings_are_filled_never_confirmed
+SPEC	jf6_s50r1_i1_seat_check_at_a_bound_seat_ties_or_refuses	§15 Tests that change: Reverted with them and passing before and after	red	jf6_s50r1_i1_seat_check_at_a_bound_seat_ties_or_refuses
+TRACE	m10a_corpus_committed	TRACE row	red	m10a_corpus_committed
+FOLLOWUPS	m10a_kit_creator_letters_mandatory	FOLLOWUPS	red	m10a_kit_creator_letters_mandatory
+TRACE	m10a_kit_role_grammar	TRACE row	red	m10a_kit_role_grammar
+TRACE	m11_golden_member	TRACE row	red	m11_golden_member
+FOLLOWUPS	m11_golden_pinned_constants	FOLLOWUPS	red	m11_golden_pinned_constants
+SPEC	m11_member_forspend_migrate_advice	§15 Tests that change: Text reverted	red	m11_member_forspend_migrate_advice
+SPEC	m11_member_migrate_on_spend_text	§15 Tests that change: Text reverted	red	m11_member_migrate_on_spend_text
+FOLLOWUPS	m13a_create_role_mandatory	FOLLOWUPS	red	m13a_create_role_mandatory
+SPEC	m13a_fold_r5_block_table_not_masked	§15 Tests that change: Text reverted	red	m13a_fold_r5_block_table_not_masked
+SPEC	m13a_fold_r5_golden_create_unchanged	§15 Tests that change: Text reverted	red	m13a_fold_r5_golden_create_unchanged
+SPEC	m13a_fold_r5_role_beside_phrase_word	§15 Tests that change: Text reverted	red	m13a_fold_r5_role_beside_phrase_word
+SPEC	m13a_fold_r5_word1_block_line_kept	§15 Tests that change: Text reverted	red	m13a_fold_r5_word1_block_line_kept
+SPEC	pe_create_height_table_output_unchanged	§15 Tests that change: Text reverted	red	pe_create_height_table_output_unchanged
+SPEC	pr3435m_heir_shape_parent_and_child_words_counts_child	§15 Tests that change: Text reverted	red	pr3435m_heir_shape_parent_and_child_words_counts_child
+SPEC	pr34_heir_shape_hot_child_alone_not_heir	§15 Tests that change: Text reverted	red	pr34_heir_shape_hot_child_alone_not_heir
+SPEC	pr34_heir_shape_hot_child_words_set_aside	§15 Tests that change: Text reverted	red	pr34_heir_shape_hot_child_words_set_aside
+SPEC	pr34_heir_shape_parent_counts_child	§15 Tests that change: Text reverted	red	pr34_heir_shape_parent_counts_child
+SPEC	w14s2_create_flag_accept_creator_cannot_spend	§15 Tests that change: Re-fixtured	red	w14s2_create_flag_accept_creator_cannot_spend
+SPEC	w14s2_help_lines	§15 Tests that change: Rewritten	red	w14s2_help_lines
+SPEC	w14s2_role_creator_other_token	§15 Tests that change: Rewritten	red	w14s2_role_creator_other_token
+SPEC	w14s2_role_no_creator_text	§15 Tests that change: Rewritten	red	w14s2_role_no_creator_text
+SPEC	w14s2_role_trailing_colons	§15 Tests that change: Rewritten	red	w14s2_role_trailing_colons
+SPEC	w14s2_shapes_fixed	§15 Tests that change: Rewritten	red	w14s2_shapes_fixed
+SPEC	w14s2_upgrade_flag_accept_creator_cannot_spend	§15 Tests that change: Re-fixtured	red	w14s2_upgrade_flag_accept_creator_cannot_spend
+SPEC	w14s2_wloud_flag	§15 Tests that change: Rewritten	red	w14s2_wloud_flag
+SPEC	w14s2_wloud_flag_two_refuges	§15 Tests that change: Rewritten	red	w14s2_wloud_flag_two_refuges
+SPEC	w14s2_wloud_flag_unneeded	§15 Tests that change: Re-fixtured	red	w14s2_wloud_flag_unneeded
+SPEC	w14s2_wloud_refused	§15 Tests that change: Rewritten	red	w14s2_wloud_refused
+SPEC	w14s2_wloud_upgrade	§15 Tests that change: Re-fixtured	red	w14s2_wloud_upgrade
+SPEC	w14s2_wloud_wregrow_mixed_order	§15 Tests that change: Re-fixtured	red	w14s2_wloud_wregrow_mixed_order
+SPEC	w14s2_wregrow_addendum	§15 Tests that change: Rewritten	red	w14s2_wregrow_addendum
+SPEC	jf15_member_forspend_cosigner_no_heir_line	§15 Tests that change: Text reverted	control	jf15_member_forspend_cosigner_no_heir_line
+SPEC	jf15_member_forspend_heir_line_any_min_lead	§15 Tests that change: Text reverted	control	jf15_member_forspend_heir_line_any_min_lead
+SPEC	jf15_member_forspend_heir_sweep_line	§15 Tests that change: Text reverted	control	jf15_member_forspend_heir_sweep_line
+SPEC	jf15_member_forspend_migrate_every_run	§15 Tests that change: Text reverted	control	jf15_member_forspend_migrate_every_run
+SPEC	jf5_13_open_row_refusal_names_no_current_line	§15 Tests that change: Reverted with them and passing before and after	control	jf5_13_open_row_refusal_names_no_current_line
+SPEC	jf5_q3r1_m6_member_open_row_refusal_names_no_current_line	§15 Tests that change: Reverted with them and passing before and after	control	jf5_q3r1_m6_member_open_row_refusal_names_no_current_line
+SPEC	jf6_r6_11_ended_slot_refusal_names_no_current_line	§15 Tests that change: Reverted with them and passing before and after	control	jf6_r6_11_ended_slot_refusal_names_no_current_line
+SPEC	m11_address_migrating_no_rows_no_commands	§15 Tests that change: Reverted with them and passing before and after	control	m11_address_migrating_no_rows_no_commands
+SPEC	fi_shapes_file_template_or_preset_blocks	§15 Tests that change: Rewritten	fixture	fi_shapes_file_template_or_preset_blocks
+SPEC	m11_member_print_migration_deadline	§15 Tests that change: Rewritten	fixture	m11_member_print_migration_deadline
+SPEC	m14_regtest_migration_per_member	§15 Tests that change: Rewritten	fixture	m14_regtest_migration_per_member
+SPEC	w14s2_carry_over_no_names	§15 Tests that change: Rewritten	fixture	w14s2_carry_over_no_names
+SPEC	w14s2_late_unlock_remint	§15 Tests that change: Rewritten	fixture	w14s2_late_unlock_remint
+SPEC	w14s2_refuges_block_multi	§15 Tests that change: Rewritten	fixture	w14s2_refuges_block_multi
+SPEC	w14s2_shapes_name_not_on_card	§15 Tests that change: Rewritten	fixture	w14s2_shapes_name_not_on_card
+SPEC	w14s2_shapes_name_refusals	§15 Tests that change: Rewritten	fixture	w14s2_shapes_name_refusals
+SPEC	w14s2_shapes_name_unicode_length	§15 Tests that change: Rewritten	fixture	w14s2_shapes_name_unicode_length
+SPEC	w14s2_typed_creator_verdict	§15 Tests that change: Rewritten	fixture	w14s2_typed_creator_verdict
+SPEC	w14s2_typed_failure_kind	§15 Tests that change: Rewritten	fixture	w14s2_typed_failure_kind
+SPEC	w14s2_typed_kitview_refuges	§15 Tests that change: Rewritten	fixture	w14s2_typed_kitview_refuges
+SPEC	w14s2_typed_matches_print	§15 Tests that change: Rewritten	fixture	w14s2_typed_matches_print
+SPEC	w14s2_typed_shapes_errors	§15 Tests that change: Rewritten	fixture	w14s2_typed_shapes_errors
+SPEC	fj1_add_eight_shapes_refused	§15 Tests that change: Re-fixtured	refix	fj1_add_eight_shapes_refused
+SPEC	fj1_add_makes_addendum	§15 Tests that change: Re-fixtured	refix	fj1_add_makes_addendum
+SPEC	fj1_add_parent_is_addendum_then_runs	§15 Tests that change: Re-fixtured	refix	fj1_add_parent_is_addendum_then_runs
+SPEC	fj1_add_sibling_exemption	§15 Tests that change: Re-fixtured	refix	fj1_add_sibling_exemption
+SPEC	fj1_at11_unused_parent_seat_seed	§15 Tests that change: Re-fixtured	refix	fj1_at11_unused_parent_seat_seed
+SPEC	fj1_chain_contiguity_gap_refused_then_runs	§15 Tests that change: Re-fixtured	refix	fj1_chain_contiguity_gap_refused_then_runs
+SPEC	fj1_chain_contiguity_overlap_refused	§15 Tests that change: Re-fixtured	refix	fj1_chain_contiguity_overlap_refused
+SPEC	fj1_chain_contiguity_warned_in_recovery_verbs	§15 Tests that change: Re-fixtured	refix	fj1_chain_contiguity_warned_in_recovery_verbs
+SPEC	fj1_chain_room_is_the_chains	§15 Tests that change: Re-fixtured	refix	fj1_chain_room_is_the_chains
+SPEC	fj1_child_check_chain_checks_first	§15 Tests that change: Re-fixtured	refix	fj1_child_check_chain_checks_first
+SPEC	fj1_child_flag_card	§15 Tests that change: Re-fixtured	refix	fj1_child_flag_card
+SPEC	fj1_decode_link_line_addendum	§15 Tests that change: Re-fixtured	refix	fj1_decode_link_line_addendum
+SPEC	fj1_kit_addendum_check_line_names_parent	§15 Tests that change: Re-fixtured	refix	fj1_kit_addendum_check_line_names_parent
+SPEC	fj1_kit_at53_sheet_values_confirm_without_fingerprints	§15 Tests that change: Re-fixtured	refix	fj1_kit_at53_sheet_values_confirm_without_fingerprints
+SPEC	fj1_stub_at10_card_not_parent	§15 Tests that change: Re-fixtured	refix	fj1_stub_at10_card_not_parent
+SPEC	fj1_succ_contiguity_by_kind	§15 Tests that change: Re-fixtured	refix	fj1_succ_contiguity_by_kind
+SPEC	fj1_succ_overlap_with_new_seats_refused	§15 Tests that change: Re-fixtured	refix	fj1_succ_overlap_with_new_seats_refused
+SPEC	fj1_x2_unused_parent_seats_need_no_key	§15 Tests that change: Re-fixtured	refix	fj1_x2_unused_parent_seats_need_no_key
+SPEC	fj3_at47_check3_form	§15 Tests that change: Re-fixtured	refix	fj3_at47_check3_form
+SPEC	fj3_chain_warnings	§15 Tests that change: Re-fixtured	refix	fj3_chain_warnings
+SPEC	fj3_flag_card_one_value	§15 Tests that change: Re-fixtured	refix	fj3_flag_card_one_value
+SPEC	fj3_refuse_steps_order	§15 Tests that change: Re-fixtured	refix	fj3_refuse_steps_order
+SPEC	p13s_at53_after_move_runs	§15 Tests that change: Re-fixtured	refix	p13s_at53_after_move_runs
+SPEC	w14s2_at4_bare_creator_runs	§15 Tests that change: Re-fixtured	refix	w14s2_at4_bare_creator_runs
+SPEC	w14s2_at4_creator_other_refuge_runs	§15 Tests that change: Re-fixtured	refix	w14s2_at4_creator_other_refuge_runs
+SPEC	w14s2_at52_executor	§15 Tests that change: Re-fixtured	refix	w14s2_at52_executor
+SPEC	w14s2_at53_bare_creator_runs	§15 Tests that change: Re-fixtured	refix	w14s2_at53_bare_creator_runs
+SPEC	w14s2_bare_creator_kit	§15 Tests that change: Re-fixtured	refix	w14s2_bare_creator_kit
+SPEC	w14s2_closing_checklist_new_roles	§15 Tests that change: Re-fixtured	refix	w14s2_closing_checklist_new_roles
+SPEC	w14s2_closing_checklist_runs	§15 Tests that change: Re-fixtured	refix	w14s2_closing_checklist_runs
+SPEC	w14s2_closing_first_line_bare_creator_runs	§15 Tests that change: Re-fixtured	refix	w14s2_closing_first_line_bare_creator_runs
+SPEC	w14s2_heir_card_executor_target	§15 Tests that change: Re-fixtured	refix	w14s2_heir_card_executor_target
+SPEC	w14s2_role_executor_kits	§15 Tests that change: Re-fixtured	refix	w14s2_role_executor_kits
+SPEC	w14s2_stdout_tables	§15 Tests that change: Re-fixtured	refix	w14s2_stdout_tables
+TRACE	m10a_kit_no_creator_refused	TRACE row	red	m10a_kit_no_creator_refused
+SPEC	w14s2_plan_comparison_basis	§15 Tests that change: Re-fixtured	fixture	w14s2_plan_comparison_basis
+SPEC	FIXED goes and every refuge is ETERNAL	§15 The items 1	item	fi_final_checklist_migrate_on_spend_any_shape; fi_help_prints_the_thirteen_procedures_word_for_word; m11_member_migrate_on_spend_text; w14s2_help_lines; check:residue-src; check:revert-check
+SPEC	A `fixed` line is refused as any unknown block key, exit 1	§15 The items 2	item	w14s2_shapes_fixed; fi_shapes_file_template_or_preset_blocks; check:residue-src
+SPEC	W-LOUD refuses with no override	§15 The items 3	item	w14s2_wloud_refused; w14s2_wloud_upgrade; w14s2_wloud_wregrow_mixed_order; w14s2_wregrow_addendum; check:plant
+SPEC	`--accept-creator-cannot-spend` goes from `create`, `upgrade` and the	§15 The items 4	item	w14s2_create_flag_accept_creator_cannot_spend; w14s2_upgrade_flag_accept_creator_cannot_spend; w14s2_wloud_flag; w14s2_wloud_flag_two_refuges; w14s2_wloud_flag_unneeded; check:residue-src
+SPEC	The bare-creator remedies name the roots	§15 The items 5	item	m10a_kit_no_creator_refused; w14s2_role_no_creator_text; m13a_create_role_mandatory; m10a_kit_creator_letters_mandatory; w14s2_wloud_upgrade
+SPEC	The roles are read as given	§15 The items 6	item	w14s2_role_creator_other_token; w14s2_role_trailing_colons; m10a_kit_role_grammar
+SPEC	Typed API and plan analysis	§15 The items 7	item	w14s2_typed_creator_verdict; w14s2_typed_failure_kind; w14s2_typed_kitview_refuges; w14s2_typed_matches_print; w14s2_typed_shapes_errors; check:api-stub; check:w14s2-plan-live
+SPEC	Void markers: §11.2 and §14 carry them	§15 The items 8	item	spec-only: void text, no build row; check:trace-quote
+SPEC	What does not change: the wire	§15 The items 9	item	check:wire-untouched; check:allowlists; check:revert-check
+SPEC	Help and flags: `crates/mr-cli/src/create.rs@5ed5b66f:L50-51`	§15 Build impact 1	item	w14s2_help_lines; w14s2_create_flag_accept_creator_cannot_spend; w14s2_upgrade_flag_accept_creator_cannot_spend; check:residue-src
+SPEC	Shapes: `crates/mr-codec/src/app/create/shapes.rs@5ed5b66f:L16-18`	§15 Build impact 2	item	w14s2_shapes_fixed; fi_shapes_file_template_or_preset_blocks; check:residue-src
+SPEC	The FIXED advice texts return: `crates/mr-codec/src/handout.rs@5ed5b66f:L281`	§15 Build impact 3	item	m11_golden_member; m11_golden_pinned_constants; fj3_proc_page_heir_chain; fj3_proc_list_and_help; check:revert-check
+SPEC	W-LOUD: `crates/mr-codec/src/kits/refuges.rs@5ed5b66f:L622-628`	§15 Build impact 4	item	w14s2_wloud_refused; w14s2_wloud_upgrade; w14s2_wloud_flag; check:plant
+SPEC	Remedies: `crates/mr-codec/src/error.rs@5ed5b66f:L2856`	§15 Build impact 5	item	m10a_kit_no_creator_refused; w14s2_role_no_creator_text; w14s2_role_creator_other_token; fj3_kit_at72; m13a_create_role_mandatory
+SPEC	Typed API: `crates/mr-codec/src/api/typed.rs@5ed5b66f:L83-84`	§15 Build impact 6	item	w14s2_typed_creator_verdict; w14s2_typed_matches_print; check:api-stub; minor:r1-M4
+SPEC	Plan analysis (`SPEC_w14_stage2_plan_analysis.md`):	§15 Build impact 7	item	w14s2_plan_comparison_basis; check:w14s2-plan-live; check:schema-count; minor:r3-M1
+SPEC	Deletions: `crates/mr-cli/tests/w14s2_fixed_advice.rs` and its line in	§15 Build impact 8	item	fixed_advice_cli_parity; w14s2_fixed_typed_parity; check:fixed-grep; check:allowlists
+SPEC	The 29 text-reverted tests and the 6 with them (*Tests that change*):	§15 Build impact 9	item	m11_member_forspend_migrate_advice; jf3_3_spend_recipe_destination_texts; jf6_s50r1_i1_for_spend_bindings_are_filled_never_confirmed; check:revert-check; minor:r1-M2
+SPEC	The 23 rewritten and 39 re-fixtured tests, the 12 remedy sites, the	§15 Build impact 10	item	w14s2_plan_comparison_basis; m10a_corpus_committed; check:plan-count; check:plant
+SPEC	`m14_regtest_migration_per_member` is `#[ignore]`d: the build runs	§15 Build impact 11	item	m14_regtest_migration_per_member; check:regtest
+SPEC	The toolkit manual's `mr` chapter	§15 Build impact 12	item	P4 toolkit manual PR; check:manual-lint; check:manual-residue
+SPEC	TRACE: every row this PR changed is the build's RED row, GREEN in the	§15 Build impact 13	item	check:count-red; check:count-refix; check:trace-quote; check:trace-runs
+SPEC	`crates/mr-cli/src/common.rs@5ed5b66f:L779`: `one_value_flag_before`	§15 Build impact 14	item	w14s2_wloud_flag; w14s2_wloud_flag_two_refuges; w14s2_wloud_flag_unneeded
+SPEC	mr: `--shapes` line <n> (block <b>): `fixed` is not a block key: template, preset, slots, epochs, delta-blocks, delta-seconds, anchor-height, anchor-time, own-wallet, name	§15 printed text: item 2	text	w14s2_shapes_fixed
+SPEC	why: there is no legitimate use for a refuge its creator can never spend, so this refusal has no override; if the aim is cheaper spending for an heir, have the heir sweep the funds to a cheaper wallet when their path unlocks	§15 printed text: item 3	text	w14s2_wloud_refused
+SPEC	unexpected argument at position <p> (not echoed)	§15 printed text: item 4	text	w14s2_wloud_flag; w14s2_create_flag_accept_creator_cannot_spend; check:residue-src
+SPEC	when `--root` or `--root-letters` lets <X> regrow a spending path of every	§15 printed text: item 5	text	w14s2_role_no_creator_text; w14s2_role_creator_other_token; m10a_kit_no_creator_refused
+SPEC	`upgrade` takes no root, so an `upgrade` whose creator holds no seat	§15 printed text: item 5	text	w14s2_wloud_upgrade
+SPEC	The check reads the roles as given: a seed listed under the creator counts as the creator's, so list a seed whose plate the creator will hand over under the role of its holder.	§15 printed text: item 6	text	w14s2_role_creator_other_token
+SPEC	A `--shapes` `name` refusal at this file line.	§15 printed text: item 7	text	check:api-stub; w14s2_typed_shapes_errors
+SPEC	the run is refused, so no returned view holds it	§15 printed text: item 7	text	check:api-stub; w14s2_typed_creator_verdict
+SPEC	§7a's migrate-on-spend text (not on	§15 printed text: item 1	text	fi_final_checklist_migrate_on_spend_any_shape
+SPEC	Deleted, 15 (FIXED-only; their TRACE rows go with them)	§15 Tests that change: Deleted	data	check:count-delete; check:fixed-grep
+SPEC	Text reverted, runs kept, 29	§15 Tests that change: Text reverted	data	check:count-red; check:count-control
+SPEC	Reverted with them and passing before and after, 6	§15 Tests that change: Reverted with them	data	check:count-red; check:count-control
+SPEC	Rewritten, 23	§15 Tests that change: Rewritten	data	check:count-red; check:count-fixture
+SPEC	Re-fixtured, 39	§15 Tests that change: Re-fixtured	data	check:count-refix; check:count-fixture
+SPEC	Remedy text, 12 sites (each expects a bare-creator remedy, item 5):	§15 Tests that change: Remedy text	data	fj3_kit_at72; m13a_create_role_mandatory; m10a_kit_no_creator_refused; m10a_kit_creator_letters_mandatory; w14s2_role_no_creator_text; w14s2_role_creator_other_token
+SPEC	Fixtures and helpers: QGF (`crates/mr-cli/tests/w14s2_cli.rs@5ed5b66f:L2140`)	§15 Tests that change: Fixtures and helpers	data	check:count-refix; check:count-fixture
+SPEC	Snapshots and vectors: `crates/mr-codec/src/fold_j_pages.in`	§15 Tests that change: Snapshots and vectors	data	m11_golden_member; m11_golden_pinned_constants; check:revert-check; check:wire-untouched
+SPEC	No entry is added to `scripts/trace-quote-allowlist.txt`.	§15 TRACE	trace	check:allowlists; check:trace-quote
+SPEC	(42 rows changed in all)	§15 TRACE	trace	check:count-red; check:count-refix; check:trace-quote
+FOLLOWUPS	`design/TRACE_mr_v0_1.md:7914` (at the review's head): the W14S2FIX count row became a blank line inside the counts table	minor r1-M1: plan section 6	minor	minor:r1-M1; check:minors-pre; check:minors-post
+FOLLOWUPS	§15 Build impact 9 says "over `crates/*/tests`"	minor r1-M2: plan section 6	minor	minor:r1-M2; check:minors-pre; check:minors-post
+FOLLOWUPS	`crates/mr-codec/src/api.rs:109` doc "including an unacknowledged creator-cannot-spend refusal"	minor r1-M4: plan section 6	minor	minor:r1-M4; check:minors-pre; check:minors-post
+FOLLOWUPS	`design/WORDING_REVIEW.md:2243,2244,2251,2260,2261,2292,2308,2309`	minor r1-M5: plan section 6	minor	minor:r1-M5; check:minors-pre; check:minors-post
+FOLLOWUPS	`design/FOLLOWUPS.md:6507,6509`, the ETERNAL rollover concern	minor r1-M6: plan section 6	minor	minor:r1-M6; check:minors-pre; check:minors-post
+FOLLOWUPS	`SPEC_refugium_mr1.md:16124` and §15 item 4	minor r1-N1: plan section 6	minor	minor:r1-N1; check:minors-pre; check:minors-post
+FOLLOWUPS	TRACE `w14s2_wloud_flag_unneeded` (X 26, RG1 21)	minor r2-M1: plan section 6	minor	minor:r2-M1; check:minors-pre; check:minors-post
+FOLLOWUPS	`design/SPEC_ERRATA_mr_v0_1.md` E67's "Each item's number is §15's item of the same number"	minor r2-M2: plan section 6	minor	minor:r2-M2; check:minors-pre; check:minors-post
+FOLLOWUPS	`SPEC_w14_stage2_plan_analysis.md:457`	minor r3-M1: plan section 6	minor	minor:r3-M1; check:minors-pre; check:minors-post
+FOLLOWUPS	`SPEC_mr_codec_api.md:553-554`	minor r3-N1: plan section 6	minor	minor:r3-N1; check:minors-pre; check:minors-post

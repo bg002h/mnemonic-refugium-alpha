@@ -1,0 +1,76 @@
+Signature stub gate, 2026-10-30
+Contract source: a1f158cf
+Runtime source baseline: ac87bc01b2104fdefeadb4f39423acd58b007032
+Command: bash scripts/api-stub-check.sh
+Exit: 0
+Rust: 1.85.0
+Log SHA256: a5cdc57ce5086f302f480b7db94aa17787b9e522cbbbfe7a1a9e09b4d6cdb603
+ heck v0.5.0
+    Checking clap_lex v1.1.1
+   Compiling cc v1.5.1
+    Checking memchr v2.8.3
+    Checking hex-conservative v0.2.3
+    Checking hex-conservative v1.3.0
+    Checking anstream v1.0.0
+    Checking strsim v0.11.1
+    Checking itoa v1.0.18
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-results/target/api-stub-wt/crates/mr-cli)
+   Compiling generic-array v0.14.7
+    Checking unicode-normalization v0.1.25
+    Checking clap_builder v4.6.7
+    Checking bitcoin_hashes v0.14.101
+   Compiling syn v3.0.6
+   Compiling syn v2.0.119
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking digest v0.10.7
+    Checking base58ck v0.1.101
+    Checking hmac v0.12.1
+    Checking sha2 v0.10.9
+   Compiling secp256k1-sys v0.10.1
+    Checking pbkdf2 v0.12.2
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling clap_derive v4.6.7
+   Compiling zeroize_derive v1.5.0
+    Checking clap v4.6.7
+    Checking zeroize v1.9.0
+    Checking ms-codec v0.9.0
+    Checking bip39 v2.2.2
+    Checking secp256k1 v0.29.1
+    Checking miniscript v13.0.0 (https://github.com/rust-bitcoin/rust-miniscript?rev=ff4732e5f75aa555682343cb180fa72ee3e8e9d5#ff4732e5)
+    Checking mk-codec v0.5.0
+    Checking md-codec v0.48.4 (https://github.com/bg002h/descriptor-mnemonic?rev=6cf6599ab71eb37adef836641095fb3c8756784f#6cf6599a)
+    Checking mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-results/target/api-stub-wt/crates/mr-codec)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 14.52s
+   Compiling getrandom v0.3.4
+    Checking bitflags v2.13.2
+   Compiling rustix v1.1.5
+   Compiling zerocopy v0.8.59
+   Compiling autocfg v1.5.1
+    Checking linux-raw-sys v0.12.1
+    Checking fastrand v2.5.0
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-results/target/api-stub-wt/crates/mr-cli)
+    Checking once_cell v1.21.4
+    Checking similar v2.7.0
+    Checking regex-syntax v0.8.11
+    Checking unarray v0.1.4
+   Compiling num-traits v0.2.19
+    Checking ms-codec v0.9.0
+    Checking rand_core v0.9.5
+    Checking rand v0.9.5
+    Checking rand_xorshift v0.4.0
+    Checking mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-results/target/api-stub-wt/crates/mr-codec)
+    Checking tempfile v3.27.0
+    Checking insta v1.48.0
+    Checking ppv-lite86 v0.2.21
+    Checking rand_chacha v0.9.0
+    Checking proptest v1.11.0
+    Finished `dev` profile [optimized + debuginfo] target(s) in 24.50s
+ Documenting mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-results/target/api-stub-wt/crates/mr-codec)
+ Documenting mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-results/target/api-stub-wt/crates/mr-cli)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 1.56s
+   Generated /scratch/code/shibboleth/mr-w14s2-typed-results/target/api-stub-pinned/doc/mr/index.html and 1 other file
+api stub: cargo check, clippy -D warnings and doc -D warnings (1.85.0) passed
+
+This checks the self-contained signature stub against the current base, not production typed-result behavior.

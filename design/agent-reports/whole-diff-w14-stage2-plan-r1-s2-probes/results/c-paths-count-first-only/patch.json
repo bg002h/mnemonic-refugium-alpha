@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/paths.rs",
+ "old": "                                count += paths.len();",
+ "new": "                                count += paths.len().min(1);"
+}

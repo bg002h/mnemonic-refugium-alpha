@@ -1,0 +1,41 @@
+{
+  "id": "regrow-first-nonempty",
+  "base_commit": "22f3c25827eeb889ca12acd2e086a5a90fbf5d4e",
+  "control": {
+    "names": [
+      "w14s2_plan_regrow"
+    ],
+    "exit_code": 0,
+    "discovery": {
+      "path": "control-discovery.json.gz",
+      "sha256": "1108383afe65fb0544a8788bdd249514585d05f349e5eaa4b84e3bd2cc8aa447"
+    },
+    "log": {
+      "path": "control.log.gz",
+      "sha256": "d8dbaab785ece5e8c4a2c035e27124a0b9d401f66d35c0c66cfb209eeaec192c"
+    }
+  },
+  "patch": {
+    "path": "source.patch.gz",
+    "sha256": "3c1ffb6a4135f8b62101bd5d932bfeb2b7edf0724f019ed42f7560d1ee1e5e63"
+  },
+  "mutant": {
+    "names": [
+      "w14s2_plan_regrow"
+    ],
+    "exit_code": 100,
+    "discovery": {
+      "path": "mutant-discovery.json.gz",
+      "sha256": "1108383afe65fb0544a8788bdd249514585d05f349e5eaa4b84e3bd2cc8aa447"
+    },
+    "log": {
+      "path": "mutant.log.gz",
+      "sha256": "8fad5611bb84362243818e462bda13377f29677813e7d6b4e4279e290e725192"
+    },
+    "assertions": {
+      "mr-codec::codec_tests w14s2_plan::w14s2_plan_regrow": "\n\n    thread 'w14s2_plan::w14s2_plan_regrow' panicked at crates/mr-codec/tests/w14s2_plan.rs:1526:5:\n    assertion `left == right` failed\n      left: KnownUnderPlan(NoHeldSeatOrRegrowPath)\n     right: KnownUnderPlan(Regrow { path: 2, roots: [PlanRootLetters { root: PlanId(700), letters: ['B'] }] })\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+    }
+  },
+  "discriminator": "w14s2_plan_regrow",
+  "decisive_assertion": "\n\n    thread 'w14s2_plan::w14s2_plan_regrow' panicked at crates/mr-codec/tests/w14s2_plan.rs:1526:5:\n    assertion `left == right` failed\n      left: KnownUnderPlan(NoHeldSeatOrRegrowPath)\n     right: KnownUnderPlan(Regrow { path: 2, roots: [PlanRootLetters { root: PlanId(700), letters: ['B'] }] })\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+}

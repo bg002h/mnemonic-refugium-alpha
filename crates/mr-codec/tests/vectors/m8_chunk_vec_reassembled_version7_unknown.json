@@ -1,0 +1,64 @@
+{
+  "chunk_headers": [
+    {
+      "chunk_set_id": "ef1a0",
+      "content_bytes": 42,
+      "count": 4,
+      "index": 0,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "ef1a0",
+      "content_bytes": 42,
+      "count": 4,
+      "index": 1,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "ef1a0",
+      "content_bytes": 42,
+      "count": 4,
+      "index": 2,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "ef1a0",
+      "content_bytes": 41,
+      "count": 4,
+      "index": 3,
+      "ok": true,
+      "version": 15
+    }
+  ],
+  "chunks": [
+    "mr1laudqps8qk9u34gv2p74anypqggqpsfs2ye5hdsqyeeuq9uyfwjrvq7xlexe5zhqjf28yrsqvmylxggled7m3n86",
+    "mr1laudqpsw2jqr75mkgvvp6cdn6l6jf3x5c4x5z7pdcp4ymm54sq9yp0pvtp22pv57sthnykxetxyh8mutsnzp99g6",
+    "mr1laudqps4cqsxyl4cv4dh9m6px28w9r3sksnlmupqdugdknygdf97m9t9nlpd6d355yank4h34yuqcya0y7a9khnf",
+    "mr1laudqpslpdxh4gtqc2eqv2s877uw4970p2cf3cvct0lrhdd2a96pkqmlqrt8at4da26xxxhuqkjtz7wzh48z6n"
+  ],
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "unknown mr version 7: this release reads version 0 (format v1) only"
+    }
+  },
+  "name": "m8_chunk_vec_reassembled_version7_unknown",
+  "note": "the keyed owner-heir card's content with card version 7, framed soundly: refused as an unknown card version, not named as a chunk",
+  "repair": {
+    "corrections": [],
+    "exit": 0,
+    "report": "mr1laudqps8qk9u34gv2p74anypqggqpsfs2ye5hdsqyeeuq9uyfwjrvq7xlexe5zhqjf28yrsqvmylxggled7m3n86\nmr1laudqpsw2jqr75mkgvvp6cdn6l6jf3x5c4x5z7pdcp4ymm54sq9yp0pvtp22pv57sthnykxetxyh8mutsnzp99g6\nmr1laudqps4cqsxyl4cv4dh9m6px28w9r3sksnlmupqdugdknygdf97m9t9nlpd6d355yank4h34yuqcya0y7a9khnf\nmr1laudqpslpdxh4gtqc2eqv2s877uw4970p2cf3cvct0lrhdd2a96pkqmlqrt8at4da26xxxhuqkjtz7wzh48z6n\n",
+    "strings": [
+      "mr1laudqps8qk9u34gv2p74anypqggqpsfs2ye5hdsqyeeuq9uyfwjrvq7xlexe5zhqjf28yrsqvmylxggled7m3n86",
+      "mr1laudqpsw2jqr75mkgvvp6cdn6l6jf3x5c4x5z7pdcp4ymm54sq9yp0pvtp22pv57sthnykxetxyh8mutsnzp99g6",
+      "mr1laudqps4cqsxyl4cv4dh9m6px28w9r3sksnlmupqdugdknygdf97m9t9nlpd6d355yank4h34yuqcya0y7a9khnf",
+      "mr1laudqpslpdxh4gtqc2eqv2s877uw4970p2cf3cvct0lrhdd2a96pkqmlqrt8at4da26xxxhuqkjtz7wzh48z6n"
+    ]
+  },
+  "trace_rows": [
+    "m8_chunk_vec_reassembled_version7_unknown"
+  ]
+}

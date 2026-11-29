@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "if !seats.is_disjoint(direct) {",
+ "new": "if !seats.is_disjoint(closed) {"
+}

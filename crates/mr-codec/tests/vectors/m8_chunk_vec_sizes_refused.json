@@ -1,0 +1,57 @@
+{
+  "chunk_headers": [
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 43,
+      "count": 4,
+      "index": 0,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 42,
+      "count": 4,
+      "index": 1,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 42,
+      "count": 4,
+      "index": 2,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 40,
+      "count": 4,
+      "index": 3,
+      "ok": true,
+      "version": 15
+    }
+  ],
+  "chunks": [
+    "mr1l900ypsqqk9u34gv2p74anypqggqpsfs2ye5hdsqyeeuq9uyfwjrvq7xlexe5zhqjf28yrsqvm8ss2u22wu37ypllx",
+    "mr1l900ypsw2jqr75mkgvvp6cdn6l6jf3x5c4x5z7pdcp4ymm54sq9yp0pvtp22pv57sthnykxetxysckqcnq9lww5g",
+    "mr1l900yps4cqsxyl4cv4dh9m6px28w9r3sksnlmupqdugdknygdf97m9t9nlpd6d355yank4h34yu88fpu8d6mau0m",
+    "mr1l900ypsmf4a2zcxzkgrz5plhhr4f0nc2kzvwrxzmlcamt2hfwsdsxlcq6el2at02k3334lqq66f9ctxp0ktzz"
+  ],
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "the chunks carry [43, 42, 42, 40] bytes, but a card of 167 bytes in 4 chunks is written as [42, 42, 42, 41], so no release writes it"
+    }
+  },
+  "name": "m8_chunk_vec_sizes_refused",
+  "note": "the same content with one byte moved from the last chunk to the first, as no writer slices it: refused",
+  "repair": {
+    "exit": 2,
+    "refusal": "the chunks carry [43, 42, 42, 40] bytes, but a card of 167 bytes in 4 chunks is written as [42, 42, 42, 41], so no release writes it"
+  },
+  "trace_rows": [
+    "m8_chunk_split_reassemble"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "missing-map-identity",
+  "base_commit": "22f3c25827eeb889ca12acd2e086a5a90fbf5d4e",
+  "control": {
+    "names": [
+      "w14s2_plan_invariant_faults"
+    ],
+    "exit_code": 0,
+    "discovery": {
+      "path": "control-discovery.json.gz",
+      "sha256": "788d109f6c74a60e5f8cfe56d30dd12947c110e5e8ab8aac8db527ab08140667"
+    },
+    "log": {
+      "path": "control.log.gz",
+      "sha256": "347415602888887ee7874bd22ae48ed2ca015a10714a4a8e9628fee2f972bb4f"
+    }
+  },
+  "patch": {
+    "path": "source.patch.gz",
+    "sha256": "2bf85beeeb76af4a7f6c82f34d6a8e167766c6dd333f510482f3237b18e6d6d2"
+  },
+  "mutant": {
+    "names": [
+      "w14s2_plan_invariant_faults"
+    ],
+    "exit_code": 100,
+    "discovery": {
+      "path": "mutant-discovery.json.gz",
+      "sha256": "788d109f6c74a60e5f8cfe56d30dd12947c110e5e8ab8aac8db527ab08140667"
+    },
+    "log": {
+      "path": "mutant.log.gz",
+      "sha256": "6c624f2015ce4ab3eed4e044b2d878b768916812c008ba88b83d7de0377adec0"
+    },
+    "assertions": {
+      "mr-codec plan_analysis::tests::w14s2_plan_invariant_faults": "\n\n    thread '<unnamed>' panicked at crates/mr-codec/src/plan_analysis/tests.rs:121:17:\n    assertion failed: MissingMapping must withhold paths: KnownUnderPlan([PlanPath { number: 1, seats: [PlanId(100), PlanId(101), PlanId(102)], quorum: 2, who: AnyOf, conditions: [], opens: [] }])\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n    thread 'plan_analysis::tests::w14s2_plan_invariant_faults' panicked at crates/mr-codec/src/plan_analysis/tests.rs:161:10:\n    called `Result::unwrap()` on an `Err` value: Any { .. }\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+    }
+  },
+  "discriminator": "w14s2_plan_invariant_faults",
+  "decisive_assertion": "\n\n    thread '<unnamed>' panicked at crates/mr-codec/src/plan_analysis/tests.rs:121:17:\n    assertion failed: MissingMapping must withhold paths: KnownUnderPlan([PlanPath { number: 1, seats: [PlanId(100), PlanId(101), PlanId(102)], quorum: 2, who: AnyOf, conditions: [], opens: [] }])\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n    thread 'plan_analysis::tests::w14s2_plan_invariant_faults' panicked at crates/mr-codec/src/plan_analysis/tests.rs:161:10:\n    called `Result::unwrap()` on an `Err` value: Any { .. }\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+}

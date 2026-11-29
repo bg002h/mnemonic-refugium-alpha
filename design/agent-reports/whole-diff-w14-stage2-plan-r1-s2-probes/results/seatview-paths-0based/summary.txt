@@ -1,0 +1,3 @@
+## seatview-paths-0based
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_actual_parity']
+     ['Summary [   0.750s] 19 tests run: 18 passed, 1 failed, 1203 skipped']

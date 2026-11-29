@@ -1,0 +1,36 @@
+From 2abac88343582855d7166a0b0f4797bf32c16a12 Mon Sep 17 00:00:00 2001
+From: bg <noreply@example.invalid>
+Date: Sun, 18 Oct 2026 00:23:20 -0700
+Subject: [PATCH 2/2] lead skeleton: lost_text module
+
+---
+ crates/mr-codec/src/lib.rs       | 1 +
+ crates/mr-codec/src/lost_text.rs | 4 ++++
+ 2 files changed, 5 insertions(+)
+ create mode 100644 crates/mr-codec/src/lost_text.rs
+
+diff --git a/crates/mr-codec/src/lib.rs b/crates/mr-codec/src/lib.rs
+index 84b0ed0a..6d606363 100644
+--- a/crates/mr-codec/src/lib.rs
++++ b/crates/mr-codec/src/lib.rs
+@@ -37,6 +37,7 @@ pub mod identity;
+ pub mod kits;
+ pub mod layout;
+ pub mod lost;
++pub mod lost_text;
+ pub mod lower;
+ pub mod network;
+ pub mod par;
+diff --git a/crates/mr-codec/src/lost_text.rs b/crates/mr-codec/src/lost_text.rs
+new file mode 100644
+index 00000000..0d490551
+--- /dev/null
++++ b/crates/mr-codec/src/lost_text.rs
+@@ -0,0 +1,4 @@
++//! Fold J slice J3: every text `mr lost-or-stolen` prints (spec §5f), as
++//! pure functions and constants, each citing its spec paragraph; no "mr: "
++//! and no "warning: " in front. Each GREEN step of the J3 plan appends its
++//! own section ("// ---- step <X>: … ----").
+-- 
+2.55.0
+

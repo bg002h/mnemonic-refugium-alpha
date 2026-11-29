@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "            Some(root) => {\n                roots.entry(root).or_default().insert(letter?);\n            }",
+ "new": "            Some(root) => {\n                roots.entry(root).or_default().insert(letter?);\n                letters.extend(letter);\n            }"
+}

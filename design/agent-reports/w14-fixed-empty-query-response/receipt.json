@@ -1,0 +1,38 @@
+{
+  "architect_report_commit": "d8e32feb",
+  "runtime_baseline": "8bd88d90920cfcdea3447b6b8b6866dd3525c0b0",
+  "response": "Correct one false positive-helper premise; no product ruling changed.",
+  "checks": {
+    "plan_gate": "PASS",
+    "inventory_self_tests": "37 PASS",
+    "debts": "PASS, 33 owners",
+    "quote_check": "0 new/stale/unparsed",
+    "runs_check": "0 new/stale/unlisted/unparsed",
+    "targeted_tests": {
+      "selected": 2,
+      "passed": [
+        "m11_address::m11_address_migrating_no_rows_no_commands"
+      ],
+      "expected_advice_failure": [
+        "jf3_items::jf3_nit_epochless_card_prints_no_epoch_lines"
+      ],
+      "failure_location": "jf3_items.rs:2735; preceding printed-current execution and epoch-0 assertion pass"
+    }
+  },
+  "limitations": [
+    "No runtime change or whole-diff acceptance.",
+    "Companion query helper and other test-strengthening changes receive a separate checkpoint.",
+    "Full legacy reconciliation and product GREEN remain owed."
+  ],
+  "sha256": {
+    "plan-gate.log": "85f9e0066e149d0a2aab7d9fab1a8463f907ce13f7b7ca8069da237226155ccd",
+    "inventory-tests.log": "2e38e705c353eb7ba74077003c0a4e834754f9883b6fb8edc24b18ce035afc04",
+    "inventory.log": "a0bcf54f77c5c25d36af9f2cb8d01c5c83e18c7113ff837defa586f8c827cab7",
+    "specification.log": "1daf2326187c28675a31e0706f7af5a887f926b017398c68e83c35627d213f89",
+    "queries.log": "ef0d25a78d33c4f6a061606f28c29e92f22d35eabe85110e35412909c8eb84de",
+    "debts.log": "a0bcf54f77c5c25d36af9f2cb8d01c5c83e18c7113ff837defa586f8c827cab7",
+    "quotes.log": "a921d459b9611c6bdf1df727dbc926ab6ebf61b20c011445e818ded144ebd941",
+    "runs.log": "eb61e747058b7c258f33a6c07ea9cba56b96168a22969952cdb2d34c2f76e80f",
+    "legacy-reconciliation.json": "5cabbb13794bd74981c27c90ac67965de28017a3603981660f76d4bb4b137a61"
+  }
+}

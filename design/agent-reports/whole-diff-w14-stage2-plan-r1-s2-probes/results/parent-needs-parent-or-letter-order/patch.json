@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "    Some(Witness {\n        held_groups: groups,",
+ "new": "    Some(Witness {\n        held_groups: {\n            groups.sort_by_key(|group| retained.iter().find_map(|&i| {\n                seat(i).filter(|(g, _, _)| g == group).map(|(_, letter, _)| letter)\n            }));\n            groups\n        },"
+}

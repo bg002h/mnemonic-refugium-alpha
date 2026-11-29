@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-31",
+  "baseline": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+  "toolchain": "1.85.0",
+  "command": "bash scripts/api-stub-check.sh",
+  "exit_code": 0,
+  "checks": [
+    "cargo check --locked",
+    "cargo clippy --locked --all-targets -- -D warnings",
+    "cargo doc --locked --document-private-items -D warnings"
+  ],
+  "inputs": {
+    "scripts/api-stub/plan.rs": "a79617c7f7839629293c7c7417d418525995794cff04e58bf623a8cf6b2361e5",
+    "scripts/api-stub/lib_stub.rs": "ce078cd9c451d36cd02f406d4b8a22f5eefed7b98277d1de77236a412ea06cbd",
+    "scripts/api-stub-check.sh": "36c4c61877914c3de14eadb0c94a2bfac5f65723c37a422b60ece2b378889cd5"
+  },
+  "log_sha256": "037ba2fe53b5d15fe99d51cc3b91fed0783442e334068b88a3bed751b23f8b2a",
+  "scope": "Signature compilation only. No new API runtime, fixture proof, independent review or acceptance."
+}

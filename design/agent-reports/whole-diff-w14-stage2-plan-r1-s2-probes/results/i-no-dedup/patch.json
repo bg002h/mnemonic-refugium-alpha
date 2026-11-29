@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/issues.rs",
+ "old": "        if !self.issues.contains(&issue) {\n            self.issues.push(issue);\n        }",
+ "new": "        self.issues.push(issue);"
+}

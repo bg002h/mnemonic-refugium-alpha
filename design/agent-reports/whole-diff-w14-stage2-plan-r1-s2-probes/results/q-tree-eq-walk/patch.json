@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/paths.rs",
+ "old": "    if tree != &walk.root\n        || tree != &ev.walk().root\n",
+ "new": "    if tree != &ev.walk().root\n"
+}

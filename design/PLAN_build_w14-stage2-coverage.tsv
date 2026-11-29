@@ -1,0 +1,394 @@
+quote	section	row or owner
+(roles, refuges and timelocks, spec PR 119): its status, rulings, open points	preamble	not this plan's: the spec's frozen preamble pointer (no build)
+one of 32 … 42 as a horizon below 11 (its 5 low bits read 0 … 10, refused before the flag is read)	§3 *Reserved flags*	not this plan's: item 11, prose of builds before W-14 stage 1 (Build impact (11): no printed text)
+a valid header of horizon 52	§3 *Reserved flags*	step 1: item 11's prose; RED 1 re-quotes w14s1_hdr_horizon_vectors
+(on a v1 card: none left; fold I's floor flag is the horizon's high bit since W-14 stage 1, §3	§4 *Admission* D	not this plan's: item 11 (prose)
+52,560 blocks or more (W-14 stage 2: one year, RF L87; 65,536 before)	§4 P	not this plan's: prose (the scan-cost note prints nothing)
+`create` and `upgrade` suggest 52,560 blocks (or 31,536,000 s, 365 days) as the default	§4 P	w14s2_delta_default
+they print "the suggested delta is 52,560 blocks (or 31,536,000 s)" in this refusal	§4 P	covered by m9_guard_min_delta (its refusal's suggestion, tag d)
+and on every run whose card carries a delta that differs from the suggestion	§4 P	w14s2_delta_default
+a card whose every delta is the suggestion prints no such line	§4 P	w14s2_delta_default
+must be in the creator's, an heir's or (W-14 stage 2) a gift recipient's role	§5c *Root mode* T6	w14s2_t6_new_tokens
+the same text with "executor <name>'s" and "a root makes no executor's seed"	§5c *Root mode* T6	w14s2_t6_new_tokens
+a root makes only the creator's, the heirs' and the gift recipients' seeds	§5c *Root mode* T6	w14s2_t6_new_tokens
+or none, `<name>=creator` with no `:`, for a creator who holds no seed of this card	§5c *Kits by role* (creator)	w14s2_role_parse_codec, w14s2_bare_creator_kit
+(a lawyer, say; an `executor` without letters has the same kit, below)	§5c *Kits by role* (helper)	w14s2_role_executor_kits
+letters optional. Without letters, `<name>=executor`, its kit is a helper's	§5c *Kits by role* (executor)	w14s2_role_executor_kits
+its name may be the executor of `--heir-card <heir>=executor:<name>`	§5c *Kits by role* (executor)	w14s2_heir_card_executor_target
+with letters, `<name>=executor:<letters>`, its kit is a co-signer's	§5c *Kits by role* (executor)	w14s2_role_executor_kits
+It takes none of the heir's checks.	§5c *Kits by role* (executor)	w14s2_executor_no_heir_checks
+Its kit's role prints as `executor` (`kit carol (executor):`)	§5c *Kits by role* (executor)	w14s2_role_executor_kits
+every text that keys on a kit's kind reads an executor with letters as a co-signer and one without letters as a helper	§5c *Kits by role* (executor)	w14s2_at52_executor, w14s2_closing_checklist_new_roles, w14s2_move_step2_executor_runs
+letters mandatory, the recipient's own seed (`<name>=gift` and `<name>=gift:` are refused as an heir's bare form is	§5c *Kits by role* (gift)	w14s2_role_trailing_colons
+Its kit is an heir's, and every rule, check and text that reads an heir role reads a gift role the same way	§5c *Kits by role* (gift)	w14s2_role_gift_kit
+they read "gift recipient <name>" for "heir <name>", "that gift recipient" for "that heir"	§5c *Kits by role* (gift)	w14s2_role_gift_kit, w14s2_gift_upgrade_md1_copy
+a text that speaks of heirs without naming one keeps its words, except where this spec gives its gift form	§5c *Kits by role* (gift)	w14s2_closing_checklist_new_roles
+Among them: the card mode (*Heir card modes*, below; `sealed` by default), the seat-key lines and the bag	§5c *Kits by role* (gift)	w14s2_role_gift_kit, w14s2_closing_checklist_new_roles
+AT53's kit forms (§5d *Kit notes and pages*); the no-fingerprint letter note	§5c *Kits by role* (gift)	step 2: every heir reader reads a gift kit (AT53's kit forms and the no-fingerprint letter note at a gift kit: no row)
+§6's per-holder passphrase clause	§5c *Kits by role* (gift)	step 2: the per-holder passphrase clause at a gift kit (no row)
+*Upgrade and old md1 copies* ("gift recipient <name>'s card is sealed: take the md1 copy	§5c *Kits by role* (gift)	w14s2_gift_upgrade_md1_copy
+its executor form, "gift recipient <name>'s card is with executor <helper>:	§5c *Kits by role* (gift)	w14s2_gift_upgrade_md1_copy
+the owner-cold paths of the hot-path warnings (a seat a gift role lists is never the owner's cold key)	§5c *Kits by role* (gift)	step 2: the hot-path warnings' owner-cold reading at a gift seat (no row)
+in a `--root -` run, the line "for <name>'s kit: letter <L>, no passphrase", the heir plate check and its re-run branch	§5c *Kits by role* (gift)	w14s2_gift_root_plate_check_runs
+the J11 line's letters (her role's root-made letters less every heir's and gift recipient's	§5c *Kits by role* (gift)	w14s2_gift_root_plate_check_runs
+and on a later card, the heir plate check (§5e)	§5c *Kits by role* (gift)	w14s2_gift_later_plate_check_runs
+A gift role differs from an heir role only where this bullet says so	§5c *Kits by role* (gift)	covered by w14s2_role_gift_spends_today, w14s2_role_gift_no_every_seat, w14s2_role_gift_hot_refused, w14s2_gift_hot_child_note, w14s2_role_gift_hot_parent
+and in AT52's <heir> (§5f *Kit notes*: `heir` roles only)	§5c *Kits by role* (gift)	w14s2_at52_executor
+AT21, AT22 and AT29 (stage 3, §11.2 *Left to later stages*)	§5c *Kits by role* (gift)	not this plan's: W-14 stage 3 (FOLLOWUPS w14-stage3-at22-at29-new-tokens)
+It takes the heir's spends-today test above, at `create` and `upgrade` alike, in its own words, **G12**	§5c *Kits by role* (gift)	w14s2_role_gift_spends_today
+followed by the heir text's `--seat-map` tail with "gift <name>'s" in place of "heir <name>'s"	§5c *Kits by role* (gift)	w14s2_gift_spends_today_seat_map_tail
+`upgrade`'s epoch-0 form reads "gift <name>: the gift's kit spends the funds at (0, 0) today: sweep them, §6"	§5c *Kits by role* (gift)	w14s2_gift_kit_notes_heir_forms_codec
+the other rows' note is the heir's	§5c *Kits by role* (gift)	w14s2_gift_kit_notes_heir_forms_codec
+It does not take the every-seat refusal	§5c *Kits by role* (gift)	w14s2_role_gift_no_every_seat
+A gift role lists no `hot`, "role <name>=gift lists `hot`: a gift recipient's kit holds no hot child"	§5c *Kits by role* (gift)	w14s2_role_gift_hot_refused
+and one that lists the hot child's parent is refused as an heir's is	§5c *Kits by role* (gift)	w14s2_role_gift_hot_parent
+A name may take one `--role` value per role token, each with its own letters	§5c *One person, several roles*	w14s2_role_multi_kits
+one kit per (name, role), each made by its role's rules	§5c *One person, several roles*	w14s2_role_multi_kits
+every check that reads a role reads each (name, role) alone	§5c *One person, several roles*	w14s2_role_multi_kits
+Two values for one name and one token are refused, "two `--role` values for <name> as <role>: list every letter in one value"	§5c *One person, several roles*	w14s2_role_multi_duplicate, w14s2_role_multi_duplicate_cosigner_token
+The creator is one person, who holds no other role	§5c *One person, several roles*	w14s2_role_creator_other_token
+<role> the first other token that name takes in `--role` order; two creators keep their refusal	§5c *One person, several roles*	w14s2_role_creator_other_token
+a name that holds two or more roles is written "<name> (<role>)", the kit's own role	§5c *One person, several roles*	w14s2_role_multi_kits, w14s2_role_multi_bag_lines
+a name that holds one role is written as before	§5c *One person, several roles*	covered by w14s2_role_multi_kits
+The refuges block's holders, the @i table's Person column, the alone-spend table's rows and AT52's names are per name	§5c *One person, several roles*	w14s2_role_multi_kits, w14s2_alone_spend_needs_line
+`create` and `upgrade` check each refuge (each shape) the run checks	§5c *A refuge the creator holds no seat of*	w14s2_wloud_refused, w14s2_wloud_upgrade
+every shape of a first card or a successor, an addendum's own shapes, and `upgrade`'s one shape	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_addendum, w14s2_wloud_upgrade (a successor: no row, r1 S1 M-3)
+A refuge **has a seat of the creator's** when a seat its shape uses is held by the creator role	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_two_roots
+For a refuge that has none, `create` reads the creator's **regrow set** S(creator)	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_one_root
+on a first card, a seat whose letter is in the mask of a root given with `--root -`	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_one_root
+on a later card, a seat whose letter is in a `--root-letters` value	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_addendum
+The hot seat counts in S(creator) only when the creator holds it	§5c *A refuge the creator holds no seat of*	step 4: S(creator)'s hot seat (no row reaches a creator-free refuge with a root-made hot seat)
+Exactly one of two texts then prints for that refuge, never neither	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_one_root, w14s2_wloud_refused, w14s2_wloud_wregrow_mixed_order
+has every seat in S(creator) (RF L239 (1): one path is enough), <j> the lowest such path	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_addendum (its every-seat leg: a path with a seat of another person's is W-LOUD), w14s2_wregrow_two_roots (the lowest such path)
+on stderr "warning: <text>", and the same text without "warning: " in the creator's kit notes	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_one_root
+<text> being "refuge <k><q> has no seat of creator <c>'s:	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_one_root
+typing root <n>'s plate at its prompt and its passphrase from memory	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_one_root_runs
+and refuses, printing no words, on a wrong plate or passphrase	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_two_roots_runs
+<q> ` "<name>"` when the refuge has a name	§5c *A refuge the creator holds no seat of*	covered by w14s2_wloud_refused (W-REGROW's <q> is W-LOUD's)
+(<L,…>) every letter of path <j>'s seats in capitals, ascending, comma-separated	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_two_roots
+one `mr child` command per root that made a seat of path <j>, ascending	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_two_roots
+<root n's letters> the letters of path <j>'s seats root <n> made	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_two_roots
+<net> the run's network, printed even when it is main	§5c *A refuge the creator holds no seat of*	step 4: `--network main` printed (no mainnet row)
+MR1_CARD this card's strings, glossed as the root rehearsal line glosses it	§5c *A refuge the creator holds no seat of*	step 4: glossed as §7's rehearsal line (r1 S1 N-2, deferred)
+The command takes no `--card`	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_addendum
+`create` and `upgrade` refuse (exit 1), unless given **`--accept-creator-cannot-spend`**	§5c *A refuge the creator holds no seat of*	w14s2_wloud_refused, w14s2_wloud_upgrade
+refuge <k><q> has no seat of creator <c>'s, and no spending path of it has only seeds <c> can regrow from a plate in <c>'s kit	§5c *A refuge the creator holds no seat of*	w14s2_wloud_refused
+then "why: a refuge its creator can never spend is a gift that cannot be undone" and "override: --accept-creator-cannot-spend"	§5c *A refuge the creator holds no seat of*	w14s2_wloud_refused
+the bracket (when there are two or more) every other such refuge, ascending, joined as a list	§5c *A refuge the creator holds no seat of*	w14s2_wloud_refused
+With the flag, one line per such refuge, in refuge order, on stderr	§5c *A refuge the creator holds no seat of*	w14s2_wloud_flag, w14s2_wloud_flag_two_refuges, w14s2_wloud_wregrow_mixed_order
+in the creator's kit notes, where W-REGROW's would be	§5c *A refuge the creator holds no seat of*	w14s2_wloud_flag
+One flag admits every refuge that needs it	§5c *A refuge the creator holds no seat of*	w14s2_wloud_flag_two_refuges
+and each admitted refuge still prints its warning	§5c *A refuge the creator holds no seat of*	w14s2_wloud_flag_two_refuges
+Given when no refuge needs it, the flag changes nothing and the run warns	§5c *A refuge the creator holds no seat of*	w14s2_wloud_flag_unneeded
+never refusing (a refusal would refuse a re-mint note's or a successor command's own flags	§5c *A refuge the creator holds no seat of*	w14s2_wloud_flag_unneeded
+`upgrade` takes no root, so every such refuge of an `upgrade` is W-LOUD	§5c *A refuge the creator holds no seat of*	w14s2_wloud_upgrade
+The check runs once the role refusals have passed	§5c *A refuge the creator holds no seat of*	w14s2_wloud_order
+so after the root's checks in a `--root -` run, and before any card is printed	§5c *A refuge the creator holds no seat of*	w14s2_wloud_refused
+no role is the creator: add `--role NAME=creator:LETTERS`, or `--role NAME=creator` when the creator holds no seed of this card	§5c *A refuge the creator holds no seat of*	w14s2_role_no_creator_text
+A bare `<name>=creator` holds no seed of the card: its kit is, by the one rule, the card and an mk1 plate for every seat	§5c *A refuge the creator holds no seat of*	w14s2_bare_creator_kit
+and in a `--root -` run every root plate	§5c *A refuge the creator holds no seat of*	w14s2_bare_creator_kit
+AT4 (§5d) reads it as any kit that holds no seed	§5c *A refuge the creator holds no seat of*	w14s2_at4_bare_creator_runs
+a creator kit that holds seeds of the card's other refuges takes AT4's `--seeds` and passphrase clauses as written	§5c *A refuge the creator holds no seat of*	w14s2_at4_creator_other_refuge_runs
+with mr-batch-3's rule for a seat the card declares no fingerprint for	§5c *A refuge the creator holds no seat of*	not this plan's: mr-batch-3 (its item (3a), built and merged before this build)
+stage 2 adds no AT4 or AT5 text	§5c *A refuge the creator holds no seat of*	not this plan's: AT4 and AT5 (mr-batch-3's texts, unchanged here)
+A creator role with no letters reads every other printed command of its kit notes and closing checklist that takes the creator's seeds as a kit that holds no seed	§5c *A refuge the creator holds no seat of*	w14s2_at53_bare_creator_runs, w14s2_closing_first_line_bare_creator_runs
+AT53 prints its helper form	§5c *A refuge the creator holds no seat of*	w14s2_at53_bare_creator_runs
+off `--root`, the closing checklist's first line (§6 *Unengraved sets*) reads	§5c *A refuge the creator holds no seat of*	w14s2_closing_first_line_bare_creator_runs
+whose run ends "verify: passed, but …" with each seat only filled	§5c *A refuge the creator holds no seat of*	w14s2_closing_first_line_bare_creator_runs
+and in every run the seat-check step	§5c *A refuge the creator holds no seat of*	w14s2_closing_first_line_bare_creator_runs
+<chain cards> following on a later card	§5c *A refuge the creator holds no seat of*	step 4: a later card's seat-check step for a bare creator (QSGA's: no row)
+In a `--root` run T20's `--seeds` holds the word sets `mr child` printed, never empty	§5c *A refuge the creator holds no seat of*	not this plan's: T20 unchanged (a statement of today's text)
+The trailing colon stays refused, in its own words	§5c *A refuge the creator holds no seat of*	w14s2_role_trailing_colons
+`--accept-creator-cannot-spend` joins the consent flags the re-mint note lists	§5c *A refuge the creator holds no seat of*	w14s2_wloud_flag
+and the consent flags "…" stands for in a successor command a §5e row prints	§5c *A refuge the creator holds no seat of*	not this plan's: no code prints "…"'s flags (Build impact (4))
+Every kit's notes, on every card `create` and `upgrade` make, carry this block	§5c *The refuges in the kit notes*	w14s2_refuges_block_text, fj3_kit_at72_upgrade
+after every line the other rules print in them and before AT72, AT52 and AT73	§5c *The refuges in the kit notes*	w14s2_refuges_block_text
+printed at the notes' indentation	§5c *The refuges in the kit notes*	w14s2_refuges_block_text
+with no "shape <k>: " tag on a card of two or more shapes	§5c *The refuges in the kit notes*	w14s2_refuges_block_multi
+"this card holds <K> refuges: each refuge is a separate wallet with its own addresses	§5c *The refuges in the kit notes*	w14s2_refuges_block_text, w14s2_refuges_block_multi
+"refuge <k><q> (shape <k>, id <display id>): <n> spending paths"	§5c *The refuges in the kit notes*	w14s2_refuges_block_multi
+for each spending path j, "  spending path <j>: <who>, <when>"	§5c *The refuges in the kit notes*	w14s2_refuges_block_text
+for a **revocable gift**	§5c *The refuges in the kit notes*	w14s2_g17_revocable
+for a refuge whose `--shapes` block has the line `fixed`	§5c *The refuges in the kit notes*	w14s2_refuges_block_multi
+its @i table, then its alone-spend table (below), and, in the creator's kit, its W-REGROW or W-LOUD text	§5c *The refuges in the kit notes*	w14s2_wregrow_one_root, w14s2_wloud_flag
+A refuge's **spending paths** are slot 0's signer paths (§6 *Paths*) at E, the shape's first receivable epoch at the run's tip	§5c *The refuges in the kit notes*	w14s2_refuges_block_multi
+(epoch 0 when it has none: a card admitted with `--accept-deadline`)	§5c *The refuges in the kit notes*	step 3: E for a card admitted with `--accept-deadline` (no row)
+numbered from 1: the template's order, in the stored numbering the order of each path's first key	§5c *The refuges in the kit notes*	w14s2_refuges_block_multi
+one seat, "@<i> (<holders>) alone"	§5c *The refuges in the kit notes*	w14s2_refuges_block_multi
+(<holders>), @<j> (<holders>) and @<l> (<holders>) together"	§5c *The refuges in the kit notes*	w14s2_refuges_block_who_forms
+when every set of <m> of its seats signs it	§5c *The refuges in the kit notes*	w14s2_refuges_block_text
+when its required seats sign it with every set of <r> of its other seats	§5c *The refuges in the kit notes*	w14s2_refuges_block_who_forms
+at least <m> of them as its script requires	§5c *The refuges in the kit notes*	w14s2_refuges_block_who_forms
+<m> is the fewest of its seats that sign it by §6's counting reading	§5c *The refuges in the kit notes*	w14s2_refuges_block_who_forms
+<holders> is the names of the kits that hold the seat's seed under the one rule	§5c *The refuges in the kit notes*	w14s2_refuges_block_text
+joined with " and ", or "no role lists it"	§5c *The refuges in the kit notes*	step 3: "no role lists it" (no row: §5c refuses a seat no role lists but for the hot seat)
+its latest height lock H above the tip, "estimated to open between <early> and <late> (block <H>)"	§5c *The refuges in the kit notes*	w14s2_refuges_block_multi
+its latest time lock above the tip's time	§5c *The refuges in the kit notes*	w14s2_refuges_block_time_lock
+its relative lock, "<N> after each deposit"	§5c *The refuges in the kit notes*	w14s2_alone_spend_table
+those that apply joined with ", and " in that order	§5c *The refuges in the kit notes*	step 3: two kinds of lock on one path joined (no row)
+with none, "any time"	§5c *The refuges in the kit notes*	w14s2_refuges_block_text
+A lock the tip has reached opens nothing more and is not named	§5c *The refuges in the kit notes*	step 3: a reached lock left unnamed (no row)
+who holds each key of refuge <k><q>:	§5c *The refuges in the kit notes* (the @i table)	w14s2_iat_table
+then one row per seat its shape uses (card seats, ascending) and per (name, role) that holds it	§5c *The refuges in the kit notes* (the @i table)	w14s2_iat_table
+a seat no role holds as "    (no role lists it) | - | <seed> | @<i> | <paths>"	§5c *The refuges in the kit notes* (the @i table)	step 3: the unlisted-seat row (no row: as above)
+<seed> is "<L> (own)" for a seed no root of the run made	§5c *The refuges in the kit notes* (the @i table)	w14s2_iat_table
+"<L> (grown from root <n>, index <idx>)" for a seat a root given with `--root -` made in this run	§5c *The refuges in the kit notes* (the @i table)	w14s2_iat_table
+"<L> (grown from root <n> on an earlier card)"	§5c *The refuges in the kit notes* (the @i table)	w14s2_iat_table
+"hot (seed <P>'s hot child <len>/<i>)" for the hot seat	§5c *The refuges in the kit notes* (the @i table)	step 3: the hot seat's seed form (no build row; HC's is the typed-results PR's row)
+<paths> is the numbers of the spending paths that hold the seat	§5c *The refuges in the kit notes* (the @i table)	w14s2_iat_table
+alone, counting every seed a person holds or can regrow from a plate they hold (epoch <E>):	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_table
+then one row per name of the run in `--role` order (a name's first value)	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_table, w14s2_role_multi_kits
+for a name whose set S(p) holds no seat of the refuge	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_table
+**S(p)**, per name p over all its roles	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_needs_line
+and, when p is the creator, every root-made seat but the hot seat	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_table
+Cell j is "alone, <when>" when S(p)'s seats satisfy path j	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_table
+when S(p) holds a seat of path j, "with <names>, <when>"	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_table
+of several such sets the first in `--role` order	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_table
+for each spending path j that needs <m> ≥ 2 seats and each person p who satisfies it alone	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_needs_line
+read from a minimal set Q of S(p)'s seats on path j that still satisfies it	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_needs_line
+"<name> holds root <n>'s plate, which regrows seeds <letters>"	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_needs_line
+`create` and `upgrade` also print every refuge's @i table, alone-spend table and their "needs <m> keys" lines on stdout	§5c *The refuges in the kit notes*	w14s2_stdout_tables
+A carry-over successor takes no `--shapes` (§5d), so its kits print no refuge name and no `fixed` line	§5c *The refuges in the kit notes*	w14s2_carry_over_no_names
+a gift role has one too, and a mode is one per name	§5c *Heir card modes*	w14s2_heir_card_gift_modes
+every text below that names an heir's kit names a gift recipient's kit the same way	§5c *Heir card modes*	w14s2_role_gift_kit
+must be a helper role, or an executor role without letters	§5c *Heir card modes*	w14s2_heir_card_executor_target
+its bag label reads "sealed: the mr1 card of set <id> (digest <d>), for gift recipient <name>: …"	§5c *A kit that holds no mk1 plate*	w14s2_gift_every_seat_recovery_runs
+"sealed: the mr1 card of set <id> (digest <d>) and the (0, 0) md1 card, for gift recipient <name>: …"	§5c *A kit that holds no mk1 plate*	w14s2_gift_every_seat_recovery_runs
+its `mr export` command, the label's and the open mode's alike, leaves out `--keys THEIR_KIT_MK1_PLATES`	§5c *A kit that holds no mk1 plate*	w14s2_gift_every_seat_recovery_runs
+the open mode's gloss reads "MR1_CARD this kit's card"	§5c *A kit that holds no mk1 plate*	w14s2_gift_every_seat_recovery_runs
+the heir plate check, in a `--root -` run and on a later card, leaves out `--keys`	§5c *A kit that holds no mk1 plate*	w14s2_gift_root_plate_check_runs, w14s2_gift_later_no_plate_check_runs
+§6's closing checklist leaves `--keys` and THEIR_KIT_MK1_PLATES out of the open holders' line for such a kit	§5c *A kit that holds no mk1 plate*	w14s2_gift_every_seat_recovery_runs
+`mr export` and `mr verify` refuse a bare `--keys`	§5c *A kit that holds no mk1 plate*	w14s2_gift_every_seat_recovery_runs
+a value naming no heir or gift role	§5c *Heir card modes* (refusals)	w14s2_heir_card_gift_modes
+an executor naming no helper role and no executor role without letters	§5c *Heir card modes* (refusals)	w14s2_heir_card_executor_target
+names no heir or gift role (heir or gift roles: <names>)	§5c *Heir card modes* (refusals)	w14s2_heir_card_gift_modes
+(helper roles and executor roles without letters: <names>)	§5c *Heir card modes* (refusals)	w14s2_heir_card_executor_target
+…: <name> already has a card mode	§5c *Heir card modes* (refusals)	w14s2_heir_card_gift_modes
+with no such role, the parenthesis reads "(the run declares no heir or gift role)"	§5c *Heir card modes* (refusals)	covered by jf5_n_heir_card_refusals_list_the_role_names (its new value)
+or "(the run declares no helper role and no executor role without letters)"	§5c *Heir card modes* (refusals)	w14s2_heir_card_executor_target
+on a card whose only seed is L (every seat's seed is L, the hot seat's being its parent's)	§5c *Extra plates*	w14s2_extra_plate_check_one_seed_runs, w14s2_extra_plate_check_addendum_keeps_seeds_runs
+both forms leave `--seeds` and its value out	§5c *Extra plates*	w14s2_extra_plate_check_one_seed_runs
+since `mr verify` refuses `--seeds ""` (exit 1, "seed 1 is empty: …"	§5c *Extra plates*	w14s2_extra_plate_check_one_seed_runs
+is `creator`, `heir`, `cosigner` (or `co-signer`), `executor`, `gift` or `helper`	§5c *Role grammar and refusal order*	w14s2_role_parse_codec
+else "unknown role `<role>` (creator, heir, cosigner, executor, gift or helper)"	§5c *Role grammar and refusal order*	w14s2_role_parse_codec, w14s2_role_unknown_text
+in `create`'s positional form (§7 *Input and output*)	§5c *Role grammar and refusal order*	w14s2_role_unknown_text
+a trailing colon with no letters after `creator`	§5c *Role grammar and refusal order*	w14s2_role_trailing_colons
+after `heir`, `cosigner` or `gift` (the letters-mandatory text, as their bare forms get)	§5c *Role grammar and refusal order*	w14s2_role_trailing_colons
+and after `executor` ("a trailing `:` with no letters (an executor without letters lists none: write `<name>=executor`)"	§5c *Role grammar and refusal order*	w14s2_role_trailing_colons
+`hot` in a gift role (refused when the value is read	§5c *Role grammar and refusal order*	w14s2_role_gift_hot_refused
+two values with one name and one role token, a creator's name with another token	§5c *Role grammar and refusal order*	w14s2_role_multi_duplicate, w14s2_role_creator_other_token
+a duplicate or missing creator, a creator's name with another token, then one name and token given twice	§5c *Role grammar and refusal order*	step 2: the order of the creator-other-token and duplicate refusals (no row orders the two)
+an heir or a gift listing the hot child's parent	§5c *Role grammar and refusal order*	w14s2_role_gift_hot_parent
+then an heir or a gift that spends today, over **every** heir and gift role in `--role` order	§5c *Role grammar and refusal order*	w14s2_role_gift_spends_today
+then the refuges the creator holds no seat of (W-LOUD, above), the last role check	§5c *Role grammar and refusal order*	w14s2_wloud_order
+"gift recipient <name>'s cardless …" and "hear that gift recipient <name>'s run passed …"	§5c *Heir card modes* (seat-key lines)	w14s2_closing_checklist_new_roles
+as in a creator's kit whose role lists no letter	§5d AT53	w14s2_at53_bare_creator_runs
+`--heir-holds-hot-path` and, W-14 stage 2, `--accept-creator-cannot-spend`) that the refused run was	§5e J2 item 9	not this plan's: no code prints "…"'s flags (Build impact (4))
+and every text that prints the values as given (part 1b, AT26b, AT21's option (1), AT47's part 1b	§5e *Root-made seats*	not this plan's: item 11 (prose; stage 1 built those texts)
+the refuges block, §5c *The refuges in the kit notes*, prints right before them, so they stay the last lines	§5f *Kit notes*	w14s2_refuges_block_text
+or `executor` with letters (W-14 stage 2, §2.9 of the design note	§5f AT52	w14s2_at52_executor
+not at the suggested Δ of 52,560 blocks (2Δ is about 1.8 years at 9 minutes per block	§6 (the sign-error note)	not this plan's: prose (a guardrail's reach; no printed text)
+A date of a block height is printed as a **band**	§6 *Dates are estimates*	w14s2_height_band_codec, w14s2_band_create
+<early> and <late> are the tip's time plus (H − the tip's height) × 570 s and × 630 s	§6 *Dates are estimates*	w14s2_height_band_codec
+a date past the year 9999 read "after the year 9999"	§6 *Dates are estimates*	w14s2_height_band_codec, w14s2_band_create
+It is printed in one of two forms, never as one date	§6 *Dates are estimates*	w14s2_band_create
+where a spending path opens at H, "estimated to open between <early> and <late> (block <H>)"	§6 *Dates are estimates*	w14s2_band_create
+"block <H>, estimated between <early> and <late>"	§6 *Dates are estimates*	covered by w14s2_band_create (the site table's forms govern: r1 S2 M7, architect w14s2-r3)
+A height the tip has reached is never a band	§6 *Dates are estimates*	w14s2_band_create
+No printed date carries a word of certainty	§6 *Dates are estimates*	step 1: no site text holds such a word (the table's texts)
+A time lock's date and the tip's own date stay exact, as do durations	§6 *Dates are estimates*	w14s2_refuges_block_time_lock, w14s2_alone_spend_table
+the guardrails' tests keep their 9, 10 and 11 minutes per block	§6 *Dates are estimates*	not this plan's: unchanged (no printed text)
+a creator role with no letters holds no seed, so its line leaves `--seeds SEEDS_YOU_HOLD` out	§6 *Unengraved sets*	w14s2_closing_first_line_bare_creator_runs
+"each co-signer, each executor with letters, and each heir and gift recipient whose card is open, runs"	§6 *Unengraved sets*	w14s2_closing_checklist_new_roles, w14s2_closing_checklist_runs
+(an executor with letters holds a seed and checks it as a co-signer does; a gift recipient's kit is an heir's)	§6 *Unengraved sets*	w14s2_closing_checklist_runs
+reads "each heir and gift recipient whose card is sealed or with an executor runs" and "seal each bag only after"	§6 *Unengraved sets*	w14s2_closing_checklist_new_roles
+(`--seeds EVERY_SEED_BUT_L` left out on a card whose only seed is L, §5c *Extra plates*; r31 M-5	§6 *Unengraved sets* (MD-4)	w14s2_extra_plate_check_one_seed_runs
+A height Δ is a band in whole days, rounded half up, at 9.5 and 10.5 minutes per block	§6 *Δ as a duration*	w14s2_delta_band
+"1 epoch ≈ 347 … 383 days" for 52,560 blocks	§6 *Δ as a duration*	w14s2_delta_default, w14s2_delta_band
+a time Δ keeps "≈ <d>.<t> days" ("1 epoch ≈ 365.0 days" for 31,536,000 s)	§6 *Δ as a duration*	w14s2_delta_band
+a card with both reads "1 epoch ≈ 347 … 383 days (heights), ≈ 365.0 days (times)"	§6 *Δ as a duration*	w14s2_delta_band
+This line is the one duration printed as a band	§6 *Δ as a duration*	w14s2_delta_band
+unknown role (creator, heir, cosigner, executor, gift or helper)	§7 *Input and output*	w14s2_role_unknown_text
+--role (<name>=creator|heir|cosigner|executor|gift:<seeds> | <name>=creator |	§7 `create` synopsis	covered by w14s2_help_lines
+[--root-letters <[N:]L,…> …] [--grown none]] [--accept-creator-cannot-spend]	§7 `create` synopsis	w14s2_create_flag_accept_creator_cannot_spend
+and since W-14 stage 2 `name` and `fixed`, *Refuge names and FIXED*	§7 `create` *Shapes*	w14s2_shapes_fixed
+A `--shapes` block takes two more keys, which join the list the "is not a block key" refusal prints	§7 `create` *Refuge names and FIXED*	w14s2_shapes_fixed
+`name <text>`, the refuge's name.	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_refusals
+<text> is what follows `name` and its first space on the line, once the line's leading whitespace is dropped (its trailing whitespace kept)	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_refusals
+it holds 1 … 40 characters (Unicode scalar values)	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_unicode_length, w14s2_shapes_name_refusals
+none a control character (Rust's `char::is_control`)	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_refusals
+with no leading or trailing space, and no two blocks of one file give one name	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_refusals
+Refused, exit 1, at the block's `name` line, in the file's own form	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_refusals
+"refuge name \"<text>\" has <c> characters: a name has 1 … 40"	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_refusals
+"refuge name holds a control character: use letters, digits, spaces and punctuation"	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_refusals
+begins or ends with a space	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_refusals
+is also block <j>'s	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_refusals
+`name` twice in one block gets the file's	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_refusals
+`fixed`, alone on its line: the refuge is FIXED	§7 `create` *Refuge names and FIXED*	w14s2_shapes_fixed, w14s2_refuges_block_multi
+`fixed` takes no value: write the line `fixed` alone	§7 `create` *Refuge names and FIXED*	w14s2_shapes_fixed
+`fixed` twice in one block gets "`fixed` is given twice in the block"	§7 `create` *Refuge names and FIXED*	w14s2_shapes_fixed
+Neither is on the card or hashed	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_not_on_card
+A name prints in the kit notes (§5c *The refuges in the kit notes*) and in `create`'s refuge texts (W-REGROW, W-LOUD, G16) only	§7 `create` *Refuge names and FIXED*	w14s2_refuges_block_multi, w14s2_wloud_refused, w14s2_gift_presets
+and FIXED in the kit notes only	§7 `create` *Refuge names and FIXED*	w14s2_refuges_block_multi
+which holds no name, so it is unchanged	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_not_on_card
+`mr current` is unchanged (MD6 (a)), and the key `epochs`, which takes no value, still ignores one	§7 `create` *Refuge names and FIXED*	not this plan's: unchanged (`mr current`, `epochs`)
+with the tokens `executor` and `gift` too since W-14 stage 2	§7 `create` *Root mode: kits* (Roles)	w14s2_role_parse_codec
+A root child's letter is in the creator's, an heir's or a gift recipient's role (T6)	§7 `create` *Root mode: kits* (Roles)	w14s2_t6_new_tokens
+"the chain" before W-14 stage 2	§7 `create` *Root mode: order of the run*	not this plan's: item 11 (prose)
+and of five since W-14 stage 2 (the gift presets, below)	§7 `create` *Template presets*	w14s2_preset_menu
+`delta_blocks` = 52,560**	§7 `create` *Template presets*	w14s2_delta_default
+prints as a duration in the band of §6 *Δ as a duration*	§7 `create` *Template presets*	w14s2_delta_default
+only when the preset wrote the run's Δ: a `--shapes` preset block with its own `delta-blocks` line, like `--delta-blocks`, prints no such line	§7 `create` *Template presets*	w14s2_preset_delta_line_shapes_block
+the recipient after the date, the executor 52,560 blocks later | `wsh(or_i(and_v(v:pk(@0),after(1260000)),and_v(v:pkh(@1),after(1312560))))`	§7 `create` *Template presets* (table)	w14s2_gift_presets
+the recipient alone after the date | `wsh(and_v(v:pk(@0),after(1260000)))`	§7 `create` *Template presets* (table)	w14s2_gift_presets
+`gift`, `gift-tr`, `gift-solo` and `gift-solo-tr` are taken wherever a template preset is	§7 `create` *The gift presets*	w14s2_gift_presets
+the `--template-preset` help lists them	§7 `create` *The gift presets*	w14s2_help_lines
+The executor's lock is the template's own `after(1312560)`	§7 `create` *The gift presets*	w14s2_gift_preset_lag
+52,560 blocks whatever `--delta-blocks` gives	§7 `create` *The gift presets*	w14s2_gift_preset_lag
+`gift-solo` and `gift-solo-tr` print on stderr **G16**	§7 `create` *The gift presets*	w14s2_gift_presets
+<k> the refuge the preset makes (0 for `--template-preset`, the block for a `--shapes` block)	§7 `create` *The gift presets*	w14s2_gift_presets
+<recipient> the name of the first role in `--role` order that lists that refuge's one seat's letter and is not the creator role	§7 `create` *The gift presets*	w14s2_gift_presets
+or the creator role's name when no other role lists it	§7 `create` *The gift presets*	step 5: G16 naming the creator (no row)
+A gift card's creator usually holds no seat of it, so W-REGROW or W-LOUD	§7 `create` *The gift presets*	w14s2_wregrow_one_root
+the revocable gift is `owner-heir` with the recipient's letter in a `gift` role	§7 `create` *The gift presets*	w14s2_g17_revocable
+Each gift preset's description in the preset menu, which the unknown-preset refusal prints	§7 `create` *The gift presets*	w14s2_preset_menu
+the four follow `3of5-2heirs-tr` in <names> and in the menu, in the order `gift`, `gift-tr`, `gift-solo`, `gift-solo-tr`	§7 `create` *The gift presets*	w14s2_preset_menu
+and the six entries before them are unchanged	§7 `create` *The gift presets*	w14s2_preset_menu
+a gift preset's executor lock `after(1312560)`, plus a multiple of the card's Δ	§7 `create` *Privacy*	w14s2_delta_default
+`create` prints, on a preset run and in the unknown-preset refusal after the menu, one text whatever the run's Δ	§7 `create` *Privacy*	w14s2_delta_default, w14s2_preset_menu
+The four gift strings are admitted by `create`	§7 `create` *Privacy*	w14s2_gift_presets
+with a template preset, `delta_blocks` defaults to 52,560 and is printed	§7 `create` (deltas)	w14s2_delta_default
+`--role` is mandatory, one per participant and role	§7 `create` (roles)	w14s2_role_multi_kits
+with letters for every role but helper, an executor without letters and a creator who holds no seed of this card	§7 `create` (roles)	w14s2_role_parse_codec
+`--heir-card` gives an heir or gift role's card mode, one per name	§7 `create` (roles)	w14s2_heir_card_gift_modes
+A gift recipient's note omits it too, since a gift role lists no `hot`	§7 `create` (the cheap hot wallet note)	w14s2_gift_hot_child_note
+and so does the note of an executor without letters	§7 `create` (the cheap hot wallet note)	w14s2_executor_hot_child_note
+left out on a card whose only seed is L, §5c *Extra plates*), when it minted	§7 `create` (closing checklist)	w14s2_extra_plate_check_one_seed_runs
+an heir or gift role not named is sealed), which change no card byte but change every heir's and gift recipient's kit	§7 `create` (the re-mint item)	w14s2_role_gift_kit
+`--heir-card`: an heir or gift role not named is sealed)	§7 `create` (the re-mint item)	w14s2_role_gift_kit
+`--hot-cold-seed`, `--heir-holds-hot-path` and (W-14 stage 2) `--accept-creator-cannot-spend` and `--accept-late-unlock` (errata E62 item 12), each with its values	§7 `create` (the re-mint item)	w14s2_wloud_flag
+(`--accept-creator-cannot-spend` only when a refuge needed it	§7 `create` (the re-mint item)	w14s2_wloud_flag_unneeded
+the last role check is W-14 stage 2's refuges the creator holds no seat of	§7 `create` *Order of the run*	w14s2_wloud_order
+or, at a kit that holds none (a helper's, or an executor's without letters)	§7 `create` *Siblings*	w14s2_move_step2_executor_runs
+which an executor with letters, whose kit holds a seed, would read as its own	§7 `create` *Siblings*	w14s2_move_step2_executor_runs
+[--accept-creator-cannot-spend] [--accept-late-unlock] [--hot-cold-seed] [--heir-holds-hot-path]` (no `--min-deposit`	§7 `upgrade` synopsis	w14s2_upgrade_flag_accept_creator_cannot_spend
+`upgrade` takes the role tokens `executor` and `gift`, one name in several roles, `--heir-card` for a gift role, `--accept-creator-cannot-spend` and W-LOUD, never W-REGROW	§7 `upgrade`	w14s2_gift_upgrade_md1_copy, w14s2_wloud_upgrade (several roles: the shared parser, step 2)
+prints the refuges block, the @i and alone-spend tables	§7 `upgrade`	w14s2_stdout_tables, fj3_kit_at72_upgrade
+the date band and Δ's band (§6), as `create` does	§7 `upgrade`	covered by m13b_upgrade_flag_delta, m13b_upgrade_print_00_deadlines_sweep
+it takes no `--shapes`, so its one refuge has no name and no `fixed` line, no template preset, so no G16, and no `--grown`	§7 `upgrade`	not this plan's: unchanged (`upgrade` takes no such flag)
+W-14 stage 2: Δ 52,560 blocks, §4)	§9 Q3	not this plan's: prose (§9's record)
+W-14 stage 1: 6 bits, 11 … 63, the flag's bit the horizon's high bit	§9	not this plan's: item 11 (prose)
+ranges **11 … 31 years** (W-14 stage 1: 11 … 63	§9 Q23	not this plan's: item 11 (prose)
+(a bare `mr child` named as a pointer, not a command to run, keeps its words	§11.1 item 3	not this plan's: item 11 (prose; no printed text changes)
+`mr` only (CLI and mr-codec): no wire change	§11.2 *Status*	step 1: no wire change (no step touches the card format)
+a card whose inputs keep their Δ keeps its bytes, set id and digest	§11.2 *Status*	covered by fj1_first_card_bytes_unchanged
+The toolkit manual's `mr` chapter changes in lockstep at build	§11.2 *Status*	step 9: the toolkit chapter
+The typed results the GUI reads	§11.2 *Status*	not this plan's: typed-results PR
+Its plan is slim (RULES, Brian 2026-10-28)	§11.2 *Status*	not this plan's: process (this plan)
+**What binds it.**	§11.2	not this plan's: provenance (no build)
+**The role tokens `executor` and `gift`**	§11.2 *The rules* 1	step 2: item 1
+**One person, several roles; the creator holds no other**	§11.2 *The rules* 2	step 2: item 2
+**`--heir-card` for a gift role, one mode per name**	§11.2 *The rules* 3	step 6: item 3
+the bare `--role <name>=creator`, W-REGROW, W-LOUD and `--accept-creator-cannot-spend`	§11.2 *The rules* 4	step 4: item 4
+**Refuge names and FIXED** (§7 `create` *Refuge names and FIXED*).	§11.2 *The rules* 5	step 7: item 5
+**The refuges in the kit notes** (§5c *The refuges in the kit notes*, with the @i table	§11.2 *The rules* 6	step 3: item 6
+**The default Δ: 52,560 blocks, 31,536,000 s**	§11.2 *The rules* 7	step 1: item 7
+**The date band and Δ's band**	§11.2 *The rules* 8	step 1: item 8
+**The gift presets, G16**	§11.2 *The rules* 9	step 5: item 9
+**`upgrade`** (§7 `upgrade`). Open point (g).	§11.2 *The rules* 10	step 6: item 10 closes (its flag at step 4); every step reaches `upgrade` (D1)
+**Stage 1's prose minors**	§11.2 *The rules* 11	not this plan's: item 11 (no printed text)
+**Cut** (RF L233 (2) to (4); no stage builds them)	§11.2 *Cut*	not this plan's: cut (no stage builds it)
+**Left to later stages**	§11.2 *Left to later stages*	not this plan's: W-14 stages 3 to 5
+(a) A card on which the creator holds no seat is taken, with exactly one of W-REGROW or W-LOUD per such refuge	§11.2 *Open points*	w14s2_wloud_refused, w14s2_wregrow_one_root
+(b) G12: "gift <name>'s kit spends today:	§11.2 *Open points*	w14s2_role_gift_spends_today
+(c) G17's trigger: a spending path with no lock whose seats are all in S(creator)	§11.2 *Open points*	w14s2_g17_revocable
+(d) `gift:` and bare `gift` get the letters-mandatory text	§11.2 *Open points*	w14s2_role_trailing_colons
+(e) Cut (`--pin-epoch`).	§11.2 *Open points*	not this plan's: cut
+(f) `--heir-card <heir>=executor:<name>` takes a helper or an executor without letters	§11.2 *Open points*	w14s2_heir_card_executor_target
+(g) `upgrade` takes the tokens, several roles per name, `--heir-card` for a gift, `--accept-creator-cannot-spend` (W-LOUD only)	§11.2 *Open points*	w14s2_wloud_upgrade, w14s2_gift_upgrade_md1_copy, w14s2_stdout_tables
+(h) The gift presets' executor lag is 52,560 blocks, one epoch at the default Δ	§11.2 *Open points*	w14s2_gift_preset_lag
+(i) The creator's name holds no other role	§11.2 *Open points*	w14s2_role_creator_other_token
+(j) An executor's kit prints its role as `executor`	§11.2 *Open points*	w14s2_role_executor_kits, w14s2_at52_executor
+"A participant: `<name>=creator|heir|cosigner|executor|gift:<seeds>`,	§11.2 *Help lines*	w14s2_help_lines
+"An heir or gift role's card mode, one per name:	§11.2 *Help lines*	w14s2_help_lines
+"Accept a refuge that the creator holds no seat of and can regrow no spending path of: a gift they can never take back"	§11.2 *Help lines*	w14s2_help_lines
+"A template preset instead of a template: owner-heir, 2of3-heir, 3of5-2heirs, gift, gift-solo, or any of them with `-tr` (taproot under `UNSPENDABLE(liana)`)"	§11.2 *Help lines*	w14s2_help_lines
+"The card's shapes, one block per shape	§11.2 *Help lines*	w14s2_help_lines
+"The height delta Δ in blocks (a preset's default: 52,560)"	§11.2 *Help lines*	w14s2_help_lines
+the no-role refusal, "<verb> needs a --role per participant:	§11.2 *Help lines*	w14s2_role_no_role_refusal
+the suggestion line, "the suggested delta is 52,560 blocks (or 31,536,000 s)"	§11.2 *Help lines*	w14s2_delta_default
+a band whose two dates both are reads "after the year 9999" alone ("estimated after the year 9999")	§11.2 *The date band, site by site*	w14s2_band_create
+**P**, a spending path's opening, "<path> is estimated to open between <e> and <l> (block <H>)" (Q18)	§11.2 *The date band, site by site*	w14s2_band_create
+**H**, any other height's date: "≈ <d>" becomes "estimated between <e> and <l>"	§11.2 *The date band, site by site*	w14s2_band_create, w14s2_band_readers
+H: "deadline: height <H> (estimated between <e> and <l>)"	§11.2 *The date band, site by site* site 1	w14s2_band_create, w14s2_band_readers
+P: "the <keys> path is estimated to open between <e> and <l> (block <H>)[ for a deposit at the tip: <wait>]"	§11.2 *The date band, site by site* site 2	w14s2_band_create
+"the <keys> path opens <N> years later than at slot 0, estimated between <e> and <l> (block <H>), epoch <E>"	§11.2 *The date band, site by site* site 3	covered by m9_guard_far_lock_prints, pr49_far_lock_refusal_leads_with_far_path
+"the <keys> path opens <how>, estimated between <e> and <l> (block <H>): <epochs>"	§11.2 *The date band, site by site* site 4	step 1: site 4's form (no test pins its date today)
+"deposit before block <H> (estimated between <e> and <l>) or the order inverts"	§11.2 *The date band, site by site* site 5	covered by m9_guard_reorder
+"deposit before block <H> (estimated between <e> and <l>) or the window closes"	§11.2 *The date band, site by site* site 6	covered by fj1_first_card_outputs_gain_only_j1_lines (its base's runs)
+" (slot 0's earliest deadline there at block <H>, estimated between <e> and <l>)"	§11.2 *The date band, site by site* site 7	covered by pr32_guard_capped_sweep_line_and_range
+"slot <s> ends at epoch <E> (height <H>, estimated between <e> and <l>): funds at this row then leave …"	§11.2 *The date band, site by site* site 8	covered by m9_guard_set_end, m9_guard_set_end_override_print
+"height <H>, estimated between <e> and <l>"	§11.2 *The date band, site by site* site 9	covered by m9_guard_set_end_warn
+"the height anchor <A> (estimated between <e> and <l>)"	§11.2 *The date band, site by site* site 10	covered by m9_guard_anchor_range_vs_tip
+"this slot ends at block <H> (estimated between <e> and <l>); move to a new set on new origin paths, §4"	§11.2 *The date band, site by site* site 11	step 1: site 11's height form (no test pins it today)
+"… deadline height <H> (estimated between <e> and <l>)<since>; lead achieved <N>"	§11.2 *The date band, site by site* site 12	w14s2_band_readers
+P: "<keys> path is estimated to open between <e> and <l> (block <H>, <N> years)"	§11.2 *The date band, site by site* site 13	covered by fj3_member_renumbered_member_lines, fj3_address_renumbered_member_lines
+P: "is estimated to open between <e> and <l> (block <H>, <wait>)"	§11.2 *The date band, site by site* site 14	step 1: site 14's form (no test pins its date today)
+"<who> after block <H> (estimated between <e> and <l>)"	§11.2 *The date band, site by site* site 15	w14s2_band_other_sites
+"<keys> from height <H> (estimated between <e> and <l>)"	§11.2 *The date band, site by site* site 16	w14s2_band_create
+"at block <H> (estimated between <e> and <l>)"	§11.2 *The date band, site by site* site 17	covered by m10a_hot_cold_path_locked_text
+"at slot 0 from block <H> (estimated between <e> and <l>) for a deposit at tip …"	§11.2 *The date band, site by site* site 18	covered by m10a_kitnote_cheap_wallet_not_restorable, m10a_kitnote_hot_empty_list_form
+"from block <H> (estimated between <e> and <l>)"	§11.2 *The date band, site by site* site 19	w14s2_band_other_sites
+"Δ = <n> blocks ≈ <a> … <b> days at 9.5 to 10.5 minutes per block, from the preset"	§11.2 *The date band, site by site* site 20	w14s2_delta_default, w14s2_delta_band
+A time lock's date (`tip::format_date` of a unix time), the tip's own date	§11.2 *The date band, site by site*	w14s2_refuges_block_time_lock
+Where a site above printed a height the tip has reached, it keeps today's text for it	§11.2 *The date band, site by site*	w14s2_band_create
+"slot 0: the @1 path is estimated to open between 2027-04-20 and 2027-05-08 (block 1,000,000)"	§11.2 *The date band, site by site* (example)	w14s2_height_band_codec
+**Deferred items this stage owns**	§11.2 *Deferred items*	not this plan's: their dispositions are the spec's; this plan's §3 pre-answers each
+`api-stub-check-cli-stub-duplicates`: this PR changes	§11.2 *Deferred items*	not this plan's: spec PR 119 (`scripts/api-stub-check.sh`, done there)
+Each test below changes to the new value its tags give; none is deleted.	§11.2 *Tests that change*	step 1: plan §6's table (steps 1 to 8; gate step 12 checks it equals this list)
+a preset run without `--delta-blocks` makes a card of Δ 52,560 (item 7), so every value derived from that card	§11.2 *Tests that change* (d)	step 1: tag d (plan §6, D5)
+each date of a height takes its site's text	§11.2 *Tests that change* (b)	step 1: tag b (plan §6, D5)
+every kit's notes gain the refuges block (§5c) before AT72, AT52 and AT73	§11.2 *Tests that change* (k)	step 3: tag k (plan §6, D5)
+the text items 1 to 3 change (the six-token reasons, the creator's trailing colon and remedy	§11.2 *Tests that change* (t2)	step 2: tag t2 (plan §6, steps 2, 4 and 6 by text)
+the run makes a refuge the creator holds no seat of and that no root made a seat of, so W-LOUD refuses it	§11.2 *Tests that change* (c2)	step 4: tag c2 (plan §6)
+The three corpus tests (`m1_cli::corpus_drift_gate`, `m9_cost::m9_corpus_committed`, `m10a_seeds::m10a_corpus_committed`) pass once the committed corpus is re-derived	§11.2 *Tests that change*	step 1: the corpus re-derived (plan D5, §6 note 5)
+The fold J guards' recorded bases change as Build impact (13) says	§11.2 *Tests that change*	step 1: the bases edited in place (plan D5)
+a test that asserts the absence of "(≈ " (or of "≈ -", or of "height <H> (≈") for a height's date also asserts the absence of the band form there	§11.2 *Tests that change* (b)	step 1: tag b (plan §6)
+**p** (item 9; §7 *Privacy*)	§11.2 *Tests that change* (p)	step 5: tag p (plan §6 note 6)
+`m13a_create_preset_default_delta`'s given-Δ leg gives `--delta-blocks 65536`	§11.2 *Tests that change*	covered by m13a_create_preset_default_delta (plan §6 note 1)
+`m13a_create_suggest_delta_default`'s first leg expects	§11.2 *Tests that change*	covered by m13a_create_suggest_delta_default (plan §6 note 1)
+**r3** (review r3, pre-existing; architect w14s2-r3)	§11.2 *Tests that change* (r3)	step 8: tag r3 (plan §6 note 7)
+**Red by design at this PR's head**: none	§11.2	step 0: the base's suite all passes (gate step 2)
+No test reads a stage-2 text at this PR's head	§11.2	not this plan's: the spec PR's measurement
+one row per rule, each named as its test, in the new file `crates/mr-cli/tests/w14s2_cli.rs`	§11.2 *TRACE*	step 1: the two new test files (plan §1)
+Its sub-block *Typed results* holds the rows owed to the typed-results PR	§11.2 *TRACE*	not this plan's: typed-results PR
+the stage's printed-command rows are listed "printed" in `scripts/trace-runs-rows.txt`	§11.2 *TRACE*	step 10: w14s2-runs-owed closed (plan §9)
+this PR is held, the plan and build branch from it, and all three land in the build PR's one green merge, never rebased	§11.2 *Landing*	step 0: the merge (plan §12)
+this branch then merges master in, never rebasing, and gives its erratum the next free number	§11.2 *Landing*	step 0: the renumber
+Item 1: mr-codec `kits.rs` `Role` gains `Executor` and `Gift`	§11.2 *Build impact* (1)	step 2: Build impact (1)
+Item 2: `kits.rs`' duplicate check compares (name, role) pairs	§11.2 *Build impact* (2)	step 2: Build impact (2)
+Item 3: `kits::heir_card_modes` reads `Heir` or `Gift`	§11.2 *Build impact* (3)	step 6: Build impact (3)
+Item 4: the bare `<name>=creator` parsed as a creator with no letters	§11.2 *Build impact* (4)	step 4: Build impact (4)
+Item 5: `app/create/shapes.rs`: the keys `name` and `fixed`	§11.2 *Build impact* (5)	step 7: Build impact (5)
+Item 6: `kits.rs` prints the refuges block in every kit	§11.2 *Build impact* (6)	step 3: Build impact (6)
+Item 7: `guard.rs` `SUGGESTED_DELTA_BLOCKS` 52,560	§11.2 *Build impact* (7)	step 1: Build impact (7)
+Item 8: mr-codec `tip::height_band(height, tip) -> (String, String)`	§11.2 *Build impact* (8)	step 1: Build impact (8)
+Item 9: `app/create.rs` `TEMPLATE_PRESETS` gains the four gift presets	§11.2 *Build impact* (9)	step 5: Build impact (9)
+Item 10: `upgrade` reaches items 1 to 4, 6 and 8 through the shared role parser and kit builder	§11.2 *Build impact* (10)	step 6: Build impact (10) closes (its flag at step 4)
+Item 11 changes no printed text: nothing to build.	§11.2 *Build impact* (11)	not this plan's: nothing to build
+The toolkit manual's `mr` chapter (`mnemonic-toolkit/docs/manual/src/40-cli-reference/45-mr.md`), in lockstep	§11.2 *Build impact* (12)	step 9: Build impact (12)
+TRACE: the rows of section "W-14, stage 2" but its *Typed results* sub-block are the build's RED rows	§11.2 *Build impact* (13)	step 10: Build impact (13)
+The typed results (`design/SPEC_mr_codec_api.md` §3.7, the stub's `api::typed` module)	§11.2 *Build impact* (14)	not this plan's: typed-results PR
+Review r3 (pre-existing; architect w14s2-r3): `kits.rs`' "for seed <L>: run `mr verify …`" line	§11.2 *Build impact* (15)	step 8: Build impact (15)
+never read from `extra_plate_seeds`, which on a later card holds only its new seats' seeds	§11.2 *Build impact* (15) (MD-3)	w14s2_extra_plate_check_addendum_keeps_seeds_runs
+`mr child` reads the positional card's own Fingerprints entries (§7 `mr child`), which every card of a set made with a root carries	§5c *A refuge the creator holds no seat of*	w14s2_wregrow_addendum
+- **W-LOUD**, when no spending path of the refuge has every seat in S(creator).	§5c *A refuge the creator holds no seat of*	w14s2_wloud_refused
+write `<name>=creator:LETTERS` for the seeds <name>'s kit holds, or `<name>=creator` when <name> holds no seed of this card	§5c *A refuge the creator holds no seat of*	w14s2_role_trailing_colons
+each <letters> ascending, joined as a list ("B and D"; "seed <L>" in place of "seeds <letters>" for one)	§5c *The refuges in the kit notes* (the alone-spend table)	w14s2_alone_spend_needs_line
+(anything after `fixed` and a space that is not blank once trimmed)	§7 `create` *Refuge names and FIXED*	step 7: a `fixed` line with only blanks after it is taken (no row)
+Q17's "kit notes and T14" cannot reach T14	§7 `create` *Refuge names and FIXED*	w14s2_shapes_name_not_on_card
+is the text after the colon in its table row	§7 `create` *The gift presets*	w14s2_preset_menu
+"privacy: every preset's lock is `after(1260000)` plus a multiple of Δ (52,560 blocks unless `--delta-blocks` is given)	§7 `create` *Privacy*	w14s2_delta_default, w14s2_preset_menu
+`executor:` gets the helper text's form	§11.2 *Open points*	w14s2_role_trailing_colons
+`creator:` gets the architect's text (items 1 and 4)	§11.2 *Open points*	w14s2_role_trailing_colons
+Before W-14 stage 2 a height's date was one date at 9 minutes per block	§6 *Dates are estimates*	not this plan's: prose (the old rule's record)

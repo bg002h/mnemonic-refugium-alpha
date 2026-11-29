@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/graph.rs",
+ "old": "            let held = input(\n                &role.held_groups,\n                At::field(\"roles.held_groups\").at(i),",
+ "new": "            let held = input(\n                &role.held_groups,\n                At::field(\"roles.held_groups\").at(0),"
+}

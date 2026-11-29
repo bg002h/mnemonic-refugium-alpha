@@ -1,0 +1,11 @@
+structural wsh(multi(2,@0,@1)) hot=0 => Err(HotSeatTest { seat: 0, rule: 2 })
+structural wsh(or_i(multi(2,@0,@1),pk(@2))) hot=0 => Err(HotSeatTest { seat: 0, rule: 3 })
+structural wsh(and_v(v:pk(@2),or_i(pk(@0),pk(@1)))) hot=0 => Err(HotSeatTest { seat: 1, rule: 4 })
+structural wsh(thresh(2,pk(@1),a:or_i(pk(@0),pk(@2)),s:pk(@3))) hot=0 => Err(HotSeatTest { seat: 1, rule: 2 })
+structural wsh(or_d(pk(@0),and_v(v:pkh(@1),after(1260000)))) hot=0 => Ok(())
+structural wsh(or_i(pk(@0),multi(2,@1,@2))) hot=0 => Ok(())
+actual owner-heir code=0 kits=2
+actual kit=alice paths=[([(0, ["alice"])], 1), ([(1, ["bob"])], 1)] needs=[] alone=[AloneRow { person: "alice", cells: [Alone, Never] }, AloneRow { person: "bob", cells: [Never, Alone] }]
+actual kit=bob paths=[([(0, ["alice"])], 1), ([(1, ["bob"])], 1)] needs=[] alone=[AloneRow { person: "alice", cells: [Alone, Never] }, AloneRow { person: "bob", cells: [Never, Alone] }]
+actual wsh(multi(2,@0,@1)) code=1 kits=0
+actual multi2 rejected specifically by hot-seat rule2

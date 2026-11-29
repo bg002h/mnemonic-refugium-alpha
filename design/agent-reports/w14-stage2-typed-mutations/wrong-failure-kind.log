@@ -1,0 +1,38 @@
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-mutations/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 49.98s
+────────────
+ Nextest run ID 2ecabb43-6339-48e1-95cd-1c571c1753a0 with nextest profile: default
+    Starting 1 test across 1 binary (1201 tests skipped)
+        FAIL [   3.013s] (1/1) mr-codec::codec_tests api::w14s2_typed_matches_print
+  stdout ───
+
+    running 1 test
+    test api::w14s2_typed_matches_print ... FAILED
+
+    failures:
+
+    failures:
+        api::w14s2_typed_matches_print
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1201 filtered out; finished in 3.01s
+
+  stderr ───
+    typed matrix: X
+    typed matrix: X-helper
+    typed matrix: X-boss
+    typed matrix: QOH
+    typed matrix: QOH-gift-all
+
+    thread '<unnamed>' panicked at crates/mr-codec/tests/api.rs:1397:13:
+    assertion `left == right` failed: QOH-gift-all
+      left: Some(LateUnlock { shape: 0 })
+     right: Some(GiftSpendsToday { name: "bob" })
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+    thread 'api::w14s2_typed_matches_print' panicked at crates/mr-codec/tests/api.rs:1864:10:
+    called `Result::unwrap()` on an `Err` value: Any { .. }
+
+────────────
+     Summary [   3.015s] 1 test run: 0 passed, 1 failed, 1201 skipped
+        FAIL [   3.013s] (1/1) mr-codec::codec_tests api::w14s2_typed_matches_print
+error: test run failed

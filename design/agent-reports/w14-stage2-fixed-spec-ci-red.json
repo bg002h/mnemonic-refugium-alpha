@@ -1,0 +1,96 @@
+{
+  "candidate": "cc4f957ca6cf86c2fb6c04af59cef04fb9c31090",
+  "pull_request": 125,
+  "ci_run": 41184238093,
+  "classification": "Expected spec-before-build page/spec disagreement; must pass in implementation. Not a green runtime gate.",
+  "authority": "coordinator report architect-2026-10-28-pr112-landing.md, commit389b1ab2; applied by existing W14 stage2 author/review briefs.",
+  "jobs": {
+    "linux": {
+      "job": 124487785497,
+      "failed": [
+        "fi10_pointer::fi_help_prints_the_thirteen_procedures_word_for_word",
+        "fj3_pages::fj3_proc_list_and_help",
+        "fj3_pages::fj3_proc_page_heir_chain"
+      ],
+      "summary": {
+        "run": 4461,
+        "passed": 4458,
+        "failed": 3,
+        "skipped": 34
+      },
+      "sanitized_log_sha256": "600002c7f2b1fef62e11331d097ff964db86cf5cc4bbc91abffeb8cb753b8b0f"
+    },
+    "windows": {
+      "job": 124487785548,
+      "failed": [
+        "fi10_pointer::fi_help_prints_the_thirteen_procedures_word_for_word",
+        "fj3_pages::fj3_proc_list_and_help",
+        "fj3_pages::fj3_proc_page_heir_chain"
+      ],
+      "summary": {
+        "run": 4442,
+        "passed": 4439,
+        "failed": 3,
+        "skipped": 34
+      },
+      "sanitized_log_sha256": "afea80b450f4bff20625c6aa9ca31ab259164600c38346348b31c8b000b6ea22"
+    }
+  },
+  "checks": [
+    {
+      "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785568",
+      "name": "cargo fmt",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785539",
+      "name": "regtest (Bitcoin Core 31.1)",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785524",
+      "name": "cargo clippy",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785497",
+      "name": "cargo test (linux)",
+      "state": "FAILURE"
+    },
+    {
+      "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785470",
+      "name": "cargo doc",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785482",
+      "name": "toolkit manual lint of the mr chapter",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487785548",
+      "name": "cargo test (windows)",
+      "state": "FAILURE"
+    },
+    {
+      "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487786311",
+      "name": "cargo test (macos)",
+      "state": "SKIPPED"
+    },
+    {
+      "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487744610",
+      "name": "run decision",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238078/job/124487744232",
+      "name": "TRACE quote check",
+      "state": "SUCCESS"
+    },
+    {
+      "link": "https://github.com/bg002h/mnemonic-refugium/actions/runs/41184238093/job/124487744406",
+      "name": "vendor/ satisfies Cargo.lock; git sources grounded",
+      "state": "SUCCESS"
+    }
+  ]
+}

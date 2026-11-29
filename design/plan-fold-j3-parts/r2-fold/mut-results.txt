@@ -1,0 +1,5 @@
+HK-I1 thresh quorum not less the lock child (path_key_words): Summary [   2.826s] 189 tests run: 187 passed, 2 failed, 4047 skipped; fail ['fj3_compute_renumbered_shape', 'fj3_destroyed_at43_path_words']
+LV-I1 M28 hot children always differ: Summary [   2.797s] 189 tests run: 188 passed, 1 failed, 4047 skipped; fail ['fj3_retired_hot_no_line']
+LV-I2 named without hot: Summary [   2.828s] 189 tests run: 188 passed, 1 failed, 4047 skipped; fail ['fj3_destroyed_item_lines']
+HK-I1 M18 restated: multi as its letters (path_key_words): Summary [   2.751s] 189 tests run: 180 passed, 9 failed, 4047 skipped; fail ['fj3_at48_no_path', 'fj3_at48_r_empty', 'fj3_at48_shortfall', 'fj3_compute_renumbered_shape', 'fj3_destroyed_at43', 'fj3_destroyed_at43_path_words', 'fj3_destroyed_lines_order', 'fj3_destroyed_successor_line_empty', 'fj3_held_binds_by_seed']
+HK-I1 pre-fold H1/H3 walk (sweep.rs and lost_text.rs at 2dc2f49c, new rows kept): Summary [   2.371s] 188 tests run: 187 passed, 1 failed, 4048 skipped; fail ['fj3_compute_renumbered_shape'] (AT48 "Its 2 of {B, C} path")

@@ -1,0 +1,68 @@
+diff --git i/crates/mr-sitting/tests/sit_roots.rs w/crates/mr-sitting/tests/sit_roots.rs
+index ce606e6a6..e6548dd06 100644
+--- i/crates/mr-sitting/tests/sit_roots.rs
++++ w/crates/mr-sitting/tests/sit_roots.rs
+@@ -366,3 +366,63 @@ fn ms_sit_root_skip_covers() {
+     let kd = h.keys.iter().find(|k| k.letter == 'D').expect("key D");
+     assert!(!kb.verified && !kd.verified);
+ }
++
++#[test]
++fn ms_sit_transcript_root() {
++    const ROOT: &str = "Root 1 (alice, creator)";
++    const B: &str = "Seed B (alice, creator), grown from root 1";
++    const D: &str = "Seed D (carol, heir), grown from root 1";
++    const PP01: &str = "passphrase. Only alice types it; alice will need it to sign and to check this seed's plate. Empty means none. It is not shown:";
++    const PP03: &str = "the same passphrase again:";
++    let s = root_session("r", "x");
++    let r = &s.run;
++    assert_eq!(r.code, 0, "{r:?}");
++    let k12 = mr_codec::app::root::screen_fingerprint_line(&root_entropy(), "r").expect("line");
++    let pp06 = mr_codec::error::t22_seed_form(0).replacen("seed 0's plate", "seed B's plate", 1);
++    let pl = |t: &str| {
++        [
++            format!("engrave plate {t} now from the plates file (its title: {t}), or write these words and the ms1 string on paper. Press Enter when the plate is done"),
++            format!("did plate {t} engrave correctly? y = yes, check it now; n = no, show its payload again"),
++        ]
++    };
++    let check = |t: &str| format!("check plate {t}: type it as engraved, from the steel or the paper, not from memory: its 24 words or its ms1 string, then an empty line:");
++    let mut want: Vec<String> = vec![
++        format!("{ROOT}: how are this seed's random bits drawn? 1 dice, hand-checkable (selected); 2 dice, hashed; 3 coin flips; 4 Entropia pills. Press Enter for 1, or type 2, 3 or 4:"),
++        "type your 237 coin flips (H or T), on as many lines as you like, then an empty line to end:".into(),
++        format!("{ROOT}: {PP01}"),
++        PP03.into(),
++        mr_codec::error::T22_ROOT_FORM.into(),
++        k12,
++        format!("{B}: warning: a passphrase on a grown seed at least partly defeats growing: seed B can then no longer be regrown from root 1's plate and passphrase alone. alice must keep it, and no plate or kit note says whether it exists"),
++        PP01.into(),
++        PP03.into(),
++        pp06,
++        ROOT.into(),
++    ];
++    want.extend(pl(KEEP));
++    want.extend([
++        format!("{ROOT}: {}", check(KEEP)),
++        format!("{ROOT}: its passphrase, as alice types it to sign (empty for none; not shown):"),
++        format!("{B}: its own passphrase, if it was given one (empty for none; not shown):"),
++        format!("plate {KEEP} checked: it matches"),
++        B.into(),
++        ST_PL_13_B.into(),
++        "press Enter to go on".into(),
++        D.into(),
++    ]);
++    want.extend(pl("SEED D"));
++    want.extend([format!("{D}: {}", check("SEED D")), "plate SEED D checked: it matches".into()]);
++    let lines = r.err_lines();
++    let mut at = 0;
++    for w in &want {
++        let i = lines[at..].iter().position(|l| l == w);
++        assert!(i.is_some(), "{w:?} not found in order: {r:?}");
++        at += i.expect("found") + 1;
++    }
++    for l in &lines {
++        assert!(!l.starts_with(&format!("{D}: warning: a passphrase")), "{l}");
++        assert!(!l.starts_with(&format!("{D}: passphrase.")), "{l}");
++        assert!(!l.starts_with(&format!("{ROOT}: {ROOT}")), "{l}");
++        assert!(!l.starts_with(&format!("{B}: {B}")), "{l}");
++    }
++}

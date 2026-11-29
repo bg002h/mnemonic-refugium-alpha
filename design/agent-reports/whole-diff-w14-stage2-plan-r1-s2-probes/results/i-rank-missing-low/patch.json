@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/issues.rs",
+ "old": "        self.push(\n            2,\n            at,\n            PlanIssueCode::Missing,",
+ "new": "        self.push(\n            0,\n            at,\n            PlanIssueCode::Missing,"
+}

@@ -1,0 +1,22 @@
+........
+----------------------------------------------------------------------
+Ran 8 tests in 4.601s
+
+OK
+PASS: seven exact texts, frozen history, 14 W14S2FIX spec/TRACE rows
+Static only: no runtime, assertion, fixture, command-execution or design acceptance.
+............trace-quote-check: [Errno 2] No such file or directory: '/tmp/tmp13l_h4yg/TRACE.md.none'
+..........
+----------------------------------------------------------------------
+Ran 22 tests in 0.008s
+
+OK
+4392 rows with a Quote column: 3765 quote spec text, 627 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+.................................................................
+----------------------------------------------------------------------
+Ran 65 tests in 0.750s
+
+OK
+842 printed-command rows (listed "printed"): 226 run a printed command, 615 run nothing printed, 1 name a test not found; 616 misses: 0 new, 616 allowlisted; 0 stale allowlist entries; 62 rows listed "not printed"; 0 stale rows entries; advisory check: 884 rows flagged (141 by their quote, 267 by a run note, 464 by a hint, 562 by their test), 0 not listed; 0 unparsed
+code-docs check: ok (434 files scanned, 1275 docs files)
+PASS W14S2FIX static specification gate; product acceptance still owed.

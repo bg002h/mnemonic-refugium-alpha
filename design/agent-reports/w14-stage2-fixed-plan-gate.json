@@ -1,0 +1,46 @@
+{
+  "candidate": "760f0f9dace4a188507ec12c680a4261d4b62b0d",
+  "accepted_spec": "914b2db3d4bed3687a5920743fc3d84533a0ce0f",
+  "runtime_baseline": "8bd88d90920cfcdea3447b6b8b6866dd3525c0b0",
+  "artifact_sha256": {
+    "design/PLAN_build_w14-stage2-fixed-advice.md": "297546c188b613df3b4e4a0d19f87726b2e2ed417512337d01d1225ab6714f0d",
+    "design/w14s2-fixed-coverage.tsv": "3c26fbcfd2d967c91da184ca35409be13cd5169a17226ec5917c4bec7487b8b6",
+    "design/w14s2-fixed-existing-tests.json": "307872814fea6c72e0d1c6d114f97783bff6613e90abec229ff3a62b543d837d",
+    "scripts/w14s2-fixed-inventory.py": "5db432c9ed4f0a00a830c164861f4ca9cbd4a0e1000651d809ddae925be34f93",
+    "scripts/test_w14s2_fixed_inventory.py": "cc505fc91cdc283232c82df8caac056da9c909e7cf4f132f35c82674093d4de1",
+    "scripts/gate-w14s2-fixed.sh": "c0c5904ebf3b9386d7b9790f950521ec60e2f52b9ae8f8e303aa3c7cca5f5e08",
+    ".github/workflows/trace.yml": "c2e281182500c9c7133dbd25c4793ed3d87af8e75e72d668e29a95627780c8d3"
+  },
+  "local_log_root": "/scratch/code/shibboleth/w14-stage2-fixed-evidence",
+  "local_log_sha256": {
+    "plan-gate-r1/specification.log": "240f3170a975369397ec69e30c7e8e5ae0d6dc3b9f1cd3965535311f2763cc24",
+    "plan-gate-r1/inventory-tests.log": "1047779ad381183ed045bd07f447087e2a20518585d377946a3ddd404ffb6cc4",
+    "plan-gate-r1/inventory.log": "a0bcf54f77c5c25d36af9f2cb8d01c5c83e18c7113ff837defa586f8c827cab7",
+    "plan-absent-runtime-r1/compiled-build.log": "64d2fa8312aa1a18b7f070ed686e2c6fbc0cbbc3d050e00650f6c6a54530058c",
+    "plan-absent-runtime-r1/compiled.log": "ae7839770898db009e54c4e92d8949108471ba6e0c31c24e83ecdd9efd29e296",
+    "plan-code-docs-selftest.log": "42c655fb6fd2c5ff105800b39386c81857c42aebedf7459cffb6a60947da529d",
+    "plan-run-decision-selftest.log": "569f73baa034cec2423e0880301eaaadea631e22e60330372b54ba0ac5f34fc9",
+    "plan-merge-check-selftest.log": "82b7f5a431da3f4c56230b82795927275d87ddc1dfd82483aa2d1aed26e36b96"
+  },
+  "static_gate": {
+    "exit": 0,
+    "trace_rows": 14,
+    "cli_companion": 1,
+    "coverage_paragraphs": 67,
+    "existing_tests": 33,
+    "checker_tests": 26
+  },
+  "compiled_absence_probe": {
+    "cargo_compiled": true,
+    "suite_count": 5,
+    "required_tests_found": 0,
+    "gate_exit": 1,
+    "line": "FAIL: w14s2_fixed_all_fixed: expected 1 compiled test, got 0"
+  },
+  "guard_tests": {
+    "code_docs": 41,
+    "run_decision": 52,
+    "merge_check": 23
+  },
+  "runtime_test_execution": "None for correction; no new runtime tests or product changes yet. Baseline13RED/2GREEN is predicted, not measured."
+}

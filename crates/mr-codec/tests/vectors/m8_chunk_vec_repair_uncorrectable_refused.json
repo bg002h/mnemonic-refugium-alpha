@@ -1,0 +1,45 @@
+{
+  "chunk_headers": [
+    {
+      "ok": false,
+      "refusal": "the mr1 checksum does not verify (mr repair corrects up to 4 substituted characters)"
+    },
+    {
+      "ok": false,
+      "refusal": "the mr1 checksum does not verify (mr repair corrects up to 4 substituted characters)"
+    },
+    {
+      "ok": false,
+      "refusal": "the mr1 checksum does not verify (mr repair corrects up to 4 substituted characters)"
+    },
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 41,
+      "count": 4,
+      "index": 3,
+      "ok": true,
+      "version": 15
+    }
+  ],
+  "chunks": [
+    "mr1l90wypsqqk9u34gv2p74anypqggqpsfs2ye5hdsqreeuq9uyfwjrvq7xlexe5zhqjf28yrsqvmyl4ggcrv8tl6td",
+    "mr1l9w0ypsw2sqr75mkg0vp6cdn6m6jf3x5csx5z7pdcp4ymm54sq9yp0pvtp22pv57sthnykxetxysckqcnq9lww5g",
+    "mr1l900yps4cq0xyl4cv4dh9m6px28w9r3sksnlmupqdugdknygdf97m9t9nlpd6d355yank4h34yu88fpu8d6mau0m",
+    "mr1l900ypslpdxh4gtqc2eqv2s877uw4970p2cf3cvct0lrhdd2a96pkqmlqrt8at4da26xxxhuqdy7lzmret9k0d"
+  ],
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "string 0: the mr1 checksum does not verify (mr repair corrects up to 4 substituted characters)"
+    }
+  },
+  "name": "m8_chunk_vec_repair_uncorrectable_refused",
+  "note": "the corrected vector's substitutions plus five in chunk 1: repair fails the whole set with no output (exit 2)",
+  "repair": {
+    "exit": 2,
+    "refusal": "string 1: more than 4 substitutions, or a character left out or added (which `mr repair` does not correct); the string cannot be corrected: count its characters and check each against the engraving"
+  },
+  "trace_rows": [
+    "m8_chunk_repair_atomic"
+  ]
+}

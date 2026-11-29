@@ -1,0 +1,24 @@
+{
+  "chunks": [
+    "mr1lfwp4zsqqyyzq9qjtvywz2fds3cu5jmprj54qqxppcgscpdtq2zc97vyhfpkqd3h7fkdy4kyl9mtkau9cmk4gl",
+    "mr1lfwp4zs2cv27rcj5wg8qqekw2jqr75mkgvvp6cdn6l6jf3x5c4x5z7pdcp4ymm54sq9yp0pvtk050fya0733v2",
+    "mr1lfwp4zss2jst985zaue93k2e3hqzqcn7hpj4kuh0gyegac5wxz6zt9guswqpnvu4yq8afhvscf5e5wdekf86m5",
+    "mr1lfwp4zs7qavxea0afycn2v2n2p0qkuq6jda62cqzjqhsk9s49qk20g9mejtrv4nrwqyp38awrv2kphnsqqy98w",
+    "mr1lfwp4z3p2mwth5zv5wu28rpdpxn8pv7elj04rhghfegw5duuus9nxthlrt7us7amt6nk6pfe6na7f4ewt87v4q",
+    "mr1lfwp4z3fr05yp5c9aznl4q99kgqt26vgkdsdurcdtlfwe7xnrpcqmz0fcs2txan8cqllhj9fvu3vpm"
+  ],
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "the UseSitePathOverrides TLV (0x00) is refused whatever it carries: every key's use site is exactly /<0;1>/* (spec §4)"
+    }
+  },
+  "form": "chunked (spec §3 Chunked form, M8)",
+  "name": "m6_pay_vec_tlv_0x00_refused",
+  "note": "a UseSitePathOverrides TLV putting @0's xpub at <2;3> for @1: refused",
+  "trace_rows": [
+    "m6_pay_tlv_0x00_refused",
+    "m6_pay_usesite_not_01_refused",
+    "m6_pay_same_xpub_multipath_refused"
+  ]
+}

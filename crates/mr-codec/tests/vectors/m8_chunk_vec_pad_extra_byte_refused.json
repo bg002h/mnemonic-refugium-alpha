@@ -1,0 +1,84 @@
+{
+  "chunk_headers": [
+    {
+      "chunk_set_id": "8ad70",
+      "content_bytes": 40,
+      "count": 6,
+      "index": 0,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "8ad70",
+      "content_bytes": 40,
+      "count": 6,
+      "index": 1,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "8ad70",
+      "content_bytes": 40,
+      "count": 6,
+      "index": 2,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "8ad70",
+      "content_bytes": 40,
+      "count": 6,
+      "index": 3,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "8ad70",
+      "content_bytes": 40,
+      "count": 6,
+      "index": 4,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "8ad70",
+      "content_bytes": 38,
+      "count": 6,
+      "index": 5,
+      "ok": true,
+      "version": 15
+    }
+  ],
+  "chunks": [
+    "mr1l3ttszsqqyyzq9qjtvywz2fds3cu5jmprj54qqxppcgsc97vyhfpkqd3h7fkdy4kyltp3tcgezwmh3vsgryrm",
+    "mr1l3ttszs0z23equqrxee2gq06nwep3s8tpk0tl2fxy6nz56stc9hqx5n0wjkqq5s9u93v9fgq43n4t657j634n",
+    "mr1l3ttszs4jn6pw7vjcm9vcmspqvfltse2mwth5zv5wu28rpdp9lmupqdugdknygdf97m9t9ncjek9ar5cflvx2",
+    "mr1l3ttszslpd6d355yank4h34ylsknt659sv9vsx9grl0w82jl8s4vycuxv9hl3mkk4wjaqmqg6xq2m6l8zc4q2",
+    "mr1l3ttsz39lsp4n746k74drrrt75ect8k0unaga696w2r4r088ypvejalc6lhy8hw675aks2wg5f55uunx27e4f",
+    "mr1l3ttsz3w3r05yp5c9aznl4q99kgqt26vgkdsdurcdtlfwe7xnrpcqmz0fcs2txan8cqqq6antdxr2tkh2w"
+  ],
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "the embedded md1 payload does not decode: TLV ordering violation: tag 0x02 followed by 0x00; require ascending"
+    }
+  },
+  "name": "m8_chunk_vec_pad_extra_byte_refused",
+  "note": "the keyed 2-of-3 with one more zero byte after its content: more than 7 bits after P, refused",
+  "repair": {
+    "corrections": [],
+    "exit": 0,
+    "report": "mr1l3ttszsqqyyzq9qjtvywz2fds3cu5jmprj54qqxppcgsc97vyhfpkqd3h7fkdy4kyltp3tcgezwmh3vsgryrm\nmr1l3ttszs0z23equqrxee2gq06nwep3s8tpk0tl2fxy6nz56stc9hqx5n0wjkqq5s9u93v9fgq43n4t657j634n\nmr1l3ttszs4jn6pw7vjcm9vcmspqvfltse2mwth5zv5wu28rpdp9lmupqdugdknygdf97m9t9ncjek9ar5cflvx2\nmr1l3ttszslpd6d355yank4h34ylsknt659sv9vsx9grl0w82jl8s4vycuxv9hl3mkk4wjaqmqg6xq2m6l8zc4q2\nmr1l3ttsz39lsp4n746k74drrrt75ect8k0unaga696w2r4r088ypvejalc6lhy8hw675aks2wg5f55uunx27e4f\nmr1l3ttsz3w3r05yp5c9aznl4q99kgqt26vgkdsdurcdtlfwe7xnrpcqmz0fcs2txan8cqqq6antdxr2tkh2w\n",
+    "strings": [
+      "mr1l3ttszsqqyyzq9qjtvywz2fds3cu5jmprj54qqxppcgsc97vyhfpkqd3h7fkdy4kyltp3tcgezwmh3vsgryrm",
+      "mr1l3ttszs0z23equqrxee2gq06nwep3s8tpk0tl2fxy6nz56stc9hqx5n0wjkqq5s9u93v9fgq43n4t657j634n",
+      "mr1l3ttszs4jn6pw7vjcm9vcmspqvfltse2mwth5zv5wu28rpdp9lmupqdugdknygdf97m9t9ncjek9ar5cflvx2",
+      "mr1l3ttszslpd6d355yank4h34ylsknt659sv9vsx9grl0w82jl8s4vycuxv9hl3mkk4wjaqmqg6xq2m6l8zc4q2",
+      "mr1l3ttsz39lsp4n746k74drrrt75ect8k0unaga696w2r4r088ypvejalc6lhy8hw675aks2wg5f55uunx27e4f",
+      "mr1l3ttsz3w3r05yp5c9aznl4q99kgqt26vgkdsdurcdtlfwe7xnrpcqmz0fcs2txan8cqqq6antdxr2tkh2w"
+    ]
+  },
+  "trace_rows": [
+    "m8_chunk_pad_le7"
+  ]
+}

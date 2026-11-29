@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "most(LockKind::Height).filter(|h| *h > tip.height)",
+ "new": "most(LockKind::Height).filter(|h| *h >= tip.height)"
+}

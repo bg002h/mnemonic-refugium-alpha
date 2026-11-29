@@ -1,0 +1,12 @@
+  CI/run decision  SUCCESS  ok
+  TRACE quotes/TRACE quote check  SUCCESS  ok
+  CI/vendor/ satisfies Cargo.lock; git sources grounded  SUCCESS  ok
+  CI/cargo test (linux)  SUCCESS  ok
+  CI/cargo test (windows)  SUCCESS  ok
+  CI/cargo test (macos)  SKIPPED  ok
+  CI/cargo clippy  SUCCESS  ok
+  CI/cargo fmt  SUCCESS  ok
+  CI/cargo doc  SUCCESS  ok
+  CI/regtest (Bitcoin Core 31.1)  SUCCESS  ok
+  CI/toolkit manual lint of the mr chapter  SUCCESS  ok
+pr-merge-check: PASS (#127 07029b4f6698c0b9f9429a572d95cd9c68a53cc4)

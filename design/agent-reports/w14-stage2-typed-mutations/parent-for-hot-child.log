@@ -1,0 +1,33 @@
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-mutations/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 30.43s
+────────────
+ Nextest run ID 48a4f353-ad24-4da1-ae02-68345d16c081 with nextest profile: default
+    Starting 1 test across 1 binary (1201 tests skipped)
+        FAIL [   1.512s] (1/1) mr-codec::codec_tests api::w14s2_typed_stdout_fields
+  stdout ───
+
+    running 1 test
+    test api::w14s2_typed_stdout_fields ... FAILED
+
+    failures:
+
+    failures:
+        api::w14s2_typed_stdout_fields
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1201 filtered out; finished in 1.51s
+
+  stderr ───
+
+    thread '<unnamed>' panicked at crates/mr-codec/tests/api.rs:515:9:
+    assertion `left == right` failed
+      left: ['B', 'B']
+     right: ['B', 'M']
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+    thread 'api::w14s2_typed_stdout_fields' panicked at crates/mr-codec/tests/api.rs:1864:10:
+    called `Result::unwrap()` on an `Err` value: Any { .. }
+
+────────────
+     Summary [   1.513s] 1 test run: 0 passed, 1 failed, 1201 skipped
+        FAIL [   1.512s] (1/1) mr-codec::codec_tests api::w14s2_typed_stdout_fields
+error: test run failed

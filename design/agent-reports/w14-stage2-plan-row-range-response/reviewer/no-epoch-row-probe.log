@@ -1,0 +1,4 @@
+units=[Unit { index: 0, kind: RootWholeScript, split: None, split_tag: None, position: 0, alt: None, node: Some(1), lock_ids: [4], constant: false, sorted: false, text: "and_v(v:pk(@0),after(499999999))", after_kinds: [Height], older_kinds: [] }]
+keep shift:1: Err(RowWidth { slot: 1, got: 2, want: 1 })
+shift:1: Err(Epoch0Invalid { slot: 1, cause: ": its `after(500,052,559)` is a height of 500,000,000 or above, which would read as a time; the largest `after()` height is 499,999,999" })
+shift:-1: Ok((Rows([Row([Shift(-1)])]), 2))

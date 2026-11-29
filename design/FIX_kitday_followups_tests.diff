@@ -1,0 +1,645 @@
+diff --git c/.config/nextest.toml i/.config/nextest.toml
+new file mode 100644
+index 000000000..939f203aa
+--- /dev/null
++++ i/.config/nextest.toml
+@@ -0,0 +1,6 @@
++# nextest configuration (kit-day FOLLOWUPS fix, mr225-s2-m1): the practice emulator rows talk
++# to a server over TCP; a row that hangs is ended instead of blocking the run. The slowest
++# (ms_kit_practice_emulator_head_limits) runs about 5-9 s.
++[[profile.default.overrides]]
++filter = 'test(/ms_kit_practice_/)'
++slow-timeout = { period = "30s", terminate-after = 2 }
+diff --git c/crates/mr-sitting/src/session/steel_tests.rs i/crates/mr-sitting/src/session/steel_tests.rs
+index 4734d893f..4493f8105 100644
+--- c/crates/mr-sitting/src/session/steel_tests.rs
++++ i/crates/mr-sitting/src/session/steel_tests.rs
+@@ -206,3 +206,56 @@ fn ms_kit_set_made_voids_the_steel_copy_of_a_changed_seed() {
+         "a `no steel copy` mark is void"
+     );
+ }
++
++/// A `Ui` that answers from a script, then the end of input.
++struct Script(Vec<String>, std::collections::VecDeque<String>);
++
++impl crate::net::Ui for Script {
++    fn say(&mut self, text: &str) {
++        self.0.push(text.to_owned());
++    }
++    fn ask(&mut self) -> Option<String> {
++        self.1.pop_front()
++    }
++}
++
++/// K7.6: an ST-PL-12 answer changed `n` to `y` after `Steel plates` is done adds an owed
++/// plate to the steel set and marks `Steel plates` `!`.
++#[test]
++fn ms_kit_pl12_n_to_y_marks_steel() {
++    let bytes = std::fs::read(
++        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/plan-full.txt"),
++    )
++    .expect("plan-full.txt");
++    let plan: &'static Plan = Box::leak(Box::new(
++        mr_codec::sitting::plan::parse(&bytes).expect("parse"),
++    ));
++    let mut inp = inputs(plan);
++    inp.runtime = Some(std::path::PathBuf::from("/nonexistent/rt"));
++    let mut ui = Script(Vec::new(), ["y".to_owned()].into());
++    let mut s = Session::new(inp, &mut ui);
++    s.made = vec![made('K', Kind::Own, true, 0xaa, 32)];
++    s.build_plates();
++    let k = (0..s.plates.len())
++        .find(|&i| s.plates[i].title == "SEED K")
++        .expect("SEED K");
++    // ST-PL-12 was answered `n`: the brought key's own backup, not in the steel set.
++    s.plates[k].own_backup = true;
++    assert!(!s.steel_set().contains(&k));
++    for p in &mut s.plates {
++        if !p.own_backup {
++            p.steel = Steel::Checked;
++        }
++    }
++    s.steps.at(crate::steps::Id::SteelPlates);
++    s.steps.taken();
++    assert!(!s.steps.is_stale(crate::steps::Id::SteelPlates));
++    // Going back to the plate, the holder answers `y`.
++    let _ = s.plate(k);
++    assert!(s.steel_set().contains(&k), "SEED K is in the steel set");
++    assert_eq!(s.plates[k].steel, Steel::Owed);
++    assert!(
++        s.steps.is_stale(crate::steps::Id::SteelPlates),
++        "Steel plates is marked `!`"
++    );
++}
+diff --git c/crates/mr-sitting/src/w1t_tests/kit.rs i/crates/mr-sitting/src/w1t_tests/kit.rs
+index fc0e8302c..4d3ab08df 100644
+--- c/crates/mr-sitting/src/w1t_tests/kit.rs
++++ i/crates/mr-sitting/src/w1t_tests/kit.rs
+@@ -686,8 +686,9 @@ mod g6 {
+                 .any(|x| x.contains("warning: mr-sitting cannot serve")),
+             "no ST-SH-37"
+         );
+-        let want30 = st_sh_30(port);
+         let i_30 = pos(l, |x| x.starts_with(HEAD_30), i_01);
++        // The printed port (P's closed bind can be taken first; `_served` checks P itself).
++        let want30 = st_sh_30(port_of(&l[i_30]));
+         assert!(l[i_30].starts_with(&want30), "{}", l[i_30]);
+         let want32 = format!(
+             "payload 1 of 1 is written to the emulator file {emu} and read back the same. In the SeedHammer emulator, load that file with Load sealed region, open Sealed Payload and type the 6 words of the plates password; it then works for about 80 seconds. Cut the plates it offers, in this order: \"SEED C\"; the emulator draws each plate beside its screen. Type each plate here from that drawing once it is cut."
+@@ -765,6 +766,14 @@ mod g6 {
+         let l = &r.lines;
+         let i_31 = pos(l, |x| x == want31, 0);
+         assert!(is_30(&l[i_31 + 1]), "ST-SH-30 again: {}", l[i_31 + 1]);
++        // K11 ST-SH-30's `<none>`: the write started, so the emulator file may hold the payload.
++        assert!(
++            l[i_31 + 1].ends_with(
++                ", or type none to cut no more steel plates (mr-sitting then erases the emulator file)"
++            ),
++            "{}",
++            l[i_31 + 1]
++        );
+         assert!(
+             !l[..i_31]
+                 .iter()
+@@ -814,20 +823,45 @@ mod g6 {
+         let want36 = format!(
+             "the emulator file {emu} was not erased and may still hold the practice payload; mr-sitting goes on without erasing it and wipes the file when this practice ends. In a real sitting this step tells you how to keep the SeedHammer and erase it later."
+         );
+-        pos(l, |x| x == want36, i_33);
++        let i_36 = pos(l, |x| x == want36, i_33);
++        // K11 ST-SH-19's practice `<left>` part.
++        pos(
++            l,
++            |x| x == "steel plates: checked on steel: \"SEED C\"; the emulator file was not erased",
++            i_36,
++        );
+         assert!(!t.contains("exposed"), "{t}");
+         assert_clean(&r);
+     }
+ 
+     #[test]
+     fn ms_kit_practice_emulator_served() {
+-        let folder = emu_folder("s1");
++        // The seam's port P comes from a closed bind: a parallel test can take it first, and the
++        // server then listens on another port (ST-SH-30 prints it). Such a run is run again, at most
++        // 3 runs; every request goes to the printed port.
++        for attempt in 1..=3 {
++            if served_once(attempt) {
++                return;
++            }
++        }
++        panic!("the seam's first port was taken in each of 3 runs");
++    }
++
++    /// One run of `ms_kit_practice_emulator_served`: `false` when the server did not listen at the
++    /// seam's port (taken by another test), and nothing was checked.
++    fn served_once(attempt: u32) -> bool {
++        let folder = emu_folder(&format!("s{attempt}"));
+         let port = free_port();
+         let mut bot = Bot::new();
+         let mut seen = false;
++        let mut lost = false;
+         let r = practice_line("one-seed", Some((folder, port)), &mut |ctx, said| {
+             if is_30(last(said)) && !seen {
+                 seen = true;
++                if port_of(last(said)) != port {
++                    lost = true;
++                    return Some(bot.answer(ctx, said));
++                }
+                 let ok = |p: &str, ct: &str, body: &[u8]| {
+                     let (h, b) = get(port, p);
+                     assert!(h.starts_with("HTTP/1.1 200 OK\r\n"), "{p}: {h}");
+@@ -852,6 +886,8 @@ mod g6 {
+                     "/refugium-emulator-70000007.bin",
+                     "/../index.html",
+                     "/emu.wasm/",
++                    "/x",
++                    "/?a=1",
+                 ] {
+                     let (h, b) = get(port, p);
+                     assert!(h.starts_with("HTTP/1.1 404 Not Found\r\n"), "{p}: {h}");
+@@ -874,6 +910,9 @@ mod g6 {
+         assert!(seen);
+         let t = r.text();
+         assert_eq!(r.code, 0, "{t}");
++        if lost {
++            return false;
++        }
+         let i = pos(&r.lines, is_30, 0);
+         assert_eq!(r.lines[i], st_sh_30(port));
+         assert!(
+@@ -893,13 +932,15 @@ mod g6 {
+             crate::emulator::folder_and_port(),
+             (Path::new("/usr/share/mr-sitting/emulator").to_owned(), 8270)
+         );
++        true
+     }
+ 
+     #[test]
+     fn ms_kit_practice_emulator_port_busy() {
+         let folder = emu_folder("b1");
+-        let port = free_port();
+-        let busy = std::net::TcpListener::bind(("127.0.0.1", port)).expect("hold the port");
++        // Held from its bind: no other test can take P between the choice and the hold.
++        let busy = std::net::TcpListener::bind("127.0.0.1:0").expect("hold a port");
++        let port = busy.local_addr().expect("addr").port();
+         busy.set_nonblocking(true).expect("nonblocking");
+         let mut bot = Bot::new();
+         let mut q = 0u16;
+@@ -964,6 +1005,23 @@ mod g6 {
+                     .read_to_end(&mut buf)
+                     .expect("closed within 2 s, not timed out");
+                 assert_eq!(n, 0, "no response to an over-long head");
++                // A whole head of 8,223 bytes (its empty line past byte 8,192): closed, no response.
++                let mut s = TcpStream::connect(("127.0.0.1", p)).expect("connect");
++                s.set_read_timeout(Some(std::time::Duration::from_secs(2)))
++                    .expect("timeout");
++                s.write_all(
++                    format!("GET / HTTP/1.1\r\nX: {}\r\n\r\n", "a".repeat(8_200)).as_bytes(),
++                )
++                .expect("send");
++                let mut buf = Vec::new();
++                let n = s
++                    .read_to_end(&mut buf)
++                    .expect("closed within 2 s, not timed out");
++                assert_eq!(
++                    String::from_utf8_lossy(&buf[..n.min(40)]),
++                    "",
++                    "no response to a whole head over 8,192 bytes"
++                );
+                 // A head never finished: closed after about 5 seconds, no response.
+                 // (No clock read: a reader thread and `recv_timeout` bound it.
+                 // Still open at 4 s, closed by 7 s.)
+@@ -992,6 +1050,141 @@ mod g6 {
+         assert_eq!(r.code, 0, "{}", r.text());
+     }
+ 
++    /// The response to `req` on a new connection, read for at most `secs` seconds: `None` when
++    /// the read timed out, else what came before the close (a reset is a close).
++    fn http_within(port: u16, req: &[u8], secs: u64) -> Option<Vec<u8>> {
++        let mut s = TcpStream::connect(("127.0.0.1", port)).expect("connect");
++        s.set_read_timeout(Some(std::time::Duration::from_secs(secs)))
++            .expect("timeout");
++        let _ = s.write_all(req);
++        let mut all = Vec::new();
++        match s.read_to_end(&mut all) {
++            Err(e)
++                if matches!(
++                    e.kind(),
++                    std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
++                ) =>
++            {
++                None
++            }
++            _ => Some(all),
++        }
++    }
++
++    /// K7.8 (R2): a connection that sends nothing does not hold up another one, each
++    /// connection is served on its own, and a ninth while 8 are open is closed at once.
++    #[test]
++    fn ms_kit_practice_emulator_connections() {
++        let folder = emu_folder("c1");
++        let port = free_port();
++        let mut bot = Bot::new();
++        let mut seen = false;
++        let r = practice_line("one-seed", Some((folder, port)), &mut |ctx, said| {
++            if is_30(last(said)) && !seen {
++                seen = true;
++                let p = port_of(last(said));
++                // One idle connection (a browser's speculative one): a GET is answered at once.
++                let idle = TcpStream::connect(("127.0.0.1", p)).expect("idle");
++                let got = http_within(p, b"GET / HTTP/1.1\r\nHost: x\r\n\r\n", 2)
++                    .expect("answered within 2 s beside an idle connection");
++                assert!(got.starts_with(b"HTTP/1.1 200 OK\r\n"), "{got:?}");
++                drop(idle);
++                // 8 idle connections: a ninth is closed at once with no response.
++                let eight: Vec<TcpStream> = (0..8)
++                    .map(|_| TcpStream::connect(("127.0.0.1", p)).expect("idle"))
++                    .collect();
++                // A ninth is closed at once with no response. (One that is answered came before
++                // the server took all 8 in: try again, at most 10 times, 100 ms apart.)
++                let mut closed = false;
++                for _ in 0..10 {
++                    std::thread::sleep(std::time::Duration::from_millis(100));
++                    let ninth = http_within(p, b"GET / HTTP/1.1\r\nHost: x\r\n\r\n", 2)
++                        .expect("the ninth is closed within 2 s, not left waiting");
++                    if ninth.is_empty() {
++                        closed = true;
++                        break;
++                    }
++                }
++                assert!(
++                    closed,
++                    "a ninth beside 8 open connections is closed with no response"
++                );
++                drop(eight);
++                std::thread::sleep(std::time::Duration::from_millis(200));
++                let got = http_within(p, b"GET / HTTP/1.1\r\nHost: x\r\n\r\n", 2)
++                    .expect("answered once the 8 are closed");
++                assert!(got.starts_with(b"HTTP/1.1 200 OK\r\n"), "{got:?}");
++            }
++            Some(bot.answer(ctx, said))
++        });
++        assert!(seen);
++        assert_eq!(r.code, 0, "{}", r.text());
++    }
++
++    /// K7.8 (R4): the 5 seconds count from the accept, not in reads: a head sent one byte
++    /// at a time over about 1.5 s, in more than 100 segments, is served.
++    #[test]
++    fn ms_kit_practice_emulator_head_trickle() {
++        let folder = emu_folder("t1");
++        let port = free_port();
++        let mut bot = Bot::new();
++        let mut seen = false;
++        let r = practice_line("one-seed", Some((folder, port)), &mut |ctx, said| {
++            if is_30(last(said)) && !seen {
++                seen = true;
++                let p = port_of(last(said));
++                let mut s = TcpStream::connect(("127.0.0.1", p)).expect("connect");
++                s.set_nodelay(true).expect("nodelay");
++                s.set_read_timeout(Some(std::time::Duration::from_secs(10)))
++                    .expect("timeout");
++                s.write_all(b"GET / HTTP/1.1\r\nX: ").expect("send");
++                for _ in 0..150 {
++                    std::thread::sleep(std::time::Duration::from_millis(10));
++                    if s.write_all(b"a").is_err() {
++                        break;
++                    }
++                }
++                let _ = s.write_all(b"\r\n\r\n");
++                let mut all = Vec::new();
++                let _ = s.read_to_end(&mut all);
++                assert!(
++                    all.starts_with(b"HTTP/1.1 200 OK\r\n"),
++                    "a head in 150 segments over about 1.5 s is served: {:?}",
++                    String::from_utf8_lossy(&all)
++                );
++            }
++            Some(bot.answer(ctx, said))
++        });
++        assert!(seen);
++        assert_eq!(r.code, 0, "{}", r.text());
++    }
++
++    /// No TCP socket of this process listens (K7.8's not-served form serves nothing): the
++    /// LISTEN rows of `/proc/net/tcp` whose inode is one of this process's sockets.
++    fn no_listener() {
++        let mine: Vec<String> = std::fs::read_dir("/proc/self/fd")
++            .expect("fds")
++            .filter_map(Result::ok)
++            .filter_map(|e| std::fs::read_link(e.path()).ok())
++            .filter_map(|l| {
++                l.to_string_lossy()
++                    .strip_prefix("socket:[")
++                    .and_then(|r| r.strip_suffix(']'))
++                    .map(str::to_owned)
++            })
++            .collect();
++        let tcp = std::fs::read_to_string("/proc/net/tcp").expect("proc");
++        let listening: Vec<&str> = tcp
++            .lines()
++            .skip(1)
++            .filter_map(|l| {
++                let f: Vec<&str> = l.split_whitespace().collect();
++                (f[3] == "0A" && mine.iter().any(|m| m == f[9])).then_some(f[1])
++            })
++            .collect();
++        assert!(listening.is_empty(), "this process listens: {listening:?}");
++    }
++
+     fn refused(port: u16) {
+         let e = TcpStream::connect(("127.0.0.1", port)).expect_err("nothing listens");
+         assert_eq!(e.kind(), std::io::ErrorKind::ConnectionRefused, "{e}");
+@@ -1004,9 +1197,14 @@ mod g6 {
+             let port = free_port();
+             let mut bot = Bot::new();
+             let mut served = false;
++            // The printed port: P's closed bind can be taken by a parallel test first.
++            let mut q = 0u16;
+             let r = practice_line("one-seed", Some((folder, port)), &mut |ctx, said| {
++                if is_30(last(said)) && q == 0 {
++                    q = port_of(last(said));
++                }
+                 if last(said).starts_with("steel plate 1 of 1") {
+-                    let (h, b) = get(port, "/");
++                    let (h, b) = get(q, "/");
+                     assert!(h.starts_with("HTTP/1.1 200 OK\r\n"), "leg {leg}: {h}");
+                     assert_eq!(b, b"<p>emu</p>", "leg {leg}");
+                     served = true;
+@@ -1018,7 +1216,7 @@ mod g6 {
+             });
+             assert!(served, "leg {leg}");
+             assert_eq!(r.code, u8::from(leg == 2), "leg {leg}: {}", r.text());
+-            refused(port);
++            refused(q);
+         }
+     }
+ 
+@@ -1044,7 +1242,7 @@ mod g6 {
+                     if is_30(last(said)) {
+                         assert!(!ctx.ram.join("plates").exists(), "no plates file");
+                         assert!(!ctx.emu().exists(), "no emulator file");
+-                        refused(port);
++                        no_listener();
+                         n30 += 1;
+                         return Some(
+                             match n30 {
+@@ -1106,7 +1304,7 @@ mod g6 {
+                 .find(|x| x.starts_with("session over"))
+                 .expect("ST-END-02");
+             assert!(!end.contains("erase-sealed"), "{end}");
+-            refused(port);
++            no_listener();
+             assert_clean(&r);
+         }
+         // Leg 3: the TUI, Enter at the first ST-SH-30.
+@@ -1149,6 +1347,59 @@ mod g6 {
+         crate::emulator::set_seam(None);
+     }
+ 
++    /// K11 ST-SH-30's `<none>` (K7.2 step 1 in practice): after the emulator file was written
++    /// and then erased (going back, K7.6), the third fill, with no erase promised; the first
++    /// fill is `ms_kit_practice_emulator`'s, the second `ms_kit_practice_emulator_file_errors`'s.
++    #[test]
++    fn ms_kit_practice_none_fill() {
++        const THIRD: &str = "Press Enter when it is open, or type none to cut no more steel plates in this practice";
++        let folder = emu_folder("nf");
++        let port = free_port();
++        crate::emulator::set_seam(Some((folder, port)));
++        let mut d = Driver::practice("one-seed");
++        d.size(80, 60);
++        for _ in 0..200 {
++            if super::body(&d).contains(HEAD_30) {
++                break;
++            }
++            d.keys(b"\r");
++        }
++        assert!(
++            super::body(&d).contains("or type none to cut no steel plate in this practice"),
++            "{}",
++            d.rows_text()
++        );
++        // Enter: the emulator file is written (K7.2 step 4), then ST-SH-08.
++        d.keys(b"\r");
++        assert!(
++            super::body(&d).contains("steel plate 1 of 1"),
++            "{}",
++            d.rows_text()
++        );
++        // Back to `Seed C`, `y`: the erase first (ST-SH-21, ST-SH-33), then the plate.
++        super::go_to(&mut d, "Seed C");
++        d.keys(b"y");
++        assert!(
++            super::body(&d).contains("erase the practice payload"),
++            "{}",
++            d.rows_text()
++        );
++        d.keys(b"\r");
++        d.keys(b"\r");
++        super::go_to(&mut d, "Steel plates");
++        let t = super::body(&d);
++        assert!(t.contains(HEAD_30), "{}", d.rows_text());
++        assert!(t.contains(THIRD), "{}", d.rows_text());
++        assert!(
++            !t.contains("(mr-sitting then erases the emulator file)")
++                && !t.contains("cut no steel plate in this practice"),
++            "{}",
++            d.rows_text()
++        );
++        drop(d);
++        crate::emulator::set_seam(None);
++    }
++
+     #[test]
+     fn ms_kit_practice_emulator_wiped() {
+         // Leg 1: the end of input at ST-SH-08, after the write.
+diff --git c/crates/mr-sitting/src/wipe.rs i/crates/mr-sitting/src/wipe.rs
+index b7b62137a..031ebc0e0 100644
+--- c/crates/mr-sitting/src/wipe.rs
++++ i/crates/mr-sitting/src/wipe.rs
+@@ -1234,6 +1234,16 @@ mod signal_stop_tests {
+                 super::register_check(super::Check::Passed);
+                 super::register_device(true);
+             }
++            Ok("hb_notrun_device") => {
++                super::register_hand_back(std::path::PathBuf::from("/x/hand-back.txt"));
++                super::register_check(super::Check::NotRun);
++                super::register_device(true);
++            }
++            Ok("hb_failed_device") => {
++                super::register_hand_back(std::path::PathBuf::from("/x/hand-back.txt"));
++                super::register_check(super::Check::Failed);
++                super::register_device(true);
++            }
+             Ok("printed") => super::mark_end_printed(),
+             _ => {}
+         }
+@@ -1317,9 +1327,26 @@ mod signal_stop_tests {
+     }
+ 
+     /// K8, ST-END-17's `<device>` (K11): the fallback after the hand-back while
+-    /// the SeedHammer may hold the sealed payload names erase-sealed, as ST-END-04 does.
++    /// the SeedHammer may hold the sealed payload names erase-sealed, as ST-END-04 does;
++    /// with the wallet check not run or failed, its clause comes before `<device>`.
+     #[test]
+     fn ms_sig_term_stuck_worker_falls_back_device() {
++        let head = format!(
++            "mr-sitting: the session stopped after the hand-back was written: the hand-back /x/hand-back.txt is kept (take it to mr-gui to make the card) and the plates file is wiped, but mr-sitting ended before it could wipe the seeds in its memory: {FB_TAIL}"
++        );
++        let device = "; the SeedHammer may still hold this sitting's sealed payload: before it leaves your custody, connect it in BOOTSEL and run mr-sitting erase-sealed, then destroy the plates password paper. If the SeedHammer leaves your custody before that, your seeds stand while the plates password paper is in your custody; if that paper may also be lost, treat this sitting's seeds as exposed and run the plan again (new draws make new seeds); a seed you brought and made a new plate for here is exposed too: do not bring it again, bring a different seed, and move any other funds that seed holds; deposit nothing more to this wallet, and once the new plan's wallet exists, move all funds in this wallet to it";
++        assert_eq!(
++            fallback_last_line("hb_notrun_device"),
++            format!(
++                "{head}; the phone wallet check was not run: run it before any deposit, as mr-gui's list of checks for the card says{device}"
++            )
++        );
++        assert_eq!(
++            fallback_last_line("hb_failed_device"),
++            format!(
++                "{head}; the wallet check failed: mr-gui will not take deposits to this wallet{device}"
++            )
++        );
+         let want = format!(
+             "mr-sitting: the session stopped after the hand-back was written: the hand-back /x/hand-back.txt is kept (take it to mr-gui to make the card) and the plates file is wiped, but mr-sitting ended before it could wipe the seeds in its memory: {FB_TAIL}; the SeedHammer may still hold this sitting's sealed payload: before it leaves your custody, connect it in BOOTSEL and run mr-sitting erase-sealed, then destroy the plates password paper. If the SeedHammer leaves your custody before that, your seeds stand while the plates password paper is in your custody; if that paper may also be lost, treat this sitting's seeds as exposed and run the plan again (new draws make new seeds); a seed you brought and made a new plate for here is exposed too: do not bring it again, bring a different seed, and move any other funds that seed holds; deposit nothing more to this wallet, and once the new plan's wallet exists, move all funds in this wallet to it"
+         );
+diff --git c/crates/mr-sitting/tests/fixtures/fake-picotool/picotool i/crates/mr-sitting/tests/fixtures/fake-picotool/picotool
+index 456fa656d..cd4c51973 100755
+--- c/crates/mr-sitting/tests/fixtures/fake-picotool/picotool
++++ i/crates/mr-sitting/tests/fixtures/fake-picotool/picotool
+@@ -9,6 +9,8 @@
+ #                          RP-series devices in BOOTSEL mode were found." and exits <code>
+ #   FAKE_PICOTOOL_VERSION  the `version` line
+ #   FAKE_PICOTOOL_DIRTY    `<call>:<offset>`: that `erase` leaves the byte at <offset> 0x00
++#   FAKE_PICOTOOL_SIGNAL   `<call>:<SIG>`: that call first sends SIG (e.g. TERM) to its parent,
++#                          mr-sitting, then goes on as usual
+ # Every `load` call also keeps a copy of its file argument as load-<call>.bin, a failed
+ # call too, before FAKE_PICOTOOL_FAIL is applied (plan "Test seams").
+ d=${FAKE_PICOTOOL_DIR:?FAKE_PICOTOOL_DIR is not set}
+@@ -22,6 +24,9 @@ call=$(wc -l < "$d/log" | tr -d ' ')
+ if [ "$1" = load ] && [ -n "$3" ]; then
+   cp "$3" "$d/load-$call.bin" 2>/dev/null
+ fi
++case ${FAKE_PICOTOOL_SIGNAL:-} in
++  "$call":*) kill -s "${FAKE_PICOTOOL_SIGNAL#*:}" "$PPID"; sleep 0.2 ;;
++esac
+ fails=${FAKE_PICOTOOL_FAIL:-}
+ old=$IFS
+ IFS=,
+diff --git c/crates/mr-sitting/tests/kit.rs i/crates/mr-sitting/tests/kit.rs
+index bf92b64e8..13b743f6c 100644
+--- c/crates/mr-sitting/tests/kit.rs
++++ i/crates/mr-sitting/tests/kit.rs
+@@ -1248,3 +1248,111 @@ fn ms_kit_device_file_zeroed() {
+         "overwritten with zeros before the unlink"
+     );
+ }
++
++/// K9 (R5): a signal does not leave the device file behind. A signal before the first device
++/// step: ST-KIT-14, exit 1, no device step. One during a device step that picotool survives
++/// (SIGTERM to mr-sitting alone): the step's own result; the file is unlinked either way.
++#[test]
++fn ms_kit_signal_unlinks_device_file() {
++    let rt = RuntimeDir::new();
++    // erase-sealed, SIGTERM during the erase (call 2): the erase and its check finish.
++    for sig in ["TERM", "INT", "HUP"] {
++        let fake = FakeDir::new();
++        std::fs::write(fake.0.join("10E00000.bin"), vec![0x5au8; 65_536]).unwrap();
++        let r = dev(
++            &["erase-sealed"],
++            Some(&rt.0),
++            &fake.0,
++            &[("FAKE_PICOTOOL_SIGNAL", format!("2:{sig}"))],
++        );
++        assert_eq!(r.code, 0, "{sig}: {}", r.err);
++        assert_eq!(
++            r.err.trim_end(),
++            "the SeedHammer's sealed payload region is erased and reads back blank",
++            "{sig}"
++        );
++        assert_eq!(fake_log(&fake.0).len(), 3, "{sig}");
++        assert_eq!(
++            device_files(&rt.0),
++            Vec::<String>::new(),
++            "{sig}: no device file"
++        );
++    }
++    // A signal during `picotool version` (call 1), before any device step: ST-KIT-14.
++    for (args, done) in [
++        (vec!["erase-sealed"], "erased"),
++        (vec!["kit-wipe"], "written"),
++    ] {
++        let fake = FakeDir::new();
++        let r = dev(
++            &args,
++            Some(&rt.0),
++            &fake.0,
++            &[("FAKE_PICOTOOL_SIGNAL", "1:TERM".into())],
++        );
++        assert_eq!(r.code, 1, "{args:?}: {}", r.err);
++        assert_eq!(
++            r.err.trim_end(),
++            format!(
++                "mr-sitting: stopped by a signal before picotool ran: the SeedHammer was not {done}"
++            ),
++            "{args:?}"
++        );
++        assert_eq!(
++            fake_log(&fake.0),
++            vec!["version".to_owned()],
++            "{args:?}: no device step"
++        );
++        assert_eq!(device_files(&rt.0), Vec::<String>::new(), "{args:?}");
++    }
++}
++
++/// K9 (R6): the kit commands need only a tmpfs or ramfs `$XDG_RUNTIME_DIR`; a
++/// `refugium-sitting` folder of another user in it (E-SIT-45's check, a folder these
++/// commands never use) does not stop them. The folder is another user's inside
++/// `unshare -rm`: a bind mount of `/usr` (root's, unmapped there) at that name.
++#[test]
++fn ms_kit_foreign_folder_does_not_block() {
++    let rt = RuntimeDir::new();
++    let fake = FakeDir::new();
++    let mut path = std::ffi::OsString::from(common::fake_picotool_dir());
++    path.push(":");
++    path.push(std::env::var_os("PATH").unwrap_or_default());
++    let out = std::process::Command::new("unshare")
++        .args([
++            "-rm",
++            "sh",
++            "-c",
++            "mkdir \"$XDG_RUNTIME_DIR/refugium-sitting\" && mount --bind /usr \"$XDG_RUNTIME_DIR/refugium-sitting\" && [ \"$(stat -c %u \"$XDG_RUNTIME_DIR/refugium-sitting\")\" != \"$(id -u)\" ] && exec \"$0\" erase-sealed",
++        ])
++        .arg(common::sitting_bin())
++        .env("XDG_RUNTIME_DIR", &rt.0)
++        .env("FAKE_PICOTOOL_DIR", &fake.0)
++        .env("PATH", &path)
++        .output()
++        .expect("unshare");
++    let err = String::from_utf8_lossy(&out.stderr);
++    assert_eq!(out.status.code(), Some(0), "{err}");
++    assert_eq!(
++        err.trim_end(),
++        "the SeedHammer's sealed payload region is erased and reads back blank"
++    );
++    assert_eq!(device_files(&rt.0), Vec::<String>::new());
++}
++
++/// ST-KIT-05 (R7 item 4): an empty `XDG_RUNTIME_DIR` is `not set` (XDG: empty is unset).
++#[test]
++fn ms_kit_empty_runtime_is_not_set() {
++    let fake = FakeDir::new();
++    let r = dev(
++        &["kit-wipe"],
++        None,
++        &fake.0,
++        &[("XDG_RUNTIME_DIR", String::new())],
++    );
++    assert_eq!(r.code, 2, "{}", r.err);
++    assert_eq!(
++        r.err.trim_end(),
++        "mr-sitting: no RAM-only folder was found (XDG_RUNTIME_DIR is not set): this command needs one for the file picotool reads"
++    );
++}

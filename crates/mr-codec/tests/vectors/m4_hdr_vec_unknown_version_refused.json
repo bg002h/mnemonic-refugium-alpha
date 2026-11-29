@@ -1,0 +1,14 @@
+{
+  "decode": {
+    "ok": false,
+    "refusal": "unknown mr version 1: this release reads version 0 (format v1) only"
+  },
+  "header_bits": "00100000001000010000010000000",
+  "lh": 29,
+  "name": "m4_hdr_vec_unknown_version_refused",
+  "note": "a version this release does not read",
+  "symbols": "yqssgq",
+  "trace_rows": [
+    "m4_hdr_unknown_version_refused"
+  ]
+}

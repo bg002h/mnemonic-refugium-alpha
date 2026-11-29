@@ -1,0 +1,27 @@
+## cat-swap-OwnerHeir-OwnerHeirTr
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_catalogue_wrapper_identity']
+     ['Summary [   1.048s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## g-hot-collide-others-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_hot_letter_collisions']
+     ['Summary [   1.252s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## gift-any-creator
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_revocable_gift_negative_creator_holds_only_part']
+     ['Summary [   0.726s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## i-no-dedup
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.263s] 51 tests run: 51 passed, 0 skipped']
+## l-missing-held-field
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_issue_locations']
+     ['Summary [   1.324s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## l-seat-undeclared-index
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_issue_locations']
+     ['Summary [   0.541s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## n-dupname-after-first
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_issue_locations']
+     ['Summary [   0.685s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## opens-time-ge
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_time_lock_reached_at_tip_time']
+     ['Summary [   0.658s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## project-groups-sorted
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_needs_witness_groups_in_seat_order_not_id_order']
+     ['Summary [   0.768s] 51 tests run: 50 passed, 1 failed, 0 skipped']

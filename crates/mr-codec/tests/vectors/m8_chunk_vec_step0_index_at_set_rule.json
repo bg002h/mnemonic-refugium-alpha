@@ -1,0 +1,57 @@
+{
+  "chunk_headers": [
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 42,
+      "count": 4,
+      "index": 9,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "2bde6",
+      "content_bytes": 42,
+      "count": 4,
+      "index": 1,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 42,
+      "count": 4,
+      "index": 2,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "2bde4",
+      "content_bytes": 41,
+      "count": 4,
+      "index": 3,
+      "ok": true,
+      "version": 15
+    }
+  ],
+  "chunks": [
+    "mr1l900ypjgqk9u34gv2p74anypqggqpsfs2ye5hdsqyeeuq9uyfwjrvq7xlexe5zhqjf28yrsqvmy8hsvjqfypj4re",
+    "mr1l900xpsw2jqr75mkgvvp6cdn6l6jf3x5c4x5z7pdcp4ymm54sq9yp0pvtp22pv57sthnykxetxyal7hrtaftaawg",
+    "mr1l900yps4cqsxyl4cv4dh9m6px28w9r3sksnlmupqdugdknygdf97m9t9nlpd6d355yank4h34yu88fpu8d6mau0m",
+    "mr1l900ypslpdxh4gtqc2eqv2s877uw4970p2cf3cvct0lrhdd2a96pkqmlqrt8at4da26xxxhuqdy7lzmret9k0d"
+  ],
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "string 1 (strings count from 0, as in `mr repair`) is of the chunk set that begins `mr1l900x`, but string 0 of the set that begins `mr1l900y`: these strings are not one card"
+    }
+  },
+  "name": "m8_chunk_vec_step0_index_at_set_rule",
+  "note": "chunk 0 at index 9 of 4 and chunk 1 with another chunk-set id: the index is a set rule after the ids, so refused at string 1's id",
+  "repair": {
+    "exit": 2,
+    "refusal": "string 1 (strings count from 0, as in `mr repair`) is of the chunk set that begins `mr1l900x`, but string 0 of the set that begins `mr1l900y`: these strings are not one card"
+  },
+  "trace_rows": [
+    "m8_chunk_decode_step0_order"
+  ]
+}

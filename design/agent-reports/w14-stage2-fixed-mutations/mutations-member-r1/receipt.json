@@ -1,0 +1,13 @@
+{
+  "source_commit": "caa90bf8290a7fe3c985862cefc0f338dc711665",
+  "control": "mutations-r1/control-15.log: same clean source; all15 passed",
+  "scope": "Member caller only; address remains corrected. The single new test exercises both consumers before its complete-text assertions.",
+  "status": "killed",
+  "exit_code": 100,
+  "selected": 1,
+  "restored_clean": true,
+  "sha256": {
+    "member-only.patch": "e4c4b9687c30b3f44d4a6d7d18ea74a0ddfeda1d17bca890a1d9712dbbf5535c",
+    "member-only.log": "e53b050327f439998b0f72f2323ad38c2f8ca1a70b27a01912cc54814a98bed0"
+  }
+}

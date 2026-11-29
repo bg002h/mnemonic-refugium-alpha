@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/holders.rs",
+ "old": "&creator.closed,\n        &graph.gift,",
+ "new": "&creator.direct,\n        &graph.gift,"
+}

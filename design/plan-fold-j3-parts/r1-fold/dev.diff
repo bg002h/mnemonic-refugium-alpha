@@ -1,0 +1,597 @@
+diff --git a/crates/mr-cli/src/create.rs b/crates/mr-cli/src/create.rs
+index 78cfece9..1b2923ca 100644
+--- a/crates/mr-cli/src/create.rs
++++ b/crates/mr-cli/src/create.rs
+@@ -4323,8 +4323,18 @@ fn run_numbered(
+     }
+ 
+     // The table, its rows against the units, the guardrails' verdicts.
+-    r.lines(policy::table_lines(&ev, pol.marks.as_deref(), &source));
+-    r.lines(policy::echo_rows(&ev));
++    // Shape 0's slot table and row echo in card seats too (J3 Build impact
++    // (14)): identity on a base card, an addendum's mapping otherwise.
++    r.lines(
++        policy::table_lines(&ev, pol.marks.as_deref(), &source)
++            .into_iter()
++            .map(|l| mr_codec::card::in_card_seats(&l, &shape0_seats)),
++    );
++    r.lines(
++        policy::echo_rows(&ev)
++            .into_iter()
++            .map(|l| mr_codec::card::in_card_seats(&l, &shape0_seats)),
++    );
+     r.lines(pol.lines.iter().cloned());
+     for w in &pol.warnings {
+         r.warn(w.clone());
+diff --git a/crates/mr-cli/src/lost_or_stolen.rs b/crates/mr-cli/src/lost_or_stolen.rs
+index 3c6d358c..e3e933db 100644
+--- a/crates/mr-cli/src/lost_or_stolen.rs
++++ b/crates/mr-cli/src/lost_or_stolen.rs
+@@ -286,11 +286,12 @@ fn hot_entry(c: &Card) -> Option<(u8, Child)> {
+ 
+ /// The card whose hot seat and hot entry are the positional card's (spec
+ /// §5f *Seats and seeds of an ITEM*): the positional card, or, for an
+-/// addendum, its live base card when that card is given (`base` the
++/// addendum, its own base card (`lost::own_base_of`; J3 plan review r1 L
++/// I-1), else its live base card, when that card is given (`base` the
+ /// chain's `live_base_of(0)`).
+ fn hot_card(cards: &[Card], base: Option<usize>) -> Option<usize> {
+     if cards[0].header.is_addendum() {
+-        base
++        mr_codec::lost::own_base_of(cards, 0).or(base)
+     } else {
+         Some(0)
+     }
+diff --git a/crates/mr-cli/src/lost_or_stolen/gone.rs b/crates/mr-cli/src/lost_or_stolen/gone.rs
+index fc2cd1e4..ec76b521 100644
+--- a/crates/mr-cli/src/lost_or_stolen/gone.rs
++++ b/crates/mr-cli/src/lost_or_stolen/gone.rs
+@@ -176,11 +176,15 @@ pub(crate) fn at50(run: &Run, out: &mut Out) {
+         if pos.gone.contains(&i) || pos.thief.contains(&i) {
+             continue;
+         }
+-        for seed in a
+-            .seeds
+-            .iter()
+-            .filter(|s| s.fills.first().and_then(|f| f.first()) == Some(&i))
+-        {
++        // Each seed at its lowest seat on the positional card other than the
++        // hot seat; at the hot seat only for a parent that fills no other
++        // seat (decision G-D7; J3 plan review r1 OG I-1).
++        for seed in a.seeds.iter().filter(|s| {
++            let f = s.fills.first();
++            f.and_then(|f| f.iter().copied().find(|j| Some(*j) != hot))
++                .or_else(|| f.and_then(|f| f.first().copied()))
++                == Some(i)
++        }) {
+             if let Some(line) = seed_line(run, seed) {
+                 out.push(line);
+             }
+diff --git a/crates/mr-cli/src/lost_or_stolen/succ.rs b/crates/mr-cli/src/lost_or_stolen/succ.rs
+index 5f6f1484..315c40cf 100644
+--- a/crates/mr-cli/src/lost_or_stolen/succ.rs
++++ b/crates/mr-cli/src/lost_or_stolen/succ.rs
+@@ -98,7 +98,10 @@ pub(crate) fn at47(run: &Run, out: &mut Out) {
+         .flat_map(letters_named)
+         .collect();
+     let fresh: Vec<u8> = (0..16u8).filter(|l| !used.contains(l)).collect();
+-    let need = seats.len() + usize::from(new_parent);
++    // The successor's new hot child needs a fresh letter too when `@<h>` is
++    // in <R> (J3 plan review r1 S I-1; §5d *Fresh letters*).
++    let hot_replaced = h.is_some_and(|h| a.replaced.contains(&h));
++    let need = seats.len() + usize::from(new_parent) + usize::from(hot_replaced);
+     let root_named = run.plain.contains(&Item::Root) || run.destroyed.contains(&Item::Root);
+     let root_made: BTreeSet<u8> = a
+         .live_cards
+@@ -124,10 +127,10 @@ pub(crate) fn at47(run: &Run, out: &mut Out) {
+         Some(HotClause::SeatReplaced) => p_seat.and_then(|p| took.get(&p).copied()),
+         _ => None,
+     };
+-    if !short.is_empty() || (new_parent && p_new.is_none()) {
++    if pool.len() < need {
+         let used: Vec<u8> = used.into_iter().collect();
+         out.push(chain_text::at17_for(
+-            &chain_text::at47_short_what(&short, new_parent && p_new.is_none()),
++            &chain_text::at47_short_what(&short, new_parent && p_new.is_none(), hot_replaced),
+             &used,
+         ));
+         return;
+diff --git a/crates/mr-cli/tests/fj3_at47.rs b/crates/mr-cli/tests/fj3_at47.rs
+index d151916c..b57f5b1a 100644
+--- a/crates/mr-cli/tests/fj3_at47.rs
++++ b/crates/mr-cli/tests/fj3_at47.rs
+@@ -853,6 +853,23 @@ fn fj3_at47_chain_flags() {
+             printed_value(&n)
+         )
+     );
++    // A card given twice is read once in the sweep order and AT48 too (J3
++    // plan review r1 L I-2, row 4).
++    let o = los_on(&[&n, &n], "ms1@2 --held @0");
++    exit(&o, 0);
++    has_line(
++        &out(&o),
++        &format!("sweep order: shape 0 of card {}", n.digest),
++    );
++    assert_eq!(
++        out_lines(&o)
++            .iter()
++            .filter(|l| l.starts_with("you cannot sweep shape 0"))
++            .count(),
++        1,
++        "one AT48 line:\n{}",
++        out(&o)
++    );
+ }
+ 
+ #[test]
+@@ -894,9 +911,10 @@ fn fj3_at47_hk_runs_retire_child() {
+ #[test]
+ fn fj3_at47_letters_short_new_parent() {
+     // New row (plan step S, lesson (a)): AT17's <what> names "the hot
+-    // seat's new parent seed" when H-N's <P'> gets no letter: HS with three
+-    // addenda naming every letter, `signer@E --held @0,@1`: after "next:",
+-    // one line, AT17; no command.
++    // seat's new parent seed" when H-N's <P'> gets no letter, then "the hot
++    // seat's new child" (J3 plan review r1 S I-1): HS with three addenda
++    // naming every letter, `signer@E --held @0,@1`: after "next:", one line,
++    // AT17; no command.
+     let hs = hs();
+     let chain = s_hs_chain(&hs);
+     let cards: Vec<&Made> = std::iter::once(&hs).chain(chain.iter()).collect();
+@@ -904,7 +922,7 @@ fn fj3_at47_letters_short_new_parent() {
+     exit(&o, 0);
+     s_block_is(
+         &o,
+-        &["no letter is free for the hot seat's new parent seed: a set has 16 letters (A to P), and the cards of this set's chain have used A, B, C, D, E, F, G, H, I, J, K, L, M, N, O and P, retired seats included; a used letter stays used while its plates are kept. The way out is a new seed set: see `mr procedure a-new-set-when-letters-run-out`. Never make it at round 0 from these seeds: that repeats this set's keys".to_owned()],
++        &["no letter is free for the hot seat's new parent seed and the hot seat's new child: a set has 16 letters (A to P), and the cards of this set's chain have used A, B, C, D, E, F, G, H, I, J, K, L, M, N, O and P, retired seats included; a used letter stays used while its plates are kept. The way out is a new seed set: see `mr procedure a-new-set-when-letters-run-out`. Never make it at round 0 from these seeds: that repeats this set's keys".to_owned()],
+     );
+     lacks(&out(&o), "then run this");
+ }
+@@ -1342,6 +1360,20 @@ fn fj3_held_hot_seat() {
+         2,
+         "`--held E`: give the seats whose seeds you hold, as `--held @0,@2`, or `--held none`; `--held` reads every value up to the next flag, so give the card's strings and the items before it",
+     );
++    // `--held @<h>` counts only on a card whose hot entry is the positional
++    // card's child (J3 plan review r1 L I-2, row 2): HN with `--card <HN1>`,
++    // `ms1@0 --held @2` (HN1's hot child is another).
++    let hn = hn();
++    let hn1 = hn1(&hn);
++    let o = los_on(&[&hn, &hn1], "ms1@0 --held @2");
++    exit(&o, 0);
++    has_line(
++        &out(&o),
++        &format!(
++            "you cannot sweep shape 1 of card {} now with the seeds you hold. No path of it opens to the seeds you hold: tell the holders of its seats.",
++            hn1.digest
++        ),
++    );
+ }
+ 
+ #[test]
+@@ -1877,3 +1909,22 @@ fn fj3_at48_r_empty_destroyed_rerun() {
+     lacks(&err(&o), "is retired");
+     h_at(&o, "then make a successor replacing seats @2");
+ }
++
++#[test]
++fn fj3_at47_letters_short_hot_child() {
++    // New row (J3 plan review r1 S I-1): with `@<h>` in <R>, the successor's
++    // new hot child needs a free letter too: HS with three addenda naming
++    // every letter, `hot --held @0,@1` (H-K, no seat but `@<h>` to fill):
++    // after "next:", one line, AT17 for "the hot seat's new child"; no
++    // command.
++    let hs = hs();
++    let chain = s_hs_chain(&hs);
++    let cards: Vec<&Made> = std::iter::once(&hs).chain(chain.iter()).collect();
++    let o = los_on(&cards, "hot --held @0,@1");
++    exit(&o, 0);
++    s_block_is(
++        &o,
++        &["no letter is free for the hot seat's new child: a set has 16 letters (A to P), and the cards of this set's chain have used A, B, C, D, E, F, G, H, I, J, K, L, M, N, O and P, retired seats included; a used letter stays used while its plates are kept. The way out is a new seed set: see `mr procedure a-new-set-when-letters-run-out`. Never make it at round 0 from these seeds: that repeats this set's keys".to_owned()],
++    );
++    lacks(&out(&o), "then run this");
++}
+diff --git a/crates/mr-cli/tests/fj3_common/mod.rs b/crates/mr-cli/tests/fj3_common/mod.rs
+index 30732a8e..34e86e70 100644
+--- a/crates/mr-cli/tests/fj3_common/mod.rs
++++ b/crates/mr-cli/tests/fj3_common/mod.rs
+@@ -1008,7 +1008,7 @@ pub const S_HINT_LIT: &str = "if a root made any seed of this set, add `--root-l
+ 
+ /// Rows `fj3_at47_*` (section S): AT47's line 2a, literal (spec §5f
+ /// *AT47*, line 2a; J3-PLAN-OPEN Q7, C+).
+-pub const S_SIBLING_HINT_LIT: &str = "these letters leave out only what the cards given to this run name: if you have another card on these origin paths (one the command below takes as `--sibling`), run this again with each such card as `--sibling` before you make any seed";
++pub const S_SIBLING_HINT_LIT: &str = "these letters leave out only what the cards given to this run name: if you have another mr1 card on these origin paths (one the command below takes as `--sibling`), run this again with each such mr1 card as `--sibling` before you make any seed; an md1 card names no letter: give it to the command below only";
+ 
+ /// Fixture SB (TRACE; J3-PLAN-OPEN Q7, C+): a first card of another set on
+ /// N's origin paths, letters A and K (`--seat-map A,K` over J1's template,
+@@ -1822,3 +1822,65 @@ pub const P_J3_PAGES: [(&str, &str); 7] = [
+ pub fn p_tip_fill() -> Vec<(&'static str, Vec<String>)> {
+     vec![("H", vec![H.to_string()]), ("T", vec![T.to_string()])]
+ }
++
++/// Fixture HB (J3 plan review r1 OG I-1): the hot seat @0 below its parent
++/// B's seat @2: `--seat-map hot,D,B --hot @0 --hot-child B:24
++/// --first-hot-child B`, one shape
++/// `wsh(or_d(pk(@0),or_i(and_v(v:pkh(@1),older(52560)),pk(@2))))`, HN's
++/// roles. Row `fj3_at50_hot_seat_below_parent`.
++pub fn g_hb() -> Made {
++    let mut v = s(&[
++        "--shapes",
++        &crate::fj1_common::shapes(&[
++            "wsh(or_d(pk(@0),or_i(and_v(v:pkh(@1),older(52560)),pk(@2))))",
++        ]),
++        "--seat-map",
++        "hot,D,B",
++        "--hot-child",
++        "B:24",
++        "--hot",
++        "@0",
++        "--first-hot-child",
++        "B",
++        "--seeds",
++        &crate::fj1_common::words('B', 2),
++        "--keys",
++    ]);
++    v.extend([
++        crate::fj1_common::key('D', 1, 0),
++        crate::fj1_common::key('B', 2, 0),
++    ]);
++    v.extend(crate::fj1_common::roles(&crate::fj1_common::HN_ROLES));
++    create(&v)
++}
++
++/// Fixture ADD0 (J3 plan review r1 M I-1): an addendum of N whose shape 0,
++/// `wsh(or_d(multi(2,@0,@3),and_v(v:pkh(@2),after(999000))))` (stored
++/// `multi(2,@0,@1)…pkh(@2)`, mapping [0, 3, 2]), has the slot table `off
++/// keep` and `delta-blocks 52560`: A's command otherwise (`--word1 @3=<G>`,
++/// `--keys` B0r0 F2r0 G3r0, A's roles), with `--reorder-slot
++/// --lockup-slot`. Row `fj3_create_addendum_shape0_lines`.
++pub fn m_add0_rows(n: &Made) -> Made {
++    let f = crate::root_fixtures::write_shapes_file("off keep\n");
++    let b0 = format!(
++        "template wsh(or_d(multi(2,@0,@3),and_v(v:pkh(@2),after(999000))))\nslots {f}\ndelta-blocks 52560"
++    );
++    let mut a = s(&[
++        "--addendum-to",
++        &n.value(),
++        "--no-other-addenda",
++        "--shapes",
++        &crate::fj1_common::shapes(&[&b0]),
++        "--word1",
++        &format!("@3={}", crate::fj1_common::word1('G', 3)),
++        "--keys",
++    ]);
++    a.extend([
++        crate::fj1_common::key('B', 0, 0),
++        crate::fj1_common::key('F', 2, 0),
++        crate::fj1_common::key('G', 3, 0),
++    ]);
++    a.extend(crate::fj1_common::roles(&crate::fj1_common::A_ROLES));
++    a.extend(s(&["--reorder-slot", "--lockup-slot"]));
++    create(&a)
++}
+diff --git a/crates/mr-cli/tests/fj3_los.rs b/crates/mr-cli/tests/fj3_los.rs
+index 6e638376..3d84379f 100644
+--- a/crates/mr-cli/tests/fj3_los.rs
++++ b/crates/mr-cli/tests/fj3_los.rs
+@@ -810,14 +810,6 @@ fn fj3_retired_hot_no_line() {
+         "`hot`: this card has no hot seat; name the signer by the seat whose seed it held, as `signer@<i>`",
+     );
+     assert!(v_retired_lines(&o).is_empty(), "stderr:\n{}", err(&o));
+-    // A retired addendum: its hot entry is its live base card's, so the two
+-    // children agree: no line.
+-    let hn = hn();
+-    let hn1 = hn1(&hn);
+-    let ah = ah(&hn);
+-    let o = los_on(&[&ah, &hn, &hn1], "hot --held @0");
+-    exit(&o, 0);
+-    assert!(v_retired_lines(&o).is_empty(), "stderr:\n{}", err(&o));
+ }
+ 
+ #[test]
+@@ -1042,6 +1034,22 @@ fn fj3_addendum_needs_base() {
+         &out(&o),
+         "your hot wallet's seed is a child of B: sweep it first; it needs no other key",
+     );
++    // The live chain leaves out a retired addendum (J3 plan review r1 L I-2,
++    // row 3): AH positional with `--card <HN> --card <HN1>`, `ms1@3 --held
++    // @0`: AH's new seat @3 is on no live card, so no successor.
++    let hn1 = hn1(&hn);
++    let o = los_on(&[&ah, &hn, &hn1], "ms1@3 --held @0");
++    exit(&o, 0);
++    assert!(
++        out_lines(&o)
++            .iter()
++            .any(|l| l.starts_with("Treat as stolen (recommended): ")
++                && l.ends_with(
++                    "; no seat of the live chain uses the ms1 plate of G, so no successor is needed"
++                )),
++        "AT41's empty-<list> form:\n{}",
++        out(&o)
++    );
+ }
+ 
+ #[test]
+@@ -1069,6 +1077,31 @@ fn fj3_retired_hot_warning() {
+         "AT47's hot line:\n{}",
+         out(&o)
+     );
++    // A retired addendum given positionally takes its own base card's hot
++    // entry (HN's B/24/0, J; J3 plan review r1 L I-1), not its live base
++    // card HN1's: the line, and the verdict on HN's shape 1.
++    let ah = ah(&hn);
++    let o = los_on(&[&ah, &hn, &hn1], "hot --held @0");
++    exit(&o, 0);
++    has_line(
++        &err(&o),
++        &format!(
++            "warning: card {} is retired: `hot` names its hot child B/24/0 (letter {x0}); the live chain's hot child is now B/24/1 (letter {x1}): if the device held {x1}, run this again with the live card {} as the card and this one with `--card`",
++            ah.digest, hn1.digest
++        ),
++    );
++    assert_eq!(v_retired_lines(&o).len(), 1, "stderr:\n{}", err(&o));
++    has_line(
++        &out(&o),
++        &format!(
++            "EMERGENCY. Whoever holds the hot device can spend shape 1 of card {d} now without anyone else: {x0} alone meets its threshold. Sweep shape 1 of card {d} first.",
++            d = hn.digest
++        ),
++    );
++    has_line(
++        &out(&o),
++        &format!("sweep order: shape 1 of card {}", hn.digest),
++    );
+ }
+ 
+ /// TRACE `fj3_flag_sibling_values` (spec §5f *What it checks*, steps 1 and
+@@ -1083,6 +1116,19 @@ fn fj3_flag_sibling_values() {
+     let o = los(&a);
+     exit(&o, 2);
+     holds(&err(&o), "a card argument is not an mr1 string");
++    // An md1 card is refused, as line 2a says (J3 plan review r1 `front`
++    // I-1): a public md1 string (`pr41_build.rs`'s).
++    let mut a = los_args(&[&n], "ms1@2 --held @0");
++    a.extend(s(&[
++        "--sibling",
++        "md15z874anyywql6hkvs3cel40veprj5qqcyntjsd9y4qhe3apzkk799hnktfndfg9c7jststeh4rff28",
++    ]));
++    let o = los(&a);
++    exit(&o, 2);
++    holds(
++        &err(&o),
++        "a card argument is an md1 string (not echoed), not an mr1 string; a card is its mr1 strings",
++    );
+     let mut a = los_args(&[&n], "ms1@2 --held @0");
+     a.extend(s(&["--sibling", "mr1xyz"]));
+     let o = los(&a);
+@@ -1634,6 +1680,14 @@ fn fj3_verdict_at40_forms() {
+         at40
+     );
+     assert_eq!(o_after(&o, at40), "sweep order: shape 0 and shape 1");
++    // AT40 through plain `root` with the hot parent root-made (J3 plan
++    // review r1 L I-2, row 1): HN, `root --root-letters B --held @1`.
++    let o = los_on(&[&hn], "root --root-letters B --held @1");
++    exit(&o, 0);
++    has_line(
++        &out(&o),
++        "your hot wallet's seed is a child of B: sweep it first; it needs no other key",
++    );
+ }
+ 
+ #[test]
+@@ -1972,6 +2026,19 @@ fn fj3_destroyed_root() {
+         "D now exists only on its holder's signer, unless their kit holds its own ms1 plate (the creator's kit holds none; a kit other than the creator's whose role lists D does): tell them to engrave a plate now if not",
+     );
+     assert_eq!(g_count(&o, "next:"), 0, "no AT47:\n{}", out(&o));
++    // A named `ms1@` is a plate of a root-made seed (Q4 D; J3 plan review r1
++    // L I-2, row 6): RN, `ms1@0` plain with B's root and signer destroyed:
++    // B keeps its own ms1 plate, so no seat is gone.
++    let o = los_on(
++        &[&rn],
++        "ms1@0 --destroyed root --destroyed signer@0 --root-letters B,D --held @1",
++    );
++    exit(&o, 0);
++    has_line(
++        &out(&o),
++        "no seat is left without a plate or signer: every shape spends as before",
++    );
++    lacks(&out(&o), "counted as gone");
+ }
+ 
+ #[test]
+@@ -2313,6 +2380,28 @@ fn fj3_hot_gone_three_conditions() {
+     g_no_line_starting(&o, "shape 1:");
+     g_no_line_starting(&o, "then make a successor");
+     g_no_line_starting(&o, "E now exists only");
++    // `--destroyed hot` makes the hot seat gone only on a card whose hot
++    // entry is the positional card's child (J3 plan review r1 L I-2, row 5):
++    // HN with `--card <HN1>`, B's plate and signer and the hot device
++    // destroyed: HN1's hot seat (child F) still spends.
++    let hn = hn();
++    let hn1 = hn1(&hn);
++    let o = los_on(
++        &[&hn, &hn1],
++        "--destroyed hot --destroyed ms1@0 --destroyed signer@0 --held @1",
++    );
++    exit(&o, 0);
++    has_line(
++        &out(&o),
++        &format!(
++            "shape 1 of card {}: still spendable now by F (its F path)",
++            hn1.digest
++        ),
++    );
++    has_line(
++        &out(&o),
++        &format!("sweep shape 1 of card {} now by its F path", hn1.digest),
++    );
+ }
+ 
+ #[test]
+@@ -2662,3 +2751,32 @@ fn fj3_addendum_alone_gone_seat() {
+         ls.join("\n")
+     );
+ }
++
++/// TRACE `fj3_at50_hot_seat_below_parent` (spec §5f item 12, "Each seed's
++/// line prints once, at the lowest seat it fills"; plan decision G-D7; J3
++/// plan review r1 OG I-1). Mutation it kills: AT50 taking a seed's lowest
++/// seat with the hot seat counted (`s.fills.first().and_then(|f|
++/// f.first())`), which drops B's line when the hot seat @0 is below B's seat
++/// @2 and is skipped (named plain), and prints it at @0 otherwise.
++#[test]
++fn fj3_at50_hot_seat_below_parent() {
++    let hb = g_hb();
++    let b = "B now exists only on its holder's signer: tell them to engrave a plate now";
++    let d = "seat @1 (letter D): assumed safe, since you did not name it";
++    for run in [
++        "hot --destroyed ms1@2 --held @1",
++        "--destroyed ms1@2 --held @1",
++    ] {
++        let o = los_on(&[&hb], run);
++        exit(&o, 0);
++        assert_eq!(g_count(&o, b), 1, "{run}: B's line once:\n{}", out(&o));
++        let lines = out_lines(&o);
++        let at = lines.iter().position(|l| l == d).expect("seat @1's line");
++        assert_eq!(
++            lines.get(at + 1).map(String::as_str),
++            Some(b),
++            "{run}: B's line right after seat @1's:\n{}",
++            out(&o)
++        );
++    }
++}
+diff --git a/crates/mr-cli/tests/fj3_member.rs b/crates/mr-cli/tests/fj3_member.rs
+index fdb54a71..633db157 100644
+--- a/crates/mr-cli/tests/fj3_member.rs
++++ b/crates/mr-cli/tests/fj3_member.rs
+@@ -409,9 +409,11 @@ fn fj3_decode_renumbered_shape_lines() {
+ }
+ 
+ /// TRACE `fj3_decode_addendum_seat_lines` (Build impact (14), `decode` of an
+-/// addendum, whose shape 0 writes its mapping; plan step M). Mutation it
++/// addendum, whose shape 0 writes its mapping; plan step M). Mutations it
+ /// kills: `decode` reading an addendum's TLVs by its shape 0's own `@j`
+-/// (G's fingerprint at @1, and G's origin path at @1).
++/// (G's fingerprint at @1, and G's origin path at @1), and `decode`'s
++/// one-shape origin-path branch still taken on an addendum (M37 reverted;
++/// J3 plan review r1 M I-2).
+ #[test]
+ fn fj3_decode_addendum_seat_lines() {
+     let n = n();
+@@ -429,6 +431,14 @@ fn fj3_decode_addendum_seat_lines() {
+         &t,
+         "seat origin paths: @0 m/270028'/1'/0', @1 m/270028'/1'/1', @2 m/270028'/1'/2', @3 m/270028'/1'/3'",
+     );
++    assert_eq!(
++        t.lines()
++            .filter(|l| l.starts_with("seat origin paths: "))
++            .count(),
++        1,
++        "one origin-path line in:\n{t}"
++    );
++    lacks(&t, "@1 m/270028'/1'/3'");
+     lacks(&t, &format!("@1 {fg}"));
+ }
+ 
+@@ -473,9 +483,11 @@ fn fj3_current_renumbered_lines() {
+ 
+ /// TRACE `fj3_create_addendum_shape0_lines` (Build impact (14), `create` of
+ /// an addendum, whose shape 0 writes its mapping: its guardrail lines, role
+-/// table and cost lines; plan step M). Mutations it kills: `create` printing
+-/// shape 0's `policy::guards` lines (leg 1), its role table (leg 2) or its
+-/// cost lines (leg 3) in shape 0's own `@j`.
++/// table and cost lines; plan step M; and its slot table and row echo, J3
++/// plan review r1 M I-1). Mutations it kills: `create` printing shape 0's
++/// `policy::guards` lines (leg 1), its role table (leg 2), its cost lines
++/// (leg 3) or its slot table and row echo (leg 4, fixture ADD0) in shape 0's
++/// own `@j`.
+ #[test]
+ fn fj3_create_addendum_shape0_lines() {
+     let n = n();
+@@ -502,4 +514,10 @@ fn fj3_create_addendum_shape0_lines() {
+         t,
+         "  the @0, @3 path: 96.0 vB; fee at 5 / 20 / 100 sat/vB: 480 / 1,920 / 9,600 sat; sweep of 1 / 5 / 20 UTXOs: 149.5 / 533.5 / 1,973.5 vB",
+     );
++    // Leg 4: the slot table and the row echo of an addendum's shape 0.
++    let add0 = m_add0_rows(&n);
++    let t = &add0.stdout;
++    has_line(t, "  drops: @0, @3");
++    has_line(t, "slot 1: off: unit 0 = `multi(2,@0,@3)`");
++    lacks(t, "drops: @0, @1");
+ }
+diff --git a/crates/mr-codec/src/chain_text.rs b/crates/mr-codec/src/chain_text.rs
+index 664f9b0f..2af3d565 100644
+--- a/crates/mr-codec/src/chain_text.rs
++++ b/crates/mr-codec/src/chain_text.rs
+@@ -2199,12 +2199,15 @@ pub fn at47_hot_line(h: u8, j: u32, p_seat: Option<u8>, c: &HotClauseIn) -> Stri
+ /// AT47's AT17 \<what\> (spec §5f *AT47*, Letters): "seat @\<i\>" for each
+ /// seat of `seats` (the seats the letters step could not give a letter, in
+ /// seat order), then "the hot seat's new parent seed" when `new_parent`
+-/// (H-N's \<P'\> got none), joined by " and ".
+-pub fn at47_short_what(seats: &[u8], new_parent: bool) -> String {
++/// (H-N's \<P'\> got none), then "the hot seat's new child" when
++/// `hot_child` (`@<h>` in \<R\> and no letter left for the successor's new
++/// hot child; J3 plan review r1 S I-1), joined by " and ".
++pub fn at47_short_what(seats: &[u8], new_parent: bool, hot_child: bool) -> String {
+     seats
+         .iter()
+         .map(|i| format!("seat @{i}"))
+         .chain(new_parent.then(|| "the hot seat's new parent seed".to_owned()))
++        .chain(hot_child.then(|| "the hot seat's new child".to_owned()))
+         .collect::<Vec<_>>()
+         .join(" and ")
+ }
+diff --git a/crates/mr-codec/src/lost.rs b/crates/mr-codec/src/lost.rs
+index 78b4d7b7..5e6178c1 100644
+--- a/crates/mr-codec/src/lost.rs
++++ b/crates/mr-codec/src/lost.rs
+@@ -1091,14 +1091,29 @@ pub fn seed_key(card: &Card, r: SeatRef) -> Option<SeedKey> {
+     }
+ }
+ 
++/// Addendum `c`'s own base card among `cards`: the base card whose set id
++/// is its `parent_set_id`, retired or not (spec §5f *Seats and seeds of an
++/// ITEM*; J3 plan review r1 L I-1); `None` for a base card or when that
++/// card is not given.
++pub fn own_base_of(cards: &[Card], c: usize) -> Option<usize> {
++    match cards.get(c)?.header.link {
++        Some(crate::header::CardLink::Addendum { parent_set_id, .. }) => {
++            (0..cards.len()).find(|&j| {
++                !cards[j].header.is_addendum() && *cards[j].set_id().as_bytes() == parent_set_id
++            })
++        }
++        _ => None,
++    }
++}
++
+ /// Card `c`'s hot seat and hot entry: the seat whose letter is the child
+ /// letter of its bundle list's child entry (`chain::hot_seat`), and that
+ /// entry; an addendum's (which carries no bundle list, spec §5d) are its
+-/// live base card's, when that card is given and the seat is one the
+-/// addendum has.
++/// own base card's ([`own_base_of`]), else its live base card's, when that
++/// card is given and the seat is one the addendum has.
+ fn hot_of(cards: &[Card], chain: &Chain, c: usize) -> Option<(u8, HotEntry)> {
+     let src = if cards.get(c)?.header.is_addendum() {
+-        chain.live_base_of(c)?
++        own_base_of(cards, c).or_else(|| chain.live_base_of(c))?
+     } else {
+         c
+     };
+diff --git a/crates/mr-codec/src/lost_text.rs b/crates/mr-codec/src/lost_text.rs
+index e978eba7..f977dd85 100644
+--- a/crates/mr-codec/src/lost_text.rs
++++ b/crates/mr-codec/src/lost_text.rs
+@@ -745,8 +745,9 @@ pub const AT47_NO_PATH_CONVENTION: &str =
+     "this card has no path convention: its successor is a full move, every seat at a new round";
+ 
+ /// §5f *AT47*, line 2a: line 3 or 4 prints and the run was given no
+-/// `--sibling` (J3-PLAN-OPEN Q7, C+).
+-pub const AT47_SIBLING_HINT: &str = "these letters leave out only what the cards given to this run name: if you have another card on these origin paths (one the command below takes as `--sibling`), run this again with each such card as `--sibling` before you make any seed";
++/// `--sibling` (J3-PLAN-OPEN Q7, C+; its mr1 and md1 clauses: J3 plan review
++/// r1 `front` I-1).
++pub const AT47_SIBLING_HINT: &str = "these letters leave out only what the cards given to this run name: if you have another mr1 card on these origin paths (one the command below takes as `--sibling`), run this again with each such mr1 card as `--sibling` before you make any seed; an md1 card names no letter: give it to the command below only";
+ 
+ /// §5f *AT47*, line 3: seat `i` of \<R\> but `@<h>`, its new `letter`
+ /// (AT16's one-letter form, §5d).

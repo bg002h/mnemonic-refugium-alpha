@@ -1,0 +1,10 @@
+PASS: toolchain
+PASS: inventory
+PASS: inventory-selftests
+PASS: evidence-selftests
+PASS: spec-bindings
+PASS: trace-legs
+PASS: preserved-compiled
+PASS: compiled
+PASS: outcomes
+PASS:20 individually asserting compiled RED outcomes; read every failure cause before proceeding. Logs: /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/target/w14s2-plan-public-red-row-range

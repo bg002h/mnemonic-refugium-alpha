@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "            if hot == Some(i) {\n                hot_held\n            } else {",
+ "new": "            if hot == Some(i) {\n                ordinary(i)\n            } else {"
+}

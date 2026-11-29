@@ -1,0 +1,68 @@
+{
+  "status": "authoring checkpoint; compiled RED observations, case audit unfinished; no implementation acceptance",
+  "base": "5cca906a7bb530af1e4c002257f787a2563e6107",
+  "inputs": {
+    "crates/mr-codec/src/api.rs": {
+      "sha256": "deccb1f17ec453a76d1a74ee6753e8436155f3e2974d8f42c24252f87433867d",
+      "snapshot": "inputs/crates/mr-codec/src/api.rs"
+    },
+    "crates/mr-codec/src/api/plan.rs": {
+      "sha256": "85695d98e4ca18ec44b59d1eebdba00d89649c19926d1697229a8c6db717c883",
+      "snapshot": "inputs/crates/mr-codec/src/api/plan.rs"
+    },
+    "crates/mr-codec/src/plan_analysis.rs": {
+      "sha256": "60ca2ab9a1eec792f0630ed53fed9459ebacf2323debfcaa4797dd6530f9d1b8",
+      "snapshot": "inputs/crates/mr-codec/src/plan_analysis.rs"
+    },
+    "crates/mr-codec/src/lib.rs": {
+      "sha256": "3bfd3906c787f62a9a78af09058f7ebeaab544ea051591b82359b503bc917857",
+      "snapshot": "inputs/crates/mr-codec/src/lib.rs"
+    },
+    "crates/mr-codec/tests/all.rs": {
+      "sha256": "65d0d1f1693676672df75a807c40650cd58864654ea6198ff8197f9782505599",
+      "snapshot": "inputs/crates/mr-codec/tests/all.rs"
+    },
+    "crates/mr-codec/tests/w14s2_plan.rs": {
+      "sha256": "261a7001d25610231d8c0d9aeb8f241215931b7f763a92cc5699f95cff74fb8d",
+      "snapshot": "inputs/crates/mr-codec/tests/w14s2_plan.rs"
+    },
+    "crates/mr-cli/tests/api_parity.rs": {
+      "sha256": "ab9addc6e7e09e79fd8a68d954cd85d79bbebef479d3cd1b569782dd9f799f89",
+      "snapshot": "inputs/crates/mr-cli/tests/api_parity.rs"
+    },
+    "design/TRACE_mr_v0_1.md": {
+      "sha256": "4115f0767b00e05a2ee0053387172a2f82228df0b25177844fc9f64fbf8e692b",
+      "snapshot": "inputs/design/TRACE_mr_v0_1.md"
+    }
+  },
+  "artifacts": {
+    "toolchain.log": "8b146e8b52156f761a0981cbb12f8bd3bff8dc528f16cfcddc8791d55a1acb6f",
+    "status.tsv": "6ceae8255b71c26ba9ba576ceed2966bc8d0b22bc4ca49ce8cb8e52826f64c35",
+    "inventory.log": "75792302759f5dca63cab76dd6cc0fade8a5cc506194c5b4499336807162a7dd",
+    "inventory-selftests.log": "62d11edc1df284a27dded24f7ae5991959d9991d37dd3adbeb0ca001b17d9a8f",
+    "evidence-selftests.log": "bf4ab6e51ff31d68afa6805e966138563e118a5ef74788d1dded3f9b0b292bbc",
+    "spec-bindings.log": "6dea341cba4dcba6d5f6f725862c2ce5e5aeaf7813fb78f7eb106087fc55f1bc",
+    "trace-legs.log": "75792302759f5dca63cab76dd6cc0fade8a5cc506194c5b4499336807162a7dd",
+    "full-discovery.json": "789f5fe8456f4feffa3ad370dc97b8c6e7c5e16d489eab393211cb6436192327",
+    "full-discovery.log": "2b0d355dfd51cc509962c7baea8f559c0f3a412065f7d2dfaf5630ab526813b8",
+    "preserved-compiled.log": "71b0920ae76984db31ca022371fcf986a2021e9f305c742aa733e5dcd5c856a8",
+    "discovery.json": "1fdf27960a168cd67ac8655b9430235e4117fac858cdd6b27981de3280f76503",
+    "discovery.log": "221bb02262686c1a07849c69a046b15c0d6fcadabdcb714bb2c21ec6a17c7e81",
+    "compiled.log": "e7bf4e96114ea18be600a90b989a64067c574cddb9da69af48cfb7f87a259ce3",
+    "runtime.log": "c2f3b1ee5e4a5a66a71bee28f3a7954965fe9cd5b6f6947f9bf613bb2655b2c1",
+    "outcomes.log": "86f7e11f1475f5fc99e0cf8a80bef8d2a0747ffb042a6ff401b9206ba7d1989e",
+    "assertions.json": "f15b2ccdf0c7aff97a5f3d0f838a9034e0e5431a22dc3b361a26509d8ca5e277",
+    "plan_actual_probe.rs": "1111f0a3c49f3f15d344ff2645783728a9f58402900a6d8e604c1af38afa8967",
+    "plan_hot_structure_probe.rs": "a87350c5ac818856f1210a507abf7ccee2db2723ae1011e83db3c1ee8797d7fa",
+    "plan_hot_structure_probe-r2.log": "7e4fde4a4b2141e53c21d11d8f4cf7b4c53c5f415a5f27f3545de3186ef3968b",
+    "public-plan-authoring-check-all-r3.log": "c44ed3510fdfdc4a7cedb07e2fc48d9217d27c0d717274dfa083a270e4c788df",
+    "working.patch.gz": "1e5ef4a2acfba1127df4cb06d7ef2466646abee64e6220937e0a62624b59fa45",
+    "plan_actual_probe.log.gz": "58bc658dc66bdd7131ca61ee77661254cb6ebdd18499da8dcc9db5bb73144903"
+  },
+  "public_tests": 20,
+  "assertion_failures": 20,
+  "preserved_compiled": 127,
+  "runtime_exit": 100,
+  "unreached_cases": "Every test stops at its first expected assertion against the temporary non-success scaffold. Later cases have not executed.",
+  "next": "Finish required-case audit, preserve a complete RED checkpoint before results implementation."
+}

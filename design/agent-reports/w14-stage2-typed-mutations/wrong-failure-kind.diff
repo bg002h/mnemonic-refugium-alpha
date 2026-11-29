@@ -1,0 +1,16 @@
+diff --git i/crates/mr-codec/src/app/create.rs w/crates/mr-codec/src/app/create.rs
+index 1ad3fbd0..0c4964b7 100644
+--- i/crates/mr-codec/src/app/create.rs
++++ w/crates/mr-codec/src/app/create.rs
+@@ -3939,9 +3939,8 @@ fn run_numbered(
+             gift: true, name, ..
+         } = &e
+         {
+-            io.record_failure(&crate::api::typed::FailureKind::GiftSpendsToday {
+-                name: name.clone(),
+-            });
++            let _ = name;
++            io.record_failure(&crate::api::typed::FailureKind::LateUnlock { shape: 0 });
+         }
+         Failure::from(e)
+     })?;

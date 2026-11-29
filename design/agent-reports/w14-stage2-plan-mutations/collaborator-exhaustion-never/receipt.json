@@ -1,0 +1,41 @@
+{
+  "id": "collaborator-exhaustion-never",
+  "base_commit": "22f3c25827eeb889ca12acd2e086a5a90fbf5d4e",
+  "control": {
+    "names": [
+      "w14s2_plan_collaborator_budget"
+    ],
+    "exit_code": 0,
+    "discovery": {
+      "path": "control-discovery.json.gz",
+      "sha256": "de2a56c6145efd664330740b1e799d39960e7f15d24319b286a68bedbeaed597"
+    },
+    "log": {
+      "path": "control.log.gz",
+      "sha256": "62592d049c542a7fcdcc4e20cfed2eac2430200854ddc2cd1ab8b59e22f56d27"
+    }
+  },
+  "patch": {
+    "path": "source.patch.gz",
+    "sha256": "bfe4036cdac4451bfeebdebede5dbfc62f7cb91456831618690881064cf2374f"
+  },
+  "mutant": {
+    "names": [
+      "w14s2_plan_collaborator_budget"
+    ],
+    "exit_code": 100,
+    "discovery": {
+      "path": "mutant-discovery.json.gz",
+      "sha256": "de2a56c6145efd664330740b1e799d39960e7f15d24319b286a68bedbeaed597"
+    },
+    "log": {
+      "path": "mutant.log.gz",
+      "sha256": "9683f855bbd825c13246f367b0631114ad32301c334e51ab2b9d02cca1bff603"
+    },
+    "assertions": {
+      "mr-codec plan_analysis::tests::w14s2_plan_collaborator_budget": "\n\n    thread '<unnamed>' panicked at crates/mr-codec/src/plan_analysis/tests.rs:459:13:\n    assertion failed: exhaustion one before the answer cannot be Never\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n    thread 'plan_analysis::tests::w14s2_plan_collaborator_budget' panicked at crates/mr-codec/src/plan_analysis/tests.rs:524:10:\n    called `Result::unwrap()` on an `Err` value: Any { .. }\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+    }
+  },
+  "discriminator": "w14s2_plan_collaborator_budget",
+  "decisive_assertion": "\n\n    thread '<unnamed>' panicked at crates/mr-codec/src/plan_analysis/tests.rs:459:13:\n    assertion failed: exhaustion one before the answer cannot be Never\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n    thread 'plan_analysis::tests::w14s2_plan_collaborator_budget' panicked at crates/mr-codec/src/plan_analysis/tests.rs:524:10:\n    called `Result::unwrap()` on an `Err` value: Any { .. }\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+}

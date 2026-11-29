@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "        held_groups: groups,\n        held_letters",
+ "new": "        held_groups: { let mut g = groups; g.sort(); g },\n        held_letters"
+}

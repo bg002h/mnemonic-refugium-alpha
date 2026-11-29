@@ -1,0 +1,2 @@
+{"build_items": 4, "catalogue": 10, "deliberate_static_failures": 7, "rows": 18}
+Scope: wiring/signatures only; not fixture behavior, analysis proof, runtime/GUI acceptance or review.

@@ -1,0 +1,3 @@
+## project-groups-sorted
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_needs_witness_groups_in_seat_order_not_id_order']
+     ['Summary [   0.768s] 51 tests run: 50 passed, 1 failed, 0 skipped']

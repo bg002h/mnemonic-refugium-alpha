@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": ".or(t.catalogue.then_some(guard::SUGGESTED_DELTA_BLOCKS))",
+ "new": ".or(Some(guard::SUGGESTED_DELTA_BLOCKS))"
+}

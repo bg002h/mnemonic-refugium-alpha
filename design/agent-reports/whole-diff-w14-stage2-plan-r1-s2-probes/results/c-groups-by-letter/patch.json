@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "        groups.len()\n    });",
+ "new": "        groups.iter().map(|g| format!(\"{:?}\", g.letter)).collect::<BTreeSet<_>>().len()\n    });"
+}

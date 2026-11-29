@@ -1,0 +1,11 @@
+--- a/crates/mr-codec/src/handout.rs
++++ b/crates/mr-codec/src/handout.rs
+@@ -278,7 +278,7 @@
+         // deadline guardrail at 600 s, so "can be handed out" was false.
+         Some(t) => format!("`mr current` offers no epoch of slot {slot}: {t}"),
+         None => format!(
+-            "FIXED or ETERNAL is not stored on this card: confirm the choice from the kit notes. For ETERNAL receiving or rollover, take the epoch for this slot from {}. For FIXED funds, keep the intended epoch and policy; `--accept-deadline`, if intentionally chosen, retries that same member, and other guardrails still apply (§7a).",
++            "to hand out a member of this slot, take its epoch from {}",
+             current_command(call, tip, slot)
+         ),
+     })

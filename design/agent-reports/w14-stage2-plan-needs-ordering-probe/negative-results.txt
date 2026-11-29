@@ -1,0 +1,4 @@
+('negative-person-major', 'compiled', 0, 'assertion run', 101)
+('negative-reverse-person', 'compiled', 0, 'assertion run', 101)
+('negative-wrong-witness', 'compiled', 0, 'assertion run', 101)
+('negative-wrong-quorum', 'compiled', 0, 'assertion run', 101)

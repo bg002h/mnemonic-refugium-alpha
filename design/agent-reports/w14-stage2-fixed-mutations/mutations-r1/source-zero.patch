@@ -1,0 +1,11 @@
+--- a/crates/mr-codec/src/handout.rs
++++ b/crates/mr-codec/src/handout.rs
+@@ -1209,7 +1209,7 @@
+     }
+     out.extend(crate::export::conf_note_lines(call.network));
+     if ev.axis().has_axis() && matches!(to, SweepTo::Current | SweepTo::Unknown) {
+-        out.push(format!("destination choice: FIXED or ETERNAL is not stored on this card. Before returning funds to this refuge, check its kit notes: FIXED keeps epoch {e}, slot {s}, and the same spending policy; ETERNAL may use the current epoch. If the choice is unknown, stop and confirm it. An address refusal is not permission to choose a later epoch or a different policy (§7a). For an ordinary owner/co-signer spend from a retired source card, §5f's live-card recovery destination takes precedence; never return funds to that retired card."));
++        out.push(format!("destination choice: FIXED or ETERNAL is not stored on this card. Before returning funds to this refuge, check its kit notes: FIXED keeps epoch 0, slot {s}, and the same spending policy; ETERNAL may use the current epoch. If the choice is unknown, stop and confirm it. An address refusal is not permission to choose a later epoch or a different policy (§7a). For an ordinary owner/co-signer spend from a retired source card, §5f's live-card recovery destination takes precedence; never return funds to that retired card."));
+     }
+     out.extend([
+         format!(

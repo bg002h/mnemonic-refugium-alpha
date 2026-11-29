@@ -1,0 +1,13 @@
+diff --git i/crates/mr-codec/src/kits/refuges.rs w/crates/mr-codec/src/kits/refuges.rs
+index 55eaf265..4e8b0cf8 100644
+--- i/crates/mr-codec/src/kits/refuges.rs
++++ w/crates/mr-codec/src/kits/refuges.rs
+@@ -1094,7 +1094,7 @@ pub(crate) fn refuge_views(
+                     })
+                     .collect(),
+                 revocable_gift: revocable_gift(card, roles, &ps, &r),
+-                seats,
++                seats: seats.into_iter().skip(1).collect(),
+                 alone: alone_rows(&ps, &r, &sets),
+                 needs: needs_rows(card, &ps, &r, &sets),
+                 creator: creator_verdict(card, creator, &r)?,

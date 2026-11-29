@@ -1,0 +1,59 @@
+{
+  "merge": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+  "prs": [
+    {
+      "pr": 127,
+      "head": "07029b4f6698c0b9f9429a572d95cd9c68a53cc4",
+      "head_in_merge_and_master": true,
+      "state_before": "MERGED",
+      "remote_head_deleted": true,
+      "remote_already_absent": false,
+      "after": {
+        "headRefOid": "07029b4f6698c0b9f9429a572d95cd9c68a53cc4",
+        "mergeCommit": {
+          "oid": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca"
+        },
+        "number": 127,
+        "state": "MERGED",
+        "url": "https://github.com/bg002h/mnemonic-refugium/pull/127"
+      },
+      "local_preserved": true
+    },
+    {
+      "pr": 125,
+      "head": "914b2db3d4bed3687a5920743fc3d84533a0ce0f",
+      "head_in_merge_and_master": true,
+      "state_before": "MERGED",
+      "remote_head_deleted": true,
+      "remote_already_absent": false,
+      "after": {
+        "headRefOid": "914b2db3d4bed3687a5920743fc3d84533a0ce0f",
+        "mergeCommit": {
+          "oid": "914b2db3d4bed3687a5920743fc3d84533a0ce0f"
+        },
+        "number": 125,
+        "state": "MERGED",
+        "url": "https://github.com/bg002h/mnemonic-refugium/pull/125"
+      },
+      "local_preserved": true
+    },
+    {
+      "pr": 126,
+      "head": "5166a22d4769e6d5efab45d473306674702f2f85",
+      "head_in_merge_and_master": true,
+      "state_before": "MERGED",
+      "remote_head_deleted": true,
+      "remote_already_absent": false,
+      "after": {
+        "headRefOid": "5166a22d4769e6d5efab45d473306674702f2f85",
+        "mergeCommit": {
+          "oid": "5166a22d4769e6d5efab45d473306674702f2f85"
+        },
+        "number": 126,
+        "state": "MERGED",
+        "url": "https://github.com/bg002h/mnemonic-refugium/pull/126"
+      },
+      "local_preserved": true
+    }
+  ]
+}

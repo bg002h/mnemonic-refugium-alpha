@@ -1,0 +1,16 @@
+$ /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/original-root-hot --exact w14s2_plan_root_hot --nocapture
+
+running 1 test
+test w14s2_plan_root_hot ... FAILED
+
+failures:
+
+failures:
+    w14s2_plan_root_hot
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.02s
+
+
+thread 'w14s2_plan_root_hot' (3333148) panicked at /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-hot-refusal-probe/original_root_hot.rs:96:5:
+assertion failed: supported public fixture must produce this known fact: Invalid([PlanIssue { code: InvalidTemplate, refuge: Some(PlanId(1000)), field: "refuges.template", input_index: Some(0), source: Some(PlanId(800)), line: Some(1), detail: "Miniscript is malleable" }])
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

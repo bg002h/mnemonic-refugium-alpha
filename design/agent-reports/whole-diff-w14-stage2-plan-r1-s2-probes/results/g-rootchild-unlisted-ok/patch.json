@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/graph.rs",
+ "old": "                        && used.contains(&group.id)\n                        && !holdings.iter().any(|h| h.contains(&group.id))",
+ "new": "                        && used.contains(&group.id)\n                        && false"
+}

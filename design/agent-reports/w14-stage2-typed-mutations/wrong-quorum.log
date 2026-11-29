@@ -1,0 +1,33 @@
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-mutations/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 36.30s
+────────────
+ Nextest run ID a3bd62f5-99ab-41dc-b5d6-16bf41a48b5d with nextest profile: default
+    Starting 1 test across 1 binary (1201 tests skipped)
+        FAIL [   0.285s] (1/1) mr-codec::codec_tests api::w14s2_typed_kitview_refuges
+  stdout ───
+
+    running 1 test
+    test api::w14s2_typed_kitview_refuges ... FAILED
+
+    failures:
+
+    failures:
+        api::w14s2_typed_kitview_refuges
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1201 filtered out; finished in 0.28s
+
+  stderr ───
+
+    thread '<unnamed>' panicked at crates/mr-codec/tests/api.rs:984:21:
+    assertion `left == right` failed
+      left: 2
+     right: 1
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+    thread 'api::w14s2_typed_kitview_refuges' panicked at crates/mr-codec/tests/api.rs:1864:10:
+    called `Result::unwrap()` on an `Err` value: Any { .. }
+
+────────────
+     Summary [   0.287s] 1 test run: 0 passed, 1 failed, 1201 skipped
+        FAIL [   0.285s] (1/1) mr-codec::codec_tests api::w14s2_typed_kitview_refuges
+error: test run failed

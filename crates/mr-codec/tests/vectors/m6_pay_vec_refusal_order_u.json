@@ -1,0 +1,18 @@
+{
+  "card": "mr1qzsqcfs274anyqyppqqxpxpgnxjakqqn88sqye53vk29397mk",
+  "decode": {
+    "main": {
+      "ok": false,
+      "refusal": "the header says U = 3 units, but the template has 2"
+    },
+    "signet": {
+      "ok": false,
+      "refusal": "the header says U = 3 units, but the template has 2"
+    }
+  },
+  "name": "m6_pay_vec_refusal_order_u",
+  "note": "a wrong U (step 4), a row resolve refuses (step 5), no delta (step 6): the U refusal",
+  "trace_rows": [
+    "m6_pay_vec_refusal_order"
+  ]
+}

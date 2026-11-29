@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-31",
+  "status": "specification accepted; final integration CI pending",
+  "reviewed_candidate": "8bd52aedea14f0c372cd702ab53ba7c6b2734172",
+  "runtime_baseline": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+  "reports": [
+    {
+      "slice": "s1",
+      "commit": "0d75e992",
+      "path": "design/agent-reports/w14-stage2-plan-spec-r2-s1.md",
+      "sha256": "2cd2786c065f2a34e0c57945512ba239f2b1deeff61b8ac928abc30157e776d5",
+      "counts": "0C/0I/0M/0N"
+    },
+    {
+      "slice": "s2",
+      "commit": "32636c84",
+      "path": "design/agent-reports/w14-stage2-plan-spec-r2-s2.md",
+      "sha256": "8f0bea179b5accc9c090580f282f991600466822509ae73c9ad666bc79caab0b",
+      "counts": "0C/0I/0M/0N"
+    }
+  ],
+  "report_commits_preserved_before_acceptance": true,
+  "all_agents_closed": true,
+  "normative_body_unchanged": true,
+  "unchanged_reviewed_input_paths": [
+    "ci/code-docs-exempt.txt",
+    "scripts/gate-w14s2-plan-spec.sh",
+    "scripts/w14s2-plan/check.py",
+    "scripts/w14s2-plan/oracle.rs",
+    "scripts/w14s2-plan/fixtures.json",
+    "scripts/api-stub/plan.rs",
+    "scripts/api-stub/lib_stub.rs",
+    "scripts/api-stub-check.sh",
+    "design/SPEC_mr_codec_api.md",
+    "design/SPEC_refugium_mr1.md",
+    "design/TRACE_mr_v0_1.md",
+    "design/FOLLOWUPS.md"
+  ],
+  "runtime_dependencies_workflows_unchanged": true,
+  "static_gate_exit": 0,
+  "static_log_sha256": "0982752e62d63b0081a1f09aa5c9a2b52c7c74385e3cb6b299ae91564fe6d462",
+  "compiled_evidence_reused": "w14-stage2-plan-spec-r1-response; compiled inputs unchanged, no rerun for status metadata",
+  "ci_candidate": {
+    "candidate": "8bd52aedea14f0c372cd702ab53ba7c6b2734172",
+    "checks": "10SUCCESS/1SKIP",
+    "skip": "macOS with same-workflow run decision SUCCESS",
+    "merge_check": "PASS",
+    "coordinator_evidence": "coordinator/evidence/w14-stage2-plan-spec-ci-8bd52aed/"
+  },
+  "deferred_minor": "w14-plan-spec-r1-trace-totals",
+  "not_accepted": "runtime analyzer, new-route proof, actual parity, GUI behavior; all four build debts remain owed"
+}

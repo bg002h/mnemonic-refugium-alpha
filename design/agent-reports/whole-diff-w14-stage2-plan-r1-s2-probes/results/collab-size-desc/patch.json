@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "for size in 1..=others.len() {",
+ "new": "for size in (1..=others.len()).rev() {"
+}

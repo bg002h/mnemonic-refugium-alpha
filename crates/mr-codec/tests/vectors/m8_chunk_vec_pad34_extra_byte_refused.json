@@ -1,0 +1,75 @@
+{
+  "chunk_headers": [
+    {
+      "chunk_set_id": "fcb4d",
+      "content_bytes": 41,
+      "count": 6,
+      "index": 0,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "fcb4d",
+      "content_bytes": 40,
+      "count": 6,
+      "index": 1,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "fcb4d",
+      "content_bytes": 40,
+      "count": 6,
+      "index": 2,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "fcb4d",
+      "content_bytes": 40,
+      "count": 6,
+      "index": 3,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "fcb4d",
+      "content_bytes": 40,
+      "count": 6,
+      "index": 4,
+      "ok": true,
+      "version": 15
+    },
+    {
+      "chunk_set_id": "fcb4d",
+      "content_bytes": 37,
+      "count": 6,
+      "index": 5,
+      "ok": true,
+      "version": 15
+    }
+  ],
+  "chunks": [
+    "mr1llj6dzsqqyyzq9qjtvywz2fds3cu5jmprj54qqxppcgsc97vyhfpkqd3h7fkdy4kyltp3tcgqyz26u3s32m6yq",
+    "mr1llj6dzs0z23equqrxee2gq06nwep3s8tpk0tl2fxy6nz56stc9hqx5n0wjkqq5s9u93v9fgq8ky66reeshumw",
+    "mr1llj6dzs4jn6pw7vjcm9vcmspqvfltse2mwth5zv5wu28rpdp9lmupqdugdknygdf97m9t9ncq7p2v6eltjpgh",
+    "mr1llj6dzslpd6d355yank4h34ylsknt659sv9vsx9grl0w82jl8s4vycuxv9hl3mkk4wjaqmqggph92rjqq4cwh",
+    "mr1llj6dz39lsp4n746k74drrrt75ect8k0unaga696w2r4r088ypvejalc6lhy8hw675aks2wgxwrmd97pgn5m5",
+    "mr1llj6dz3w3r05yp5c9aznl4q99kgqt26vgkdsdurcdtlfwe7xnrpcqmz0fcs2txan8cqcm3pfswj4k9tt"
+  ],
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "the chunks carry [41, 40, 40, 40, 40, 37] bytes, but a card of 238 bytes in 6 chunks is written as [40, 40, 40, 40, 40, 38], so no release writes it"
+    }
+  },
+  "name": "m8_chunk_vec_pad34_extra_byte_refused",
+  "note": "a chunk whose slice length is 0 or 3 mod 5 (pad 3 or 4) with one extra all-zero data symbol, read as one extra zero byte: refused at the slices or the recomputed id",
+  "repair": {
+    "exit": 2,
+    "refusal": "the chunks carry [41, 40, 40, 40, 40, 37] bytes, but a card of 238 bytes in 6 chunks is written as [40, 40, 40, 40, 40, 38], so no release writes it"
+  },
+  "trace_rows": [
+    "m8_chunk_vec_pad34_extra_byte_refused"
+  ]
+}

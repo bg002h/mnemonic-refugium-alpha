@@ -1,0 +1,11 @@
+--- a/crates/mr-codec/tests/w14s2_plan.rs
++++ b/crates/mr-codec/tests/w14s2_plan.rs
+@@ -1032,7 +1032,7 @@
+         ("wsh(multi(2,@0,@1,@2))", 3),
+         ("wsh(or_i(pk(@0),multi(2,@1,@2)))", 3),
+         ("wsh(and_v(v:pk(@0),or_i(pk(@1),pk(@2))))", 3),
+-        ("wsh(thresh(2,pk(@0),a:or_i(pk(@2),pk(@1)),s:pk(@3)))", 4),
++        ("wsh(thresh(2,pk(@0),a:or_d(pk(@2),pk(@1)),s:pk(@3)))", 4),
+     ] {
+         for pending_letter in [false, true] {
+             let mut req = complete.clone();

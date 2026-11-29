@@ -1,0 +1,114 @@
+diff --git a/crates/mr-sitting/src/session.rs b/crates/mr-sitting/src/session.rs
+index 8223836a8..7c4ef2286 100644
+--- a/crates/mr-sitting/src/session.rs
++++ b/crates/mr-sitting/src/session.rs
+@@ -222,7 +222,7 @@ impl Session<'_, '_> {
+     fn stopped(&mut self) -> u8 {
+         let code = self.wipe_ram(1);
+         if self.written {
+-            let t = wipe::st_end_04(self.inp.hand_back);
++            let t = wipe::st_end_04(self.inp.hand_back, false);
+             self.say(&t);
+         } else {
+             self.say(wipe::ST_END_03);
+@@ -422,8 +422,9 @@ impl Session<'_, '_> {
+                 continue 'show;
+             }
+             'check: loop {
++                let name = self.made[self.plates[i].key].name.clone();
+                 self.say(&format!(
+-                    "check plate {title}: type it as engraved, from the steel or the paper, not from memory: its 24 words or its ms1 string, then an empty line:"
++                    "{name}: check plate {title}: type it as engraved, from the steel or the paper, not from memory: its 24 words or its ms1 string, then an empty line:"
+                 ));
+                 let typed = self.read_block()?;
+                 let outcome = match parse_typed(&typed) {
+@@ -498,6 +499,8 @@ impl Session<'_, '_> {
+             mr_codec::root::entropy_plate_string(&m.entropy).expect("an entropy plate string"),
+         );
+         let name = m.name.clone();
++        let mut in_file = false;
++        let mut failed: Option<String> = None;
+         if self.ram.is_some() {
+             let p = Payload {
+                 network: self.inp.plan.network.clone(),
+@@ -509,7 +512,22 @@ impl Session<'_, '_> {
+             if let Some(ram) = &self.ram {
+                 // Writing I3 can fail (a full RAM disk): the screen still
+                 // shows the plate.
+-                let _ = ram.put("plates", &bytes);
++                match ram.put("plates", &bytes) {
++                    Ok(()) => in_file = true,
++                    Err(e) => {
++                        let mut hard: Vec<String> = Vec::new();
++                        ram.wipe_one("plates", &mut |t| hard.push(t.to_owned()));
++                        hard.push(format!(
++                            "warning: could not write the plates file ({e}); mr-sitting goes on"
++                        ));
++                        failed = Some(hard.join("\n"));
++                    }
++                }
++            }
++        }
++        if let Some(t) = failed {
++            for l in t.lines() {
++                self.say(l);
+             }
+         }
+         self.say(&name);
+@@ -533,7 +551,7 @@ impl Session<'_, '_> {
+                 .join(" "),
+         );
+         self.say(&grouped);
+-        if self.ram.is_some() {
++        if in_file {
+             self.say(&format!(
+                 "engrave plate {title} now from the plates file (its title: {title}), or write these words and the ms1 string on paper. Press Enter when the plate is done"
+             ));
+diff --git a/crates/mr-sitting/src/wipe.rs b/crates/mr-sitting/src/wipe.rs
+index 3131cc60e..ab906ed9d 100644
+--- a/crates/mr-sitting/src/wipe.rs
++++ b/crates/mr-sitting/src/wipe.rs
+@@ -113,6 +113,17 @@ impl Ram {
+         write_atomic(&self.dir.join(name), bytes)
+     }
+ 
++    /// Wipes one file of the folder if it is there (zeros, `fsync`,
++    /// unlink); a failure prints ST-HARD-02 through `say`.
++    pub fn wipe_one(&self, name: &str, say: &mut dyn FnMut(&str)) {
++        let p = self.dir.join(name);
++        if std::fs::symlink_metadata(&p).is_ok() {
++            if let Err(e) = zero(&p).and_then(|()| std::fs::remove_file(&p)) {
++                say(&hard_02(&e, &p));
++            }
++        }
++    }
++
+     /// The folder's path.
+     pub fn dir(&self) -> &Path {
+         &self.dir
+@@ -264,9 +275,14 @@ pub fn register_hand_back(p: PathBuf) {
+ pub const ST_END_03: &str = "mr-sitting: session stopped before the hand-back was written: the plates file is wiped and nothing is kept; run the plan again with new draws";
+ 
+ /// ST-END-04.
+-pub fn st_end_04(path: &Path) -> String {
++pub fn st_end_04(path: &Path, closing_due: bool) -> String {
++    let clause = if closing_due {
++        "; the closing check was not run"
++    } else {
++        ""
++    };
+     format!(
+-        "mr-sitting: session stopped: the hand-back {} is kept; the plates file is wiped; the closing check was not run",
++        "mr-sitting: session stopped: the hand-back {} is kept; the plates file is wiped{clause}",
+         path.display()
+     )
+ }
+@@ -334,7 +350,7 @@ fn stop_on_signal() -> ! {
+         let _ = std::fs::remove_file(l);
+     }
+     match hb {
+-        Some(p) => say(&st_end_04(&p)),
++        Some(p) => say(&st_end_04(&p, false)),
+         None => say(ST_END_03),
+     }
+     // SAFETY: ends the process at once; nothing is left to run.

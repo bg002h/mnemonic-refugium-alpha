@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "lockless |= opens_now && keys.is_subset(creator);",
+ "new": "lockless |= opens_now && !keys.is_disjoint(creator);"
+}

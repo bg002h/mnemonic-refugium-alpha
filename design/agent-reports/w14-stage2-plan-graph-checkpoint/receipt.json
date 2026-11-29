@@ -1,0 +1,32 @@
+{
+  "status": "incomplete graph/holder checkpoint; collaborator search scaffold and Needs fixture diagnosis remain",
+  "source_files": {
+    "crates/mr-codec/src/plan_analysis.rs": "f885af72b0f3b4ed73dfa0b613bbb59c70a6b256ec6016820aecd0f0ef61cb6f",
+    "crates/mr-codec/src/plan_analysis/normalize.rs": "480c026f16570e2f9e246436bfdb4aaae15c7dffb84a8d46ea9c279f2b957dac",
+    "crates/mr-codec/src/plan_analysis/paths.rs": "a3a7991869d4443f5ef148713ba67cc709e01781b0f60c848dfb53e0326834c6",
+    "crates/mr-codec/src/plan_analysis/graph.rs": "376826a62bff1d2d95f6f37473c441ea56bfce78acec2ac15a51c0e6a5cca211",
+    "crates/mr-codec/src/plan_analysis/holders.rs": "7925d61ccd543a64376566fc1fe16890a906495469224a395288ea1f55196395",
+    "crates/mr-codec/src/spending.rs": "a2ab51f45731acd2c476340e3e2344c403a52bb7c82062c7d84e8a6e165ff377",
+    "crates/mr-codec/src/kits/refuges.rs": "5279dfd535eec525efcbf7056078773c4454a9145832b92b697d1da056aa1ec8",
+    "crates/mr-codec/tests/w14s2_plan.rs": "11988246a6644ae06d89e468baabb3d280fa1ada207dad9e5ce293c0eaa25090"
+  },
+  "artifacts_uncompressed_sha256": {
+    "public-plan-graph-check.log.gz": "00edab283fc9598a4358386f43c29b77a9abb93d4eff43805a9a00ffe497bf1c",
+    "public-plan-graph-public.log.gz": "4d812824291af02bb05e7ffb69b2abd6dc0bdd33d001571298c9503a5df321fc",
+    "public-plan-graph-public.exit.gz": "eea8254c7500ba3de996aa8ad6af399183f04e17d4a8102fde539dbc93a90012"
+  },
+  "checks": "Rust1.85 locked workspace/tests check PASS before final neutral actual adapters; subsequent19public compilation/run succeeds",
+  "public": {
+    "run": 19,
+    "passed": 15,
+    "failed": 4,
+    "exit_code": 100,
+    "expected_unfinished": [
+      "w14s2_plan_collaborators",
+      "w14s2_plan_holds_not_alone",
+      "w14s2_plan_root_hot"
+    ],
+    "unexpected": "w14s2_plan_needs later path/person ordering fixture wsh(and_v(v:multi(2,@0,@1,@2),or_i(older(144),older(288)))) rejected Miniscript is malleable; diagnose without weakening normalization"
+  },
+  "not_claimed": "Later legs of failed rows; unchanged127 preservation after this new extraction; private budget RED; final proof/mutants/full gates/reviews"
+}

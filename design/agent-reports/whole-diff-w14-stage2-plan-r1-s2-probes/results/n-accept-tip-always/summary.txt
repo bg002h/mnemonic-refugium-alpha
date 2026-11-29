@@ -1,0 +1,3 @@
+## n-accept-tip-always
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_main_tip_refusal_needs_accept']
+     ['Summary [   0.821s] 46 tests run: 45 passed, 1 failed, 0 skipped']

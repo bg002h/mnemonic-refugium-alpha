@@ -1,0 +1,424 @@
+{
+ "A": [
+  [
+   "M1",
+   "`crates/mr-codec/src/bip85.rs:209: for i in [BIP85_PURPOSE, APP_BIP39, LANGUAGE_ENGLISH, 24] { -> ..., 12] {` (26/26 rows killed)"
+  ],
+  [
+   "M2",
+   "`crates/mr-codec/src/bip85.rs:218: for index in base..=last { -> for index in base + 1..=last {`"
+  ],
+  [
+   "M3",
+   "`crates/mr-codec/src/bip85.rs:221: if injected == Some(GrownMiss::KeyInvalid) { -> if false {`"
+  ],
+  [
+   "M4",
+   "`crates/mr-codec/src/bip85.rs:202: .checked_add(window - 1) -> .checked_add(window)`"
+  ],
+  [
+   "M5",
+   "`crates/mr-codec/src/bip85.rs:192: if coin > 1 { -> if coin > 2 {`"
+  ],
+  [
+   "M6",
+   "`crates/mr-codec/src/header.rs:757: w.write_bits(u64::from(y >> 5), 1); -> w.write_bits(0, 1);`"
+  ],
+  [
+   "M7",
+   "`crates/mr-codec/src/header.rs:1266: let y = low + if high { 32 } else { 0 }; -> let y = low;`"
+  ],
+  [
+   "M8",
+   "`crates/mr-codec/src/header.rs:1265: let high = read_bit(r, \"horizon\")?; -> let high = read_bit(r, \"horizon\")?; if high { return Err(Error::ReservedFlag(\"floor\")); }`"
+  ],
+  [
+   "M9",
+   "`crates/mr-codec/src/app/create.rs:2268: Some(y) if y > 63 => { -> Some(y) if y > 64 => {`"
+  ],
+  [
+   "M10",
+   "`crates/mr-cli/src/create.rs:242: (11 … 63; 10 is the default, -> (11 … 64; 10 is the default,`"
+  ],
+  [
+   "M11",
+   "`crates/mr-cli/src/child.rs:155: .map(|l| grown(&master, c, l)) -> .map(|l| grown(&master, 1 - c, l))`"
+  ],
+  [
+   "A1",
+   "no src mutation (it reads committed files; see below)"
+  ],
+  [
+   "A2",
+   "n/a"
+  ]
+ ],
+ "G": [
+  [
+   "G1",
+   "walk 2b: `crates/mr-codec/src/bip85.rs:200: let base = GROWN_BASE + GROWN_WINDOW * coin; -> let base = GROWN_BASE + 100 + GROWN_WINDOW * coin;` (fails at `fj1_guard.rs:767`, the bytes comparison). Stage-1 text: none; the row compares card bytes only, which no text change can move"
+  ],
+  [
+   "G2",
+   "walk 2b: `bip85.rs:200` as above (fails at `fj1_guard.rs:876`, the stdout comparison); text: `crates/mr-codec/src/error.rs:682: every letter of \\`--letters\\` matches -> every letter of --letters matches` (fails at `fj1_guard.rs:239`, `g_once`)"
+  ],
+  [
+   "G3",
+   "walk 2b: `bip85.rs:200` (fails at `fj2_guard.rs:88`, the stderr comparison); text: `error.rs:682` (fails at `g_once`)"
+  ],
+  [
+   "G4",
+   "walk 2b: `bip85.rs:200` (fails at `fj3_kits.rs:427`, the SHA-256 comparison); text: `error.rs:682` (fails at `g_once`)"
+  ]
+ ],
+ "C": [
+  [
+   "A",
+   "`crates/mr-codec/src/error.rs:682`: `` `mr child --check --network {net} --letters {letters} MR1_CARD` `` -> `` `mr child --check --network {net} MR1_CARD` `` (T8)"
+  ],
+  [
+   "B",
+   "`crates/mr-codec/src/error.rs:780`: the same change in the rehearsal line"
+  ],
+  [
+   "C",
+   "`crates/mr-codec/src/error.rs:411`: `` `mr child --network {network} --letters {letter}` `` -> `` `mr child --network {network}` ``"
+  ],
+  [
+   "D",
+   "`crates/mr-codec/src/chain_text.rs:1385`: `v.sort_unstable();` -> `v.reverse();` (`letters_csv`)"
+  ],
+  [
+   "E",
+   "`crates/mr-codec/src/root_procedures.in:141`: `LETTERS as at step 2,` -> `LETTERS as at step 1,`"
+  ],
+  [
+   "F",
+   "`root_procedures.in:165`: ``the `--letters` of the root's T8 line there,`` -> `the letters of the root's T8 line there,`"
+  ],
+  [
+   "G",
+   "`root_procedures.in:269`: `(LETTERS as in \"The first` -> `(LETTERS as at \"The first`"
+  ],
+  [
+   "H",
+   "`root_procedures.in:575`: `To tell the plates apart, run` -> `To tell plates apart, run`"
+  ],
+  [
+   "I",
+   "`root_procedures.in:572`: ``prints the words of `--letters` alone)`` -> ``… only)``"
+  ],
+  [
+   "J",
+   "`root_procedures.in:634`: ``(`--root-letters …` and`` -> ``(`--root-letters` and``"
+  ],
+  [
+   "K",
+   "`root_procedures.in:754`: `kit notes' rehearsal line gives for root N,` -> `notes' rehearsal line gives for root N,`"
+  ],
+  [
+   "L",
+   "`crates/mr-codec/src/error.rs:846`: `` `{} --grown none` `` -> `` `{}` `` (the later-card line)"
+  ]
+ ],
+ "P": [
+  [
+   "P1",
+   "mr-cli/src/create.rs:110: `requires = \"later_card\", ` -> (removed)"
+  ],
+  [
+   "P2",
+   "mr-codec/src/chain_text.rs:2192: `(1..=15).contains(&v)` -> `(1..=16).contains(&v)`"
+  ],
+  [
+   "P3",
+   "chain_text.rs:2184: `if list.trim().eq_ignore_ascii_case(\"none\")` -> `if list.eq_ignore_ascii_case(\"none\")`"
+  ],
+  [
+   "P4",
+   "chain_text.rs:2318: `if bare > 1 || (bare == 1 && values.len() > 1) {` -> `if bare > 1 {`"
+  ],
+  [
+   "P5",
+   "chain_text.rs:2332: `twice.first()` -> `twice.first().filter(|_| false)`"
+  ],
+  [
+   "P6",
+   "chain_text.rs:2345: `if let [n, m, ..] = holders[..]` -> `if let [n, m] = holders[..]`"
+  ],
+  [
+   "P7",
+   "chain_text.rs:2350: `(1..top).find(` -> `(2..top).find(`"
+  ],
+  [
+   "P8",
+   "mr-codec/src/app/create/rootrun.rs:132: `if first && !a.root_first_card {` -> `if first && !a.root_first_card && a.root_letters.is_empty() {`"
+  ],
+  [
+   "P9",
+   "chain_text.rs:2264: `m.values().flatten()` -> `m.values().take(1).flatten()`"
+  ],
+  [
+   "P10",
+   "chain_text.rs:1993: `Copy the values again` -> `Copy the letters again`"
+  ],
+  [
+   "P11",
+   "chain_text.rs:2161: `prints each root's move check` -> `prints the root's move check`"
+  ],
+  [
+   "P12",
+   "chain_text.rs:2166: `your old roots made` -> `your old root made`"
+  ],
+  [
+   "P13",
+   "chain_text.rs:2369: `text.trim().eq_ignore_ascii_case` -> `text.eq_ignore_ascii_case`"
+  ],
+  [
+   "P14",
+   "chain_text.rs:2378: ``\"give `none`, as`` -> `\"give none, as`"
+  ],
+  [
+   "P15",
+   "rootrun.rs:176: `if a.grown.len() > 1 {` -> `if a.grown.len() > 2 {`"
+  ],
+  [
+   "P16",
+   "chain_text.rs:2192: `(1..=15).contains(&v)` -> `(1..=14).contains(&v)`"
+  ],
+  [
+   "P17",
+   "rootrun.rs:167: `&& a.root_letters.is_empty() {` -> `&& a.root_letters.is_empty() && a.grown.len() < 2 {`"
+  ],
+  [
+   "P18",
+   "create.rs:110: `value_name = \"[N:]L,…\"` -> `value_name = \"L,…\"`"
+  ],
+  [
+   "P19",
+   "chain_text.rs:1993 (as w14s1_at87c_text)"
+  ],
+  [
+   "P20",
+   "chain_text.rs:2009: `` again with its `--root-letters` values as printed`` -> `again with its values as printed`"
+  ],
+  [
+   "P21",
+   "chain_text.rs:2009 (as above)"
+  ],
+  [
+   "P22",
+   "chain_text.rs:2161 (as w14s1_flag_root_letters_help)"
+  ],
+  [
+   "P23",
+   "chain_text.rs:2166 (as w14s1_root_letters_needed_text)"
+  ],
+  [
+   "P24",
+   "chain_text.rs:1884: `` with the `--root-letters` values of the line`` -> `` with the `--root-letters` letters of the line``"
+  ],
+  [
+   "P25",
+   "chain_text.rs:1884 (as above)"
+  ],
+  [
+   "P26",
+   "chain_text.rs:2056: `--letters {} {tail}` -> `--letters {}  {tail}` (two spaces)"
+  ],
+  [
+   "P27",
+   "chain_text.rs:2056 (as above)"
+  ],
+  [
+   "P28",
+   "mr-codec/src/error.rs:682: `--network {net} --letters {letters} MR1_CARD` -> `--network {net} MR1_CARD`"
+  ],
+  [
+   "P29",
+   "rootrun.rs:174: `Err(text) => return Err(Failure::usage(text)),` -> `Err(text) => return Err(Failure::fail(text)),`"
+  ]
+ ],
+ "K": [
+  [
+   "K1",
+   "`crates/mr-codec/src/chain_text.rs:2009: root-made seats {s}; -> root-made seats {s}:`"
+  ],
+  [
+   "K2",
+   "`crates/mr-codec/src/chain_text.rs:2022: if n == 1 -> if n <= 2`"
+  ],
+  [
+   "K3",
+   "`crates/mr-codec/src/kits.rs:3278: out.push(error::later_card_line(&roots)); -> // out.push(error::later_card_line(&roots));`"
+  ],
+  [
+   "K4",
+   "`crates/mr-codec/src/kits.rs:3137: if r.role == Role::Creator && !card.later_card_roots.is_empty() -> if !card.later_card_roots.is_empty()`"
+  ],
+  [
+   "K5",
+   "`crates/mr-codec/src/chain_text.rs:2061: .join(\"; \") -> .join(\", \")`"
+  ],
+  [
+   "K6",
+   "`crates/mr-codec/src/app/create/chainrun.rs:2333: .filter(|(_, l)| !l.is_empty()) -> .filter(|(_, _l)| true)`"
+  ],
+  [
+   "K7",
+   "`crates/mr-codec/src/chain_text.rs:2088: root_commands(roots, network, \"MR1_CARD\") -> root_commands(roots, network, \"MR1_CARD \")`"
+  ],
+  [
+   "K8",
+   "`crates/mr-codec/src/chain_text.rs:1487: v.push(rl.flags()); -> v.push(rl.values().join(\",\"));`"
+  ],
+  [
+   "K9",
+   "`crates/mr-codec/src/fold_j_pages.in:90: (`--root-letters …` and `--grown none`) -> (`--root-letters …`)`"
+  ],
+  [
+   "K10",
+   "`crates/mr-codec/src/fold_j_pages.in:135: (`--root-letters …` and `--grown none`) -> (`--root-letters …`)`"
+  ],
+  [
+   "K11",
+   "`crates/mr-codec/src/app/create/chainrun.rs:2328: kept_root_letters(&letters, &card.seat_letters) -> letters.clone()`"
+  ],
+  [
+   "K12",
+   "`crates/mr-codec/src/error.rs:846: as printed: `{} --grown none` -> as printed: `{}`` (also kits.rs:3278 above)"
+  ],
+  [
+   "K13",
+   "`crates/mr-codec/src/chain_text.rs:2077: take out each root plate below in turn -> take out each root plate in turn`"
+  ],
+  [
+   "K14",
+   "`crates/mr-codec/src/chain_text.rs:2056: `mr child --check --network {network} --letters -> `mr child --network {network} --check --letters`"
+  ],
+  [
+   "K15",
+   "`crates/mr-codec/src/chain_text.rs:2088: (as successor_rehearsal_line_per_root)`"
+  ],
+  [
+   "K16",
+   "`crates/mr-codec/src/app/create/chainrun.rs:2328: (as fj2_child_at27_addendum)`"
+  ],
+  [
+   "K17",
+   "`crates/mr-codec/src/chain_text.rs:2087: each root plate named here in turn -> each root plate in turn`"
+  ],
+  [
+   "K18",
+   "`crates/mr-codec/src/chain_text.rs:2061: (as at28_per_root)`"
+  ],
+  [
+   "K19",
+   "`crates/mr-codec/src/app/create/chainrun.rs:2333: (as at28_root_off_card_not_named)`"
+  ],
+  [
+   "K20",
+   "`crates/mr-codec/src/root_procedures.in:633: give `create` on each the flags of the line -> … of the lines`"
+  ]
+ ],
+ "S": [
+  [
+   "C",
+   "`crates/mr-codec/src/lost_text.rs:775: prints each root's move check -> prints the root's move check`"
+  ],
+  [
+   "D",
+   "`crates/mr-codec/src/chain_text.rs:2497: the command's last `--root-letters` value -> the command's first `--root-letters` value`"
+  ],
+  [
+   "E",
+   "`crates/mr-codec/src/lost_text.rs:606: of this set's newest card, as printed -> of this set's cards, as printed`"
+  ],
+  [
+   "F",
+   "`crates/mr-codec/src/chain_text.rs:2077: take out each root plate below in turn -> take out each root plate in turn`"
+  ],
+  [
+   "B",
+   "`crates/mr-codec/src/chain_text.rs:2288: \"{n}:{}\", -> \"{}\",`"
+  ],
+  [
+   "A",
+   "`crates/mr-codec/src/chain_text.rs:2285: .iter() -> .iter().rev()`"
+  ]
+ ],
+ "V": [
+  [
+   "V1",
+   "crates/mr-codec/src/chain_text.rs:2264: `m.values().flatten()` -> `m.values().take(1).flatten()`"
+  ],
+  [
+   "V2",
+   "crates/mr-cli/src/lost_or_stolen.rs:541: `if a.grown.len() > 1 {` -> `if a.grown.len() > 2 {`"
+  ],
+  [
+   "V3",
+   "crates/mr-codec/src/lost_text.rs:101: `give the \\`--root-letters\\` values` -> `give \\`--root-letters\\` values`"
+  ],
+  [
+   "V4",
+   "crates/mr-codec/src/lost_text.rs:189: `copy the values again (the` -> `copy the letters again (the`"
+  ],
+  [
+   "V5",
+   "crates/mr-codec/src/lost_text.rs:606: `run this again adding the \\`--root-letters\\`` -> `run this again adding \\`--root-letters\\``"
+  ],
+  [
+   "V6",
+   "crates/mr-cli/src/lost_or_stolen.rs:51: `value_name = \"none\"` -> `value_name = \"NONE\"`"
+  ],
+  [
+   "V7",
+   "crates/mr-codec/src/fold_j_pages.in:199: `always add the \\`--root-letters\\` values` -> `always add \\`--root-letters\\` values`"
+  ],
+  [
+   "V8",
+   "crates/mr-codec/src/fold_j_pages.in:289: `LETTERS\\` being the \\`--root-letters\\`` -> `LETTERS\\` being \\`--root-letters\\``"
+  ],
+  [
+   "V9",
+   "crates/mr-codec/src/fold_j_pages.in:345: `(\\`--root-letters LETTERS\\` being the` -> `(\\`--root-letters LETTERS\\` being`"
+  ],
+  [
+   "V10",
+   "crates/mr-codec/src/fold_j_pages.in:398: `\"later-card flags FLAGS\"` -> `\"later-card flags FLAG\"`"
+  ],
+  [
+   "V11",
+   "lost_text.rs:606 (as the gone seat's row)"
+  ],
+  [
+   "V12",
+   "lost_text.rs:606"
+  ],
+  [
+   "V13",
+   "crates/mr-cli/src/lost_or_stolen.rs:47: `value_name = \"[N:]L,…\"` -> `value_name = \"L,…\"`"
+  ],
+  [
+   "V14",
+   "lost_or_stolen.rs:47 (as above)"
+  ],
+  [
+   "V15",
+   "lost_text.rs:101 (as w14s1_at34_text)"
+  ],
+  [
+   "V16",
+   "lost_text.rs:189 (as w14s1_at87_text)"
+  ],
+  [
+   "V17",
+   "lost_text.rs:189"
+  ],
+  [
+   "V18",
+   "lost_text.rs:101"
+  ]
+ ]
+}

@@ -1,0 +1,174 @@
+planowned: applied 11 part(s)
+== D
+plan-edits: applied 14 edit(s) of step D to 13 file(s)
+== R M
+plan-edits: applied 7 edit(s) of step R to 3 file(s)
+== R L
+plan-edits: applied 2 edit(s) of step R to 2 file(s)
+== R V
+plan-edits: applied 3 edit(s) of step R to 2 file(s)
+== E V
+plan-edits: applied 1 edit(s) of step E to 1 file(s)
+== R O
+plan-edits: applied 2 edit(s) of step R to 2 file(s)
+== E O
+plan-edits: applied 1 edit(s) of step E to 1 file(s)
+== R G
+plan-edits: applied 3 edit(s) of step R to 2 file(s)
+== R S
+plan-edits: applied 25 edit(s) of step R to 2 file(s)
+== E S
+plan-edits: applied 2 edit(s) of step E to 1 file(s)
+== R H
+plan-edits: applied 20 edit(s) of step R to 2 file(s)
+== R K
+plan-edits: applied 11 edit(s) of step R to 7 file(s)
+== E K
+plan-edits: applied 14 edit(s) of step E to 2 file(s)
+== R P
+plan-edits: applied 12 edit(s) of step R to 5 file(s)
+== E P
+plan-edits: applied 1 edit(s) of step E to 1 file(s)
+capture exit 0
+total 12
+-rw-r--r-- 1 bcg bcg 8716 Oct 18 03:59 kits.json
+02002d3a8dc18cb562a27e58693a880cdc8cc7064abdcd8aee64f550e37f0a56  crates/mr-cli/tests/fj3_base/kits.json
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.878s] 4194 tests run: 3999 passed, 195 failed, 36 skipped
+4134 rows with a Quote column: 3513 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+== GREEN M
+plan-edits: applied 42 edit(s) of step M to 10 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.217s] 4194 tests run: 4014 passed, 180 failed, 36 skipped
+4134 rows with a Quote column: 3513 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before M that fail: none
+other failing tests: none
+later rows failing: 180
+step-ok
+== GREEN L
+plan-edits: applied 2 edit(s) of step L to 1 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.470s] 4194 tests run: 4015 passed, 179 failed, 36 skipped
+4134 rows with a Quote column: 3513 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before L that fail: none
+other failing tests: none
+later rows failing: 179
+step-ok
+== GREEN V
+plan-edits: applied 11 edit(s) of step V to 9 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.469s] 4194 tests run: 4053 passed, 141 failed, 36 skipped
+4134 rows with a Quote column: 3513 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before V that fail: none
+other failing tests: none
+later rows failing: 141
+step-ok
+== GREEN O
+plan-edits: applied 2 edit(s) of step O to 2 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  86.057s] 4194 tests run: 4083 passed, 111 failed, 36 skipped
+4134 rows with a Quote column: 3513 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before O that fail: none
+other failing tests: none
+later rows failing: 111
+step-ok
+== GREEN G
+plan-edits: applied 3 edit(s) of step G to 3 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.592s] 4194 tests run: 4113 passed, 81 failed, 36 skipped
+4134 rows with a Quote column: 3513 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before G that fail: none
+other failing tests: none
+later rows failing: 81
+step-ok
+== GREEN S
+plan-edits: applied 3 edit(s) of step S to 3 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.598s] 4194 tests run: 4142 passed, 52 failed, 36 skipped
+4134 rows with a Quote column: 3513 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before S that fail: none
+other failing tests: none
+later rows failing: 52
+step-ok
+== GREEN H
+plan-edits: applied 3 edit(s) of step H to 3 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.982s] 4194 tests run: 4158 passed, 36 failed, 36 skipped
+4134 rows with a Quote column: 3513 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before H that fail: none
+other failing tests: none
+later rows failing: 36
+step-ok
+== GREEN K
+plan-edits: applied 20 edit(s) of step K to 20 file(s)
+build exit 0
+vectors exit 0
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.925s] 4194 tests run: 4175 passed, 19 failed, 36 skipped
+4134 rows with a Quote column: 3513 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before K that fail: none
+other failing tests: none
+later rows failing: 19
+step-ok
+== GREEN P
+plan-edits: applied 17 edit(s) of step P to 5 file(s)
+fold-j exit 0
+b39cc9e3ca69ec95ded1e97d35f0e17a7d3f0d2064ae8ded4de0919290bea902  crates/mr-codec/src/fold_j_pages.in
+05dd9865cb754ac904daf168e6f891bc283ea21817df143187ae91effb06c941  target/gate/P-pages.txt
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 0
+     Summary [  86.063s] 4196 tests run: 4196 passed, 34 skipped
+4134 rows with a Quote column: 3513 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before P that fail: none
+other failing tests: none
+later rows failing: 0
+step-ok

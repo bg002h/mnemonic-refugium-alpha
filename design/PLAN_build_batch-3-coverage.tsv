@@ -1,0 +1,147 @@
+quote	section	row or owner
+no wire change, no card or set id changes	§13 Status	step 8: the full suite (gate step 2) keeps every card and set id vector
+the toolkit manual's `mr` chapter changes in lockstep at build, Build impact (8)	§13 Status	step 7
+Built by one plan and one build of its own, before W-14 stage 2's build	§13 Status	not this plan's: coordinator (sequencing)
+This section owns AT4's and AT5's passphrase clauses	§13 Status	not this plan's: W-14 stage 2 spec
+no `--role` text changes	§13 Status	step 8: the full suite (gate step 2) keeps every `--role` text a test pins
+Settled there and not reopened here	§13 What binds it	not this plan's: spec provenance
+A label's value ties the same chain key on the positional card	§13 items	b3_extra_plate_later_card_runs
+addenda only, a successor re-minting every extra plate	§13 items	covered by b3_extra_plate_later_card_runs
+AT5's passphrase route at a seat with no declared fingerprint	§13 items	b3_at5_unchecked_text
+AT4's kept-record route	§13 items	b3_at4_kept_record_runs
+`upgrade`'s unsearched `--funded-address` remedies	§13 items	b3_upgrade_funded_unsearched_key_text
+`verify`'s parentage text at the other coin type	§13 items	b3_verify_hot_key_coin_text
+The tip in a rerun: §7 `--network` *The tip in a rerun* and §4	§13 items	b3_rerun_tip_create_text
+Not in this section's text: the architect's (2), Minor, and its "Also"	§13 items	not this plan's: FOLLOWUPS mr-batch-3-grade-deferred-minors (plan §3)
+a `--seat-check` value naming a card C other than the positional card P, that matches both halves at C's seat @i	§13 item (1) (i)	b3_extra_plate_later_card_runs
+ties P's seat @i for the run when P gives seat @i the letter and origin path C gives it and the run fills P's seat @i with K (the same xpub)	§13 item (1) (i)	b3_extra_plate_later_card_runs
+`verify` prints "seat @<i>: filled by plate <k>, tied by `--seat-check`" in place of today's	§13 item (1) (i)	b3_extra_plate_later_card_runs
+its last line is "verify: passed" where no seat is left untied	§13 item (1) (i)	b3_extra_plate_later_card_runs
+`address` prints its address, exit 0	§13 item (1) (i)	b3_extra_plate_later_card_runs
+`member` prints its output, exit 0, with "seat @<i>: filled by plate <k>, tied by `--seat-check`"	§13 item (1) (i)	b3_extra_plate_later_card_for_spend_runs
+A value at a seat of another number, letter or path, or filled with another key, ties nothing at P	§13 item (1) (ii)	covered by b3_extra_plate_later_card_guards (another key; the same key at another number, letter or path is not reachable on one chain)
+`member` and `address` check every value that names another card given (`seat::other_cards_checks`) before they seat P (`seat::run`)	§13 item (1) (iii)	b3_extra_plate_later_card_guards
+the texts `verify` prints today (measured), before P's untied refusal	§13 item (1) (iii)	b3_extra_plate_later_card_guards
+A value naming no card given keeps today's warning	§13 item (1) (iv)	b3_extra_plate_later_card_guards
+`export` is unchanged	§13 item (1)	b3_extra_plate_later_card_export_unchanged
+Every AT5 line prints, after the record route and, where printed, the hot-parent clause	§13 item (3a)	b3_at5_unchecked_text
+<FP_SEATS> as AT4 fills it ("none" on COnA, "@0 and @2" on COA, "@0 and @3" on fold J1's A, "@0, @1, @2 and @3" on SA, "@0, @1 and @2" on S)	§13 item (3a)	covered by b3_at5_unchecked_text, fj1_add_at5_text, fj1_succ_at4_at5
+`mr member` itself is unchanged: the clause changes what the holder is told to give	§13 item (3a)	covered by b3_at5_unchecked_runs
+among <FP_SEATS>: "SEAT=RECORD" with RECORD a new export (today's route)	§13 item (4)	covered by p13s_at4_passphrase_runs
+not among <FP_SEATS>, this kit keeping its device record	§13 item (4)	b3_at4_kept_record_runs
+without the latter, `mr verify` is refused "mr: seat @2 is not confirmed: …", exit 1, measured	§13 item (4)	b3_at4_kept_record_runs
+not among <FP_SEATS>, this kit keeping no record of it: no address here with that seed (the stop, kept)	§13 item (4)	covered by b3_at4_kept_record_text, p13s_at4_passphrase_unchecked_runs
+The `mr verify`, `--seat-check` and `mk encode` steps after it are today's	§13 item (4)	covered by b3_at4_kept_record_runs
+The kept records stay kept (review r1 I-1)	§13 item (4)	b3_at4_kept_record_text
+AT4's last instruction keeps none of these with this kit's seeds except each device record this kit kept before this run	§13 item (4)	b3_at4_kept_record_text
+Past 6 seats, a `--funded-address` witness, no seating fitting, some seat's key from `--keys`	§13 item (5)	b3_upgrade_funded_unsearched_key_text
+two seats could swap keys: "the rule's seating derives this address at no index 0 to 999 of either chain, and other seatings of these keys were not searched (more than 6 seats): check `--keys`' `@i=` bindings, `--funded-address`, `--index` and that `--keys` holds this wallet's keys	§13 item (5)	b3_upgrade_funded_unsearched_key_text
+no two seats could swap keys: the same without "`--keys`' `@i=` bindings, "	§13 item (5)	b3_upgrade_funded_unsearched_key_text
+Every seat's key the md1's or the hot child's: today's two texts	§13 item (5)	b3_upgrade_funded_unsearched_md1_keys_text
+The searched `--funded-address` form and every other remedy are today's	§13 item (5)	covered by jf16_upgrade_unsearched_seatings_said (its descriptor-witness leg) and the full suite (gate step 2)
+The pointer is formatted from `error::SEAT_KEY_POINTER`, never written as a literal	§13 item (5)	step 4: a code rule, read by the whole-diff review
+`verify`'s parentage refusal of a `--hot-key` record at the other coin type's required path reads	§13 item (6)	b3_verify_hot_key_coin_text
+`create`'s text and every other parentage refusal are today's	§13 item (6)	covered by jf8_pr64_14_a_record_at_the_other_coin_types_path_is_named_so, jf8_pr64_14_a_path_no_network_uses_keeps_the_plain_text, pr51_check_d_two_records_one_path_refused
+gives the texts (a) to (d) and the verbs that print them; every exit code is today's	§13 item (7)	covered by b3_rerun_tip_read_text, b3_rerun_tip_coin_warning_text, b3_rerun_tip_export_runs
+(a) `current` takes the tip form of the coin-type warning (d)	§13 B3-MD1	b3_rerun_tip_coin_warning_text
+`member --for-spend` takes the tip form as `member` does	§13 B3-MD1	b3_rerun_tip_read_text
+and `lost-or-stolen` (no tip check) keep the bare forms	§13 B3-MD1	b3_rerun_tip_bare_verbs_text
+the TLV-keyed card's refusal with `--network` not given keeps its text	§13 B3-MD1	covered by pr35_tlv_handout_vec_partly_keyed_refused, pr35_tlv_handout_vec_fully_keyed_refused
+(c) As (a), and `export` takes the tip form when its run is given `--height` and `--time`, the bare form otherwise	§13 B3-MD1	b3_rerun_tip_export_runs
+`export`'s bare rerun with the run's own tip narrows its default scan, exit 0 (measured)	§13 B3-MD1	b3_rerun_tip_export_runs
+Red by design at this PR's head: none	§13 Tests that change	step 0: the base's suite passes whole (gate step 2)
+Item (1): none (the architect's simulation: every test passes)	§13 Tests that change	step 3: the full suite at GREEN 3 (gate step 2)
+`p13s_items`' `p13s_at4_text` (its `S2_AT4` constant takes §5d AT4's new passphrase clause	§13 Tests that change	p13s_at4_text
+`s2_verify_words`' anchor	§13 Tests that change	covered by p13s_at4_passphrase_runs, p13s_at4_passphrase_unchecked_runs
+`fj1_add`'s `fj1_add_at5_text`, whose two `at5(…)` calls gain the last argument `&[0, 3]` (A) and `&[0, 1, 2, 3]` (SA)	§13 Tests that change	fj1_add_at5_text
+`fj1_succ`'s `fj1_succ_at4_at5`, whose `at5(…)` call gains `&[0, 1, 2]`	§13 Tests that change	fj1_succ_at4_at5
+four hashes change and no other	§13 Tests that change	fj3_kit_outputs_gain_only_j3_lines
+`jf_items`' `jf16_upgrade_unsearched_seatings_said`, whose first funded `has` becomes	§13 Tests that change	jf16_upgrade_unsearched_seatings_said
+`jf16_upgrade_unsearched_bindings_hint_gated`, whose funded `has` becomes	§13 Tests that change	jf16_upgrade_unsearched_bindings_hint_gated
+`jf8_pr64_14_a_testnet_record_on_a_mainnet_run_is_named_so`, whose expected error becomes	§13 Tests that change	jf8_pr64_14_a_testnet_record_on_a_mainnet_run_is_named_so
+`jf8_pr64_14_a_mainnet_record_on_a_test_network_run_names_mainnet`, whose `ends_with` becomes	§13 Tests that change	jf8_pr64_14_a_mainnet_record_on_a_test_network_run_names_mainnet
+(`create`'s) are unchanged	§13 Tests that change	covered by jf8_pr64_14_a_path_no_network_uses_keeps_the_plain_text, pr51_check_d_two_records_one_path_refused, jf8_pr64_14_a_record_at_the_other_coin_types_path_is_named_so
+`jf6_m_ab_n1_create_names_both_remedies_when_the_network_is_in_doubt`, whose `has` becomes	§13 Tests that change	jf6_m_ab_n1_create_names_both_remedies_when_the_network_is_in_doubt
+`jf8_pr63_9a_export_reruns_once_on_stderr_and_keeps_the_tail_on_stdout`, whose `RERUN_TEST`, in the stderr warning and in the stdout seat line	§13 Tests that change	jf8_pr63_9a_export_reruns_once_on_stderr_and_keeps_the_tail_on_stdout
+The tests that build a library text directly keep their expected texts, today's bare forms	§13 Tests that change	covered by jf10_coin_type_warns_not_refuses, m10a_seat_set_aside_print, jf10_check_card_network_cases
+Unchanged, as the bare forms' controls	§13 Tests that change	covered by jf6_m_ab_n1_verify_names_both_remedies_when_the_network_is_in_doubt, pr54_export_coin_type_warning_tagged_per_card
+every other test that pins a rerun text holds today's text as a substring of the new one	§13 Tests that change	step 6c: the full suite at GREEN 6c (gate step 2)
+in the new file `crates/mr-cli/tests/b3_items.rs`	§13 TRACE	step 1: the file and its `all.rs` line (every_test_file_is_listed)
+every printed command a row's rule prints is run by a row ("run what you print")	§13 TRACE	step 8: trace-runs-check.py (gate step 9)
+owed a re-quote by the build (Build impact (9))	§13 TRACE	step 2: the re-quote (and step 5's), gate step 10
+each with an owed "test not found" line in `scripts/trace-runs-allowlist.txt`	§13 TRACE	step 8: none left (gate step 10)
+the seats each ties, with their seat number, letter, origin path and xpub	§13 Build impact (1)	b3_extra_plate_later_card_runs
+`address` and `member` call `other_cards_checks` before `seat::run` (item (1) (iii))	§13 Build impact (1)	b3_extra_plate_later_card_guards
+mr-codec `chain_text::at5` gains a last parameter `fp_seats: &[u8]`	§13 Build impact (2)	fj1_add_at5_text
+with `f != Fingerprint::default()`, ascending, the list it passes to `at4`	§13 Build impact (2)	b3_at5_unchecked_text
+`chain_text::at4` prints §5d AT4's new passphrase clause; its signature is unchanged	§13 Build impact (3)	b3_at4_kept_record_text
+"<k>" being `check_keys` without its leading "check "; without `from_keys`, today's	§13 Build impact (4)	covered by b3_upgrade_funded_unsearched_key_text, b3_upgrade_funded_unsearched_md1_keys_text
+gains `pub fn verify_hot_key_coin_remedy(coin: Option<u32>) -> &'static str`	§13 Build impact (5)	b3_verify_hot_key_coin_text
+`hot_key_coin_remedy` and `coin_remedy` keep their other callers	§13 Build impact (5)	covered by jf8_pr64_14_a_record_at_the_other_coin_types_path_is_named_so
+each give §7 `--network`'s tip form (texts (a) to (d)) in `create`, `upgrade`, `address`, `member` (every form) and `current`	§13 Build impact (6)	covered by b3_rerun_tip_create_text, b3_rerun_tip_read_text, b3_rerun_tip_coin_warning_text
+and in `export` when its run is given `--height`, and today's text in every other verb and in `export` without `--height`	§13 Build impact (6)	covered by b3_rerun_tip_export_runs, b3_rerun_tip_bare_verbs_text
+`without_rerun` strips both forms of (a) to "on mainnet" or "on a test network"	§13 Build impact (6)	covered by b3_rerun_tip_read_text (XM: the tail dropped)
+`is_rerun_note` still matches (c)'s tip form	§13 Build impact (6)	covered by jf8_pr63_9a_export_reruns_once_on_stderr_and_keeps_the_tail_on_stdout
+The TLV refusal (`Error::TlvHandoutNetworkNotGiven`) is unchanged	§13 Build impact (6)	covered by pr35_tlv_handout_vec_fully_keyed_signet_handed_out, pr35_tlv_handout_vec_partly_keyed_refused
+Every test of *Tests that change* is rewritten to its new value, none deleted	§13 Build impact (7)	step 6c: Build impact (7) closed (the steps' REDs and golden 1)
+**What `create` prints for a later card**, AT4's and AT5's text blocks and the paragraph after them	§13 Build impact (8)	step 7
+the chapter's doc-flag-lint and its mutation test run as CI does	§13 Build impact (8)	step 7: the toolkit's manual workflow; gate step 14
+`ci/toolkit-manual.rev` moves to toolkit master once that toolkit PR merges (the landing's)	§13 Build impact (8)	not this plan's: the landing (coordinator, plan §10)
+No `mr --help` text and no `mr procedure` page changes	§13 Build impact (8)	step 8: the full suite (gate step 2) keeps every help and procedure test
+this section's 17 rows are the build's RED rows, GREEN in the same build	§13 Build impact (9)	step 8: every row PASS (gate step 3)
+the 2 rows whose quotes this PR strands are re-quoted and their entries dropped	§13 Build impact (9)	step 2 and step 5: TRACE edits (gate step 10)
+is rewritten to name `b3_verify_hot_key_coin_text`	§13 Build impact (9)	step 5: TRACE edit
+dropped by the GREEN as that FOLLOWUP says	§13 Build impact (9)	step 8: none left (gate step 10)
+its status, items, must-decides, errata E61 and Build impact are in §13	preamble	not this plan's: spec bookkeeping
+its rerun naming the tip (text (a) of §7 `--network` *The tip in a rerun*)	§4 Admission	b3_rerun_tip_create_text
+keeps errata E56 R6-3's hint, its second remedy naming the tip (text (b) there)	§4 Admission	b3_rerun_tip_create_text
+in `create` the part after "this record's path" reads instead	§5c (d)	covered by jf8_pr64_14_a_record_at_the_other_coin_types_path_is_named_so
+in `verify`'s parentage check, which takes no tip	§5c (d)	b3_verify_hot_key_coin_runs
+export every `--hot-key` record again on mainnet and rerun with `--network main`" (a record at coin type 0)	§5c (d)	b3_verify_hot_key_coin_text
+export every `--hot-key` record again on it and rerun with `--network signet`, `--network testnet` or `--network regtest`" (coin type 1)	§5c (d)	b3_verify_hot_key_coin_text
+ties, for the run, the positional card's seat of the same number, letter and origin path (the same chain key, *Kit sheets of a later card*) where the run fills it with the same key	§5d chain run	b3_extra_plate_later_card_runs
+so that value ties the plate on every addendum that keeps the seat	§5d chain run	b3_extra_plate_later_card_runs
+`member` and `address` check the other cards' values before the positional card's untied refusal, so a value that differs is refused by its half	§5d chain run	b3_extra_plate_later_card_guards
+the seats whose master fingerprint this card declares, where a record's passphrase is checked, are <FP_SEATS>	§5d AT4	b3_at4_kept_record_text
+RECORD is instead the device record this kit keeps for that seat, never a new export	§5d AT4	b3_at4_kept_record_text
+"SEAT=RECORD" is added the same way, with its kept record, for every other seat not among them that this kit's seeds fill	§5d AT4	b3_at4_kept_record_runs
+a card without fingerprints asks the creator's kit to keep every seat's device record	§5d AT4	b3_at4_kept_record_text
+where this kit keeps no record of such a seat, take no address here with that seed, since `mr address` takes no passphrase yet	§5d AT4	b3_at4_kept_record_text
+keep none of these with this kit's seeds except each device record this kit kept before this run: keep it as before, for the next `mr address`, `mr verify` and `mr member` run	§5d AT4	b3_at4_kept_record_text
+so there the clause takes only the device record the creator's kit keeps, and stops without one	§5d AT4 rationale	b3_at4_kept_record_runs
+from "a seed with a passphrase cannot be given here" to "`mr member` run,", is printed whole on every AT4 line, with or without a hot seat	§5d AT4 note	covered by b3_at4_kept_record_text, b3_at4_at5_hot_seat_text
+the seats whose master fingerprint this card declares are <FP_SEATS>; at a seat not among them nothing checks a new export's passphrase	§5d AT5	b3_at5_unchecked_text
+so take that record only from the device record this kit keeps for the seat	§5d AT5	b3_at5_unchecked_runs
+where this kit keeps none, register no policy here with that seed	§5d AT5	b3_at5_unchecked_text
+a plate so minted carries no master fingerprint, so that seat's own signer cannot register this policy until `mr` takes passphrases	§5d AT5	b3_at5_unchecked_runs
+offers the policy to the other seats' signers, exit 0, measured	§5d AT5 rationale	b3_at5_unchecked_runs
+passphrases" is printed whole on every AT5 line, with or without a hot seat (mr-batch-3 item (3a))	§5d AT5 note	b3_at4_at5_hot_seat_text
+<chain cards> and <FP_SEATS> are AT4's	§5d AT5 note	covered by b3_at5_unchecked_text
+A value that ties a seat of another card of the run ties the positional card's seat of the same number, letter and origin path, filled with the same key (§5d)	§7 --seat-check	b3_extra_plate_later_card_runs
+every "rerun with" a `--network` flag that the verb prints names the tip, as §4's coin lead does	§7 --network tip	covered by b3_rerun_tip_read_text, b3_rerun_tip_coin_warning_text, b3_rerun_tip_export_runs
+followed with the run's own tip, the bare rerun is refused on the tip	§7 --network tip	b3_rerun_tip_read_runs
+exit 1, measured in `create`, `address`, `member` without `--for-spend` and `current`	§7 --network tip	covered by b3_rerun_tip_create_runs, b3_rerun_tip_read_runs, b3_rerun_tip_coin_warning_runs
+`member --for-spend` runs no tip check and takes the tip form as `member` does, since its lines are dated by the tip	§7 --network tip	covered by b3_rerun_tip_read_text, b3_rerun_tip_read_runs
+its default scan then ends at that tip's e_hi, so on a card with an epoch axis it scans fewer epochs, exit 0	§7 --network tip	b3_rerun_tip_export_runs
+`export` run without `--height` (with `--epochs`, which refuses it, exit 2, or on a card with no epoch axis), whose bare rerun runs	§7 --network tip	covered by b3_rerun_tip_export_runs, b3_rerun_tip_export_coin_warning_text, b3_rerun_tip_export_mixed_text
+`lost-or-stolen`, which runs no tip check and dates its labels by `--time` alone	§7 --network tip	b3_rerun_tip_bare_verbs_text
+print the bare forms, unchanged	§7 --network tip	covered by b3_rerun_tip_read_text, b3_rerun_tip_coin_warning_text, b3_rerun_tip_bare_verbs_text
+"on mainnet: rerun with `--network main` and a mainnet tip in `--height` and `--time`" (a key at coin type 0)	§7 --network tip (a)	b3_rerun_tip_create_text
+"on a test network: rerun with `--network signet`, `--network testnet` or `--network regtest` and that network's tip in `--height` and `--time`" (coin type 1)	§7 --network tip (a)	covered by jf8_pr63_9a_export_reruns_once_on_stderr_and_keeps_the_tail_on_stdout (its stdout seat line)
+the tail a seat's note, refusal or warning drops (above) is that whole rerun, its tip clause included, leaving "on mainnet" or "on a test network", as today	§7 --network tip (a)	covered by b3_rerun_tip_read_text, jf8_pr63_9a_export_reruns_once_on_stderr_and_keeps_the_tail_on_stdout
+the second remedy of a mixed-network text	§7 --network tip (b)	b3_rerun_tip_export_mixed_text
+"; or, if this wallet is on mainnet, rerun with `--network main` and a mainnet tip in `--height` and `--time`, and export the other keys again there"	§7 --network tip (b)	covered by b3_rerun_tip_create_text, b3_rerun_tip_read_text, b3_rerun_tip_export_mixed_text
+"; or, if this wallet is on a test network, rerun with `--network signet`, `--network testnet` or `--network regtest` and that network's tip in `--height` and `--time`, and export the other keys again there"	§7 --network tip (b)	b3_rerun_tip_test_network_forms_text
+for mainnet; rerun with `--network main` and a mainnet tip in `--height` and `--time`"	§7 --network tip (c)	covered by b3_rerun_tip_read_text, b3_rerun_tip_export_runs
+"… for a test network; rerun with `--network signet`, `--network testnet` or `--network regtest` and that network's tip in `--height` and `--time`"	§7 --network tip (c)	covered by jf8_pr63_9a_export_reruns_once_on_stderr_and_keeps_the_tail_on_stdout
+"… for another network; rerun with its `--network` and that network's tip in `--height` and `--time`"	§7 --network tip (c)	not this plan's: no row (plan §11)
+"…; if the wallet is on mainnet, rerun with `--network main` and a mainnet tip in `--height` and `--time`"	§7 --network tip (d)	covered by b3_rerun_tip_coin_warning_text, b3_rerun_tip_export_coin_warning_text
+if the wallet is on signet, testnet or regtest, rerun with `--network signet`, `--network testnet` or `--network regtest` and that network's tip in `--height` and `--time`	§7 --network tip (d)	b3_rerun_tip_test_network_forms_text
+Each text is otherwise as today	§7 --network tip	covered by b3_rerun_tip_create_text, b3_rerun_tip_read_text (whole lines)
+`create`'s coin lead and its `--hot-key` record text already name the tip	§7 --network tip	step 6a: the full suite at GREEN 6a (gate step 2; mr-batch-2's rows)
+own key and md1 checks print none of (a) to (c)	§7 --network tip	step 6b: none to build (r2's grep); the full suite (gate step 2)
+it is refused before any tip check, so the run's tip is the named network's	§7 --network tip	covered by pr35_tlv_handout_vec_partly_keyed_refused, pr35_tlv_handout_vec_fully_keyed_signet_handed_out
+past 6 seats, with some seat's key from `--keys`, its two forms read	§7 upgrade	b3_upgrade_funded_unsearched_key_text
+without "`--keys`' `@i=` bindings, " where no two seats could swap keys	§7 upgrade	b3_upgrade_funded_unsearched_key_text
+Its `verify` half is replaced by mr-batch-3 item (6)	§12 B2-MD1	covered by b3_verify_hot_key_coin_text
+changed by mr-batch-3 items (6) and (7), §13	§12 Build impact 8	not this plan's: a pointer (§13)

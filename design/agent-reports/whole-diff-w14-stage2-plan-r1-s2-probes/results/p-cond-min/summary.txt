@@ -1,0 +1,3 @@
+## p-cond-min
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_two_waits_use_larger_wait_in_opens']
+     ['Summary [   1.203s] 46 tests run: 45 passed, 1 failed, 0 skipped']

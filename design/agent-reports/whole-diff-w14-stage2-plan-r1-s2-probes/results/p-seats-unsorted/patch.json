@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/paths.rs",
+ "old": "seats: keys.iter().map(|i| ids[i]).collect(),",
+ "new": "seats: path.keys.iter().map(|&i| ids[&map[usize::from(i)]]).collect(),"
+}

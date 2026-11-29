@@ -1,0 +1,31 @@
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-mutations/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 55.45s
+────────────
+ Nextest run ID ce0aa753-cad6-40f6-9483-2c269ef74ce1 with nextest profile: default
+    Starting 1 test across 1 binary (1201 tests skipped)
+        FAIL [   0.704s] (1/1) mr-codec::codec_tests api::w14s2_typed_callback_order
+  stdout ───
+
+    running 1 test
+    test api::w14s2_typed_callback_order ... FAILED
+
+    failures:
+
+    failures:
+        api::w14s2_typed_callback_order
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1201 filtered out; finished in 0.68s
+
+  stderr ───
+
+    thread '<unnamed>' panicked at crates/mr-codec/tests/api.rs:403:9:
+    an admitted fixture must actually exercise kits
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+    thread 'api::w14s2_typed_callback_order' panicked at crates/mr-codec/tests/api.rs:1864:10:
+    called `Result::unwrap()` on an `Err` value: Any { .. }
+
+────────────
+     Summary [   0.708s] 1 test run: 0 passed, 1 failed, 1201 skipped
+        FAIL [   0.704s] (1/1) mr-codec::codec_tests api::w14s2_typed_callback_order
+error: test run failed

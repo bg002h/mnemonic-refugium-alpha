@@ -1,0 +1,8 @@
+actual owner-heir code=0 kits=2
+
+thread '<unnamed>' panicked at target/plan_hot_parity_probe.rs:26:80:
+called `Result::unwrap()` on an `Err` value: ChunkSetTooSmall
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'main' panicked at target/plan_hot_parity_probe.rs:29:20:
+called `Result::unwrap()` on an `Err` value: Any { .. }

@@ -1,0 +1,5 @@
+vendor-freshness: resolving Cargo.lock against vendor/ (offline, locked; md-codec 6cf6599ab71eb37adef836641095fb3c8756784f, miniscript ff4732e5f75aa555682343cb180fa72ee3e8e9d5) ...
+vendor-freshness: resolution OK.
+vendor-freshness: vendor/md-codec grounded (433 files match upstream).
+vendor-freshness: vendor/miniscript grounded (98 files match upstream).
+vendor-freshness: OK -- vendor/ satisfies Cargo.lock and both git sources are grounded.

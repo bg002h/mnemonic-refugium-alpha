@@ -1,0 +1,21 @@
+H1 crates/mr-codec/src/lost_text.rs: OK (append)
+H2 crates/mr-codec/src/lost.rs: OK (append)
+H3 crates/mr-cli/src/lost_or_stolen/sweep.rs: OK (replace)
+H4 crates/mr-codec/src/lost_text.rs: OK (replace)
+plan-edits: applied 4 edit(s) of step H to 3 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.754s] 4200 tests run: 4164 passed, 36 failed, 36 skipped
+4140 rows with a Quote column: 3519 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before H that fail: none
+other failing tests: none
+later rows failing: 36
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD 7038c9a8] GREEN H: fold J slice J3, AT48 (lead's replay)
+ 3 files changed, 404 insertions(+), 11 deletions(-)

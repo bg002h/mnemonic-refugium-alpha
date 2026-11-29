@@ -1,0 +1,46 @@
+{
+  "first_full_head": "9e8c2b50",
+  "first_full": {
+    "run": 4476,
+    "passed": 4466,
+    "failed": 10,
+    "skipped": 34,
+    "exact_new": 15,
+    "new_passed": 15,
+    "doctests_passed": 3,
+    "core31_passed": 31,
+    "other_steps": "fmt,clippy,rustdoc,vendor,CI guards,provisional manual lint PASS"
+  },
+  "failures": "8 archived-output comparisons retained old accepted-change text; 2 broad confirmed-by absence checks also matched the new kit-choice clause. No product behavior was changed in this response.",
+  "response": "Translate exact independent expected advice only; preserve all historical artifacts. Hash-only branch rejects old live advice before exact reverse substitution for unchanged hash. Narrow only the full independent unknown-holder clause out of binding-text absence checks. All wrong-check refusal and seat-value assertions remain.",
+  "additional_owners": 16,
+  "total_owners": 49,
+  "shared_helper_controls": 6,
+  "initial_focused": {
+    "run": 16,
+    "passed": 15,
+    "failed": 1,
+    "remaining": "fj1 later member-recipe leg needed the source choice, ordinary clause and migration expectation; deadline helper also translated exactly, retaining argv"
+  },
+  "final_fj1": {
+    "run": 1,
+    "passed": 1
+  },
+  "inventory_self_tests_passed": 38,
+  "limits": [
+    "Complete full gate on final response still owed.",
+    "Exact eight mutation families and independent whole-diff review remain owed.",
+    "Final toolkit-master pin and MR required CI remain owed."
+  ],
+  "sha256": {
+    "full-gate-driver.log": "4669753a9ab71d6d84606d057a79cf7eb8bf196c944fb9ce32eec151d2eb4550",
+    "full-gate.log": "7c8b3f2b4dea0c4b985cc185e8aeadd9cc73634725cde18f569503cc78d63255",
+    "full-nextest.log": "7fea51b7198aecddb0a30adbbc71480a9917de154fd9c4e2c11a3996bd114919",
+    "exact-15.log": "c2b76e2a2edd20826433339d252979a830d7446e094b04b5c586fe4250e1ea4f",
+    "regression-16.log": "2d018ffaa662c3cbbc1a15fd66e0f108dd3ec2b682524fd9434c6771afbdd42e",
+    "fj1-response.log": "f6e1c1070c6ea4aa5c2c172b9f2b8dc29ea027e5530af9cdcea8716b48d6c7f4",
+    "inventory-self-tests.log": "a52492f0ac8d3a8ea4ada7b2cc27cc14d5a06efc7191bc2e0e4c340df0da3b49",
+    "debts.log": "f75f1aa622b3034d849ea6b1abe91055fe140ff7c50075e870d8af96bb2695e2",
+    "legacy-reconciliation.json": "7aae5ac0277a1794c6afa1a5c4bea9a25c1dfcdf0fe9bd9bc87574dbf12e025a"
+  }
+}

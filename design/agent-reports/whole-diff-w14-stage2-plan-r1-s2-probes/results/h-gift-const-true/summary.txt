@@ -1,0 +1,3 @@
+## h-gift-const-true
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_revocable_gift_negative_creator_holds_only_part', 'mr-codec::r1s2 probe_revocable_gift_negative_locked_creator_path', 'mr-codec::w14s2 w14s2_plan_actual_parity', 'mr-codec::w14s2 w14s2_plan_gift_never']
+     ['Summary [   0.653s] 46 tests run: 42 passed, 4 failed, 0 skipped']

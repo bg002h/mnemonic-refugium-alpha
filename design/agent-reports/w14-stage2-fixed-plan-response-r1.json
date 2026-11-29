@@ -1,0 +1,44 @@
+{
+  "parent": "49d8f594d5ff9b54de278a5294438c2a75e1b673",
+  "accepted_spec": "914b2db3d4bed3687a5920743fc3d84533a0ce0f",
+  "artifact_sha256": {
+    "design/PLAN_build_w14-stage2-fixed-advice.md": "341a573501e9fd9fc9d5bbff58340e1810af41ca4e795bc43abd9779a6179be2",
+    "design/w14s2-fixed-coverage.tsv": "3c26fbcfd2d967c91da184ca35409be13cd5169a17226ec5917c4bec7487b8b6",
+    "design/w14s2-fixed-existing-tests.json": "3c775c5b5bf1e51c069c103936fc36831e9a8d10222217a872069b481e8090e4",
+    "scripts/w14s2-fixed-inventory.py": "768343243a51c77dd761ee6f757b2a88bad5b5632d0afc5cdebe8e2210c63e06",
+    "scripts/test_w14s2_fixed_inventory.py": "8b2fc8e7da10973a96fc90a6e8ba2d61b59a14b152d8116d5603ed8677c0e363",
+    "scripts/gate-w14s2-fixed.sh": "e66026e7a4c56c1c6cb1a11aa5750a237727d9ed73d5a2ebef4fb0ec2cc5f857",
+    ".github/workflows/trace.yml": "c2e281182500c9c7133dbd25c4793ed3d87af8e75e72d668e29a95627780c8d3"
+  },
+  "local_log_root": "/scratch/code/shibboleth/w14-stage2-fixed-evidence",
+  "local_log_sha256": {
+    "plan-gate-r1-response/specification.log": "acc42d7756eda2ce374c7a829525450afda4c5c1a9976a36db7737eb12746912",
+    "plan-gate-r1-response/inventory-tests.log": "2e38e705c353eb7ba74077003c0a4e834754f9883b6fb8edc24b18ce035afc04",
+    "plan-gate-r1-response/inventory.log": "a0bcf54f77c5c25d36af9f2cb8d01c5c83e18c7113ff837defa586f8c827cab7",
+    "plan-r1-response-reconciliation.json": "cc9c0c3085d94a68fa801620ea615e5770df2a23fcb58778a3a20330d30450f9",
+    "plan-r1-response-debt-probes.json": "ca0994ded733726e51b1f4fafcbf1b8342e936c7df103b5dd2d4eb4b855eefb8",
+    "plan-r1-response-current-debt-negative.log": "552f9c4d502b71caa330f961d045da9b38719a29629911d8e1b74f81de75d694",
+    "plan-r1-response-discovery-negative.log": "ae7839770898db009e54c4e92d8949108471ba6e0c31c24e83ecdd9efd29e296"
+  },
+  "static_gate": {
+    "exit": 0,
+    "checker_tests": 37,
+    "coverage_paragraphs": 67,
+    "existing_tests": 33,
+    "trace_rows": 14,
+    "cli_companion": 1
+  },
+  "run_dispositions": {
+    "execute_remove": 11,
+    "not_printed_remove": 4,
+    "unchanged_keep": 3,
+    "no_exception": 15
+  },
+  "negative_probes": {
+    "original_I1": "rejected",
+    "current_debts": "rejected: still-owed legacy quote debt",
+    "saved_compiled_discovery": "rejected: required test absent; no new compilation"
+  },
+  "runtime_changes": false,
+  "independent_review": "r2 owed; not accepted by author gate"
+}

@@ -1,0 +1,139 @@
+r2: 0C/0I/0M/0N
+
+Independent whole-artifact W14S2FIX plan review, round 2, 2026-10-31. **The plan is accepted at this review boundary.** R1 I-1 is resolved; no new Critical, Important, Minor or Nit was found. This accepts the instructions for the build, not the unchanged runtime. The inherited runtime Critical `w14-fixed-refuge-migration-advice` remains open through implementation, independent whole-diff review, required validation and toolkit/manual integration.
+
+Reviewed candidate `066cffe810900dfe340e9b97ddfcd39264d0afd9`, branch `plan/w14-stage2-fixed-advice`, Git root `/scratch/code/shibboleth/mr-w14s2-fixed-plan`, against accepted specification `914b2db3d4bed3687a5920743fc3d84533a0ce0f` and runtime baseline `8bd88d90920cfcdea3447b6b8b6866dd3525c0b0`. This reviewer did not author the plan or response. The worktree was clean on entry and before report creation. A read-only remote-ref check still returned `8bd88d90` for origin's master; the stale local branch named master is not the integration baseline.
+
+Read the assigned brief in full, applicable ancestor/workspace guidance, target CLAUDE.md, coordinator RULES, handoff and review template, Refugium architecture/workflow/source-map guidance and delivery receipt, and the constellation manual ownership route. There is no target root AGENTS.md or additional report-directory guidance. Read the entire plan, focused accepted specification, paired main-spec amendment, specification r2 report, both complete plan r1 reports including ungraded notes, response records, coverage map, existing-test inventory, all fourteen TRACE rules, relevant FOLLOWUPS, inventory checker/self-tests, wrapper and dependent specification/TRACE/runtime/CI gates. Inspected the affected runtime seams, all 33 named existing test bodies, relevant helper/import dependencies and the actual classification/debt records. Product decisions remain frozen.
+
+**R1 disposition and response accounting.** I-1 identified a real omitted debt owner: the old gate accepted the changed `jf4_22_deadline_refusal_names_mr_current` test's runs-nothing exception. The response now covers all 33 named owners: 11 `execute_remove`, four `not_printed_remove`, three `unchanged_keep`, and 15 `no_exception`. The plan's ten-additional-owner table and JSON give concrete reasons; the checker consumes them. Freshly executing the original in-memory reproducer raises `owned legacy run debt remains: jf4_22_deadline_refusal_names_mr_current`. A combined Test-cell record with an unrelated name preceding that owner is also rejected.
+
+The response's contribution is **0C/0I/0M/0N**. No prior plan C/I remains open. Both r1 reports are byte-identical to their separately persisted versions in `c8ee46e6` and `49d8f594`; response `066cffe8` follows those reports separately. The parent is the response author. No model identity is recorded or inferred in this report.
+
+The following reconciliation is based on the actual test bodies and TRACE subjects, not just inventory labels:
+
+| Additional owner / retained control | Assessment of the concrete disposition |
+| --- | --- |
+| `fj3_member_renumbered_shape_paths` | Execute/remove is appropriate. Its ordinary clause and TRACE Rule must change, while the compromised B/C/F and ordinary heir/co-signer path assertions survive. The required execution is the printed source policy/descriptor operation on the admitted RV fixture, with expected mapped seats/policy. An unrelated successful command is insufficient. |
+| `jf3_nit_epochless_card_prints_no_epoch_lines` | Execute/remove is required despite its negative-sounding name. The body ends with a positive axis-bearing create and receiving-current advice. Execute that actual query with deliberate lead and assert its epoch; preserve both epoch-less templates' negative assertions. |
+| `jf4_22_deadline_refusal_names_mr_current` | Execute/remove closes the decisive I-1 hole. Both address and non-spending member must assert the corrected remedy, execute their extracted current argv with L filled deliberately, and assert the independently expected epoch. Update its old unconditional TRACE Rule. |
+| `m11_address_migrating_no_rows_no_commands` | Execute/remove is correct. The absence concerns migrating-row commands; the output still contains the separate deadline-current query. Execute that query and update the excluded-line prefix without weakening the empty-list/no-migrating-command assertions. |
+| Codec `jf3_3_spend_recipe_destination_texts` | `not printed`/remove is truthful for this row's subject. Its closure selects only the line beginning `(3) `, then checks four destination clauses and the remaining explanatory prose. Corrected owner/unknown clauses remove the bare `mr address` mention. `spend_recipe` emits complete Core argv as separate lines; this test does not select them. Names such as `sendall` and `walletcreatefundedpsbt` in that paragraph are explanatory references. Preserve all four clauses and the other prose assertions; existing Core execution remains separately mandatory. |
+| `jf5_13_open_row_refusal_names_no_current_line` | `not printed`/remove is truthful. Preserve exit 1, the `--open-slot` override text and absence of a current query; update the obsolete negative prefix. There is no offered current argv to execute. |
+| `jf5_q3r1_m6_member_open_row_refusal_names_no_current_line` | Same truthful absence-only disposition for member, retaining the refusal, override and both negative checks. |
+| `jf6_r6_11_ended_slot_refusal_names_no_current_line` | `not printed`/remove is truthful. Both consumers and both ended cases retain factual refusal text and absence of a query. The words `` `mr current` offers no epoch `` do not constitute an offered executable command. |
+| `fj3_proc_list_and_help` | Its inherited exception may remain with unchanged body, TRACE and classification. The test reads normative page data and compares list/help output; regenerating the runtime page supplies the correction without changing its assertions. The comparison remains active. |
+| `m13a_create_print_coldcard_first_match` | Its inherited exception may remain with unchanged body, TRACE and classification. The expected migration item is imported from the production constant. The unchanged test checks Jade/Coldcard/checklist ordering and uniqueness, not an independent literal policy oracle. New acceptance rows supply that oracle. |
+| `jf8_pr63_6_address_repeats_the_scan_refusal` | The third retained exception is an unchanged ended/scan-refusal control. Its body checks the factual no-epoch refusal; the corrected non-ended helper branch does not replace that text. |
+
+The seven quote owners remain explicitly owned: `m11_member_migrate_on_spend_text`, `jf15_member_forspend_migrate_every_run`, `jf15_member_forspend_heir_sweep_line`, `jf15_member_forspend_cosigner_no_heir_line`, `jf15_member_forspend_heir_line_any_min_lead`, `m14_regtest_migration_per_member`, and `m11_member_print_migration_deadline`. Re-quote their accepted rules, preserve their full behavior and satisfy relevant execution before removing debt. Some have no inherited run exception; their `execute_remove` disposition does not claim otherwise. The other 15 inventory owners may gain no exception. The two specifically named snapshots are updated only at step 4, after reviewing their changed bytes.
+
+Fresh observation of all 33 body/TRACE/classification/exception records exactly matched the recorded baseline. The associated test files and TRACE are byte-identical to accepted `914b2db3`. An in-memory control derived from the real run ledger, removing owned removal/new missing-test debts, passed and retained exactly the three declared unchanged owners. The current implementation-debt check correctly fails on still-owed legacy quote debt. All seven artifact hashes and seven local evidence-log hashes in the response receipt matched.
+
+The bounded checker does not inspect helper/import semantics, generated constants or a complete call graph. That limitation is explicit in both plan and response. In particular, the two dependent-expectation exceptions above do not become independent policy tests because their bodies are unchanged. Step 4 requires the author and independent reviewer to reconcile the complete actual test/TRACE/dependency diff against `legacy-reconciliation.json`, extending ownership when a dependency change affects the disposition. The current response changes no such dependency. This is an adequate stated review boundary, not a claim that hashes prove semantic preservation.
+
+**Whole-artifact case table.** F means current-run FIXED metadata; U means unmarked, including missing historical metadata. U is not evidence of a previous ETERNAL decision. Axis eligibility is per shape. The tables compose with the holder/recovery cases because FIXED is not serialized on the card.
+
+| Create/metadata case | Decided result and acceptance owner |
+| --- | --- |
+| One axis-bearing F shape | Exactly its `refuge <k> is fixed: no routine rollover` item; no ordinary item. `all_fixed`. |
+| Several distinct axis-bearing F shapes, including shared seats | One FIXED item per shape in ascending order, existing notes retained; no merged policy or ordinary item. `all_fixed`, `mixed`. |
+| One/several axis-bearing U shapes, no F anywhere | Exactly one unprefixed ordinary item beginning `migrate on spend: ETERNAL refuges only.` and retaining kit confirmation. `eternal`. |
+| Axis-bearing F0 + U1 | F0 item, then ordinary item prefixed `refuge 1: `. `mixed`. |
+| Axis-bearing F0 + U1 + U2 | F0 item, then `refuges 1, 2: `; only eligible U shapes are listed. `mixed`. |
+| Epoch-less F0 + axis-bearing U1 | Preserve F0's note, emit no F0 item, explicitly number U1's ordinary item. `mixed`. |
+| Epoch-less F0 or U0 + axis-bearing F1 | Only F1 receives a new item; no borrowed axis. `epochless`. |
+| Epoch-less U0 + axis-bearing U1, no F | One conditional ordinary item; no epoch duty for U0. Focused §4, `eternal`/`epochless` families. |
+| Entirely epoch-less, any F/U combination | No new advice-block items; preserve existing F notes. `epochless`, parity families. |
+| Later create/upgrade lacks earlier F metadata | No inference from predecessor names, IDs, fingerprints or card; ordinary advice still requires kit choice. `later_metadata`. |
+| Later create supplies current metadata | Apply current shape metadata and each current shape's axis independently of older labels. `later_metadata`. |
+| Toggle only F metadata | Identical card strings/set ID/digest/current outcome; notes/checklist distinguish the choice. `card_current_unchanged`. |
+| CLI, legacy API, typed result/callback | Independent exact items first, then equality of complete items, `  - ` prefix, order, notes, fixed views and callback boundaries. `typed_parity` plus the mandatory CLI companion. |
+
+| Holder/state case | Decided advice or refusal and coverage |
+| --- | --- |
+| Live ordinary owner/co-signer, kit FIXED | Ordinary payments remain possible; returned funds retain source epoch/slot/policy and other unspent outputs are not routinely rolled forward. Gift/owner journeys follow actual source selection. |
+| Live ordinary owner/co-signer, kit ETERNAL | Current-epoch rollover remains available under existing ETERNAL receiving/slot guardrails. Owner journey and legacy/Core coverage. |
+| Unknown kit choice | `If the choice is unknown, stop and confirm it.` No signer/key/display identity establishes ETERNAL. Owner/unknown complete advice expectations. |
+| Birthday source e1 while current is e2 | Keep e1, neither zero nor current; independently distinguish locks 1260000/1312560/1365120 on receive and change. Birthday journey and two separate mutants. |
+| Plates-only or inherited unknown holder classification | Heir alternative first, then the qualified ordinary choice; no new authority inference. Unknown journey and inherited classification cases. |
+| Recipient-only solo/revocable gift | Preserve opening facts and inherited classification. A known-heir recipe has its external/no-change destination and no new choice line. Recipient preservation control. |
+| Retired source, ordinary owner/co-signer | `never return funds to that retired card`; live-card recovery takes precedence, with real chain, replacement mapping and kit-distribution consent. Owner journey. |
+| Retired source, known heir | External wallet with no change, never a card of the set. Recipient preservation control. |
+| Retired source, unknown-holder heir-page reader | Retain the heir-first external alternative. The page's ordinary selector requires absence of that alternative. Unknown journey. |
+| Compromised source | Preserve distinct recovery destination, signing paths and locks; no ordinary migration or new choice line. Compromised preservation control and retained Core coverage. |
+| Epoch-less member | No new choice/migration line; ordinary clause's `with epochs` qualification allows normal address choice. Existing heir/retirement distinctions survive. |
+| Deadline refusal without consent | Refuse the requested member; both address and non-spending member give the full conditional helper text. `address_refusal`. |
+| Deliberate same-member deadline consent | Retry the same source with explicit `--accept-deadline`, subject to other guards. No automatic retry or epoch/shape/slot substitution. |
+| Distinct invalid/open/ended/other refusal | Preserve refusal. The ETERNAL slot fallback does not authorize a FIXED policy change. New distinct-refusal leg and legacy controls. |
+| Card-only current | Computation/output remain unchanged; its answer does not prove kit choice. Identity/current row. |
+| Relative/mixed locks | Preserve policy without promising an old output's elapsed wait for new change. Focused §2 qualification remains binding. |
+
+The relative-age qualification agrees with the primary [BIP 68 specification](https://github.com/bitcoin/bips/blob/master/bip-0068.mediawiki#specification), opened in this review: the constraint concerns the spent output's age. No consensus or transaction-finality experiment was performed.
+
+**Create-input and advice-execution table.** Fresh help checks used `/scratch/cache/w14-stage2-fixed-target/debug/mr`, reporting `mr 0.1.0-dev (914b2db3-dirty)`, only after verifying the empty crates/manifests/lock/toolchain/config/vendor diff from the accepted checkpoint. This executable is the unchanged runtime. No rebuild or full runtime rerun was performed. Source checks included clap arguments, checklist metadata/evaluators, recipe construction, deadline helper, both consumers, chain fixtures and API subprocess/stack seams.
+
+| Directed operation | Required inputs and how the plan follows the advice |
+| --- | --- |
+| Shapes create | Explicit signet/tip, real shapes file with compatible per-block template/slots/delta, bound records/plates, seeds/roles/history and applicable consents. Shapes supplies its own template/table data. Assert admission before advice. |
+| Epoch-less/recipient create | Use a genuinely axis-free template rather than invalid zero delta on an absolute axis. Recipient-only setup supplies the matching seat/role, bare creator and intentional creator-cannot-spend consent. |
+| Later carry-over create | Predecessor, complete chain/absence declarations and admitted retained/replaced-seat inputs. Carry-over does not take an arbitrary new shapes file. |
+| Room successor create | `--supersedes`, explicit `--room`, successor shapes, legitimate next-round origin records, complete chain and applicable role/history consents. No round-zero shortcut or seeds-as-missing-keys substitution. |
+| Upgrade | Positional md1, signet/tip, actual slot selection (`--preset none` or a slots file), explicit delta when required, records/roles/history and valid seating witness. Address witness uses explicit `--index 0`; derived witness is not funding evidence. |
+| Spending member/source policy | Complete card strings, network, source e/s, selected shape, height/time and appropriate seed/plate evidence; `--for-spend` does not remove parser-required tip inputs. Follow actual source selection and compare independent policy. |
+| Receive/change address | Complete card/chain, epoch/slot/index, shape, network/tip and keys; `--change` for the other chain. Same-source deadline consent is separate. Live successor destination retains matching `--kits-updated` digest and admission checks. |
+| Printed current remedy | Extract the actual backticked command, preserve card/network/tip/chain/shape/slot/options, replace L with deliberate lead, execute and assert the epoch. Its ETERNAL result is separate from the FIXED consent leg. |
+| Compromised recipe reruns | Preserve source and `--compromised` flags, fill all seed/card/tip placeholders, including comma-joined seed-list entries, and execute the printed MR rerun. Preserve chunked plate arguments as single values. |
+| Retired page member/export | Extract page commands, fill real source/chain/held-material inputs and repeat `--card` per other card. Derive destination using the actual replacement mapping; source/live shape numbers may differ. Unknown-holder input deliberately omits seed evidence. |
+| Core recipe | Existing isolated Core gate supplies wallet/UTXO/destination/fee/lock inputs and executes construction. No new acceptance test starts a node; changed Core construction, if any, would owe execution. |
+| CLI/API/typed parity | Fresh requests, actual shapes files, explicit Signet and large-stack API runner. The CLI companion uses `env!("CARGO_BIN_EXE_mr")`; no PATH fallback, opt-in or skipped CLI leg. |
+| Page regeneration | Existing generator takes `--fold-j SPEC FILE`. A fresh memory-only generation produced thirteen matching titles and exactly one changed body: `An heir finds a chain in the kit`. No generated source was written. |
+
+The r1 policy report supplies admitted signet journey evidence, including birthday source e1/current e2, six receive/change address operations, both deadline queries/consent paths, real next-round room successor with reversed shape mapping, kit digest consent, compromised reruns and witnessed upgrade. I read its complete input/error limitations. Those are prior reviewer observations, not fresh corrected-runtime results from this round. Fresh source inspection supports the plan's seams: create retains each shape's FIXED metadata and evaluators; `spend_recipe` already has source e/s; `SweepTo::destination(self) -> &'static str` need not change; the helper can preserve current argv and ended behavior.
+
+The parent's build-handoff clarification is source-confirmed: `fj1_common::record_at` calls the record helper with `NET = Network::Testnet`, and `Made::card()` decodes with that same constant. New signet fixtures must use the existing network-parametric `record_of` and explicit Signet decoding. The plan already requires adapting these helpers to signet; direct reuse of their testnet assumptions would violate that instruction. This is an implementation input constraint, not an undecided product case or a new test dependency.
+
+**Fourteen obligations, CLI companion and discriminators.** All suffixes below are prefixed `w14s2_fixed_`. The focused §6/TRACE Rule cells remain binding beyond the plan's shorter observation column.
+
+| Row suffix | Baseline and required discrimination |
+| --- | --- |
+| `all_fixed` | RED: independent per-shape items/order and absence of ordinary item for one/two F shapes. |
+| `eternal` | RED: complete kit-qualified ordinary item, exactly once and unprefixed. |
+| `mixed` | RED: F/U ownership, eligible singular/plural prefix and epoch-less F metadata case. |
+| `epochless` | RED composite: pure controls pass; mixed axis-bearing F case supplies changed assertion. |
+| `gift_destination_runs` | RED: actual choice directs source e0; independently expected receive/change locks and addresses. |
+| `birthday_destination_runs` | RED: actual source e1, independently distinct e0/e2 and proven current different from source. |
+| `recipient_gift_runs` | GREEN preservation: both gift forms, real openings, known-heir external/no-change and retired known-heir route. |
+| `owner_destination_runs` | RED: choice count/placement/source, qualified clause, FIXED/ETERNAL operations and admitted mapped live destination after retirement. |
+| `unknown_destination_runs` | RED: heir-first clause, ordinary options, actual source e/s and retired unknown-heir external route. |
+| `compromised_runs` | GREEN preservation: external destination, unchanged paths/locks, no ordinary advice and complete printed recovery rerun. |
+| `address_refusal` | RED: both consumers' full text and actual query, independent same-source consent plus distinct refusal. |
+| `typed_parity` | RED: independent exact items before legacy/typed/callback equality, notes/views/order/count preservation. |
+| `card_current_unchanged` | RED composite: identity/current controls pass; corrected checklist distinction supplies changed assertion. |
+| `later_metadata` | RED: admitted later create and upgrade, no inferred historical metadata, qualified ordinary advice and available current metadata. |
+
+`api_parity::fixed_advice_cli_parity` is a separate required RED companion, not a fifteenth TRACE row. The predicted selection remains 12 TRACE RED + 2 preservation GREEN + 1 companion RED. This round did not run those absent tests. The saved compiled discovery correctly rejects the first missing required name. Neither missing names nor setup/compilation failures count as the predicted RED. The checker validates exact suite/module, uniqueness, non-ignored and selected status, and exact baseline result identities/statuses; the author/reviewer must still inspect why each assertion failed and which later cases were unreachable.
+
+All eight planned mutations have appropriate independent targets: unconditional create advice (`all_fixed`/`mixed`); owner limitation; unknown limitation; source-zero substitution; current-epoch substitution with source different; unconditional deadline remedy in both consumers; old retired ordinary selector; and missing ordinary retirement precedence in owner/unknown journeys. A kill requires successful compilation and a named new failed acceptance assertion after an unmutated GREEN control. An old page comparison alone cannot kill the retirement mutations. All eight compiled kills remain build-owned.
+
+The 67-paragraph map covers the complete focused body, including policy, seven exact advice texts, fourteen acceptance rows, build impact and landing. C018 owns the actual CLI companion; each acceptance row retains itself as owner. Mechanical completeness and legal-owner checks are not semantic proof. The cases and sources above supply the semantic review. The five authorized new partial-advice rows may retain only the narrow runs-nothing recognition exception after real operation review; compromised and address-refusal must execute recognized complete commands and drop their exceptions. No new legacy exception is permitted.
+
+**Validation and phase boundaries.** Fresh local checks passed: all 37 inventory tests (including per-owner subcases), inventory/coverage validation, eight specification tests and alignment, 22 quote-checker tests and live check, 65 run-checker tests and live check, docs guard, gate shell syntax and candidate whitespace. The live TRACE results have no new/stale/unparsed misses; inherited debt remains visible. Checks were run directly with bytecode writes disabled rather than creating another persistent gate-log directory. The original I-1/combined-cell negative probes, actual-ledger retained-owner control, current-debt rejection, saved-discovery rejection, baseline/receipt hashes and memory-only page-generation comparison are additional fresh evidence. No full runtime suite or mutant build was repeated for counts.
+
+| Boundary | Required state retained by the reviewed plan |
+| --- | --- |
+| Plan acceptance | Static/executable artifact checks plus independent whole-artifact 0C/0I. Met at this review boundary; no runtime acceptance implied. |
+| Step 2 RED | Registered 14+1 compiled selection, admitted inputs, retained actual failures and passing controls; relevant legacy quote/execution repairs and debt transitions. |
+| Steps 3–5 GREEN | Corrected runtime/generated page, only two reviewed snapshot updates, all 15 selected tests GREEN, full regression, ten typed-API obligations/signature checks, eight compiled mutants, legacy reconciliation and all Core rows. |
+| Compiled CI wiring | Step 3 explicitly adds mandatory Linux and Windows selection validation. Current TRACE CI checks static plan/inventory and shell syntax; the existing typed-inventory Linux-only condition must not silently exclude Windows. |
+| Toolkit companion | Complete relevant toolkit CI, tools/build/audit/doc-gate and flag-lint mutation tests, PDF/HTML and prose review. Provisional `TOOLKIT_LINT_REV` lint does not meet final master-pin requirements. |
+| Independent review/integration | Whole MR/toolkit review with author separate, reports preserved before response, C/I resolved and affected evidence/review repeated. Toolkit merges first; MR pins its master first-parent commit and validates the final pin. |
+| Single landing | Final-head MR CI, merge check and accepted implementation review; exact-head green build merge with accepted spec/plan ancestry preserved. Hold PR125/126, merge moved master rather than rebasing accepted history, preserve local worktrees/branches. Only then close the inherited Critical and build debt. |
+
+The wrapper retains the full Linux validation surface through inherited steps 1,2,4,5,6,7,8,13,14,15, including ignored Core tests, plus FIXED discovery/debt, API inventory and signature checks. Its documented exclusions—assertion quality, fixture/advice semantics, failure causes, mutations, toolkit full CI/PDF/prose, remote platforms and independent review—remain separate mandatory plan obligations. Static PASS cannot authorize an implementation merge.
+
+Read the parent's completed candidate receipt `/scratch/code/shibboleth/w14-stage2-fixed-evidence/ci-plan-066cffe8-final.json`, superseding its provisional receipt. CI run `41189246191` and TRACE run `41189246192` record Linux 4,458/4,461 passed and Windows 4,439/4,442 passed, each with 34 skipped and exactly these three required failures: `fi10_pointer::fi_help_prints_the_thirteen_procedures_word_for_word`, `fj3_pages::fj3_proc_list_and_help`, and `fj3_pages::fj3_proc_page_heir_chain`. Other jobs, including Core 31.1, succeeded; macOS skipped with a successful decision. These are parent-supplied remote observations, not fresh suites run by this reviewer. They match the accepted focused §10 spec-before-build boundary. Keep the three assertions enabled and require GREEN after regeneration. Current old-pin manual lint does not certify the future correction manual.
+
+**Deferred items and evidence limits.** Re-graded both specified r1 Minors. S1 grammar remains deferred to its recorded wording-maintenance owner; the manual must describe the accepted behavior accurately. S2 has adequate plan-level RED/control accounting, with actual proof still owed at step 2. No new escalation is supported. Gate-resume efficiency, refuge-name display policy, later public-plan/GUI work and inherited generic-current/recovery notes retain their recorded owners; none is silently closed or folded into this correction. No new Minor/Nit is filed by this report and there are no hidden policy findings in ungraded notes.
+
+Only this report is a new persistent output, uncommitted. No runtime, test, ledger, plan, specification or CI file was edited; no source mutation, commit, push, real-wallet read, node startup or transaction occurred. All reviewer-owned jobs completed. Persist this report verbatim before any separate response or integration action.

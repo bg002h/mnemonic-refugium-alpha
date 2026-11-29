@@ -1,0 +1,6 @@
+threshold 16: Ok(16)
+threshold 17: Err(TooManyUnits(17))
+multi 0: units=1, map={0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15}
+multi 16: units=1, map={16: 0, 17: 1, 18: 2, 19: 3, 20: 4, 21: 5, 22: 6, 23: 7, 24: 8, 25: 9, 26: 10, 27: 11, 28: 12, 29: 13, 30: 14, 31: 15}
+rows 31: Ok((Rows([Row([SetWait(1)]), Row([SetWait(2)]), Row([SetWait(3)]), Row([SetWait(4)]), Row([SetWait(5)]), Row([SetWait(6)]), Row([SetWait(7)]), Row([SetWait(8)]), Row([SetWait(9)]), Row([SetWait(10)]), Row([SetWait(11)]), Row([SetWait(12)]), Row([SetWait(13)]), Row([SetWait(14)]), Row([SetWait(15)]), Row([SetWait(16)]), Row([SetWait(17)]), Row([SetWait(18)]), Row([SetWait(19)]), Row([SetWait(20)]), Row([SetWait(21)]), Row([SetWait(22)]), Row([SetWait(23)]), Row([SetWait(24)]), Row([SetWait(25)]), Row([SetWait(26)]), Row([SetWait(27)]), Row([SetWait(28)]), Row([SetWait(29)]), Row([SetWait(30)]), Row([SetWait(31)])]), 32))
+rows 32: Err(SlotCount(33))

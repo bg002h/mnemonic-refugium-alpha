@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/holders.rs",
+ "old": "                .satisfied_precise(&person.closed)\n                .map_err(|e| format!(\"needs count failed: {e:?}\"))?",
+ "new": "                .satisfied_precise(&person.closed)\n                .unwrap_or(false)"
+}

@@ -1,0 +1,3 @@
+## c-mapping-sort-typed
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_invariants', 'mr-codec::w14s2 w14s2_plan_mapping']
+     ['Summary [   1.309s] 46 tests run: 44 passed, 2 failed, 0 skipped']

@@ -1,0 +1,12 @@
+## c-people-count-roles
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_people_groups']
+     ['Summary [   0.903s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## c-paths-count-first-only
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_mapping', 'mr-codec::w14s2 w14s2_plan_root_hot']
+     ['Summary [   1.367s] 46 tests run: 44 passed, 2 failed, 0 skipped']
+## l-refuge-loc-index0
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.370s] 46 tests run: 46 passed, 0 skipped']
+## l-group-origin-index
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_pending_indices']
+     ['Summary [   1.346s] 46 tests run: 45 passed, 1 failed, 0 skipped']

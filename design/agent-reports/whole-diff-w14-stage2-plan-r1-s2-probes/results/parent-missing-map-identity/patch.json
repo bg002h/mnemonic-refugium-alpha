@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/paths.rs",
+ "old": "                        match computed(shape, mappings, timing, epoch, options) {",
+ "new": "                        match {\n                            let mut local_keys = Vec::new();\n                            shape.template.walk.root.key_order(&mut local_keys);\n                            let key_count = local_keys.iter().copied().collect::<BTreeSet<_>>().len();\n                            let missing_from = shape.template.local_to_stored.len();\n                            shape.template.local_to_stored.extend((missing_from..key_count).map(|i| i as u8));\n                            computed(shape, mappings, timing, epoch, options)\n                        } {"
+}

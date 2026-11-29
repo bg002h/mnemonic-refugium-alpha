@@ -1,0 +1,47 @@
+W-14 typed-results capture-only runtime RED
+
+Production API declarations/capture now compile. No app emits the new callbacks yet.
+The first capture-only run exited 101 with eight test-diagnostic Display errors:
+Zeroizing<String> needs .as_str(). These were corrected without weakening assertions.
+
+Corrected command: Rust 1.85.0; CARGO_TARGET_DIR=/scratch/cache/w14-stage2-typed-target
+cargo nextest run --locked --workspace --all-targets --all-features --no-fail-fast
+-E "$(python3 -I scripts/w14s2-api-inventory.py --filter) or test(typed_capture_retains_callbacks_after_later_failure)"
+
+Exit 100. 11 tests run, 1 passed, 10 failed, 4484 skipped.
+The passing unit exercises the real Capture callbacks followed by finish_typed(Err).
+It does not claim that an admitted create request reaches a later runtime failure.
+The ten acceptance tests fail on absent kit/refusal data, as expected at this step.
+All remaining matrix legs and the full gate remain owed.
+
+SHA256 inputs/logs:
+0ee16eb72e8e283e7959f97578de746bf692d37913810eae91fd003604262a2a  crates/mr-codec/src/api.rs
+8e9b7896749bd14079328fd0fd7ec1157b47293e9bb2ed6531a8ece7da8a487e  crates/mr-codec/src/api/typed.rs
+e6f6238f8cbe53d8dc0a13384cb4f1c08f6a5fba83bdd0d45abda15f16f6bf35  crates/mr-codec/src/app/io.rs
+0a6a46658bf7965d37b138628ebcd5773c87eec175128a0d3394877e7b17eb0d  crates/mr-codec/tests/api.rs
+b5ad7bcc7abbd5861e984ec87a7f8976589c25ceb4da632af2b9c281e03109a1  /scratch/code/shibboleth/w14-stage2-typed-evidence/capture-only-red.log
+44996d6ab6e9bc2cba9e781926491664dbee9c613b3e14b13c3113df425a4d27  /scratch/code/shibboleth/w14-stage2-typed-evidence/capture-only-red-r2.log
+
+Runtime failure/passing identities:
+        PASS [   0.003s] ( 1/11) mr-codec api::capture_tests::typed_capture_retains_callbacks_after_later_failure
+        FAIL [   0.004s] ( 2/11) mr-codec::codec_tests api::w14s2_typed_shapes_errors
+        FAIL [   0.285s] ( 3/11) mr-codec::codec_tests api::w14s2_typed_callback_order
+        FAIL [   0.286s] ( 4/11) mr-codec::codec_tests api::w14s2_typed_matches_print
+        FAIL [   0.290s] ( 5/11) mr-codec::codec_tests api::w14s2_typed_late_unlock
+        FAIL [   0.292s] ( 6/11) mr-codec::codec_tests api::w14s2_typed_band
+        FAIL [   0.297s] ( 7/11) mr-codec::codec_tests api::w14s2_typed_alone_spend
+        FAIL [   0.311s] ( 8/11) mr-codec::codec_tests api::w14s2_typed_kitview_refuges
+        FAIL [   0.358s] ( 9/11) mr-codec::codec_tests api::w14s2_typed_failure_kind
+        FAIL [   0.414s] (10/11) mr-codec::codec_tests api::w14s2_typed_stdout_fields
+        FAIL [   0.501s] (11/11) mr-codec::codec_tests api::w14s2_typed_creator_verdict
+     Summary [   0.504s] 11 tests run: 1 passed, 10 failed, 4484 skipped
+        FAIL [   0.004s] ( 2/11) mr-codec::codec_tests api::w14s2_typed_shapes_errors
+        FAIL [   0.285s] ( 3/11) mr-codec::codec_tests api::w14s2_typed_callback_order
+        FAIL [   0.286s] ( 4/11) mr-codec::codec_tests api::w14s2_typed_matches_print
+        FAIL [   0.290s] ( 5/11) mr-codec::codec_tests api::w14s2_typed_late_unlock
+        FAIL [   0.292s] ( 6/11) mr-codec::codec_tests api::w14s2_typed_band
+        FAIL [   0.297s] ( 7/11) mr-codec::codec_tests api::w14s2_typed_alone_spend
+        FAIL [   0.311s] ( 8/11) mr-codec::codec_tests api::w14s2_typed_kitview_refuges
+        FAIL [   0.358s] ( 9/11) mr-codec::codec_tests api::w14s2_typed_failure_kind
+        FAIL [   0.414s] (10/11) mr-codec::codec_tests api::w14s2_typed_stdout_fields
+        FAIL [   0.501s] (11/11) mr-codec::codec_tests api::w14s2_typed_creator_verdict

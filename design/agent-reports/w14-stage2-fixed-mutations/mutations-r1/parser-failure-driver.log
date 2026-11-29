@@ -1,0 +1,9 @@
+control-15 PASS
+Traceback (most recent call last):
+  File "/scratch/code/shibboleth/w14-stage2-fixed-evidence/run-fixed-mutants.py", line 121, in <module>
+    run(name,expression,len(rows),marker)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/code/shibboleth/w14-stage2-fixed-evidence/run-fixed-mutants.py", line 38, in run
+    assert len(found)==count, (name, 'selection/compile failure', result.returncode, found)
+           ^^^^^^^^^^^^^^^^^
+AssertionError: ('unconditional-create', 'selection/compile failure', 100, [('FAIL', 'w14s2_fixed_advice::w14s2_fixed_all_fixed'), ('FAIL', 'w14s2_fixed_advice::w14s2_fixed_mixed'), ('FAIL', 'w14s2_fixed_advice::w14s2_fixed_all_fixed'), ('FAIL', 'w14s2_fixed_advice::w14s2_fixed_mixed')])

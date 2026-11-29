@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "    let mut closed = direct.clone();\n    if creator {",
+ "new": "    let mut closed = direct.clone();\n    if creator || true {"
+}

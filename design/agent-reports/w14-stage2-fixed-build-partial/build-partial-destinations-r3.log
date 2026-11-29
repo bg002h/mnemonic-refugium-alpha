@@ -1,0 +1,52 @@
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/crates/mr-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 31.95s
+────────────
+ Nextest run ID a150b447-b5d6-4971-88fb-fb254f6c3bb0 with nextest profile: default
+    Starting 2 tests across 1 binary (3218 tests skipped)
+        FAIL [   0.183s] (1/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_gift_destination_runs
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_gift_destination_runs ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_gift_destination_runs
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3219 filtered out; finished in 0.18s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_gift_destination_runs' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:231:9:
+    assertion `left == right` failed
+      left: 0
+     right: 2
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.186s] (2/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3219 filtered out; finished in 0.18s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:231:9:
+    assertion `left == right` failed
+      left: 0
+     right: 2
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+────────────
+     Summary [   0.188s] 2 tests run: 0 passed, 2 failed, 3218 skipped
+        FAIL [   0.183s] (1/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_gift_destination_runs
+        FAIL [   0.186s] (2/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs
+error: test run failed

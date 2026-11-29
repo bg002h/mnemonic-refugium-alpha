@@ -1,0 +1,63 @@
+## cat-swap-OwnerHeir-OwnerHeirTr
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.680s] 38 tests run: 38 passed, 0 skipped']
+## i-no-sort
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.412s] 38 tests run: 38 passed, 0 skipped']
+## i-rank-unavail-over-invalid
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_no_epoch', 'mr-codec::w14s2 w14s2_plan_partial', 'mr-codec::w14s2 w14s2_plan_root_hot']
+     ['Summary [   1.497s] 38 tests run: 35 passed, 3 failed, 0 skipped']
+## g-gift-hot-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_gift_cannot_directly_hold_hot_child']
+     ['Summary [   0.970s] 38 tests run: 37 passed, 1 failed, 0 skipped']
+## g-root-window-lower
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_root_index_window_edges', 'mr-codec::w14s2 w14s2_plan_pending_indices']
+     ['Summary [   1.360s] 40 tests run: 38 passed, 2 failed, 0 skipped']
+## g-heir-empty-ok
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.374s] 40 tests run: 40 passed, 0 skipped']
+## g-second-creator-role-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_invalid']
+     ['Summary [   1.552s] 40 tests run: 39 passed, 1 failed, 0 skipped']
+## h-gift-const-true
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_revocable_gift_negative_creator_holds_only_part', 'mr-codec::r1s2 probe_revocable_gift_negative_locked_creator_path', 'mr-codec::w14s2 w14s2_plan_actual_parity', 'mr-codec::w14s2 w14s2_plan_gift_never']
+     ['Summary [   0.653s] 46 tests run: 42 passed, 4 failed, 0 skipped']
+## n-source-never-catalogue-default
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_catalogue', 'mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   0.793s] 46 tests run: 44 passed, 2 failed, 0 skipped']
+## n-name-41
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   0.775s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-anchor-h-incl
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.410s] 46 tests run: 46 passed, 0 skipped']
+## n-own-nosort
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_policy']
+     ['Summary [   1.093s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-person-hash-name
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.239s] 46 tests run: 46 passed, 0 skipped']
+## n-accept-tip-never
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_main_tip_refusal_needs_accept']
+     ['Summary [   1.386s] 46 tests run: 45 passed, 1 failed, 0 skipped']
+## n-dupname-after-first
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.473s] 46 tests run: 46 passed, 0 skipped']
+## p-number-0
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.315s] 46 tests run: 46 passed, 0 skipped']
+## q-idlimit
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.424s] 3 tests run: 3 passed, 20 skipped']
+## q-map-dup-stored
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.288s] 3 tests run: 3 passed, 20 skipped']
+## q-collapsed-code
+  lib: rc=100 compile_error=False fails=['mr-codec plan_analysis::tests::w14s2_plan_invariant_faults']
+     ['Summary [   0.362s] 3 tests run: 2 passed, 1 failed, 20 skipped']
+## r-union-count-default
+  lib: rc=0 compile_error=False fails=[]
+     ['Summary [   0.307s] 3 tests run: 3 passed, 20 skipped']
+## r-cross-limit-ge
+  lib: rc=100 compile_error=False fails=['mr-codec plan_analysis::tests::w14s2_plan_counting_boundaries']
+     ['Summary [   0.144s] 3 tests run: 2 passed, 1 failed, 20 skipped']

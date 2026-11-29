@@ -1,0 +1,8 @@
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/crates/mr-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 20.16s
+────────────
+ Nextest run ID 080e65d3-eeea-4c44-b70e-ba1f056afe16 with nextest profile: default
+    Starting 1 test across 5 binaries (4509 tests skipped)
+        PASS [   1.870s] (1/1) mr-cli::cli_tests fj1_guard::fj1_first_card_outputs_gain_only_j1_lines
+────────────
+     Summary [   1.872s] 1 test run: 1 passed, 4509 skipped

@@ -1,0 +1,7 @@
+refugium-closing-in 1
+network signet
+plan-id 70000007
+plan-sha256 28c6cfb421051431b33eec3f108fc9ae0c2be358f1b85f50e809c6685a4f7817
+handback-sha256 940bec7ff30a1254f5897ba7e0e994ec676de860c5eedfdebe7c44e00795dc1f
+card mr1q2qyqgyqput6hkvsyppqqxppcg2z7zy97207lmhv3m3shtn9509p6r9fn
+record @0=[42f94ff7/270028h/1h/0h]tpubDCoyU89UfH9yc9zLtoKZGWAKL7XgsnvSiDPFxDmgxiNwPgXYDXzaoWoJgxYDztsidkU1kgr9Bo4gyMQUYm8sn73LSVFEp1wqVdKJ2dafgEd

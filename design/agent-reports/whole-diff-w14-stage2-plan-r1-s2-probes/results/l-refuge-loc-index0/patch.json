@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "    At::field(field)\n        .at(i)\n        .in_refuge((req.refuges.iter().filter(|r| r.id == id).count() == 1).then_some(id))",
+ "new": "    At::field(field)\n        .at(0)\n        .in_refuge((req.refuges.iter().filter(|r| r.id == id).count() == 1).then_some(id))"
+}

@@ -1,0 +1,11 @@
+{
+  "merge": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+  "binary": "/home/bcg/.cargo/bin/mr",
+  "version": "mr 0.1.0-dev (5b9a17bb)",
+  "sha256": "147b73b6a043e65d4bd218e2a89a0861c85370ca8c2fffd95fd04d5a1295f966",
+  "compiler": "rustc 1.85.0 (4d91de4e4 2025-02-17)",
+  "command": "cargo install --path crates/mr-cli --locked --debug --force",
+  "exit_code": 0,
+  "clean_source": true,
+  "log_sha256": "894f9c06200903dffb94f90ec8c1643a4405e4316d4e89b9cbbeeab05ca43769"
+}

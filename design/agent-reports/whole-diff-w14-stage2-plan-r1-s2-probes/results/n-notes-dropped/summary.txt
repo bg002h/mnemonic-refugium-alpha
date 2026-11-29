@@ -1,0 +1,3 @@
+## n-notes-dropped
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_main_tip_refusal_needs_accept', 'mr-codec::w14s2 w14s2_plan_timing']
+     ['Summary [   0.760s] 46 tests run: 44 passed, 2 failed, 0 skipped']

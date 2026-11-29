@@ -1,0 +1,16 @@
+same=false, code=0, kits=2
+alice: [NeedsLine { path: 1, keys: 2, person: "alice", held: ['B', 'D'], from_roots: [] }]
+bob: [NeedsLine { path: 1, keys: 2, person: "alice", held: ['B', 'D'], from_roots: [] }]
+same=true, code=1, kits=0
+
+thread '<unnamed>' panicked at target/plan_needs_projection_probe.rs:44:9:
+assertion `left == right` failed: warning: tip height 1,250,000 and time 1,800,000,000 disagree by 6,353 days with this release's anchor (height 0, 2020-09-01) extrapolated at 10 minutes per block, more than 180 days
+warning: this release's anchor is 2,327 days old at this tip, which does not explain a gap of 6,353 days: check `--height` and `--time` (`blocks` and `mediantime` in your node's `bitcoin-cli getblockchaininfo`) or `--accept-tip`
+mr: seat @0 and seat @1 are two different seeds with letter B: make a new seed for one of them with a free letter; an heir holding both could not tell them apart
+
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'main' panicked at target/plan_needs_projection_probe.rs:48:20:
+called `Result::unwrap()` on an `Err` value: Any { .. }

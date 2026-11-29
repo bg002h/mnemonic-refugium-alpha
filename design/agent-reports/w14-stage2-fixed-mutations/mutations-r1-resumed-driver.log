@@ -1,0 +1,9 @@
+control-15 PASS
+unconditional-create KILLED
+owner-restriction KILLED
+unknown-restriction KILLED
+source-zero KILLED
+source-current KILLED
+deadline-unconditional KILLED
+retired-old-selector KILLED
+retired-no-precedence KILLED

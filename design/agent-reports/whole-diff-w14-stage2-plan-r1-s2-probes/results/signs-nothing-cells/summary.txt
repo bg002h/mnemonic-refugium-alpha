@@ -1,0 +1,3 @@
+## signs-nothing-cells
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_collaborators', 'mr-codec::codec_tests w14s2_plan::w14s2_plan_gift_never']
+     ['Summary [   0.892s] 19 tests run: 17 passed, 2 failed, 1203 skipped']

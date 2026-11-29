@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/holders.rs",
+ "old": ".filter(|(_, held)| held.contains(&stored))",
+ "new": ".filter(|(r, held)| held.contains(&stored) && !roles[..*r].iter().any(|p| p.person == roles[*r].person))"
+}

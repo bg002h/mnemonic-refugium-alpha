@@ -1,0 +1,18 @@
+{
+  "card": "mr1qzghjx4p3qqvqj8atmxgqyrpqqxpxrgyg5r3f8z5nxj7mqqfnncq562fw5wupq0mn",
+  "decode": {
+    "main": {
+      "ok": false,
+      "refusal": "the seat map is written out although it is the identity; the seat-letter flag replaces it (non-canonical)"
+    },
+    "signet": {
+      "ok": false,
+      "refusal": "the seat map is written out although it is the identity; the seat-letter flag replaces it (non-canonical)"
+    }
+  },
+  "name": "m6_pay_vec_identity_map_written_refused",
+  "note": "the identity map written out (21 header bits longer than the flag): refused",
+  "trace_rows": [
+    "m6_pay_vec_identity_map_family"
+  ]
+}

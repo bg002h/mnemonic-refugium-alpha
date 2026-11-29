@@ -1,0 +1,7 @@
+M25: KILLED by ['fj3_at48_chain_cards_order']; passed []
+M28: KILLED by ['fj3_at48_older_epoch_once']; passed ['fj3_od_at48_reads_e_s']
+M1b: KILLED by ['fj3_at48_text', 'fj3_at48_member_no_plates', 'fj3_at48_time_and_both_forms']; passed []
+M10c: KILLED by ['fj3_at48_older_epoch_once']; passed []
+M34: KILLED by ['fj3_at48_member_runs', 'fj3_at48_text']; passed []
+M35: KILLED by ['fj3_od_at48_reads_e_s']; passed []
+M33: KILLED by ['fj3_at48_no_path']; passed []

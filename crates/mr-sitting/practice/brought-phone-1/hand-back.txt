@@ -1,0 +1,22 @@
+refugium-handback 1
+network signet
+plan-id 70000005
+plan-sha256 7fc55d8a6f6fb73be68c72c31c9bbea549fae32985d56aff64c9636803e177c3
+made-by mr-sitting 0.0.0 (00000000)
+networked no
+practice yes
+
+key K
+person dave
+role cosigner
+fingerprint e790ae0e
+record @4=[e790ae0e/270028h/1h/4h]tpubDDFJc59SC28bYqzHFJjjGN6oSmBWmy5YRyPDSTmJtZsbwX7cA8g94aVDd9Les6mD2Btz1sDwmeCed6WG8XmFYXYvgAP1JhnYujL5oewABFv
+verified yes
+
+hot K 24 0 D
+hot-parent-passphrase yes
+hot-key [8fa97e03/86h/1h/0h]tpubDDGu4rJsBpQUbVzgwPCNjuhj9rczPkwhdgRyx3WoXZtoUSwqNE7N9o8gsyyWw6bZeM5XbfGbNxgFGHNrxNBZ7C3cDR5TKu8maqCnAfZh73y
+hot-key [8fa97e03/84h/1h/0h]tpubDC3N5h2WvaVfxYB4jFdSbZ5yCsErjjjEfwFHJnjRDzt1sZRMy2E16h9KLcti2TmZxGbWUuAYWeXsp6A9pdG6WvaRCjkiBfRQqYDR8PvTFKZ
+hot-key [8fa97e03/49h/1h/0h]tpubDCetoM1moHm1Z46USm7tzkkHQ8rC5EEp4TLZyZnJNCjgeamXiKxCjfdb7jfcEXrU9MJfSpGqJrMNYDCmAuMSPR4hTaFkF91X3r1ScYF2Aqi
+hot-key [8fa97e03/44h/1h/0h]tpubDDLYGqgTjXgxXzJ1qMWqFxyfYFcHDxX7D6Pno9BXZ4gf2FqkD5mTzk4qDZ8AbfRpL6qsacYx8h1v2VYiQ6meyvVZ5XLsH2LTmFj3L3K7VGD
+verified yes

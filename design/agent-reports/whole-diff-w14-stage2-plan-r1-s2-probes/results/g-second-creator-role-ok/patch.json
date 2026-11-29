@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/graph.rs",
+ "old": "                || (role.kind != PlanRoleKind::Creator\n                    && creators.iter().any(|r| r.person == role.person))",
+ "new": ""
+}

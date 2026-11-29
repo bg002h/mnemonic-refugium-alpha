@@ -1,0 +1,144 @@
+{
+  "chunks": [
+    "mr1l2edaqsqq5yzq027ejqpq2euhhrasmhuzg",
+    "mr1l2edaqsggyqqcy8pzrqj397grjglpa52"
+  ],
+  "decode": {
+    "main": {
+      "header": {
+        "anchor_height": null,
+        "anchor_time": null,
+        "bundle": null,
+        "delta_blocks": null,
+        "delta_seconds": null,
+        "horizon": null,
+        "own_wallet": null,
+        "path_convention": true,
+        "purpose_number": 270028,
+        "rounds": null,
+        "seat_map": "identity",
+        "slots": 1,
+        "table": {
+          "preset": 0
+        },
+        "units": 1
+      },
+      "identity": {
+        "digest": "d8e19392e658d734",
+        "digest_pad_bits": 6,
+        "digest_preimage": "6d72312f636172640000003800a10407abd9900000003a2082001821c22180",
+        "header_bits": "00000000101000010000010000000111101010111101100110010000",
+        "header_pad_bits": 4,
+        "lh": 56,
+        "lh_mod_5": 1,
+        "set_id": "a76835ec10162a60",
+        "set_id_header_bits": "00000000100000010000010000000111101010111101100110010000",
+        "set_id_prefix32": "a76835ec",
+        "set_id_preimage": "00810407abd990003a2082001821c22180",
+        "total_bits": 58
+      },
+      "lh": 56,
+      "md1_00": {
+        "strings": [
+          "md15z874anyyypl40veppr874anyyy4qqxppcgsczuzfjcw4q9tl0"
+        ],
+        "warning": null
+      },
+      "n": 3,
+      "ok": true,
+      "p_bits": "0010000010000010000000000001100000100001110000100010000110",
+      "p_plus_bits": "101000001000111111101010111101100110010000100001000000111111101010111101100110010000100001000110011111110101011110110011001000010000100101010000000000001100000100001110000100010000110",
+      "p_plus_total_bits": 183,
+      "p_total_bits": 58,
+      "pad_bits": 2,
+      "paths": [
+        "m/270028'/0'/0'",
+        "m/270028'/0'/1'",
+        "m/270028'/0'/2'"
+      ],
+      "policy_id_00": "f561b8281b7e37d3641ed238db854a07",
+      "seat_letters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "slot_refusals": [],
+      "slots": 1,
+      "units": [
+        "sortedmulti(2,@0,@1,@2)"
+      ],
+      "warnings": []
+    },
+    "signet": {
+      "header": {
+        "anchor_height": null,
+        "anchor_time": null,
+        "bundle": null,
+        "delta_blocks": null,
+        "delta_seconds": null,
+        "horizon": null,
+        "own_wallet": null,
+        "path_convention": true,
+        "purpose_number": 270028,
+        "rounds": null,
+        "seat_map": "identity",
+        "slots": 1,
+        "table": {
+          "preset": 0
+        },
+        "units": 1
+      },
+      "identity": {
+        "digest": "d8e19392e658d734",
+        "digest_pad_bits": 6,
+        "digest_preimage": "6d72312f636172640000003800a10407abd9900000003a2082001821c22180",
+        "header_bits": "00000000101000010000010000000111101010111101100110010000",
+        "header_pad_bits": 4,
+        "lh": 56,
+        "lh_mod_5": 1,
+        "set_id": "a76835ec10162a60",
+        "set_id_header_bits": "00000000100000010000010000000111101010111101100110010000",
+        "set_id_prefix32": "a76835ec",
+        "set_id_preimage": "00810407abd990003a2082001821c22180",
+        "total_bits": 58
+      },
+      "lh": 56,
+      "md1_00": {
+        "strings": [
+          "md15z874anyywql6hkvs3cel40veprj5qqcy8pzrq5v5y83klrcgft"
+        ],
+        "warning": null
+      },
+      "n": 3,
+      "ok": true,
+      "p_bits": "0010000010000010000000000001100000100001110000100010000110",
+      "p_plus_bits": "101000001000111111101010111101100110010000100011100000011111110101011110110011001000010001110001100111111101010111101100110010000100011100101010000000000001100000100001110000100010000110",
+      "p_plus_total_bits": 186,
+      "p_total_bits": 58,
+      "pad_bits": 2,
+      "paths": [
+        "m/270028'/1'/0'",
+        "m/270028'/1'/1'",
+        "m/270028'/1'/2'"
+      ],
+      "policy_id_00": "81f176b22b29acc23a678b5e0973c583",
+      "seat_letters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "slot_refusals": [],
+      "slots": 1,
+      "units": [
+        "sortedmulti(2,@0,@1,@2)"
+      ],
+      "warnings": []
+    }
+  },
+  "form": "chunked (spec §3 Chunked form, M8)",
+  "name": "m7_id_vec_chunked_form",
+  "note": "m7_id_vec_three_seat_round0's content as a chunked card of 2 chunks (the chunked framing): the same set id and digest",
+  "trace_rows": [
+    "m7_id_digest"
+  ]
+}

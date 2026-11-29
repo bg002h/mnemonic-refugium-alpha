@@ -1,0 +1,14 @@
+{
+  "card": "mr1qqssgquzfds3cff9kz8rjjtvyw2j5qqcy8pzrq4vdgelvdzg8pf",
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "unknown md1 payload version 12: this release reads md1 payload versions 4 and 8"
+    }
+  },
+  "name": "m6_pay_vec_unknown_md1_version_refused",
+  "note": "an md1 payload header of version 12: refused",
+  "trace_rows": [
+    "m6_pay_unknown_md1_version_refused"
+  ]
+}

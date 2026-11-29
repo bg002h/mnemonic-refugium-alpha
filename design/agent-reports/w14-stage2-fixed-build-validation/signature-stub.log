@@ -1,0 +1,12 @@
+Preparing worktree (detached HEAD caa90bf8)
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/target/api-stub-wt/crates/mr-cli)
+    Checking mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/target/api-stub-wt/crates/mr-codec)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 3.65s
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/target/api-stub-wt/crates/mr-cli)
+    Checking mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/target/api-stub-wt/crates/mr-codec)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 24.51s
+ Documenting mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/target/api-stub-wt/crates/mr-codec)
+ Documenting mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/target/api-stub-wt/crates/mr-cli)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 5.51s
+   Generated /scratch/code/shibboleth/mr-w14s2-fixed-build/target/api-stub-pinned/doc/mr/index.html and 1 other file
+api stub: cargo check, clippy -D warnings and doc -D warnings (1.85.0) passed

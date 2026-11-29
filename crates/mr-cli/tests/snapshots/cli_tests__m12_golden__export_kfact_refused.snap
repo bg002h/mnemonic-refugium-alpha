@@ -1,0 +1,18 @@
+---
+source: crates/mr-cli/tests/m12_golden.rs
+expression: run_text(&o)
+---
+exit: 1
+--- stdout
+network: testnet, coin type 1
+card 1: set id dcd30e5adddee709, card digest f68374fc42d0ef09
+rule: @0=undecided, @1=undecided
+epochs 0 … 0 (this card has no epoch axis)
+seat @0: undecided
+seat @1: undecided
+plate 1: undecided (nothing on this card ties this key to this wallet)
+plate 2: undecided (nothing on this card ties this key to this wallet)
+--- stderr
+no seat check printed: seats @0 and @1 are undecided, and a seat check covers every seat's key
+warning: @0 and @1 share the origin path m/48'/1'/0'/2': mk1 plates cannot be told apart by path, so seating needs fingerprints or seeds (spec §4)
+mr: 2 seatings exceed the bound 1! = 1: raise K with `--try-seatings K`; the scan would take about 61 s per window

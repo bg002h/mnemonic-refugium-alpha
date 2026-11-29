@@ -1,0 +1,3 @@
+## graph-direct-first-role
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_needs']
+     ['Summary [   0.649s] 19 tests run: 18 passed, 1 failed, 1203 skipped']

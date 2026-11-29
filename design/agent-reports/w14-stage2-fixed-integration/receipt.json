@@ -1,0 +1,64 @@
+{
+  "status": "whole-diff accepted; toolkit merged; final MR CI/merge/install and formal debt closure pending",
+  "reviewed_mr_head": "41ee012f8236e850b2d38a6687d87fb1e7836eca",
+  "runtime_test_source": "caa90bf8290a7fe3c985862cefc0f338dc711665",
+  "workflow_source": "ad9601891be318e762fd6fcdf583d537b11b64dd",
+  "mr_reviews": [
+    {
+      "commit": "f9612824",
+      "report": "whole-diff-w14-stage2-fixed-r1-s1.md",
+      "counts": "0C/0I/0M/0N"
+    },
+    {
+      "commit": "a1d46587",
+      "report": "whole-diff-w14-stage2-fixed-r1-s2.md",
+      "counts": "0C/0I/0M/1N"
+    }
+  ],
+  "toolkit_reviews": [
+    {
+      "commit": "6c75aa14",
+      "report": "whole-diff-w14-stage2-fixed-manual-r1-s1.md",
+      "counts": "0C/0I/0M/0N"
+    },
+    {
+      "commit": "3d6cc7fc",
+      "report": "whole-diff-w14-stage2-fixed-manual-r1-s2.md",
+      "counts": "0C/0I/0M/0N"
+    }
+  ],
+  "toolkit_merge": "c0a99dfba5382e1b4cf533e6486b377cc39eb21a",
+  "toolkit_final_ci": {
+    "success": 25,
+    "skipped": 6,
+    "skip_basis": "manual-gui changes and always-run aggregate succeeded; unrelated GUI jobs skipped; tag-only release jobs skipped on PR event"
+  },
+  "toolkit_ancestry_first_parent_verified": true,
+  "toolkit_merged_remote_head_deleted": true,
+  "local_branches_worktrees_preserved": true,
+  "final_manual_pin_gate": {
+    "step": 14,
+    "exit_code": 0,
+    "provisional_override": false,
+    "compiler": "Rust1.85.0",
+    "profile": "debug",
+    "scope": "master first-parent membership and MR chapter flag lint, as CI manual-mr; full manual rendering/audit separately accepted in toolkit"
+  },
+  "static_gate": {
+    "mode": "plan",
+    "exit_code": 0
+  },
+  "unchanged_runtime_reuse": "Accepted plan step8 permits a mechanical pin/receipt update to reuse unchanged runtime evidence; final-head CI remains required.",
+  "deferred_nit": "w14-fixed-evidence-partial-exception-wording; no original evidence changed",
+  "artifacts": {
+    "toolkit-final-ci.json": "4c76cfbb26d410fa790730f1c886caedf8f519ef63c7c48fe80ced8c76e6e1d1",
+    "toolkit-merge.json": "8993c715dd1b51b5a633f37a6d8df2f97977b903e8565ca72c6c0b85dfbf50aa",
+    "manual-pin-check.log": "d4f4dcc7504ddb6e87d115f489ddc3af03f0b90df09bc812e875938fa529f05e",
+    "manual-lint.log": "8f401b1b456bb8694075a84d624c20fe9d8502379b9fe396bd814d6cbab92a21",
+    "static-gate.log": "c4909088d631b11db5280531653b8af76e16281ae4e9f5be75316257bd53d969"
+  },
+  "report_hashes": {
+    "whole-diff-w14-stage2-fixed-r1-s1.md": "4c1a01e475c54bb127f9155f917e5c2281fb564073eda81c50b3fbae76c6e2b9",
+    "whole-diff-w14-stage2-fixed-r1-s2.md": "3aa0eacc73bc02d882c14744054116c15e6d650964ebb086d81bfe3401697d90"
+  }
+}

@@ -1,0 +1,6 @@
+refugium-closing-out 1
+network signet
+plan-id 70000002
+plan-sha256 2890f095bb0793dc30beee7eae1176643e6570078ca65300fe7f3abae7da9fae
+closing-in-sha256 39bfd372ffa8d0cdfc75cad497dfe7deb5983da948612d6d1d90c1cd768c823a
+result pass

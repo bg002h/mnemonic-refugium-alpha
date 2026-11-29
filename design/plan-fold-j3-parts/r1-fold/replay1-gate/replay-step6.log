@@ -1,0 +1,20 @@
+G1 crates/mr-codec/src/lost_text.rs: OK (append)
+G2 crates/mr-codec/src/lost.rs: OK (append)
+G3 crates/mr-cli/src/lost_or_stolen/gone.rs: OK (replace)
+plan-edits: applied 3 edit(s) of step G to 3 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.716s] 4200 tests run: 4114 passed, 86 failed, 36 skipped
+4140 rows with a Quote column: 3519 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before G that fail: none
+other failing tests: none
+later rows failing: 86
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD b3ad9f2e] GREEN G: fold J slice J3, gone seats (lead's replay)
+ 3 files changed, 825 insertions(+), 8 deletions(-)

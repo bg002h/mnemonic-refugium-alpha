@@ -1,0 +1,81 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling version_check v0.9.5
+   Compiling arrayvec v0.7.8
+   Compiling bitcoin-io v0.1.101
+   Compiling generic-array v0.14.7
+   Compiling libc v0.2.189
+   Compiling find-msvc-tools v0.1.14
+   Compiling shlex v2.0.1
+   Compiling cc v1.5.1
+   Compiling hex-conservative v0.2.3
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.3.4
+   Compiling syn v3.0.6
+   Compiling bitcoin_hashes v0.14.101
+   Compiling secp256k1-sys v0.10.1
+   Compiling serde_core v1.0.229
+   Compiling hex_lit v0.1.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling syn v2.0.119
+   Compiling subtle v2.6.1
+   Compiling bitcoin v0.32.102
+   Compiling digest v0.10.7
+   Compiling base58ck v0.1.101
+   Compiling bitcoin-units v0.1.101
+   Compiling zerocopy v0.8.59
+   Compiling bech32 v0.11.1
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling zeroize_derive v1.5.0
+   Compiling zeroize v1.9.0
+   Compiling rand_core v0.9.5
+   Compiling zmij v1.0.23
+   Compiling tinyvec v1.13.3
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling unicode-normalization v0.1.25
+   Compiling hmac v0.12.1
+   Compiling secp256k1 v0.29.1
+   Compiling hex-conservative v1.3.0
+   Compiling cpufeatures v0.2.17
+   Compiling serde_json v1.0.151
+   Compiling sha2 v0.10.9
+   Compiling bip39 v2.2.2
+   Compiling pbkdf2 v0.12.2
+   Compiling ppv-lite86 v0.2.21
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.3
+   Compiling miniscript v13.0.0 (https://github.com/rust-bitcoin/rust-miniscript?rev=ff4732e5f75aa555682343cb180fa72ee3e8e9d5#ff4732e5)
+   Compiling mk-codec v0.5.0
+   Compiling rand_chacha v0.9.0
+   Compiling ms-codec v0.9.0
+   Compiling rand_xorshift v0.4.0
+   Compiling rand v0.9.5
+   Compiling md-codec v0.48.4 (https://github.com/bg002h/descriptor-mnemonic?rev=6cf6599ab71eb37adef836641095fb3c8756784f#6cf6599a)
+   Compiling regex-syntax v0.8.11
+   Compiling unarray v0.1.4
+   Compiling bitflags v2.13.2
+   Compiling proptest v1.11.0
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-mutations/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 3m 36s
+────────────
+ Nextest run ID ff45f54e-1aa5-40fa-aafe-7a26f7c6d2f3 with nextest profile: default
+    Starting 10 tests across 1 binary (1192 tests skipped)
+        PASS [   0.027s] ( 1/10) mr-codec::codec_tests api::w14s2_typed_shapes_errors
+        PASS [   1.330s] ( 2/10) mr-codec::codec_tests api::w14s2_typed_band
+        PASS [   1.415s] ( 3/10) mr-codec::codec_tests api::w14s2_typed_kitview_refuges
+        PASS [   1.898s] ( 4/10) mr-codec::codec_tests api::w14s2_typed_callback_order
+        PASS [   3.008s] ( 5/10) mr-codec::codec_tests api::w14s2_typed_failure_kind
+        PASS [   3.359s] ( 6/10) mr-codec::codec_tests api::w14s2_typed_late_unlock
+        PASS [   4.140s] ( 7/10) mr-codec::codec_tests api::w14s2_typed_stdout_fields
+        PASS [   4.216s] ( 8/10) mr-codec::codec_tests api::w14s2_typed_alone_spend
+        PASS [   4.977s] ( 9/10) mr-codec::codec_tests api::w14s2_typed_creator_verdict
+        PASS [  15.348s] (10/10) mr-codec::codec_tests api::w14s2_typed_matches_print
+────────────
+     Summary [  15.349s] 10 tests run: 10 passed, 1192 skipped

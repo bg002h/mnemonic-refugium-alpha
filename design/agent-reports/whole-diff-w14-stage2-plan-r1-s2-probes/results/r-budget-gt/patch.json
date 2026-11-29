@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "if budget.is_some_and(|budget| steps >= budget) {",
+ "new": "if budget.is_some_and(|budget| steps > budget) {"
+}

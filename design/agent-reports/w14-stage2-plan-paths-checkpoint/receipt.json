@@ -1,0 +1,45 @@
+{
+  "status": "Shared exact path checkpoint; graph/holders/collaborators and complete acceptance remain unfinished",
+  "private_invariant_red": "baa653fe",
+  "source_base": "baa653fe0c1fdc4bda9890a3b2c9381054f26af8",
+  "source_files": {
+    "crates/mr-codec/src/kits/refuges.rs": "553bd1e728b8dacb4406efef8c2bfaa8796c00806d37cc78a0cb2b292045e038",
+    "crates/mr-codec/src/plan_analysis/paths.rs": "4818c9d5ffa6ff9a8c255400cf3a3f8a96e78715302f3b7d1c6f69c1088c747c",
+    "crates/mr-codec/src/spending.rs": "d42a3dfb2401387fa26cce871f73e7760eaa5f21c6d52851c92b28dd8c7948a7",
+    "crates/mr-codec/src/plan_analysis/tests.rs": "9cad6d4b6c7e9d223923c30f36cba78e8296ea9299336aa5558306c753718133",
+    "crates/mr-codec/tests/w14s2_plan.rs": "11988246a6644ae06d89e468baabb3d280fa1ada207dad9e5ce293c0eaa25090"
+  },
+  "artifacts_uncompressed_sha256": {
+    "public-plan-paths-private-green.log.gz": "ea3d0714b2f85e4cdf26a22141ec4301d4f8a600073d690c3c7c0a40c17648e1",
+    "public-plan-paths-public-six.log.gz": "c78da61195b48fe7c4b8d6163c493c356935bb372902ca334bde47f5cb68a9e7",
+    "public-plan-paths-preserved-discovery.json.gz": "4b523e0cabb1eff1a6e59baae48a0b7c594f06f82bae3ff79899b67ec317a568",
+    "public-plan-paths-preserved-discovery.log.gz": "920b4657abaefd20f96abbbcc57f2ec763ddbdfe6a92e8713e9519c8b37b2560",
+    "public-plan-paths-preserved.log.gz": "2aa83b4fe3ac6065099e38fc2a231ae5b2c5cc716bda8bb84e04dbf41fd04a82"
+  },
+  "private": {
+    "passed": 2,
+    "exit_code": 0,
+    "cases": "invariant positive, missing mapping, reused/out-of-range IDs, distinct slot-zero tree, counting error, collapsed exhaustion, neutral child402/H witness; full previous precise-counting companion"
+  },
+  "public": {
+    "passed": 6,
+    "exit_code": 0,
+    "names": [
+      "w14s2_plan_catalogue",
+      "w14s2_plan_mapping",
+      "w14s2_plan_timing",
+      "w14s2_plan_no_epoch",
+      "w14s2_plan_invariants",
+      "w14s2_plan_policy"
+    ]
+  },
+  "preserved": {
+    "status": "complete",
+    "compiled": 127,
+    "passed": 127,
+    "exit_code": 0,
+    "source_checkpoint": "e7d001ba",
+    "scope": "exact recorded preservation owners; not full suite"
+  },
+  "not_claimed": "Graph/holder facts; full23/127PASS; complete route proof;8 compiled mutants; platform/full gates; independent whole-diff acceptance"
+}

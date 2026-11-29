@@ -1,0 +1,3 @@
+## signs-nothing-empty
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_signs_nothing_when_holding_only_other_refuge_seats']
+     ['Summary [   0.558s] 51 tests run: 50 passed, 1 failed, 0 skipped']

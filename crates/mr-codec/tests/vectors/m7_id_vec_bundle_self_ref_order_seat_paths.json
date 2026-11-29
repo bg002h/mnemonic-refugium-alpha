@@ -1,0 +1,14 @@
+{
+  "card": "mr1qyqsgqyqpqy6y8jsq5zfds3cff9kz8p9ykcgu49gqpsgwzyx3uh79q5cvzgah",
+  "decode": {
+    "testnet": {
+      "ok": false,
+      "refusal": "bundle entry 0 names this card's own set id (prefix 9a21e500): a card cannot list itself"
+    }
+  },
+  "name": "m7_id_vec_bundle_self_ref_order_seat_paths",
+  "note": "a self-reference and seats 0 and 1 with letter A at one BIP 48 path (both step 3): the self-reference's refusal, checked before the same-letter paths",
+  "trace_rows": [
+    "m7_id_bundle_self_ref_refused"
+  ]
+}

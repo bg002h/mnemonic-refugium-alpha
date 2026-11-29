@@ -1,0 +1,13 @@
+--- a/crates/mr-cli/src/member.rs
++++ b/crates/mr-cli/src/member.rs
+@@ -254,6 +254,10 @@
+             horizon,
+             crate::common::min_lead_given(),
+         ) {
++            let l = if l.starts_with("FIXED or ETERNAL is not stored on this card:") {
++                format!("to hand out a member of this slot, take its epoch from {}",
++                    handout::current_command(&call, tip, s))
++            } else { l };
+             text.push('\n');
+             text.push_str(&l);
+         }

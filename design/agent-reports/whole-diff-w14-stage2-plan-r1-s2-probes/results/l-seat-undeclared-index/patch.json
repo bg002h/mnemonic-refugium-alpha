@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/graph.rs",
+ "old": "                    problems.invalid(\n                        At::field(\"seats.group\").at(i),\n                        PlanIssueCode::InvalidGroups,\n                        \"seat references an undeclared group\",",
+ "new": "                    problems.invalid(\n                        At::field(\"seats.group\"),\n                        PlanIssueCode::InvalidGroups,\n                        \"seat references an undeclared group\","
+}

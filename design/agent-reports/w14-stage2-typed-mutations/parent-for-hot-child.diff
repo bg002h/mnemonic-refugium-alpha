@@ -1,0 +1,13 @@
+diff --git i/crates/mr-codec/src/app/create/kitrun.rs w/crates/mr-codec/src/app/create/kitrun.rs
+index 1e5c6c6b..150565b8 100644
+--- i/crates/mr-codec/src/app/create/kitrun.rs
++++ w/crates/mr-codec/src/app/create/kitrun.rs
+@@ -445,7 +445,7 @@ pub fn kit_views(
+                 .find(|r| r.name == kit.name && r.role == kit.role)
+                 .expect("build_kits creates one kit for each declared role");
+             let mut ms1_plates: Vec<char> =
+-                kit.ms1.iter().map(|p| letter_char(p.letter())).collect();
++                kit.ms1.iter().map(|p| letter_char(match p { kits::Ms1Plate::HotChild { parent, .. } => *parent, _ => p.letter() })).collect();
+             ms1_plates.sort_unstable();
+             let mut mk1_plates = kit.mk1.clone();
+             mk1_plates.sort_unstable();

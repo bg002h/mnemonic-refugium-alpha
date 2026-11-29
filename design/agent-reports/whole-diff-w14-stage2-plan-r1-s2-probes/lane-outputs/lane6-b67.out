@@ -1,0 +1,9 @@
+## c-refuges-count-valid-only
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.394s] 46 tests run: 46 passed, 0 skipped']
+## l-seat-undeclared-index
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.545s] 46 tests run: 46 passed, 0 skipped']
+## l-group-origin-field
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.916s] 46 tests run: 46 passed, 0 skipped']

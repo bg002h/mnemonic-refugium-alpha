@@ -1,0 +1,26 @@
+--- a/crates/mr-codec/src/handout.rs
++++ b/crates/mr-codec/src/handout.rs
+@@ -1209,6 +1209,23 @@
+     }
+     out.extend(crate::export::conf_note_lines(call.network));
+     if ev.axis().has_axis() && matches!(to, SweepTo::Current | SweepTo::Unknown) {
++        // Deliberately wrong: use a receiving-current answer for source change.
++        let args: Vec<_> = call.tail.split_whitespace().collect();
++        let value = |flag: &str| -> i64 {
++            args[args.iter().position(|a| *a == flag).unwrap() + 1].parse().unwrap()
++        };
++        let q = crate::current::Query {
++            slot: s,
++            tip: crate::eval::Tip { height: value("--height"), time: value("--time") },
++            lead: 30 * 86_400, lead_text: "30d",
++            min_lead: 30 * 86_400, min_lead_text: "30d",
++            min_lead_given: false, min_lead_days: false,
++            beyond_horizon: false, horizon_years: 11,
++        };
++        let e = match crate::current::answer(ev, &q).unwrap() {
++            crate::current::Outcome::Answer(answer) => answer.epoch,
++            _ => panic!("mutation fixture must have a receiving-current answer"),
++        };
+         out.push(format!("destination choice: FIXED or ETERNAL is not stored on this card. Before returning funds to this refuge, check its kit notes: FIXED keeps epoch {e}, slot {s}, and the same spending policy; ETERNAL may use the current epoch. If the choice is unknown, stop and confirm it. An address refusal is not permission to choose a later epoch or a different policy (§7a). For an ordinary owner/co-signer spend from a retired source card, §5f's live-card recovery destination takes precedence; never return funds to that retired card."));
+     }
+     out.extend([

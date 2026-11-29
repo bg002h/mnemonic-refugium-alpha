@@ -1,0 +1,1522 @@
+   Compiling arrayvec v0.7.8
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.189
+   Compiling typenum v1.20.1
+   Compiling subtle v2.6.1
+   Compiling bech32 v0.11.1
+   Compiling bitcoin-units v0.1.101
+   Compiling tinyvec v1.13.3
+   Compiling cpufeatures v0.2.17
+   Compiling bitflags v2.13.2
+   Compiling bitcoin-io v0.1.101
+   Compiling memchr v2.8.3
+   Compiling hex_lit v0.1.1
+   Compiling serde_core v1.0.229
+   Compiling zeroize v1.9.0
+   Compiling thiserror v2.0.21
+   Compiling zmij v1.0.23
+   Compiling itoa v1.0.18
+   Compiling utf8parse v0.2.2
+   Compiling colorchoice v1.0.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstyle-query v1.1.5
+   Compiling anstyle v1.0.14
+   Compiling secp256k1-sys v0.10.1
+   Compiling linux-raw-sys v0.12.1
+   Compiling strsim v0.11.1
+   Compiling clap_lex v1.1.1
+   Compiling anstyle-parse v1.0.0
+   Compiling zerocopy v0.8.59
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling similar v2.7.0
+   Compiling num-traits v0.2.19
+   Compiling hex-conservative v0.2.3
+   Compiling hex-conservative v1.3.0
+   Compiling anstream v1.0.0
+   Compiling regex-syntax v0.8.11
+   Compiling unarray v0.1.4
+   Compiling bitcoin_hashes v0.14.101
+   Compiling unicode-normalization v0.1.25
+   Compiling clap_builder v4.6.7
+   Compiling rustix v1.1.5
+   Compiling generic-array v0.14.7
+   Compiling getrandom v0.3.4
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling rand_core v0.9.5
+   Compiling digest v0.10.7
+   Compiling rand_xorshift v0.4.0
+   Compiling rand v0.9.5
+   Compiling hmac v0.12.1
+   Compiling sha2 v0.10.9
+   Compiling secp256k1 v0.29.1
+   Compiling base58ck v0.1.101
+   Compiling pbkdf2 v0.12.2
+   Compiling ms-codec v0.9.0
+   Compiling tempfile v3.27.0
+   Compiling bitcoin v0.32.102
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling insta v1.48.0
+   Compiling bip39 v2.2.2
+   Compiling clap v4.6.7
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.9.0
+   Compiling proptest v1.11.0
+   Compiling miniscript v13.0.0 (https://github.com/rust-bitcoin/rust-miniscript?rev=ff4732e5f75aa555682343cb180fa72ee3e8e9d5#ff4732e5)
+   Compiling mk-codec v0.5.0
+   Compiling md-codec v0.48.4 (https://github.com/bg002h/descriptor-mnemonic?rev=6cf6599ab71eb37adef836641095fb3c8756784f#6cf6599a)
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/crates/mr-codec)
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:15:5
+   |
+15 |     Unentered,
+   |     ^^^^^^^^^
+   |
+   = note: requested on the command line with `-W missing-docs`
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:16:5
+   |
+16 |     Declared(T),
+   |     ^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:22:5
+   |
+22 |     KnownUnderPlan(T),
+   |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:23:5
+   |
+23 |     Incomplete(Vec<PlanIssue>),
+   |     ^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:24:5
+   |
+24 |     Invalid(Vec<PlanIssue>),
+   |     ^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:25:5
+   |
+25 |     Unavailable(Vec<PlanIssue>),
+   |     ^^^^^^^^^^^
+
+warning: missing documentation for an enum
+  --> crates/mr-codec/src/api/plan.rs:29:1
+   |
+29 | pub enum PlanContext {
+   | ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:30:5
+   |
+30 |     FirstCard,
+   |     ^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:31:5
+   |
+31 |     Addendum,
+   |     ^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:32:5
+   |
+32 |     Successor,
+   |     ^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:33:5
+   |
+33 |     Upgrade,
+   |     ^^^^^^^
+
+warning: missing documentation for a struct
+  --> crates/mr-codec/src/api/plan.rs:37:1
+   |
+37 | pub struct PlanText {
+   | ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:38:5
+   |
+38 |     pub id: PlanId,
+   |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:39:5
+   |
+39 |     pub text: String,
+   |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+  --> crates/mr-codec/src/api/plan.rs:43:1
+   |
+43 | pub struct PlanTip {
+   | ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:44:5
+   |
+44 |     pub id: PlanId,
+   |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:45:5
+   |
+45 |     pub height: u32,
+   |     ^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:46:5
+   |
+46 |     pub median_time: u32,
+   |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:52:5
+   |
+52 |     pub id: PlanId,
+   |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:53:5
+   |
+53 |     pub context: PlanInput<PlanContext>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:54:5
+   |
+54 |     pub tip: PlanInput<PlanTip>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:55:5
+   |
+55 |     pub policy: PlanInput<PlanPolicy>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:56:5
+   |
+56 |     pub refuges: Vec<PlanRefuge>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:57:5
+   |
+57 |     pub seats: PlanInput<Vec<PlanSeat>>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:58:5
+   |
+58 |     pub groups: PlanInput<Vec<PlanGroup>>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:59:5
+   |
+59 |     pub people: PlanInput<Vec<PlanPerson>>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:60:5
+   |
+60 |     pub roles: PlanInput<Vec<PlanRole>>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:66:5
+   |
+66 |     pub room: Option<u16>,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:67:5
+   |
+67 |     pub horizon: Option<u32>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:68:5
+   |
+68 |     pub min_lead_days: u32,
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> crates/mr-codec/src/api/plan.rs:69:5
+   |
+69 |     pub accept_tip: bool,
+   |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an enum
+  --> crates/mr-codec/src/api/plan.rs:73:1
+   |
+73 | pub enum PlanCatalogue {
+   | ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:74:5
+   |
+74 |     OwnerHeir,
+   |     ^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:75:5
+   |
+75 |     OwnerHeirTr,
+   |     ^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:76:5
+   |
+76 |     TwoOfThreeHeir,
+   |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:77:5
+   |
+77 |     TwoOfThreeHeirTr,
+   |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:78:5
+   |
+78 |     ThreeOfFiveTwoHeirs,
+   |     ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:79:5
+   |
+79 |     ThreeOfFiveTwoHeirsTr,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:80:5
+   |
+80 |     Gift,
+   |     ^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:81:5
+   |
+81 |     GiftTr,
+   |     ^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:82:5
+   |
+82 |     GiftSolo,
+   |     ^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:83:5
+   |
+83 |     GiftSoloTr,
+   |     ^^^^^^^^^^
+
+warning: missing documentation for an enum
+  --> crates/mr-codec/src/api/plan.rs:87:1
+   |
+87 | pub enum PlanTemplate {
+   | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:88:5
+   |
+88 |     Catalogue(PlanCatalogue),
+   |     ^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:89:5
+   |
+89 |     Custom(PlanText),
+   |     ^^^^^^
+
+warning: missing documentation for an enum
+  --> crates/mr-codec/src/api/plan.rs:93:1
+   |
+93 | pub enum PlanSlots {
+   | ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:94:5
+   |
+94 |     None,
+   |     ^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:95:5
+   |
+95 |     Classic,
+   |     ^^^^^^^
+
+warning: missing documentation for a variant
+  --> crates/mr-codec/src/api/plan.rs:96:5
+   |
+96 |     Rows(PlanText),
+   |     ^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:102:5
+    |
+102 |     pub delta_blocks: Option<u32>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:103:5
+    |
+103 |     pub delta_seconds: Option<u32>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:104:5
+    |
+104 |     pub anchor_height: Option<u32>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:105:5
+    |
+105 |     pub anchor_time: Option<u32>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:106:5
+    |
+106 |     pub epochs: bool,
+    |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:110:1
+    |
+110 | pub struct PlanRefuge {
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:111:5
+    |
+111 |     pub id: PlanId,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:112:5
+    |
+112 |     pub name: PlanInput<Option<String>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:113:5
+    |
+113 |     pub template: PlanInput<PlanTemplate>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:114:5
+    |
+114 |     pub slots: PlanInput<PlanSlots>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:115:5
+    |
+115 |     pub axis: PlanInput<PlanAxis>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:116:5
+    |
+116 |     pub own_wallet: PlanInput<Vec<usize>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:117:5
+    |
+117 |     pub fixed: PlanInput<bool>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:121:1
+    |
+121 | pub struct PlanSeat {
+    | ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:122:5
+    |
+122 |     pub id: PlanId,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:123:5
+    |
+123 |     pub typed: u8,
+    |     ^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:124:5
+    |
+124 |     pub group: PlanInput<PlanId>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:130:5
+    |
+130 |     Current,
+    |     ^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:131:5
+    |
+131 |     Earlier,
+    |     ^^^^^^^
+
+warning: missing documentation for an enum
+   --> crates/mr-codec/src/api/plan.rs:135:1
+    |
+135 | pub enum PlanIndex {
+    | ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:136:5
+    |
+136 |     Undetermined,
+    |     ^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:137:5
+    |
+137 |     Declared(u32),
+    |     ^^^^^^^^
+
+warning: missing documentation for an enum
+   --> crates/mr-codec/src/api/plan.rs:141:1
+    |
+141 | pub enum PlanDependency {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:142:5
+    |
+142 |     SeatGrown,
+    |     ^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:143:5
+    |
+143 |     Grandchild,
+    |     ^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:144:5
+    |
+144 |     OwnRoot,
+    |     ^^^^^^^
+
+warning: missing documentation for an enum
+   --> crates/mr-codec/src/api/plan.rs:148:1
+    |
+148 | pub enum PlanSeedOrigin {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:149:5
+    |
+149 |     Independent,
+    |     ^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:150:5
+    |
+150 |     Root {
+    |     ^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:151:9
+    |
+151 |         origin: PlanOrigin,
+    |         ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:153:5
+    |
+153 |     RootChild {
+    |     ^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:154:9
+    |
+154 |         root: PlanId,
+    |         ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:155:9
+    |
+155 |         origin: PlanOrigin,
+    |         ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:156:9
+    |
+156 |         index: PlanIndex,
+    |         ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:158:5
+    |
+158 |     HotChild {
+    |     ^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:159:9
+    |
+159 |         parent: PlanId,
+    |         ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:160:9
+    |
+160 |         origin: PlanOrigin,
+    |         ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:161:9
+    |
+161 |         words: u8,
+    |         ^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:162:9
+    |
+162 |         index: PlanIndex,
+    |         ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:164:5
+    |
+164 |     Unsupported(PlanDependency),
+    |     ^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:170:5
+    |
+170 |     pub id: PlanId,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:171:5
+    |
+171 |     pub letter: PlanInput<Option<char>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:172:5
+    |
+172 |     pub origin: PlanInput<PlanSeedOrigin>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:176:1
+    |
+176 | pub struct PlanPerson {
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:177:5
+    |
+177 |     pub id: PlanId,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:178:5
+    |
+178 |     pub name: String,
+    |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an enum
+   --> crates/mr-codec/src/api/plan.rs:182:1
+    |
+182 | pub enum PlanRoleKind {
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:183:5
+    |
+183 |     Creator,
+    |     ^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:184:5
+    |
+184 |     Heir,
+    |     ^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:185:5
+    |
+185 |     Cosigner,
+    |     ^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:186:5
+    |
+186 |     Executor,
+    |     ^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:187:5
+    |
+187 |     Gift,
+    |     ^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:188:5
+    |
+188 |     Helper,
+    |     ^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:192:1
+    |
+192 | pub struct PlanRole {
+    | ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:193:5
+    |
+193 |     pub person: PlanId,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:194:5
+    |
+194 |     pub kind: PlanRoleKind,
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:195:5
+    |
+195 |     pub held_groups: PlanInput<Vec<PlanId>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an enum
+   --> crates/mr-codec/src/api/plan.rs:199:1
+    |
+199 | pub enum PlanValueSource {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:200:5
+    |
+200 |     Explicit,
+    |     ^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:201:5
+    |
+201 |     CreateDefault,
+    |     ^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:202:5
+    |
+202 |     CatalogueDefault,
+    |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:206:1
+    |
+206 | pub struct PlanValue<T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:207:5
+    |
+207 |     pub value: T,
+    |     ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:208:5
+    |
+208 |     pub source: PlanValueSource,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:212:1
+    |
+212 | pub struct PlanMapping {
+    | ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:213:5
+    |
+213 |     pub id: PlanId,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:214:5
+    |
+214 |     pub typed: u8,
+    |     ^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:215:5
+    |
+215 |     pub stored: u8,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:221:5
+    |
+221 |     pub base: u32,
+    |     ^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:222:5
+    |
+222 |     pub room: PlanValue<u16>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:223:5
+    |
+223 |     pub total_slots: u16,
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:224:5
+    |
+224 |     pub horizon: PlanValue<u32>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:225:5
+    |
+225 |     pub min_lead_days: u32,
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:226:5
+    |
+226 |     pub lead_blocks: i64,
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:227:5
+    |
+227 |     pub lead_seconds: i64,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:231:1
+    |
+231 | pub struct PlanNormalizedRefuge {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:232:5
+    |
+232 |     pub id: PlanId,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:233:5
+    |
+233 |     pub shape: usize,
+    |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:234:5
+    |
+234 |     pub name: Option<String>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:237:5
+    |
+237 |     pub local_to_stored: Vec<u8>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:238:5
+    |
+238 |     pub slot_base: u16,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:239:5
+    |
+239 |     pub slot_count: u8,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:242:5
+    |
+242 |     pub delta_blocks: PlanValue<Option<u32>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:243:5
+    |
+243 |     pub delta_seconds: Option<u32>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:244:5
+    |
+244 |     pub anchor_height: Option<u32>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:245:5
+    |
+245 |     pub anchor_time: Option<u32>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:246:5
+    |
+246 |     pub epochs: bool,
+    |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:247:5
+    |
+247 |     pub own_wallet: Vec<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:248:5
+    |
+248 |     pub fixed: bool,
+    |     ^^^^^^^^^^^^^^^
+
+warning: missing documentation for an enum
+   --> crates/mr-codec/src/api/plan.rs:252:1
+    |
+252 | pub enum PlanEpoch {
+    | ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:253:5
+    |
+253 |     Selected(u64),
+    |     ^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:254:5
+    |
+254 |     NoQualifyingEpoch,
+    |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:258:1
+    |
+258 | pub struct PlanTiming {
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:259:5
+    |
+259 |     pub tip: PlanTip,
+    |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:260:5
+    |
+260 |     pub epoch: PlanEpoch,
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:263:5
+    |
+263 |     pub delta_seconds_duration: Option<String>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:269:5
+    |
+269 |     Height { block: u32, reached: bool },
+    |     ^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:269:14
+    |
+269 |     Height { block: u32, reached: bool },
+    |              ^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:269:26
+    |
+269 |     Height { block: u32, reached: bool },
+    |                          ^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:270:5
+    |
+270 |     Time { seconds: u32, reached: bool },
+    |     ^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:270:12
+    |
+270 |     Time { seconds: u32, reached: bool },
+    |            ^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:270:26
+    |
+270 |     Time { seconds: u32, reached: bool },
+    |                          ^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:271:5
+    |
+271 |     WaitBlocks(u32),
+    |     ^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:272:5
+    |
+272 |     WaitSeconds(u32),
+    |     ^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:276:1
+    |
+276 | pub struct PlanPath {
+    | ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:277:5
+    |
+277 |     pub number: usize,
+    |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:278:5
+    |
+278 |     pub seats: Vec<PlanId>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:279:5
+    |
+279 |     pub quorum: usize,
+    |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:282:5
+    |
+282 |     pub conditions: Vec<PlanCondition>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:283:5
+    |
+283 |     pub opens: Vec<Opens>,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:287:1
+    |
+287 | pub struct PlanHolder {
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:288:5
+    |
+288 |     pub person: PlanId,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:289:5
+    |
+289 |     pub role: usize,
+    |     ^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:293:1
+    |
+293 | pub struct PlanSeatView {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:294:5
+    |
+294 |     pub seat: PlanId,
+    |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:295:5
+    |
+295 |     pub stored: u8,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:296:5
+    |
+296 |     pub group: PlanId,
+    |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:297:5
+    |
+297 |     pub holders: Vec<PlanHolder>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:298:5
+    |
+298 |     pub paths: Vec<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an enum
+   --> crates/mr-codec/src/api/plan.rs:302:1
+    |
+302 | pub enum PlanAloneCell {
+    | ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:303:5
+    |
+303 |     Alone,
+    |     ^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:304:5
+    |
+304 |     With(Vec<PlanId>),
+    |     ^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:305:5
+    |
+305 |     Never,
+    |     ^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:309:1
+    |
+309 | pub struct PlanAloneRow {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:310:5
+    |
+310 |     pub person: PlanId,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:311:5
+    |
+311 |     pub signs_nothing: bool,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:312:5
+    |
+312 |     pub cells: Vec<PlanFact<PlanAloneCell>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:316:1
+    |
+316 | pub struct PlanRootLetters {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:317:5
+    |
+317 |     pub root: PlanId,
+    |     ^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:318:5
+    |
+318 |     pub letters: Vec<char>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:322:1
+    |
+322 | pub struct PlanNeeds {
+    | ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:323:5
+    |
+323 |     pub path: usize,
+    |     ^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:324:5
+    |
+324 |     pub quorum: usize,
+    |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:325:5
+    |
+325 |     pub person: PlanId,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:330:5
+    |
+330 |     pub from_roots: Vec<PlanRootLetters>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an enum
+   --> crates/mr-codec/src/api/plan.rs:334:1
+    |
+334 | pub enum PlanCreator {
+    | ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:335:5
+    |
+335 |     Holds,
+    |     ^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:336:5
+    |
+336 |     Regrow {
+    |     ^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:337:9
+    |
+337 |         path: usize,
+    |         ^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:338:9
+    |
+338 |         roots: Vec<PlanRootLetters>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:340:5
+    |
+340 |     NoHeldSeatOrRegrowPath,
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:344:1
+    |
+344 | pub struct PlanRefugeAnalysis {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:345:5
+    |
+345 |     pub id: PlanId,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:346:5
+    |
+346 |     pub normalized: PlanFact<PlanNormalizedRefuge>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:347:5
+    |
+347 |     pub timing: PlanFact<PlanTiming>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:348:5
+    |
+348 |     pub paths: PlanFact<Vec<PlanPath>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:349:5
+    |
+349 |     pub seats: PlanFact<Vec<PlanSeatView>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:350:5
+    |
+350 |     pub alone: PlanFact<Vec<PlanAloneRow>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:351:5
+    |
+351 |     pub needs: PlanFact<Vec<PlanNeeds>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:352:5
+    |
+352 |     pub creator: PlanFact<PlanCreator>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:353:5
+    |
+353 |     pub revocable_gift: PlanFact<bool>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:357:1
+    |
+357 | pub struct PlanCounts {
+    | ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:358:5
+    |
+358 |     pub refuges: PlanFact<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:359:5
+    |
+359 |     pub paths: PlanFact<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:360:5
+    |
+360 |     pub people: PlanFact<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:361:5
+    |
+361 |     pub groups: PlanFact<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:367:5
+    |
+367 |     pub code: PlanIssueCode,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:368:5
+    |
+368 |     pub refuge: Option<PlanId>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:369:5
+    |
+369 |     pub field: String,
+    |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:370:5
+    |
+370 |     pub input_index: Option<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:371:5
+    |
+371 |     pub source: Option<PlanId>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:372:5
+    |
+372 |     pub line: Option<usize>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:373:5
+    |
+373 |     pub detail: String,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an enum
+   --> crates/mr-codec/src/api/plan.rs:377:1
+    |
+377 | pub enum PlanIssueCode {
+    | ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:378:5
+    |
+378 |     Missing,
+    |     ^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:379:5
+    |
+379 |     UnsupportedContext,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:380:5
+    |
+380 |     DuplicateId,
+    |     ^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:381:5
+    |
+381 |     DuplicateName,
+    |     ^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:382:5
+    |
+382 |     InvalidTemplate,
+    |     ^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:383:5
+    |
+383 |     InvalidMapping,
+    |     ^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:384:5
+    |
+384 |     InvalidRows,
+    |     ^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:385:5
+    |
+385 |     InvalidAxis,
+    |     ^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:386:5
+    |
+386 |     InvalidPolicy,
+    |     ^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:387:5
+    |
+387 |     InvalidTip,
+    |     ^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:388:5
+    |
+388 |     InvalidPeople,
+    |     ^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:389:5
+    |
+389 |     InvalidGroups,
+    |     ^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:390:5
+    |
+390 |     InvalidRoot,
+    |     ^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:391:5
+    |
+391 |     InvalidHot,
+    |     ^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:392:5
+    |
+392 |     UnsupportedDependency,
+    |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:393:5
+    |
+393 |     NoQualifyingEpoch,
+    |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:394:5
+    |
+394 |     CollapsedPathLimit,
+    |     ^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:395:5
+    |
+395 |     CountingUnavailable,
+    |     ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:396:5
+    |
+396 |     CollaboratorLimit,
+    |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a variant
+   --> crates/mr-codec/src/api/plan.rs:397:5
+    |
+397 |     InternalInvariant,
+    |     ^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> crates/mr-codec/src/api/plan.rs:404:1
+    |
+404 | pub struct PlanAnalysis {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:407:5
+    |
+407 |     pub network: super::Network,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:408:5
+    |
+408 |     pub context: PlanFact<PlanContext>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:409:5
+    |
+409 |     pub tip: PlanFact<PlanTip>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:410:5
+    |
+410 |     pub layout: PlanFact<PlanLayout>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:411:5
+    |
+411 |     pub mappings: PlanFact<Vec<PlanMapping>>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:412:5
+    |
+412 |     pub counts: PlanCounts,
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> crates/mr-codec/src/api/plan.rs:413:5
+    |
+413 |     pub refuges: Vec<PlanRefugeAnalysis>,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `mr-codec` (lib test) generated 241 warnings (241 duplicates)
+warning: `mr-codec` (lib) generated 241 warnings
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/crates/mr-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 20s

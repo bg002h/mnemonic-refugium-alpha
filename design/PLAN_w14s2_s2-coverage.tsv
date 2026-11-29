@@ -1,0 +1,67 @@
+source	quote	where	target
+SPEC	`mr` takes a template; it gains no default lock, preset or flag for them	item 1	not-plan: no flag is added; flag_coverage.rs and the manual lint pass unchanged (gate: re-expected BASE; manual step)
+SPEC	spending path 1: @0 (alice) alone, 82 days after each deposit	item 1	w14s2s2_order_alice_delay_silent
+SPEC	At the fixtures' tip (height 323,000) Carol's `after()` is `after(428120)`	item 1	w14s2s2_order_vault_defaults_silent
+SPEC	The epoch-move boundary of these values is 105,120 − 56,940 = 48,180 blocks past the tip	item 1	w14s2s2_boundary_create_line
+SPEC	For such a pair a deposit at d opens j strictly before i exactly when d ≥ A_j − O_i + 1	item 2	w14s2s2_order_late_deposit_warns
+SPEC	The printed height is h = max(A_j − O_i + 1, tip)	item 2	w14s2s2_order_inverted_at_tip_warns
+SPEC	For each j that has at least one qualifying i, one line, naming the qualifying i with the largest O_i	item 2	w14s2s2_order_late_deposit_warns
+SPEC	(on a tie, the smallest i)	item 2	w14s2s2_order_tie_names_smallest_i
+SPEC	warning: refuge <k><q>: spending path <j> opens before spending path <i> for a coin deposited at height <h> or later	item 2	w14s2s2_order_late_deposit_warns,w14s2s2_order_upgrade_warns
+SPEC	<h> and <b> print with thousands separators	item 2	w14s2s2_order_late_deposit_warns
+SPEC	printed where the §6 reorder test prints its own lines	item 2	w14s2s2_plan_order_within_refuge
+SPEC	The lines go in order of refuge k;	item 2	spec-unrowed
+SPEC	within one refuge, item 2's warnings (j ascending), then the time-lock note below, then item 3's warnings (j ascending)	item 2	w14s2s2_plan_order_within_refuge
+SPEC	`upgrade` prints only the first two, as item 3 is `create`'s.	item 2	w14s2s2_order_upgrade_warns,w14s2s2_heir_after_upgrade_silent
+SPEC	note: refuge <k><q>: a spending path has a time lock, so mr checks the unlock order	item 2	w14s2s2_order_time_lock_note,w14s2s2_heir_after_time_warns
+SPEC	A refuge with no `after()` prints no note	item 2	w14s2s2_order_no_after_no_note
+SPEC	The note follows the refuge's item 2 warnings	item 2	w14s2s2_plan_order_within_refuge
+SPEC	Only `create` and `upgrade` print item 2's warning and note	item 2	spec-unrowed
+SPEC	V prints no warning (row `w14s2s2_order_vault_defaults_silent`), and neither does a tie	item 2	w14s2s2_order_vault_defaults_silent,w14s2s2_order_tie_not_before
+SPEC	`mr` checks no order of roles	item 2	spec-unrowed
+SPEC	They add no `FailureKind`	item 2	not-plan: whole-diff review of the build (no FailureKind in the diff)
+SPEC	they name no override flag, take no consent and are never warned as unneeded	item 2	not-plan: no flag; flag_coverage.rs and the manual lint pass unchanged
+SPEC	An heir path j with a height `after()` warns when n = A_j(E) − tip is under 65,535	item 3	w14s2s2_heir_after_short_warns,w14s2s2_heir_after_capped_silent,w14s2s2_heir_after_vault_silent
+SPEC	An heir path j with a time `after()` warns when n = T_j(E) − tip time is under 39,321,000	item 3	w14s2s2_heir_after_time_warns,w14s2s2_heir_after_time_capped_silent
+SPEC	A path that needs a creator key, or two people, is not one.	item 3	w14s2s2_heir_after_two_people_silent,w14s2s2_heir_after_creator_silent
+SPEC	`create` only: `upgrade`'s tip is not Finish	item 3	w14s2s2_heir_after_upgrade_silent
+SPEC	its after() opens <n> blocks after the tip, under 65,535, so it can open before an older() wait at mr's cap	item 3	w14s2s2_heir_after_short_warns,w14s2s2_order_inverted_at_tip_warns
+SPEC	An n of 0 or below prints no item 3 warning (S16)	item 3	spec-unrowed
+SPEC	Carol `after(373000)`: n = 50,000, warns (beside item 2's S9 line)	item 3	w14s2s2_order_inverted_at_tip_warns
+SPEC	the boundary B_s(e) is the least A_j(e) − O_i	item 4	w14s2s2_boundary_create_line
+SPEC	No condition on O_j: V has O_Carol >	item 4	w14s2s2_boundary_create_line
+SPEC	the texts and `Boundary` name the smallest j, then the smallest i	item 4	w14s2s2_boundary_tie_smallest_i,w14s2s2_plan_boundary_typed_legs
+SPEC	epoch move: from block <B> (estimated between <d1> and <d2>), a coin deposited in epoch <e> opens spending path <i>	item 4	w14s2s2_boundary_create_line
+SPEC	`upgrade` prints the line in the same place	item 4	w14s2s2_boundary_upgrade_line
+SPEC	With no such pair the member has no boundary.	item 4	w14s2s2_heir_after_two_people_silent
+SPEC	so for a coin deposited from then on pass `--epoch <e'>` to `mr address` before block <B'>	item 4	w14s2s2_boundary_create_line,w14s2s2_boundary_create_line_skips_passed_epochs
+SPEC	(b) when it has none:	item 4 ending	w14s2s2_plan_ending_b_no_boundary
+SPEC	(c) when no <e'> exists, at "after() date"	item 4 ending	w14s2s2_plan_ending_c_no_later_epoch
+SPEC	On every fixture but VX, e' = e + 1	item 4 ending	w14s2s2_boundary_create_line_skips_passed_epochs,w14s2s2_boundary_create_line
+SPEC	the line prints "(≈ <date>, reached by this run's tip)" in place of	item 4 reached	w14s2s2_boundary_reached_inverted,w14s2s2_boundary_reached_short,w14s2s2_boundary_reached_capped
+SPEC	`create`'s line "earliest epoch the tool will hand out	item 4	not-plan: text unchanged; guarded by today's create tests (gate: re-expected BASE)
+SPEC	On V's card at height 371,179 and at 371,180	item 4 typed	w14s2s2_current_answer_boundary
+SPEC	It is set whenever the member has one, whether or not the tip has reached it	item 4 typed	w14s2s2_current_answer_boundary
+API	`None` when that member has none (also on a set with no epoch axis)	API 3.9	w14s2s2_plan_boundary_typed_legs
+API	and also `Copy`	API 3.9	w14s2s2_plan_boundary_typed_legs
+API	On a tie between pairs `Boundary` names the smallest `path_j`, then the smallest `path_i`	API 3.9	w14s2s2_plan_boundary_typed_legs
+SPEC	only item 5's warning text names paths by their keys	item 4 typed	w14s2s2_current_no_seats_warns
+SPEC	`current` answers the epoch, the lines and the exit status as today, whatever the boundary	item 5	w14s2s2_current_no_seats_answer_unchanged,w14s2s2_current_before_boundary_unchanged,w14s2s2_current_long_lead_no_seats_unchanged,w14s2s2_current_creator_after_no_seats_unchanged
+SPEC	When the value is at or below the tip, `current` adds one `Answer.warnings` entry	item 5	w14s2s2_current_no_seats_warns
+SPEC	not by the kit notes' numbers	item 5	w14s2s2_current_no_seats_warns
+SPEC	<e'> is the smallest epoch of the slot greater than <e>, up to the slot's last valid epoch and e_hi at the tip	item 5	w14s2s2_current_skips_passed_epochs
+SPEC	When no such epoch exists the text ends at "after() date" (no clause after it)	item 5	w14s2s2_plan_current_no_remedy_form
+SPEC	path @1 is the creator's emergency key	item 5	w14s2s2_current_creator_after_no_seats_warns
+SPEC	`BEYOND_HORIZON` (when it applies) first, then this warning, then	item 5 place	w14s2s2_plan_current_warning_place
+SPEC	On stderr the card's warnings and the floored-lead warning stay before every slot's, as today.	item 5 place	not-plan: existing current tests (m11_current.rs); gate: re-expected BASE
+SPEC	Without `--slot`, each answered slot (0, then the marked rows) carries its own warning.	item 5 place	spec-unrowed
+SPEC	`address` prints no warning for an epoch past its boundary	item 5 override	w14s2s2_address_epoch_override_silent,w14s2s2_boundary_advice_address_runs,w14s2s2_current_advice_address_runs,w14s2s2_boundary_skip_advice_address_runs
+SPEC	`--lead` stays a duration at 540 s per block	item 5 override	not-plan: unchanged behaviour; guarded by today's current tests (gate: re-expected BASE)
+SPEC	On VL the flip starts at 371,181 and the warning prints from 371,180	item 5 W97	w14s2s2_order_late_deposit_warns,w14s2s2_boundary_upgrade_line,w14s2s2_order_upgrade_warns
+SPEC	so `create` admits it	fixtures	w14s2s2_boundary_create_line_skips_passed_epochs
+SPEC	`mr` already refuses `older(65536)`	protocol facts	w14s2s2_older_cap_refused
+SPEC	the `mr current` pointer of `address`,	coverage	not-plan: m11_address.rs current_command_main stays as today (gate: re-expected BASE)
+SPEC	`cargo nextest run --locked` passes	Build impact 3	not-plan: step 6a; gate re-expected BASE and the full suite
+SPEC	Listed "printed" in `scripts/trace-runs-rows.txt` are	Build impact 4	not-plan: gate allowlist step
+SPEC	The toolkit manual's `mr` chapter	Build impact 5	not-plan: the toolkit manual PR (plan step 8)
+SPEC	The rulings S21 (item 4's endings (b) and (c)) and S22	Build impact 9	w14s2s2_plan_ending_b_no_boundary,w14s2s2_plan_ending_c_no_later_epoch,w14s2s2_plan_current_warning_place

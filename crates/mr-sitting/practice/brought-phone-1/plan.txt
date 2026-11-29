@@ -1,0 +1,35 @@
+refugium-plan 1
+network signet
+plan-id 70000005
+
+key ?
+person dave
+role cosigner
+make existing
+seat @4 m/270028h/1h/4h
+
+record-seed extra0
+role creator
+seat @0 m/270028h/1h/0h
+
+record-seed extra1
+role cosigner
+seat @1 m/270028h/1h/1h
+
+record-seed extra2
+role cosigner
+seat @2 m/270028h/1h/2h
+
+record-seed extra3
+role cosigner
+seat @3 m/270028h/1h/3h
+
+hot ?
+hot-holder dave
+hot-parent dave cosigner
+hot-taken none
+hot-plate yes
+hot-path m/86h/1h/0h
+hot-path m/84h/1h/0h
+hot-path m/49h/1h/0h
+hot-path m/44h/1h/0h

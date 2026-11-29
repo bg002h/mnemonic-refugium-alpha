@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "PlanSlots::Classic => template.map(|t| rows::Preset::Classic.rows(&t.walk.units)),",
+ "new": "PlanSlots::Classic => Some(Vec::new()),"
+}

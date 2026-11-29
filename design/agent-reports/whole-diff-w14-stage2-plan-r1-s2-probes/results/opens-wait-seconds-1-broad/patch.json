@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "LockKind::Seconds => Some(i128::from(l.value) * 512),",
+ "new": "LockKind::Seconds => Some(i128::from(l.value)),"
+}

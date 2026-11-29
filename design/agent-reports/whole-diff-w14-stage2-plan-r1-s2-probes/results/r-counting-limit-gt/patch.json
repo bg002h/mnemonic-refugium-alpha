@@ -1,0 +1,5 @@
+{
+ "file": "paths.rs",
+ "old": "    if a.len() > MAX_PATHS {\n        Err(CountingFailure::Limit)",
+ "new": "    if a.len() >= MAX_PATHS {\n        Err(CountingFailure::Limit)"
+}

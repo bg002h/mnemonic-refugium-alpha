@@ -1,0 +1,3 @@
+('frozen-member-probe', 'compile', 1)
+('original-needs', 'compile', 1)
+('replacement-needs', 'compile', 1)

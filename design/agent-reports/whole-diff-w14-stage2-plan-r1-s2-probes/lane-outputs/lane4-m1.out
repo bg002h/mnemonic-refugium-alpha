@@ -1,0 +1,18 @@
+## hot-parent-grant-off
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_actual_parity', 'mr-codec::codec_tests w14s2_plan::w14s2_plan_root_hot']
+     ['Summary [   0.573s] 19 tests run: 17 passed, 2 failed, 1203 skipped']
+## gift-subset
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.652s] 19 tests run: 19 passed, 1203 skipped']
+## project-letters-skip-root
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.658s] 19 tests run: 19 passed, 1203 skipped']
+## needs-quorum1
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_actual_parity', 'mr-codec::codec_tests w14s2_plan::w14s2_plan_needs']
+     ['Summary [   0.645s] 19 tests run: 17 passed, 2 failed, 1203 skipped']
+## creator-regrow-path-number
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_regrow', 'mr-codec::codec_tests w14s2_plan::w14s2_plan_root_hot']
+     ['Summary [   0.966s] 19 tests run: 17 passed, 2 failed, 1203 skipped']
+## graph-gift-all-roles
+  pub: rc=100 compile_error=False fails=['mr-codec::codec_tests w14s2_plan::w14s2_plan_actual_parity']
+     ['Summary [   0.551s] 19 tests run: 18 passed, 1 failed, 1203 skipped']

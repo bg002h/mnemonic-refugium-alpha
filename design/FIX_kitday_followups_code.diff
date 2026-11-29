@@ -1,0 +1,400 @@
+diff --git a/crates/mr-sitting/src/emulator.rs b/crates/mr-sitting/src/emulator.rs
+index fdb9fd5db..8af002750 100644
+--- a/crates/mr-sitting/src/emulator.rs
++++ b/crates/mr-sitting/src/emulator.rs
+@@ -1,5 +1,5 @@
+ //! The SeedHammer emulator page of a practice (spec S3 K7.8): the folder it reads, the port it
+-//! tries first, and the server (one thread, one connection at a time, nothing printed).
++//! tries first, and the server (a thread per connection, at most 8 at once, nothing printed).
+ 
+ use std::io::{Read, Write};
+ use std::net::{TcpListener, TcpStream};
+@@ -43,7 +43,7 @@ const FILES: [(&str, &str); 3] = [
+     ("emu.wasm", "application/wasm"),
+ ];
+ 
+-/// The emulator page's server (K7.8): one thread, one connection at a time, stopped on drop.
++/// The emulator page's server (K7.8): a thread per connection, at most 8, stopped on drop.
+ pub struct Server {
+     port: u16,
+     stop: Arc<AtomicBool>,
+@@ -81,7 +81,7 @@ impl Server {
+         let thread = std::thread::Builder::new()
+             .name("emulator".to_owned())
+             .stack_size(256 * 1024)
+-            .spawn(move || serve(&listener, &files, &flag))
++            .spawn(move || serve(&listener, &Arc::new(files), &flag))
+             .map_err(|e| format!("127.0.0.1:0: {e}"))?;
+         Ok(Server {
+             port,
+@@ -106,10 +106,32 @@ impl Drop for Server {
+     }
+ }
+ 
+-fn serve(listener: &TcpListener, files: &[Vec<u8>], stop: &AtomicBool) {
++/// At most this many connections are served at once (K7.8); one more is closed at once.
++const MAX_CONNECTIONS: usize = 8;
++
++fn serve(listener: &TcpListener, files: &Arc<Vec<Vec<u8>>>, stop: &Arc<AtomicBool>) {
++    let live = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+     while !stop.load(Ordering::SeqCst) {
+         match listener.accept() {
+-            Ok((s, _)) => one(s, files, stop),
++            Ok((s, _)) => {
++                if live.load(Ordering::SeqCst) >= MAX_CONNECTIONS {
++                    // K7.8: a ninth is closed with no response.
++                    drop(s);
++                    continue;
++                }
++                live.fetch_add(1, Ordering::SeqCst);
++                let (files, stop, gone) = (Arc::clone(files), Arc::clone(stop), Arc::clone(&live));
++                let spawned = std::thread::Builder::new()
++                    .name("emulator-conn".to_owned())
++                    .stack_size(256 * 1024)
++                    .spawn(move || {
++                        one(s, &files, &stop);
++                        gone.fetch_sub(1, Ordering::SeqCst);
++                    });
++                if spawned.is_err() {
++                    live.fetch_sub(1, Ordering::SeqCst);
++                }
++            }
+             Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+                 std::thread::sleep(std::time::Duration::from_millis(5));
+             }
+@@ -118,23 +140,42 @@ fn serve(listener: &TcpListener, files: &[Vec<u8>], stop: &AtomicBool) {
+     }
+ }
+ 
+-/// The request head (to the empty line) within 5 seconds and 8,192 bytes, else `None`.
++/// The request head (to the empty line) within 5 seconds of the accept and 8,192 bytes, else
++/// `None`. The repo reads no clock: a watcher thread's `recv_timeout` sets `late` at 5 s.
+ fn head(s: &mut TcpStream, stop: &AtomicBool) -> Option<Vec<u8>> {
+-    // At most 100 reads of at most 50 ms each: 5 seconds (the repo reads no clock).
+-    let mut turns = 0u32;
++    let late = Arc::new(AtomicBool::new(false));
++    let (done, wait) = std::sync::mpsc::channel::<()>();
++    let flag = Arc::clone(&late);
++    let watcher = std::thread::Builder::new()
++        .name("emulator-head".to_owned())
++        .stack_size(64 * 1024)
++        .spawn(move || {
++            if wait.recv_timeout(std::time::Duration::from_secs(5))
++                == Err(std::sync::mpsc::RecvTimeoutError::Timeout)
++            {
++                flag.store(true, Ordering::SeqCst);
++            }
++        })
++        .ok()?;
++    let got = head_until(s, stop, &late);
++    drop(done);
++    let _ = watcher.join();
++    got
++}
++
++fn head_until(s: &mut TcpStream, stop: &AtomicBool, late: &AtomicBool) -> Option<Vec<u8>> {
+     let mut buf: Vec<u8> = Vec::new();
+     let mut chunk = [0u8; 1024];
+     s.set_nonblocking(false).ok()?;
+     s.set_read_timeout(Some(std::time::Duration::from_millis(50)))
+         .ok()?;
+     loop {
+-        if buf.windows(4).any(|w| w == b"\r\n\r\n") {
+-            return Some(buf);
++        if let Some(p) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
++            return (p + 4 <= 8192).then_some(buf);
+         }
+-        if buf.len() > 8192 || turns >= 100 || stop.load(Ordering::SeqCst) {
++        if buf.len() > 8192 || late.load(Ordering::SeqCst) || stop.load(Ordering::SeqCst) {
+             return None;
+         }
+-        turns += 1;
+         match s.read(&mut chunk) {
+             Ok(0) => return None,
+             Ok(n) => buf.extend_from_slice(&chunk[..n]),
+@@ -183,7 +224,14 @@ fn one(mut s: TcpStream, files: &[Vec<u8>], stop: &AtomicBool) {
+             b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+         ),
+     }
++    // A write with no progress for 5 seconds closes the connection; so does the stop.
+     let _ = s.set_write_timeout(Some(std::time::Duration::from_secs(5)));
+-    let _ = s.write_all(&out);
++    let mut at = 0;
++    while at < out.len() && !stop.load(Ordering::SeqCst) {
++        match s.write(&out[at..]) {
++            Ok(0) | Err(_) => return,
++            Ok(n) => at += n,
++        }
++    }
+     let _ = s.flush();
+ }
+diff --git a/crates/mr-sitting/src/kit.rs b/crates/mr-sitting/src/kit.rs
+index f03139292..5bf3e0245 100644
+--- a/crates/mr-sitting/src/kit.rs
++++ b/crates/mr-sitting/src/kit.rs
+@@ -23,6 +23,42 @@ struct Plan {
+     records: Vec<String>,
+ }
+ 
++/// Set by the kit commands' signal handler (K9): a signal arrived.
++static SIGNALLED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
++
++extern "C" fn on_signal(_sig: libc::c_int) {
++    SIGNALLED.store(true, std::sync::atomic::Ordering::SeqCst);
++}
++
++/// K9: SIGINT, SIGTERM and SIGHUP only note the signal, so the device file is still overwritten
++/// and unlinked before the exit. A handler (not `SIG_IGN`) is reset by `exec`: picotool keeps
++/// each signal's default action, so a terminal's Ctrl-C still ends it.
++fn catch_signals() {
++    for sig in [libc::SIGINT, libc::SIGTERM, libc::SIGHUP] {
++        // SAFETY: a zeroed `sigaction` with a handler set is valid; the handler only stores an
++        // atomic, which is async-signal-safe.
++        unsafe {
++            let mut sa: libc::sigaction = std::mem::zeroed();
++            sa.sa_sigaction = on_signal as extern "C" fn(libc::c_int) as usize;
++            sa.sa_flags = libc::SA_RESTART;
++            libc::sigemptyset(&mut sa.sa_mask);
++            libc::sigaction(sig, &sa, std::ptr::null_mut());
++        }
++    }
++}
++
++/// ST-KIT-14 and exit 1 when a signal arrived before the first device step (K9).
++fn stopped(done: &str) -> Option<u8> {
++    if !SIGNALLED.load(std::sync::atomic::Ordering::SeqCst) {
++        return None;
++    }
++    let _ = writeln!(
++        std::io::stderr(),
++        "mr-sitting: stopped by a signal before picotool ran: the SeedHammer was not {done}"
++    );
++    Some(1)
++}
++
+ fn err(msg: String) -> u8 {
+     let _ = writeln!(std::io::stderr(), "{msg}");
+     2
+@@ -242,8 +278,14 @@ impl Drop for DeviceFile {
+ 
+ /// ST-KIT-05's check, then K5.1 (ST-KIT-09): the RAM folder and the runner.
+ fn ready() -> Result<(PathBuf, Runner), u8> {
+-    let Some(rt) = crate::wipe::runtime_dir() else {
+-        let why = if std::env::var_os("XDG_RUNTIME_DIR").is_none() {
++    // K9: base §3.5's tmpfs or ramfs test only (these commands never use `refugium-sitting`,
++    // so E-SIT-45's check of it is not theirs); an empty value is not set.
++    let var = std::env::var_os("XDG_RUNTIME_DIR").filter(|v| !v.is_empty());
++    let Some(rt) = var
++        .clone()
++        .and_then(|v| crate::wipe::ram_dir(PathBuf::from(v)))
++    else {
++        let why = if var.is_none() {
+             "is not set"
+         } else {
+             "is not on tmpfs or ramfs"
+@@ -272,6 +314,7 @@ fn failed(done: &str, why: &str) -> u8 {
+ 
+ /// `mr-sitting kit-write --kit <FILE>` (K9.1).
+ pub fn kit_write(kit: &Path) -> u8 {
++    catch_signals();
+     let p = kit.display();
+     let bytes = match std::fs::read(kit) {
+         Ok(b) => b,
+@@ -324,6 +367,9 @@ pub fn kit_write(kit: &Path) -> u8 {
+         Ok(v) => v,
+         Err(code) => return code,
+     };
++    if let Some(code) = stopped("written") {
++        return code;
++    }
+     let mut image = packed;
+     image.resize(picotool::REGION_LEN, 0xff);
+     let file = match DeviceFile::create(&rt, &image) {
+@@ -355,10 +401,14 @@ fn pack_failed(why: &str) -> u8 {
+ 
+ /// `mr-sitting kit-wipe` (K9.2).
+ pub fn kit_wipe() -> u8 {
++    catch_signals();
+     let (rt, runner) = match ready() {
+         Ok(v) => v,
+         Err(code) => return code,
+     };
++    if let Some(code) = stopped("written") {
++        return code;
++    }
+     let mut image = vec![0u8; picotool::REGION_LEN];
+     if getrandom::fill(&mut image).is_err() {
+         return err("mr-sitting: the random bytes for the wipe could not be drawn".to_owned());
+@@ -382,10 +432,14 @@ pub fn kit_wipe() -> u8 {
+ 
+ /// `mr-sitting erase-sealed` (K9.3).
+ pub fn erase_sealed() -> u8 {
++    catch_signals();
+     let (rt, runner) = match ready() {
+         Ok(v) => v,
+         Err(code) => return code,
+     };
++    if let Some(code) = stopped("erased") {
++        return code;
++    }
+     let file = match DeviceFile::create(&rt, &[]) {
+         Ok(f) => f,
+         Err(m) => return err(m),
+diff --git a/crates/mr-sitting/src/session.rs b/crates/mr-sitting/src/session.rs
+index f05008015..fbe0c5c3b 100644
+--- a/crates/mr-sitting/src/session.rs
++++ b/crates/mr-sitting/src/session.rs
+@@ -3357,11 +3357,22 @@ impl Session<'_, '_> {
+                 None,
+                 Some(crate::practice_ui::Hint::PlNew { label: &pl }),
+             )?;
+-            self.plates[i].own_backup = !engrave;
++            self.own_backup_set(i, !engrave);
+         }
+         self.plate_checked(i)
+     }
+ 
++    /// ST-PL-12's answer for plate `i` (`own`: `n`). K7.6: a change `n` to `y` adds an owed
++    /// plate to the steel set, so a done `Steel plates` is marked `!`.
++    fn own_backup_set(&mut self, i: usize, own: bool) {
++        let was = self.plates[i].own_backup;
++        self.plates[i].own_backup = own;
++        if was && !own && self.plates[i].steel == Steel::Owed {
++            self.steps.stale_steel();
++            self.sync_steps();
++        }
++    }
++
+     /// §11.2 steps 1-5 (or §11.3's steps 3-5).
+     fn plate_checked(&mut self, i: usize) -> R<()> {
+         let title = self.plates[i].title.clone();
+@@ -3491,7 +3502,7 @@ impl Session<'_, '_> {
+                         "e" => {
+                             // §11.3 (E-SIT-24): `e` at a brought key's own-backup
+                             // check makes the plate, as ST-PL-12's `y`.
+-                            self.plates[i].own_backup = false;
++                            self.own_backup_set(i, false);
+                             continue 'show;
+                         }
+                         "s" => {
+diff --git a/crates/mr-sitting/src/session/steel.rs b/crates/mr-sitting/src/session/steel.rs
+index a57c118a0..410fca122 100644
+--- a/crates/mr-sitting/src/session/steel.rs
++++ b/crates/mr-sitting/src/session/steel.rs
+@@ -69,6 +69,9 @@ const CHECK_BOARD: &str =
+ const ST_SH_19_LEFT: &str =
+     "the SeedHammer was not erased: run mr-sitting erase-sealed before it leaves your custody";
+ 
++/// ST-SH-19's `<left>` part in practice (K11).
++const ST_SH_19_LEFT_PRACTICE: &str = "the emulator file was not erased";
++
+ /// ST-END-02's `<left>` (K11).
+ fn end_02_left() -> String {
+     format!(
+@@ -524,7 +527,7 @@ impl Session<'_, '_> {
+                 let bytes = self
+                     .ram
+                     .as_ref()
+-                    .map(|r| std::fs::read(r.file_path("plates")))
++                    .map(|r| read_nofollow(&r.file_path("plates")))
+                     .unwrap_or_else(|| Err(std::io::Error::other("no RAM folder")));
+                 let put = bytes
+                     .map_err(|e| e.to_string())
+@@ -824,8 +827,13 @@ impl Session<'_, '_> {
+         if !nocopy.is_empty() {
+             parts.push(format!("no steel copy: {}", self.steel_list(&nocopy)));
+         }
+-        if self.device == Device::Left && !self.is_practice() {
+-            parts.push(ST_SH_19_LEFT.to_owned());
++        if self.device == Device::Left {
++            // K11 ST-SH-19's `<left>`: practice's own form (no SeedHammer is touched, K7.8).
++            parts.push(if self.is_practice() {
++                ST_SH_19_LEFT_PRACTICE.to_owned()
++            } else {
++                ST_SH_19_LEFT.to_owned()
++            });
+         }
+         let done = if set.is_empty() {
+             "no plate of this sitting goes to the SeedHammer".to_owned()
+diff --git a/crates/mr-sitting/src/wipe.rs b/crates/mr-sitting/src/wipe.rs
+index b7b62137a..f8477ad29 100644
+--- a/crates/mr-sitting/src/wipe.rs
++++ b/crates/mr-sitting/src/wipe.rs
+@@ -26,6 +26,15 @@ pub fn runtime_dir_as(p: PathBuf, euid: u32) -> Option<PathBuf> {
+     if foreign_folder(&p, euid) {
+         return None;
+     }
++    ram_dir(p)
++}
++
++/// `p` when it is absolute, an existing directory and on tmpfs or ramfs (base §3.5's test
++/// without E-SIT-45's folder check: the kit commands' K9 test), else `None`.
++pub fn ram_dir(p: PathBuf) -> Option<PathBuf> {
++    if !p.is_absolute() || !p.is_dir() {
++        return None;
++    }
+     let c = std::ffi::CString::new(p.to_str()?).ok()?;
+     let mut st: libc::statfs = unsafe { std::mem::zeroed() };
+     // SAFETY: `c` is a NUL-terminated path and `st` a valid out-buffer.
+@@ -509,7 +518,14 @@ pub fn device_q02() -> String {
+ 
+ /// ST-END-04's `<device>` (K11): empty unless the device may hold the payload.
+ pub fn device_end04() -> String {
+-    if live().device {
++    device_text(live().device)
++}
++
++/// ST-END-04's and ST-END-17's `<device>` (K11) for `device` (the device may hold the
++/// payload); the caller reads `device` itself, so a caller already holding [`live`]'s lock
++/// reads it under that lock.
++fn device_text(device: bool) -> String {
++    if device {
+         format!(
+             "; the SeedHammer may still hold this sitting's sealed payload: before it leaves your custody, connect it in BOOTSEL and run mr-sitting erase-sealed, then destroy the plates password paper. If the SeedHammer leaves your custody before that, {CUSTODY_TAIL}"
+         )
+@@ -568,8 +584,8 @@ pub const ST_END_16: &str = "mr-sitting: the session stopped before the hand-bac
+ 
+ /// ST-END-17: the fallback, hand-back written (E-SIT-62); the clause is the
+ /// phone wallet one when the check was not run, ST-END-04's failed clause when
+-/// it failed, none when it passed; then ST-END-04's `<device>` (K8, K11).
+-pub fn st_end_17(path: &Path, check: Check) -> String {
++/// it failed, none when it passed; then ST-END-04's `<device>` (K8, K11) for `device`.
++pub fn st_end_17(path: &Path, check: Check, device: bool) -> String {
+     let clause = match check {
+         Check::NotRun => {
+             "; the phone wallet check was not run: run it before any deposit, as mr-gui's list of checks for the card says"
+@@ -580,7 +596,7 @@ pub fn st_end_17(path: &Path, check: Check) -> String {
+     format!(
+         "mr-sitting: the session stopped after the hand-back was written: the hand-back {} is kept (take it to mr-gui to make the card) and the plates file is wiped, but mr-sitting ended before it could wipe the seeds in its memory: turn this computer off before you use it for anything else{clause}{}",
+         path.display(),
+-        device_end04()
++        device_text(device)
+     )
+ }
+ 
+@@ -817,7 +833,7 @@ pub fn install_signals_with(spawn: Spawn<'_>) {
+ fn stop_on_signal() -> ! {
+     use std::io::Write;
+     crate::tui::restore_terminal();
+-    let (dir, lock, hb, due, replaced) = {
++    let (dir, lock, hb, due, device, replaced) = {
+         let mut l = live();
+         let replaced = clause_of(&l);
+         (
+@@ -825,6 +841,7 @@ fn stop_on_signal() -> ! {
+             l.lock.take(),
+             l.hand_back.take(),
+             l.check,
++            l.device,
+             replaced,
+         )
+     };
+@@ -845,7 +862,7 @@ fn stop_on_signal() -> ! {
+         say(ST_END_18);
+     } else {
+         match hb {
+-            Some(p) => say(&st_end_17(&p, due)),
++            Some(p) => say(&st_end_17(&p, due, device)),
+             None => say(&format!("{ST_END_16}{replaced}")),
+         }
+     }

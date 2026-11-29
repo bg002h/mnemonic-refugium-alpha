@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "        if satisfies(&fewer)? {\n            witness = fewer;\n        }",
+ "new": "        if satisfies(&fewer)? && false {\n            witness = fewer;\n        }"
+}

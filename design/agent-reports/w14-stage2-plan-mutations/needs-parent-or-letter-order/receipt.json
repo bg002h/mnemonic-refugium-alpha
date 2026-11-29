@@ -1,0 +1,44 @@
+{
+  "id": "needs-parent-or-letter-order",
+  "base_commit": "22f3c25827eeb889ca12acd2e086a5a90fbf5d4e",
+  "control": {
+    "names": [
+      "w14s2_plan_needs",
+      "w14s2_plan_invariant_faults"
+    ],
+    "exit_code": 0,
+    "discovery": {
+      "path": "control-discovery.json.gz",
+      "sha256": "9cd0c0f58247ef38297bdc9f07637254cd910e3a9c64fad2ca33a06d261e3d87"
+    },
+    "log": {
+      "path": "control.log.gz",
+      "sha256": "f3cb45a6d864b2c42f5501004d31979d44e29dfdd6fe1ac68bcdcf43265e0043"
+    }
+  },
+  "patch": {
+    "path": "source.patch.gz",
+    "sha256": "76284e2ad04c22207d1e582a1261478a9ac7bd1879034fd246db8a3ac0e6f4e0"
+  },
+  "mutant": {
+    "names": [
+      "w14s2_plan_needs",
+      "w14s2_plan_invariant_faults"
+    ],
+    "exit_code": 100,
+    "discovery": {
+      "path": "mutant-discovery.json.gz",
+      "sha256": "9cd0c0f58247ef38297bdc9f07637254cd910e3a9c64fad2ca33a06d261e3d87"
+    },
+    "log": {
+      "path": "mutant.log.gz",
+      "sha256": "aca92ed35dd0342b84a0aaf37c4a715f3c6aacf9c50ddb28af82408101e294aa"
+    },
+    "assertions": {
+      "mr-codec::codec_tests w14s2_plan::w14s2_plan_needs": "\n\n    thread 'w14s2_plan::w14s2_plan_needs' panicked at crates/mr-codec/tests/w14s2_plan.rs:2743:5:\n    assertion `left == right` failed\n      left: [PlanNeeds { path: 1, quorum: 2, person: PlanId(300), held_groups: [PlanId(201), PlanId(200)], from_roots: [] }]\n     right: [PlanNeeds { path: 1, quorum: 2, person: PlanId(300), held_groups: [PlanId(200), PlanId(201)], from_roots: [] }]\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n",
+      "mr-codec plan_analysis::tests::w14s2_plan_invariant_faults": "\n\n    thread '<unnamed>' panicked at crates/mr-codec/src/plan_analysis/tests.rs:149:13:\n    assertion `left == right` failed: shared witness projection keeps the child, never parent401/B\n      left: Some(Witness { held_groups: [PlanId(403), PlanId(402)], held_letters: ['D', 'H'], from_roots: [] })\n     right: Some(Witness { held_groups: [PlanId(402), PlanId(403)], held_letters: ['D', 'H'], from_roots: [] })\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n    thread 'plan_analysis::tests::w14s2_plan_invariant_faults' panicked at crates/mr-codec/src/plan_analysis/tests.rs:161:10:\n    called `Result::unwrap()` on an `Err` value: Any { .. }\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n"
+    }
+  },
+  "discriminator": "w14s2_plan_needs",
+  "decisive_assertion": "\n\n    thread 'w14s2_plan::w14s2_plan_needs' panicked at crates/mr-codec/tests/w14s2_plan.rs:2743:5:\n    assertion `left == right` failed\n      left: [PlanNeeds { path: 1, quorum: 2, person: PlanId(300), held_groups: [PlanId(201), PlanId(200)], from_roots: [] }]\n     right: [PlanNeeds { path: 1, quorum: 2, person: PlanId(300), held_groups: [PlanId(200), PlanId(201)], from_roots: [] }]\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n"
+}

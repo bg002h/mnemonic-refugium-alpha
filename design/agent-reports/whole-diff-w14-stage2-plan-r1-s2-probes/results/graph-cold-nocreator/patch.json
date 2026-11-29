@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/graph.rs",
+ "old": "    let cold: BTreeSet<u8> = root_seats.keys().copied().collect();",
+ "new": "    let cold: BTreeSet<u8> = BTreeSet::new();"
+}

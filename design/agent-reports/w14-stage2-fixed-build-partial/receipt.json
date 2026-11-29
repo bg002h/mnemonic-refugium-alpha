@@ -1,0 +1,58 @@
+{
+  "status": "Partial test authoring checkpoint; NOT the complete baseline gate",
+  "runtime_baseline": "8bd88d90920cfcdea3447b6b8b6866dd3525c0b0",
+  "parent_checkpoint": "0e24450b5bd666f0d03f95ce4d4073956378be06",
+  "runtime_changes": false,
+  "written_tests": {
+    "cli_trace": 7,
+    "codec_trace": 1,
+    "cli_companion": 1
+  },
+  "genuine_correction_failures_observed": 9,
+  "complete_selection_expected": 15,
+  "preservation_controls_not_yet_written": 2,
+  "remaining_cli_rows": [
+    "recipient_gift_runs",
+    "owner_destination_runs",
+    "unknown_destination_runs",
+    "compromised_runs",
+    "address_refusal",
+    "later_metadata"
+  ],
+  "logs": [
+    {
+      "file": "build-partial-cli-r1.log",
+      "sha256": "5fbf62076d348550bfbf6771d2a185b4bf99ce53786bcd03719a2410832430c0",
+      "exit_code": 101,
+      "genuine_correction_failures": 0,
+      "scope": "Test-author compilation error; not RED evidence."
+    },
+    {
+      "file": "build-partial-9-r2.log",
+      "sha256": "aa7cd8cd3097a1b663620f09e647480bdd5339c480cdc87a3f7c88585cafa04a",
+      "exit_code": 100,
+      "genuine_correction_failures": 7,
+      "scope": "Nine tests failed; only seven are genuine advice failures. Gift and birthday stopped on an incorrect test address-path expectation."
+    },
+    {
+      "file": "build-partial-destinations-r3.log",
+      "sha256": "1dc8f21aa4ba40144aab204cd38d729d416948926cc03e688f49553b74909f4d",
+      "exit_code": 100,
+      "genuine_correction_failures": 0,
+      "scope": "Two test address-path expectation failures; not RED evidence."
+    },
+    {
+      "file": "build-partial-destinations-r4.log",
+      "sha256": "da3b6617151eca1e91af2ce04b73d5782c80d17e13ea3124405670d94c7f3736",
+      "exit_code": 100,
+      "genuine_correction_failures": 2,
+      "scope": "Both destination fixtures and independent descriptor/current checks pass; missing concrete source-choice line causes both failures."
+    }
+  ],
+  "limits": [
+    "Later cases and post-assertion journey legs have not yet run.",
+    "All33 legacy test/TRACE/run-debt repairs remain owed.",
+    "No full inventory, baseline gate, runtime correction, mutants, manual or final review acceptance."
+  ],
+  "next_action": "Write the six remaining CLI tests and repair owned legacy advice execution, then compile/list15 and record the actual13RED/2GREEN baseline before runtime edits."
+}

@@ -1,0 +1,170 @@
+D1 crates/mr-codec/src/paths.rs: OK (insert-before)
+D2 crates/mr-codec/src/card.rs: OK (insert-after)
+D3 crates/mr-codec/src/lib.rs: OK (insert-after)
+D4 crates/mr-codec/src/lost.rs: OK (append)
+D5 crates/mr-codec/src/lost_text.rs: OK (append)
+D6 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+D7 crates/mr-cli/tests/all.rs: OK (insert-after)
+D8 crates/mr-cli/tests/all.rs: OK (insert-after)
+D9 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+D10 crates/mr-cli/tests/fj3_kits.rs: OK (append)
+D11 crates/mr-cli/tests/fj3_los.rs: OK (append)
+D12 crates/mr-cli/tests/fj3_lost.rs: OK (append)
+D13 crates/mr-cli/tests/fj3_member.rs: OK (append)
+D14 crates/mr-cli/tests/fj3_pages.rs: OK (append)
+plan-edits: applied 14 edit(s) of step D to 13 file(s)
+R100 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R101 crates/mr-cli/tests/fj3_member.rs: OK (append)
+R102 crates/mr-cli/tests/fj1_guard.rs: OK (insert-before)
+R103 crates/mr-cli/tests/fj1_guard.rs: OK (replace)
+R104 crates/mr-cli/tests/fj1_guard.rs: OK (replace)
+R105 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R106 crates/mr-cli/tests/fj3_member.rs: OK (append)
+R201 crates/mr-codec/src/lost.rs: OK (append)
+R202 crates/mr-cli/tests/fj3_lost.rs: OK (append)
+R300 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R301 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R302 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R303 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R400 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R401 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R500 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R501 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R502 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R503 crates/mr-cli/tests/fj3_los.rs: OK (append)
+R600 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R601 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R602 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R603 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R604 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R605 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R606 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R607 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R608 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R609 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R610 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R611 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R612 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R613 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R614 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R615 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R616 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R617 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R618 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R619 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R620 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R621 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R622 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R623 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R624 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R625 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R626 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R627 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R900 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R901 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R902 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R903 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R904 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R905 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R906 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R907 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R908 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R909 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R910 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R911 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R912 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R913 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R914 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R915 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R916 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R917 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R918 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R919 crates/mr-cli/tests/fj3_at47.rs: OK (append)
+R920 crates/mr-codec/src/lost_text.rs: OK (append)
+R921 crates/mr-cli/tests/fj3_lost.rs: OK (append)
+R700 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R701 crates/mr-cli/tests/fj3_kits.rs: OK (append)
+R702 crates/mr-cli/tests/m13a_create_kits.rs: OK (replace)
+R703 crates/mr-cli/tests/m11_member.rs: OK (replace)
+R704 crates/mr-cli/tests/fj2_t21.rs: OK (replace)
+R705 crates/mr-cli/tests/fj2_t21.rs: OK (replace)
+R706 crates/mr-cli/tests/fj2_t21.rs: OK (replace)
+R707 crates/mr-cli/tests/fj2_t21.rs: OK (replace)
+R708 crates/mr-codec/tests/m10a_kits.rs: OK (replace)
+R709 crates/mr-cli/tests/m14_regtest.rs: OK (replace)
+R710 crates/mr-cli/tests/m14_regtest.rs: OK (replace)
+R800 crates/mr-cli/tests/fj3_common/mod.rs: OK (append)
+R801 crates/mr-cli/tests/fj3_pages.rs: OK (append)
+R802 crates/mr-cli/tests/fj1_proc.rs: OK (replace)
+R803 crates/mr-cli/tests/fj1_proc.rs: OK (insert-after)
+R804 crates/mr-cli/tests/fj1_proc.rs: OK (replace)
+R805 crates/mr-cli/tests/fj1_proc.rs: OK (replace)
+R806 crates/mr-cli/tests/fj1_proc.rs: OK (replace)
+R807 crates/mr-cli/tests/fj2_pages.rs: OK (replace)
+R808 crates/mr-cli/tests/fj2_pages.rs: OK (replace)
+R809 crates/mr-cli/tests/fj2_pages.rs: OK (replace)
+R810 crates/mr-cli/tests/fj2_pages.rs: OK (replace)
+R811 crates/mr-cli/tests/fi10_pointer.rs: OK (replace)
+plan-edits: applied 92 edit(s) of step R to 18 file(s)
+E300 design/TRACE_mr_v0_1.md: OK (replace)
+E400 design/TRACE_mr_v0_1.md: OK (replace)
+E601 design/TRACE_mr_v0_1.md: OK (replace)
+E602 design/TRACE_mr_v0_1.md: OK (replace)
+E700 design/TRACE_mr_v0_1.md: OK (replace)
+E701 design/TRACE_mr_v0_1.md: OK (replace)
+E702 design/TRACE_mr_v0_1.md: OK (replace)
+E703 design/TRACE_mr_v0_1.md: OK (replace)
+E704 design/TRACE_mr_v0_1.md: OK (replace)
+E705 design/TRACE_mr_v0_1.md: OK (replace)
+E706 design/TRACE_mr_v0_1.md: OK (replace)
+E707 design/TRACE_mr_v0_1.md: OK (replace)
+E708 design/TRACE_mr_v0_1.md: OK (replace)
+E709 scripts/trace-quote-allowlist.txt: OK (delete)
+E710 scripts/trace-quote-allowlist.txt: OK (delete)
+E711 scripts/trace-quote-allowlist.txt: OK (delete)
+E712 scripts/trace-quote-allowlist.txt: OK (delete)
+E713 scripts/trace-quote-allowlist.txt: OK (delete)
+E800 design/TRACE_mr_v0_1.md: OK (replace)
+plan-edits: applied 19 edit(s) of step E to 2 file(s)
+capture exit 0
+total 12
+-rw-r--r-- 1 bcg bcg 8716 Oct 18 10:14 kits.json
+02002d3a8dc18cb562a27e58693a880cdc8cc7064abdcd8aee64f550e37f0a56  crates/mr-cli/tests/fj3_base/kits.json
+old: | **Total** |  | **3329** | 123 | 1352 | 141 | 753 | 241 | 228 | 491 | — | 14 |
+new: | **Total** |  | **3517** | 123 | 1399 | 144 | 878 | 250 | 229 | 494 | — | 14 |
+FJ3: 188 [0, 47, 3, 125, 9, 1, 3]
+188
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+4140 rows with a Quote column: 3519 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+189
+red exit 100
+     Summary [  85.358s] 4200 tests run: 3999 passed, 201 failed, 36 skipped
+mr-cli::cli_tests fj1_guard::fj1_first_card_outputs_gain_only_j1_lines
+mr-cli::cli_tests fj1_proc::fj1_proc_help_appends_pages
+mr-cli::cli_tests fj1_proc::fj1_proc_list
+mr-cli::cli_tests fj2_pages::fj2_proc_later_cards_text
+mr-cli::cli_tests fj2_pages::fj2_proc_list_and_help
+mr-cli::cli_tests fj2_pages::fj2_proc_page_replacing_a_seat
+mr-cli::cli_tests fj2_t21::fj2_t21_at28_privacy_only
+mr-cli::cli_tests fj2_t21::fj2_t21_rehearsal_line_successor
+mr-cli::cli_tests fj2_t21::fj2_t21_two_roots
+mr-cli::cli_tests fj2_t21::fj2_t21_unused_root_plate
+mr-cli::cli_tests m11_member::m11_member_compromised_dest_order_text
+mr-cli::cli_tests m13a_create_kits::m13a_create_kitnote_placement_creator_lines
+mr-codec::codec_tests m10a_kits::m10a_kitnote_placement_order
+unexpected: 1
+[detached HEAD 63b8d41a] RED: fold J slice J3 (spec "Fold J, slice J3") (lead's replay)
+ 25 files changed, 9567 insertions(+), 157 deletions(-)
+ create mode 100644 crates/mr-cli/tests/fj3_at47.rs
+ create mode 100644 crates/mr-cli/tests/fj3_base/kits.json
+ create mode 100644 crates/mr-cli/tests/fj3_common/mod.rs
+ create mode 100644 crates/mr-cli/tests/fj3_kits.rs
+ create mode 100644 crates/mr-cli/tests/fj3_los.rs
+ create mode 100644 crates/mr-cli/tests/fj3_lost.rs
+ create mode 100644 crates/mr-cli/tests/fj3_member.rs
+ create mode 100644 crates/mr-cli/tests/fj3_pages.rs
+ create mode 100644 crates/mr-codec/src/lost.rs
+ create mode 100644 crates/mr-codec/src/lost_text.rs

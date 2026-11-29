@@ -1,0 +1,3 @@
+## g-rootchild-unlisted-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_root_child_must_be_listed_by_some_role']
+     ['Summary [   0.751s] 51 tests run: 50 passed, 1 failed, 0 skipped']

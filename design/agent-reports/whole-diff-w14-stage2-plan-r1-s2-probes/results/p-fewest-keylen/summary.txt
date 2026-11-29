@@ -1,0 +1,3 @@
+## p-fewest-keylen
+  pub: rc=100 compile_error=False fails=['mr-codec::w14s2 w14s2_plan_catalogue', 'mr-codec::w14s2 w14s2_plan_invalid', 'mr-codec::w14s2 w14s2_plan_limits', 'mr-codec::w14s2 w14s2_plan_needs']
+     ['Summary [   1.550s] 46 tests run: 42 passed, 4 failed, 0 skipped']

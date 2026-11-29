@@ -1,0 +1,664 @@
+diff --git i/crates/mr-cli/src/lost_or_stolen.rs w/crates/mr-cli/src/lost_or_stolen.rs
+index 55c8ceed..3c6d358c 100644
+--- i/crates/mr-cli/src/lost_or_stolen.rs
++++ w/crates/mr-cli/src/lost_or_stolen.rs
+@@ -46,6 +46,12 @@ pub struct LostOrStolenArgs {
+     /// B to P, comma-separated); needed when `root` is named.
+     #[arg(long, value_name = "L,…", value_parser = mr_codec::chain_text::parse_root_letters)]
+     pub root_letters: Option<BTreeSet<u8>>,
++    /// A card of another set of yours on these origin paths (one card per
++    /// value, as `--card`; repeat for each): the successor command's new
++    /// letters are then fresh of it too, as `create --sibling` requires.
++    /// It is not a card of this chain and is not analysed.
++    #[arg(long, value_name = "mr1", value_parser = crate::common::CardString { mr1_only: true, md1: false })]
++    pub sibling: Vec<String>,
+     /// `--held` (spec §5f *`--held`*); its help line is `help`'s text.
+     #[arg(
+         long,
+@@ -86,6 +92,9 @@ pub(crate) struct Run {
+     pub(crate) held: Held,
+     /// `--root-letters` (letters 1 … 15).
+     pub(crate) root_letters: Option<BTreeSet<u8>>,
++    /// Each `--sibling` card, in the order given (read for its letters
++    /// only: AT47's letters step; J3-PLAN-OPEN Q7, C+).
++    pub(crate) siblings: Vec<Card>,
+     /// The tip (`--height`, `--time`).
+     pub(crate) tip: mr_codec::eval::Tip,
+     /// The run's network (the global `--network`).
+@@ -482,6 +491,10 @@ fn step7(
+                     _ => return Some(lost_text::at86_no_seat(&text, letter(*l))),
+                 }
+             }
++            // An `mk1@<i>` item naming no card seat (J3-PLAN-OPEN Q2, B).
++            Item::Mk1(i) if usize::from(*i) >= n => {
++                return Some(lost_text::no_such_seat(&text, &d, *i, &seat_list(c0)));
++            }
+             _ => {}
+         }
+     }
+@@ -522,6 +535,21 @@ pub fn run(a: &LostOrStolenArgs, network: Network, r: &mut Report) -> Result<u8,
+     // Step 3: every card, the positional card then each `--card`, as
+     // `decode` and `member --for-spend` read them (exit 1).
+     let cards = crate::common::read_chain_cards(&v.strings, &a.chain.card, network)?;
++    // Step 3, each `--sibling` value (spec §5f *`--sibling`*): read as a
++    // `--card` value is, "sibling <k>: " in place of "card <n>: ".
++    let siblings: Vec<Card> = a
++        .sibling
++        .iter()
++        .enumerate()
++        .map(|(k, x)| {
++            crate::common::read_card(&crate::common::card_value_strings(x), network).map_err(
++                |mut f| {
++                    f.message = format!("sibling {}: {}", k + 1, f.message);
++                    f
++                },
++            )
++        })
++        .collect::<Result<_, _>>()?;
+     // Step 4: `--held` absent (AT33, usage).
+     let Some(held) = v.held.clone() else {
+         return Err(usage(at33(&cards)));
+@@ -585,6 +613,7 @@ pub fn run(a: &LostOrStolenArgs, network: Network, r: &mut Report) -> Result<u8,
+         destroyed: v.destroyed,
+         held,
+         root_letters: a.root_letters.clone(),
++        siblings,
+         tip,
+         network,
+         at7,
+diff --git i/crates/mr-cli/src/lost_or_stolen/succ.rs w/crates/mr-cli/src/lost_or_stolen/succ.rs
+index a889c19a..5f6f1484 100644
+--- i/crates/mr-cli/src/lost_or_stolen/succ.rs
++++ w/crates/mr-cli/src/lost_or_stolen/succ.rs
+@@ -92,7 +92,11 @@ pub(crate) fn at47(run: &Run, out: &mut Out) {
+     // Letters (spec §5f *AT47*, Letters): the free letters, then the A skip
+     // when the root line's conditions (i) and (ii) hold and B … P give
+     // every letter the step needs (condition (iii)).
+-    let used: BTreeSet<u8> = cards.iter().flat_map(letters_named).collect();
++    let used: BTreeSet<u8> = cards
++        .iter()
++        .chain(run.siblings.iter())
++        .flat_map(letters_named)
++        .collect();
+     let fresh: Vec<u8> = (0..16u8).filter(|l| !used.contains(l)).collect();
+     let need = seats.len() + usize::from(new_parent);
+     let root_named = run.plain.contains(&Item::Root) || run.destroyed.contains(&Item::Root);
+@@ -132,6 +136,11 @@ pub(crate) fn at47(run: &Run, out: &mut Out) {
+     if room {
+         out.push(lost_text::AT47_NO_PATH_CONVENTION);
+     }
++    // Line 2a (J3-PLAN-OPEN Q7, C+): line 3 or 4 prints and no `--sibling`
++    // was given.
++    if (!seats.is_empty() || new_parent) && run.siblings.is_empty() {
++        out.push(lost_text::AT47_SIBLING_HINT);
++    }
+     // Lines 3 to 5.
+     for &i in &seats {
+         out.push(lost_text::at47_seat(i, took[&i]));
+diff --git i/crates/mr-cli/src/member.rs w/crates/mr-cli/src/member.rs
+index da00bc35..db3e323b 100644
+--- i/crates/mr-cli/src/member.rs
++++ w/crates/mr-cli/src/member.rs
+@@ -179,17 +179,10 @@ pub fn run(a: &MemberArgs, network: Network, r: &mut Report) -> Result<u8, Failu
+         network.coin_type()
+     ));
+     // Plan D9 (c): the member line ends with the shape's display id. Every
+-    // line in card seats (J3 Build impact (14)), but the `script:` line,
+-    // which keeps the shape's own numbering (Build impact (13)).
++    // line in card seats (J3 Build impact (14); J3-PLAN-OPEN Q3, B).
+     let mut member: Vec<String> = describe::member_lines(ev, e, s)?
+         .into_iter()
+-        .map(|l| {
+-            if l.starts_with("script: ") {
+-                l
+-            } else {
+-                shape.in_card_seats(&l)
+-            }
+-        })
++        .map(|l| shape.in_card_seats(&l))
+         .collect();
+     if let Some(head) = member.first_mut() {
+         head.push_str(&format!("; {}", shape.label()));
+diff --git i/crates/mr-cli/tests/fj3_at47.rs w/crates/mr-cli/tests/fj3_at47.rs
+index 35bfbc0e..cf16a6cf 100644
+--- i/crates/mr-cli/tests/fj3_at47.rs
++++ w/crates/mr-cli/tests/fj3_at47.rs
+@@ -21,6 +21,7 @@ fn fj3_at47_text_carry_over() {
+     s_block_is(
+         &o,
+         &[
++            S_SIBLING_HINT_LIT.to_owned(),
+             s_seat_line(2, 'A', "abandon", "avocado"),
+             S_LOAD_LIT.to_owned(),
+             s_export(2, 'A', "m/270028'/1'/34'"),
+@@ -161,6 +162,7 @@ fn fj3_at47_hs_text() {
+     s_block_is(
+         &o,
+         &[
++            S_SIBLING_HINT_LIT.to_owned(),
+             s_seat_line(0, 'A', "abandon", "avocado"),
+             S_LOAD_LIT.to_owned(),
+             s_export(0, 'A', "m/270028'/1'/32'"),
+@@ -226,6 +228,7 @@ fn fj3_at47_hn_text() {
+     s_block_is(
+         &o,
+         &[
++            S_SIBLING_HINT_LIT.to_owned(),
+             "the hot seat's new parent seed, which fills no seat: fresh letter A: choose word 1 from A's words (abandon … avocado), and dice or pills for the rest; list it in your creator role".to_owned(),
+             S_LOAD_LIT.to_owned(),
+             "seat @2 is the hot seat and its parent E, which fills no seat, is replaced: the successor takes a first hot child of the new parent seed A, never another child of E, with seed A in `--seeds`, listed in your creator role, or with the new child's `--hot-record`, `--hot-key` (its records at the four account paths and at the new round's hot-seat path m/270028'/1'/34') and `--hot-parent-passphrase yes|no`".to_owned(),
+@@ -294,6 +297,7 @@ fn fj3_at47_root_line() {
+     s_block_is(
+         &o,
+         &[
++            S_SIBLING_HINT_LIT.to_owned(),
+             s_seat_line(0, 'C', "cactus", "copper"),
+             s_seat_line(1, 'E', "divorce", "exit"),
+             S_LOAD_LIT.to_owned(),
+@@ -373,6 +377,7 @@ fn fj3_at47_part1b_without_root() {
+     s_block_is(
+         &o,
+         &[
++            S_SIBLING_HINT_LIT.to_owned(),
+             s_seat_line(0, 'A', "abandon", "avocado"),
+             S_LOAD_LIT.to_owned(),
+             s_export(0, 'A', "m/270028'/1'/32'"),
+@@ -424,18 +429,20 @@ fn fj3_at47_room_successor() {
+         b[0],
+         "this card has no path convention: its successor is a full move, every seat at a new round"
+     );
++    assert_eq!(b[1], S_SIBLING_HINT_LIT, "line 2a after line 2");
+     assert!(
+-        b[1].starts_with(&format!(
++        b[2].starts_with(&format!(
+             "seat @0: fresh letter {l}: choose word 1 from {l}'s words ("
+         )),
+         "line 3: {}",
+-        b[1]
++        b[2]
+     );
+     s_block_is(
+         &o,
+         &[
+             b[0].clone(),
+-            b[1].clone(),
++            S_SIBLING_HINT_LIT.to_owned(),
++            b[2].clone(),
+             S_LOAD_LIT.to_owned(),
+             s_export(0, l, "m/270028'/1'/0'"),
+             s_export(1, l1, "m/270028'/1'/1'"),
+@@ -584,6 +591,7 @@ fn fj3_at47_r_sources() {
+     s_block_is(
+         &o,
+         &[
++            S_SIBLING_HINT_LIT.to_owned(),
+             s_seat_line(0, 'A', "abandon", "avocado"),
+             S_LOAD_LIT.to_owned(),
+             s_export(0, 'A', "m/270028'/1'/32'"),
+@@ -599,6 +607,7 @@ fn fj3_at47_r_sources() {
+     s_block_is(
+         &o,
+         &[
++            S_SIBLING_HINT_LIT.to_owned(),
+             s_seat_line(0, 'A', "abandon", "avocado"),
+             s_seat_line(2, 'D', "copy", "divide"),
+             S_LOAD_LIT.to_owned(),
+@@ -646,11 +655,12 @@ fn fj3_at47_fate_triggers() {
+     );
+     exit(&o, 0);
+     let b = s_after_next(&o);
++    assert_eq!(b[0], S_SIBLING_HINT_LIT, "line 2a first");
+     assert_eq!(
+-        b[0],
++        b[1],
+         "the hot seat's new parent seed, which fills no seat: fresh letter A: choose word 1 from A's words (abandon … avocado), and dice or pills for the rest; list it in your creator role"
+     );
+-    assert_eq!(b[1], S_LOAD_LIT, "line 5 after line 4 alone");
++    assert_eq!(b[2], S_LOAD_LIT, "line 5 after line 4 alone");
+     assert!(
+         b.iter().any(|l| l.starts_with(
+             "seat @2 is the hot seat and its parent E, which fills no seat, is replaced: "
+@@ -704,6 +714,7 @@ fn fj3_at47_root_line_conditions() {
+     s_block_is(
+         &o,
+         &[
++            S_SIBLING_HINT_LIT.to_owned(),
+             s_seat_line(0, 'A', "abandon", "avocado"),
+             S_LOAD_LIT.to_owned(),
+             s_export(0, 'A', "m/270028'/1'/32'"),
+@@ -724,6 +735,7 @@ fn fj3_at47_root_line_conditions() {
+     s_block_is(
+         &o,
+         &[
++            S_SIBLING_HINT_LIT.to_owned(),
+             s_seat_line(0, 'A', "abandon", "avocado"),
+             s_seat_line(1, 'P', "useless", "zoo"),
+             S_LOAD_LIT.to_owned(),
+@@ -742,8 +754,9 @@ fn fj3_at47_root_line_conditions() {
+     let o = los_on(&[&rn], "@0 @1 --root-letters B,D --held @0");
+     exit(&o, 0);
+     let b = s_after_next(&o);
+-    assert_eq!(b[0], s_seat_line(0, 'A', "abandon", "avocado"));
+-    assert_eq!(b[1], s_seat_line(1, 'C', "cactus", "copper"));
++    assert_eq!(b[0], S_SIBLING_HINT_LIT, "line 2a first");
++    assert_eq!(b[1], s_seat_line(0, 'A', "abandon", "avocado"));
++    assert_eq!(b[2], s_seat_line(1, 'C', "cactus", "copper"));
+     lacks(&out(&o), "Or, to give seats ");
+     // All three conditions with a kept seat: RN with its first addendum
+     // (new seats @2 … @5, letters C, E, F and G), `root --root-letters B,D
+@@ -752,7 +765,8 @@ fn fj3_at47_root_line_conditions() {
+     let o = los_on(&[&rn, &chain[0]], "root --root-letters B,D --held @0");
+     exit(&o, 0);
+     let b = s_after_next(&o);
+-    assert_eq!(b[0], s_seat_line(0, 'H', "hybrid", "lend"));
++    assert_eq!(b[0], S_SIBLING_HINT_LIT, "line 2a first");
++    assert_eq!(b[1], s_seat_line(0, 'H', "hybrid", "lend"));
+     assert_eq!(
+         b.last(),
+         Some(&"Or, to give seats @0 and @1 a new root's children instead of ordinary seeds (one new root plate; see `mr procedure the-root-plate-is-stolen`): make the new root with letters H and I, and run the same command with `--root - --root-first-card --seat-map H,I,C,E,F,G` added after `--root-letters B,D` (and after `--room 16` when the command has it), KEY and WORD1 of seats @0 and @1 then from the new root's children".to_owned()),
+@@ -777,6 +791,7 @@ fn fj3_at47_chain_flags() {
+     s_block_is(
+         &o,
+         &[
++            S_SIBLING_HINT_LIT.to_owned(),
+             s_seat_line(1, 'A', "abandon", "avocado"),
+             S_LOAD_LIT.to_owned(),
+             s_export(1, 'A', "m/270028'/1'/33'"),
+@@ -1764,3 +1779,101 @@ fn fj3_at48_r_empty_destroyed_rerun() {
+     lacks(&err(&o), "is retired");
+     h_at(&o, "then make a successor replacing seats @2");
+ }
++
++/// TRACE `fj3_at47_sibling_letter` (spec §5f *AT47*, Letters, "`--sibling`
++/// cards included"; J3-PLAN-OPEN Q7, C+; plan step S). Mutations it kills:
++/// `used` from the chain's cards alone (`.chain(run.siblings.iter())`
++/// removed): letter A, and `create` refuses the printed command with AT15;
++/// line 2a printed with `--sibling` given.
++#[test]
++fn fj3_at47_sibling_letter() {
++    let n = n();
++    let sb = sb(&n);
++    let mut a = los_args(&[&n], "ms1@2 --held @0");
++    a.extend(s(&["--sibling", &sb.value()]));
++    let o = los(&a);
++    exit(&o, 0);
++    has_line(&out(&o), &s_seat_line(2, 'D', "copy", "divide"));
++    has_line(&out(&o), &s_export(2, 'D', "m/270028'/1'/34'"));
++    lacks(&out(&o), S_SIBLING_HINT_LIT);
++    let pre = vec!["--keys".to_owned(), key('B', 0, 0), key('C', 1, 0)];
++    let post = ["--hot-cold-seed", "--sibling", &sb.value()];
++    let rest = |carol: &str| {
++        let mut r = s_rest(&pre, &["alice=creator:B", "bob=heir:C", carol], &post);
++        r.retain(|x| x != "--no-other-cards-on-these-paths");
++        r
++    };
++    let made = s_run(
++        &s_fill(
++            &s_command(&o),
++            &[(2, rec('D', 2, 1))],
++            &[(2, word1('D', 2))],
++            "",
++            &rest("carol=cosigner:D"),
++        ),
++        DEVICE,
++    );
++    exit(&made, 0);
++    has_line(
++        &out(&made),
++        "seat @2: letter D replaces F, round 1: a new seed (seed replacement)",
++    );
++    let o = los_on(&[&n], "ms1@2 --held @0");
++    exit(&o, 0);
++    has_line(&out(&o), &s_seat_line(2, 'A', "abandon", "avocado"));
++    let refused = s_run(
++        &s_fill(
++            &s_command(&o),
++            &[(2, arec(2, 1))],
++            &[(2, aword1(2))],
++            "",
++            &rest("carol=cosigner:A"),
++        ),
++        DEVICE,
++    );
++    exit(&refused, 1);
++    holds(
++        &err(&refused),
++        &format!(
++            "mr: seed letter A at seat @2 is already used by card {} given to this run: ",
++            sb.digest
++        ),
++    );
++    lacks(&out(&refused), "card digest:");
++}
++
++/// TRACE `fj3_at47_sibling_hint` (spec §5f *AT47*, line 2a; J3-PLAN-OPEN
++/// Q7, C+; plan step S). Mutations it kills: line 2a's condition `true`
++/// (it prints with `--sibling`, and on HN `hot`, no line 3 or 4), line 2a
++/// after the seat lines (or never), and, in the rows' helper,
++/// `s_is_at47_line` without line 2a's start (AT47's block then ends before
++/// it: `b[0]` is missing).
++#[test]
++fn fj3_at47_sibling_hint() {
++    let n = n();
++    let o = los_on(&[&n], "ms1@2 --held @0");
++    exit(&o, 0);
++    let b = s_after_next(&o);
++    assert_eq!(
++        b.first(),
++        Some(&S_SIBLING_HINT_LIT.to_owned()),
++        "line 2a right after \"next:\":\n{}",
++        out(&o)
++    );
++    assert!(
++        b.get(1).is_some_and(|l| l.starts_with("seat @2: ")),
++        "the seat line right after line 2a:\n{}",
++        out(&o)
++    );
++    let mut a = los_args(&[&n], "ms1@2 --held @0");
++    a.extend(s(&["--sibling", &n.value()]));
++    let o = los(&a);
++    exit(&o, 0);
++    has_line(&out(&o), &s_seat_line(2, 'A', "abandon", "avocado"));
++    lacks(&out(&o), S_SIBLING_HINT_LIT);
++    let hn = hn();
++    let o = los_on(&[&hn], "hot --held none");
++    exit(&o, 0);
++    has_line(&out(&o), "next:");
++    lacks(&out(&o), S_SIBLING_HINT_LIT);
++}
+diff --git i/crates/mr-cli/tests/fj3_common/mod.rs w/crates/mr-cli/tests/fj3_common/mod.rs
+index 0ab05eab..30732a8e 100644
+--- i/crates/mr-cli/tests/fj3_common/mod.rs
++++ w/crates/mr-cli/tests/fj3_common/mod.rs
+@@ -818,13 +818,14 @@ pub fn g_gw() -> Made {
+ // ---- section S's helpers (plan step 1, section S) --------------------------
+ 
+ /// Rows `fj3_at47_*`, `fj3_recipe_hot_command` (section S): whether `l` is
+-/// one of AT47's lines (spec §5f *AT47*, lines 1 to 10 and the forms of
+-/// *When no command can be printed*, AT17 and AT76): the "nothing else"
+-/// check after an AT47 block.
++/// one of AT47's lines (spec §5f *AT47*, lines 1 to 10 with line 2a, and
++/// the forms of *When no command can be printed*, AT17 and AT76): the
++/// "nothing else" check after an AT47 block.
+ pub fn s_is_at47_line(l: &str) -> bool {
+-    const STARTS: [&str; 10] = [
++    const STARTS: [&str; 11] = [
+         "next:",
+         "this card has no path convention: its successor is a full move",
++        "these letters leave out only what the cards given to this run name",
+         "the hot seat's new parent seed, which fills no seat: ",
+         "load each new seed's words on a clean signer",
+         "then run this",
+@@ -1005,6 +1006,27 @@ pub const S_CONSENT_LIT: &str = " (… also takes every consent flag, such as `-
+ /// *AT47*, line 10; TRACE `fj3_at47_text_carry_over`'s "line 10").
+ pub const S_HINT_LIT: &str = "if a root made any seed of this set, add `--root-letters` with the letters from every line \"root … made letters …\" in the kit notes of this set's cards (the first card's, and each successor's made with `--root -`) after `--no-other-addenda` or the last `--card`: `create` then prints the root's move check, which runs before the card is engraved";
+ 
++/// Rows `fj3_at47_*` (section S): AT47's line 2a, literal (spec §5f
++/// *AT47*, line 2a; J3-PLAN-OPEN Q7, C+).
++pub const S_SIBLING_HINT_LIT: &str = "these letters leave out only what the cards given to this run name: if you have another card on these origin paths (one the command below takes as `--sibling`), run this again with each such card as `--sibling` before you make any seed";
++
++/// Fixture SB (TRACE; J3-PLAN-OPEN Q7, C+): a first card of another set on
++/// N's origin paths, letters A and K (`--seat-map A,K` over J1's template,
++/// keys A0r0 and K1r0, role alice=creator:A,K), made with `--sibling N`.
++pub fn sb(n: &Made) -> Made {
++    let mut v = s(&[
++        "--shapes",
++        &shapes(&[crate::root_fixtures::J1_TEMPLATE]),
++        "--seat-map",
++        "A,K",
++        "--keys",
++    ]);
++    v.extend([key('A', 0, 0), key('K', 1, 0)]);
++    v.extend(roles(&["alice=creator:A,K"]));
++    v.extend(s(&["--sibling", &n.value()]));
++    create(&v)
++}
++
+ /// Row `fj3_at47_room_successor` (section S): AT47's room successor
+ /// `<file>` clause, literal, with its leading comma (TRACE).
+ pub const S_FILE_LIT: &str = ", <file> holding every shape of this set's chain (the predecessor's and each addendum's, in card seats); a room successor takes every shape from <file>, and one left out is dropped";
+diff --git i/crates/mr-cli/tests/fj3_kits.rs w/crates/mr-cli/tests/fj3_kits.rs
+index 7f685e38..909b2f69 100644
+--- i/crates/mr-cli/tests/fj3_kits.rs
++++ w/crates/mr-cli/tests/fj3_kits.rs
+@@ -451,9 +451,9 @@ fn fj3_destination_rule_lines() {
+         .go();
+     exit(&o, 0);
+     let want = k_lines(&[
+-        "destination (§7a): never a member of a compromised card; always a place where a path of your own cold keys is open from the moment the funds arrive and no key of the lost device can spend, in this order:",
+-        "  (a) a member of another card already in every kit on which no child that was ever on the lost device, or on any device or cloud backup synced with it, fills any seat, and such a path is open (take it with `mr address` on that card, every receive guardrail on)",
+-        "  (b) a member of this card's successor (`mr lost-or-stolen` with `hot` prints its command), once it is in every kit, in a shape that replaces a swept one or a shape it carries over, where such a path is open (take it with `mr address` on the successor)",
++        "destination (§7a): never a member of a compromised card; always a place where a path of your own cold keys is open from the moment the funds arrive and no key of the lost device or of a compromised seed can spend, in this order:",
++        "  (a) a member of another card already in every kit on which no compromised seed (a stolen one, or a child that was ever on the lost device, or on any device or cloud backup synced with it) fills any seat, and such a path is open (take it with `mr address` on that card, every receive guardrail on)",
++        "  (b) a member of this card's successor (`mr lost-or-stolen`, given every item that is lost or stolen, prints its command), once it is in every kit, in a shape that replaces a swept one or a shape it carries over, where such a path is open (take it with `mr address` on the successor)",
+         "  (c) when neither is ready before the thief can act, a plain cold single-sig wallet of yours outside every card, on a fresh seed made from nothing you hold, as a waypoint: move it into (b) as soon as (b) is in every kit",
+         "in a race (a UTXO whose hot path is open now) only (a) or (c) is ready in time: prepare (c)'s address before anything else",
+         "never a member whose remaining paths are only an heir's or a co-signer quorum you cannot assemble now: funds sent there are never yours again",
+diff --git i/crates/mr-cli/tests/fj3_los.rs w/crates/mr-cli/tests/fj3_los.rs
+index 26aa4a18..8dedbdde 100644
+--- i/crates/mr-cli/tests/fj3_los.rs
++++ w/crates/mr-cli/tests/fj3_los.rs
+@@ -49,6 +49,7 @@ fn fj3_flag_verb_listed() {
+         "--card <mr1>",
+         "--destroyed <ITEM>",
+         "--root-letters <L,…>",
++        "--sibling <mr1>",
+         "--held <seats>...",
+         "--height <H>",
+         "--time <T>",
+@@ -399,6 +400,17 @@ fn fj3_refuse_seat_out_of_range() {
+             n.digest
+         ),
+     );
++    // J3-PLAN-OPEN Q2, B: an `mk1@<i>` item, plain and with `--destroyed`.
++    for items in ["mk1@7 --held @0", "--destroyed mk1@7 --held @0"] {
++        v_refused(
++            &los_on(&[&n], items),
++            1,
++            &format!(
++                "`mk1@7`: card {} has no seat @7; its seats are @0, @1 and @2",
++                n.digest
++            ),
++        );
++    }
+ }
+ 
+ #[test]
+@@ -2626,3 +2638,27 @@ fn fj3_addendum_alone_gone_seat() {
+         ls.join("\n")
+     );
+ }
++
++/// TRACE `fj3_flag_sibling_values` (spec §5f *What it checks*, steps 1 and
++/// 3, `--sibling`; J3-PLAN-OPEN Q7, C+; plan step V). Mutations it kills:
++/// `--sibling` without its `value_parser` (`foo` exits 1, not 2) and the
++/// "sibling <k>: " prefix dropped (or `--sibling` values not decoded).
++#[test]
++fn fj3_flag_sibling_values() {
++    let n = n();
++    let mut a = los_args(&[&n], "ms1@2 --held @0");
++    a.extend(s(&["--sibling", "foo"]));
++    let o = los(&a);
++    exit(&o, 2);
++    holds(&err(&o), "a card argument is not an mr1 string");
++    let mut a = los_args(&[&n], "ms1@2 --held @0");
++    a.extend(s(&["--sibling", "mr1xyz"]));
++    let o = los(&a);
++    exit(&o, 1);
++    assert!(
++        err(&o).lines().any(|l| l.starts_with("mr: sibling 1: ")),
++        "sibling 1:\n{}",
++        err(&o)
++    );
++    assert!(out(&o).is_empty(), "no triage:\n{}", out(&o));
++}
+diff --git i/crates/mr-cli/tests/fj3_lost.rs w/crates/mr-cli/tests/fj3_lost.rs
+index d5c07498..d8917b18 100644
+--- i/crates/mr-cli/tests/fj3_lost.rs
++++ w/crates/mr-cli/tests/fj3_lost.rs
+@@ -80,3 +80,27 @@ fn fj3_compute_openings_epoch0() {
+     // {@2} on shape 0: F alone signs no path.
+     assert_eq!(openings(&card, 0, &set(&[2]), At::Zero, tip), None);
+ }
++
++/// TRACE `fj3_at48_letters_alternatives` (spec §5f *AT48*, <letters>: "each
++/// set's letters joined as a list", several sets of the fewest size "joined
++/// by \" or \""; J3-PLAN-OPEN Q8, A; plan decision D8: a codec row; step
++/// H). Mutations it kills: the joiner " or " changed, a set joined other
++/// than by `seeds::and_list`, and `member`'s "any 2 of" form.
++#[test]
++fn fj3_at48_letters_alternatives() {
++    use std::collections::BTreeSet;
++    assert_eq!(
++        mr_codec::lost_text::h_letters(
++            &[BTreeSet::from([1u8, 2]), BTreeSet::from([1, 3])],
++            &[1, 2, 3, 5]
++        ),
++        "C and D or C and F"
++    );
++    assert_eq!(
++        mr_codec::lost_text::h_letters(
++            &[BTreeSet::from([0u8, 1, 2]), BTreeSet::from([0, 1, 3])],
++            &[1, 2, 3, 5]
++        ),
++        "B, C and D or B, C and F"
++    );
++}
+diff --git i/crates/mr-cli/tests/fj3_member.rs w/crates/mr-cli/tests/fj3_member.rs
+index 0151ced3..fdb54a71 100644
+--- i/crates/mr-cli/tests/fj3_member.rs
++++ w/crates/mr-cli/tests/fj3_member.rs
+@@ -293,10 +293,10 @@ fn fj3_address_renumbered_guard_texts() {
+ }
+ 
+ /// TRACE `fj3_member_renumbered_member_lines` (Build impact (14), `member`'s
+-/// member lines, deadline lines, far-lock lines and unlocked-here line;
+-/// Build impact (13)'s `script:` line unchanged; plan step M). Mutations it
+-/// kills: `member` printing `describe::member_lines`' `drops:` (leg 1),
+-/// mapping its `script:` line too (leg 1: "pkh(@1)"), and printing
++/// member lines, deadline lines, far-lock lines and unlocked-here line, the
++/// `script:` line in card seats too (J3-PLAN-OPEN Q3, B); plan step M).
++/// Mutations it kills: `member` printing `describe::member_lines`' `drops:`
++/// (leg 1), leaving its `script:` line unmapped (leg 1: "pkh(@2)"), and printing
+ /// `describe::deadline_lines` (leg 2), `handout::path_opens_lines` (leg 3)
+ /// or `guard::unlocked_here_lines` (leg 4) of the evaluator's own seats.
+ #[test]
+@@ -319,7 +319,7 @@ fn fj3_member_renumbered_member_lines() {
+     exit(&o, 0);
+     let t = out(&o);
+     has_line(&t, "shape 1: drops: @0, @2");
+-    has_line(&t, "shape 1: script: wsh(and_v(v:pkh(@2),after(1051560)))");
++    has_line(&t, "shape 1: script: wsh(and_v(v:pkh(@1),after(1051560)))");
+     let ol = m_ol();
+     let o = m_seeded(
+         "member",
+diff --git i/crates/mr-cli/tests/m14_regtest.rs w/crates/mr-cli/tests/m14_regtest.rs
+index 8d34fed8..e1df38a0 100644
+--- i/crates/mr-cli/tests/m14_regtest.rs
++++ w/crates/mr-cli/tests/m14_regtest.rs
+@@ -2824,7 +2824,7 @@ fn m14_regtest_hot_lost_step4() {
+     let (m, o) = s1.card.for_spend(&core, 0, 0, &["--compromised"]);
+     has(
+         &o,
+-        "  (b) a member of this card's successor (`mr lost-or-stolen` with `hot` prints its command), once it is in every kit, in a shape that replaces a swept one or a shape it carries over, where such a path is open (take it with `mr address` on the successor)",
++        "  (b) a member of this card's successor (`mr lost-or-stolen`, given every item that is lost or stolen, prints its command), once it is in every kit, in a shape that replaces a swept one or a shape it carries over, where such a path is open (take it with `mr address` on the successor)",
+     );
+     watch(&core, "relict", &[&m]);
+     signer(&core, "owner_a", &[&m], &s1.card.seeds[..1]);
+diff --git i/crates/mr-cli/tests/snapshots/cli_tests__m11_golden__member_hot_compromised_for_spend.snap w/crates/mr-cli/tests/snapshots/cli_tests__m11_golden__member_hot_compromised_for_spend.snap
+index 56bfc8d1..834c022d 100644
+--- i/crates/mr-cli/tests/snapshots/cli_tests__m11_golden__member_hot_compromised_for_spend.snap
++++ w/crates/mr-cli/tests/snapshots/cli_tests__m11_golden__member_hot_compromised_for_spend.snap
+@@ -77,9 +77,9 @@ bitcoin.conf: if yours selects another network (another `chain=` line, or a line
+   seat @1: sc:9733-a7ea-88d5-570a-3b88-fda7-fae7-e790
+   seat @2: sc:8ae1-b00a-8586-4a9f-b688-bbf4-267f-b360
+ (5) `finalizepsbt`, then `sendrawtransaction`
+-destination (§7a): never a member of a compromised card; always a place where a path of your own cold keys is open from the moment the funds arrive and no key of the lost device can spend, in this order:
+-  (a) a member of another card already in every kit on which no child that was ever on the lost device, or on any device or cloud backup synced with it, fills any seat, and such a path is open (take it with `mr address` on that card, every receive guardrail on)
+-  (b) a member of this card's successor (`mr lost-or-stolen` with `hot` prints its command), once it is in every kit, in a shape that replaces a swept one or a shape it carries over, where such a path is open (take it with `mr address` on the successor)
++destination (§7a): never a member of a compromised card; always a place where a path of your own cold keys is open from the moment the funds arrive and no key of the lost device or of a compromised seed can spend, in this order:
++  (a) a member of another card already in every kit on which no compromised seed (a stolen one, or a child that was ever on the lost device, or on any device or cloud backup synced with it) fills any seat, and such a path is open (take it with `mr address` on that card, every receive guardrail on)
++  (b) a member of this card's successor (`mr lost-or-stolen`, given every item that is lost or stolen, prints its command), once it is in every kit, in a shape that replaces a swept one or a shape it carries over, where such a path is open (take it with `mr address` on the successor)
+   (c) when neither is ready before the thief can act, a plain cold single-sig wallet of yours outside every card, on a fresh seed made from nothing you hold, as a waypoint: move it into (b) as soon as (b) is in every kit
+ in a race (a UTXO whose hot path is open now) only (a) or (c) is ready in time: prepare (c)'s address before anything else
+ never a member whose remaining paths are only an heir's or a co-signer quorum you cannot assemble now: funds sent there are never yours again
+diff --git i/crates/mr-cli/tests/snapshots/cli_tests__m11_golden__pinned_constants.snap w/crates/mr-cli/tests/snapshots/cli_tests__m11_golden__pinned_constants.snap
+index b6560dad..274cdf51 100644
+--- i/crates/mr-cli/tests/snapshots/cli_tests__m11_golden__pinned_constants.snap
++++ w/crates/mr-cli/tests/snapshots/cli_tests__m11_golden__pinned_constants.snap
+@@ -36,9 +36,9 @@ BEYOND_HORIZON:
+ an heir's default scan will not find this; tell them to use `--horizon` or `--exhaustive`
+ 
+ destination_rule:
+-destination (§7a): never a member of a compromised card; always a place where a path of your own cold keys is open from the moment the funds arrive and no key of the lost device can spend, in this order:
+-  (a) a member of another card already in every kit on which no child that was ever on the lost device, or on any device or cloud backup synced with it, fills any seat, and such a path is open (take it with `mr address` on that card, every receive guardrail on)
+-  (b) a member of this card's successor (`mr lost-or-stolen` with `hot` prints its command), once it is in every kit, in a shape that replaces a swept one or a shape it carries over, where such a path is open (take it with `mr address` on the successor)
++destination (§7a): never a member of a compromised card; always a place where a path of your own cold keys is open from the moment the funds arrive and no key of the lost device or of a compromised seed can spend, in this order:
++  (a) a member of another card already in every kit on which no compromised seed (a stolen one, or a child that was ever on the lost device, or on any device or cloud backup synced with it) fills any seat, and such a path is open (take it with `mr address` on that card, every receive guardrail on)
++  (b) a member of this card's successor (`mr lost-or-stolen`, given every item that is lost or stolen, prints its command), once it is in every kit, in a shape that replaces a swept one or a shape it carries over, where such a path is open (take it with `mr address` on the successor)
+   (c) when neither is ready before the thief can act, a plain cold single-sig wallet of yours outside every card, on a fresh seed made from nothing you hold, as a waypoint: move it into (b) as soon as (b) is in every kit
+ in a race (a UTXO whose hot path is open now) only (a) or (c) is ready in time: prepare (c)'s address before anything else
+ never a member whose remaining paths are only an heir's or a co-signer quorum you cannot assemble now: funds sent there are never yours again
+diff --git i/crates/mr-codec/src/handout.rs w/crates/mr-codec/src/handout.rs
+index ef7280e7..d322a756 100644
+--- i/crates/mr-codec/src/handout.rs
++++ w/crates/mr-codec/src/handout.rs
+@@ -849,19 +849,22 @@ pub const COLDCARD_FIRST_MATCH: &str = "a Coldcard signs as the first registered
+ /// advice.
+ pub fn destination_rule() -> Vec<String> {
+     vec![
++        // Spec §5f *The hot-device recipe per shape* (fold J, slice J3,
++        // Build impact (10), with its erratum J3-PLAN-OPEN Q9, B+): the
++        // header, (a), (b) and (c) lines; the others unchanged.
+         "destination (§7a): never a member of a compromised card; always a place where a path of \
+          your own cold keys is open from the moment the funds arrive and no key of the lost \
+-         device can spend, in this order:"
++         device or of a compromised seed can spend, in this order:"
+             .into(),
+-        "  (a) a member of another card already in every kit on which no child that was ever on \
+-         the lost device, or on any device or cloud backup synced with it, fills any seat, and \
+-         such a path is open (take it with `mr address` on that card, every receive guardrail on)"
++        "  (a) a member of another card already in every kit on which no compromised seed (a \
++         stolen one, or a child that was ever on the lost device, or on any device or cloud \
++         backup synced with it) fills any seat, and such a path is open (take it with `mr \
++         address` on that card, every receive guardrail on)"
+             .into(),
+-        // Spec §5f *The hot-device recipe per shape* (fold J, slice J3,
+-        // Build impact (10)): the (b) and (c) lines; the others unchanged.
+-        "  (b) a member of this card's successor (`mr lost-or-stolen` with `hot` prints its \
+-         command), once it is in every kit, in a shape that replaces a swept one or a shape it \
+-         carries over, where such a path is open (take it with `mr address` on the successor)"
++        "  (b) a member of this card's successor (`mr lost-or-stolen`, given every item that is \
++         lost or stolen, prints its command), once it is in every kit, in a shape that replaces \
++         a swept one or a shape it carries over, where such a path is open (take it with `mr \
++         address` on the successor)"
+             .into(),
+         "  (c) when neither is ready before the thief can act, a plain cold single-sig wallet of \
+          yours outside every card, on a fresh seed made from nothing you hold, as a waypoint: \
+diff --git i/crates/mr-codec/src/lost_text.rs w/crates/mr-codec/src/lost_text.rs
+index b540ef1d..a3c90081 100644
+--- i/crates/mr-codec/src/lost_text.rs
++++ w/crates/mr-codec/src/lost_text.rs
+@@ -113,8 +113,9 @@ pub fn addendum_alone(item: &str, d: &str, parent_set_id: &str) -> String {
+     )
+ }
+ 
+-/// §5f step 7: a seat ITEM or a `--held` seat naming no card seat; `seats`
+-/// the card's seats ascending, joined as a list.
++/// §5f step 7: a seat ITEM, an `mk1@<i>` item (J3-PLAN-OPEN Q2, B) or a
++/// `--held` seat naming no card seat; `seats` the card's seats ascending,
++/// joined as a list.
+ pub fn no_such_seat(item: &str, d: &str, i: u8, seats: &str) -> String {
+     format!("`{item}`: card {d} has no seat @{i}; its seats are {seats}")
+ }
+@@ -718,6 +719,10 @@ pub const AT47_NEXT: &str = "next:";
+ pub const AT47_NO_PATH_CONVENTION: &str =
+     "this card has no path convention: its successor is a full move, every seat at a new round";
+ 
++/// §5f *AT47*, line 2a: line 3 or 4 prints and the run was given no
++/// `--sibling` (J3-PLAN-OPEN Q7, C+).
++pub const AT47_SIBLING_HINT: &str = "these letters leave out only what the cards given to this run name: if you have another card on these origin paths (one the command below takes as `--sibling`), run this again with each such card as `--sibling` before you make any seed";
++
+ /// §5f *AT47*, line 3: seat `i` of \<R\> but `@<h>`, its new `letter`
+ /// (AT16's one-letter form, §5d).
+ pub fn at47_seat(i: u8, letter: u8) -> String {

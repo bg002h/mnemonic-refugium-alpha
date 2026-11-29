@@ -1,0 +1,16 @@
+{
+  "source_commit": "ad9601891be318e762fd6fcdf583d537b11b64dd",
+  "checks": "10SUCCESS/1SKIPPED; skippedmacOS with successful run decision",
+  "windows": "4457runtime passed/34skipped;38inventory selftests passed;15 compiled correctly placed nonignored selected rows;3doctests passed",
+  "linux": "required runtime/typed/FIXED inventories/doctest job passed",
+  "core31": "required regtest job passed",
+  "python": "portable SHA256-checked official3.13.17 embed package ran successfully; no installer step",
+  "source_equivalence": "Runtime/test inputs unchanged fromcaa90bf8; ad960189 changes CI and evidence/handoff only. 9ad26212 packages4raw logs losslessly.",
+  "windows_uncompressed_sha256": "b3e6240d914b4d0db09ed303d391293ab6eff9ec6f028398fcb98f803ff1388f",
+  "limits": "Whole-diff reviews, toolkit merge/finalmasterpin, final MR CI/mergecheck remain owed.",
+  "artifact_sha256": {
+    "ci-ad960189-final.json": "9f971d19972db5255afc85358796b0cb74f698f01df3a0179527979dc57b66f2",
+    "ci-ad960189-job-progress.json": "2b99c0a4f05f05ec7c16d7fd6a59383a19312958d7d9f0ce4dfad50bae402595",
+    "ci-ad960189-windows-full.log.gz": "22efdb9fd5ba8bb769d4ad5c18e490629d1f5b2eb51a1b3bd22a65231b664baf"
+  }
+}

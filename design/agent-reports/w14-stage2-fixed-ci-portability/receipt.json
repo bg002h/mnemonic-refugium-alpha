@@ -1,0 +1,37 @@
+{
+  "prior_source_commit": "caa90bf8290a7fe3c985862cefc0f338dc711665",
+  "prior_ci": "9SUCCESS/1FAILURE/1SKIPPED; Windows installation step failed after4457 runtime tests passed,34skipped. Its doctests/inventory did not run. Linux runtime/all other required jobs passed.",
+  "cause_observed": "actions/setup-python downloaded Python3.13.17 but setup.ps1 installation exited1. No more-specific installer cause is inferred.",
+  "correction": "Windows-only portable official embed zip under RUNNER_TEMP, pinned SHA256 and per-job PATH; no installer. Linux uses existing python3. Explicit -X utf8 for all inventory calls.",
+  "python": {
+    "url": "https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip",
+    "sha256": "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38",
+    "bytes": 11441267,
+    "purpose": "CI job-local Windows stdlib inventory checks; no installer/system configuration.",
+    "documentation": "https://docs.python.org/3.13/using/windows.html#the-embeddable-package",
+    "signature_bundle": "https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip.sigstore"
+  },
+  "published_digest": "Archive SHA256 matches the message digest in the official release Sigstore bundle; no claim of independent certificate/signature verification.",
+  "local_validation": "actionlint PASS;38 inventory selftests PASS; selected compiled15 inventory PASS with -I -X utf8; whitespace PASS. Windows execution remains CI-owned.",
+  "source_runtime_test_inputs": "Unchanged fromcaa90bf8; full local4476+3doc+31Core and9compiled mutants remain applicable.",
+  "next": "Push workflow correction, require Windows portable Python/inventory/doctest PASS and independent review before merge.",
+  "artifact_sha256": {
+    "ci-portable-python-actionlint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ci-portable-python-inventory.log": "b436bed8904895b9941042a3ece2d8b2273342be85a8061838fa31e0d37355f2",
+    "ci-portable-python-selftests.log": "843a10c85400955229a73169eee5e732f63a412902520585c5e228de5dfcc692",
+    "mr-ci-caa90bf8-latest.json": "18b3e3f0d08bc0b528ac4ff398274a756544e6e7b725cefe0c89eae708e5032c",
+    "ci-caa90bf8-windows-failed.log.gz": "f99bddf0b168acd59d7a08386701858adaff3c840d095ac31a84673f49d94190",
+    "ci-caa90bf8-windows-full.log.gz": "30d8dd8d59bfe6ebdf9dba4b8b131dec847c3984de96d6b3b8bb479a61f0da79"
+  },
+  "compressed_raw_logs": {
+    "ci-caa90bf8-windows-failed.log.gz": {
+      "uncompressed_sha256": "ef36e89cd37125b0cf7ed3b376e671e9d88d42fbcb4ad25359fb5bf0c1eec1e7",
+      "uncompressed_bytes": 7357
+    },
+    "ci-caa90bf8-windows-full.log.gz": {
+      "uncompressed_sha256": "4a831ca93d279f1cf8d1e12ad8b101dd98a2fbd36490555a405b7648dc3fd237",
+      "uncompressed_bytes": 1426241
+    }
+  },
+  "raw_log_packaging": "gzip preserves captured bytes including trailing whitespace; source/docs whitespace checks remain enabled."
+}

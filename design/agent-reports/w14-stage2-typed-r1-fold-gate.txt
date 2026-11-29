@@ -1,0 +1,34 @@
+W-14 stage 2 typed-results review-r1 fold validation
+
+Reviews preserved before the fold: contract 29acbb59 (0C/2I), plan 4e908a81 (0C/1I/1M).
+Fixes: retain printed seed-reference fingerprints; declare no-key/no-preview boundary;
+require full QMS3 refusal payload/callback/control and typed-only truncation discrimination.
+Gate command: GATE_LOG_DIR=/scratch/code/shibboleth/w14-stage2-typed-evidence/spec-gate-r1-fold bash scripts/gate-w14s2-api.sh spec
+Exit: 0. All nine steps passed: 13 inventory tests, 10-row static inventory,
+Rust 1.85.0 signature check/clippy/rustdoc, TRACE quotes/runs and their self-tests,
+code-docs and whitespace. Production API/tests do not exist yet; no runtime acceptance.
+
+Parent independently reran the published-input signet probes: QMS3 refusal names
+both refuges; qualified seed rows retain B#00000000 and B#5d388376; no-key request
+refuses before any kit. Cached baseline binary 1068ce19-dirty, unchanged runtime
+sources through this fold; these probes corroborate source evidence, not new API behavior.
+
+Fold input SHA-256:
+448d4b3eeedf2c7203c26ae7cbbe58c540e4f91c0651862128ce5b29cc1d5f1a  design/SPEC_mr_codec_api.md
+e22924d598cc773f7817bb9c87f8c37bbde3202e94499bbb4e8c6145919fad33  scripts/api-stub/lib_stub.rs
+ec93fec56b36dfa428da11b5fd31431fb5d7df9e6f7dfd505a995257f8ac6fb3  design/TRACE_mr_v0_1.md
+34c7f5333b5657137c082f7a3fc3e2502121f9289fecb0becf24b119766fbcdd  design/PLAN_build_w14-stage2-typed-results.md
+d3b1ba9ba54c264547a0be7dfd4ab6044ed14cf79066336cc449136b7712974e  scripts/gate-w14s2-api.sh
+b066e331b331895c896e5539cf6e68b954a71d39bf5a56c12a16eb7b23579698  scripts/w14s2-api-inventory.py
+4120de5d5874354bf6accd93bb37d0ad8bc777f2886f04ad273251ec85b1d1c9  scripts/test_w14s2_api_inventory.py
+
+Retained log SHA-256:
+607c8ffe1dff0b61d919ffc52350e3d6a68c130693c1acb14ab3f2c31ed81772  /scratch/code/shibboleth/w14-stage2-typed-evidence/spec-gate-r1-fold/code-docs.log
+0c9eaf660408de619f0e014e2ca469c7ece6788ae62c7f5ee008f8f8bf48e49e  /scratch/code/shibboleth/w14-stage2-typed-evidence/spec-gate-r1-fold/inventory-tests.log
+7fb07774d1ed2dc51860810591a1800cb9633fb4b1b959c49fe05c1defbccf02  /scratch/code/shibboleth/w14-stage2-typed-evidence/spec-gate-r1-fold/inventory.log
+d5bb5dbfd6df5b3a7f191c81ff093a7c2c9973aff11c2aa183b08a25a6abeca8  /scratch/code/shibboleth/w14-stage2-typed-evidence/spec-gate-r1-fold/quote-tests.log
+3151385201e599dd6cc850683eabbade16d8e7cb09060da3819a55c9eb8fc55b  /scratch/code/shibboleth/w14-stage2-typed-evidence/spec-gate-r1-fold/quotes.log
+9cc886f8b56e03b172b2af6b70c7c67a8f6b2e68a9d4136ec2886198e626500f  /scratch/code/shibboleth/w14-stage2-typed-evidence/spec-gate-r1-fold/runs-tests.log
+916be4c2ffcda1c387ea4a9eb1d29fae829f5a295aaee13a06c7a2b12c84c3cf  /scratch/code/shibboleth/w14-stage2-typed-evidence/spec-gate-r1-fold/runs.log
+b0903b2343d7d069a5e606fbcf92ba44fb62690a7250e6d7344e99c2f12c27f7  /scratch/code/shibboleth/w14-stage2-typed-evidence/spec-gate-r1-fold/stub.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /scratch/code/shibboleth/w14-stage2-typed-evidence/spec-gate-r1-fold/whitespace.log

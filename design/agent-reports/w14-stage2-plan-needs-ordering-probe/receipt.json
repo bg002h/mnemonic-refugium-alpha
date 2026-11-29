@@ -1,0 +1,149 @@
+{
+  "scope": "Needs ordering fixture diagnosis only; no full suite or final build acceptance",
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01) (Arch Linux rust 1:1.98.1-1)",
+  "source_identity": {
+    "frozen": {
+      "commit": "1cf599e51e53e608c126bffe8ac480305a97d5ca",
+      "sha256": {
+        "Cargo.toml": "8f3587a7d1fa87abd9dddcb52298b4b6d2e5e0c85d17eeeb89b74c8fa3139f94",
+        "Cargo.lock": "321c58dc24673c04a18fa3684092eecd9ff2688506d164a17c512ed495b17bf6",
+        "crates/mr-codec/src/template.rs": "29160bc149c7d344d0248fd05fa2b0e9fc091e162d83bd3bfb41674120567d31",
+        "crates/mr-codec/src/eval.rs": "5c3919213cf8cba6469f5ea643d7216e1ca7f89862dcb1cb74d5222fe0051078",
+        "crates/mr-codec/src/guard.rs": "2caefd19d9da831d33edf46393c72a0c0f48fa01488db8e28273fa22c1c70941",
+        "crates/mr-codec/src/cost.rs": "4a172436f51cf0912c0faf7578163e8561e7225d4e41b3f56db376b6c4ad6b37",
+        "crates/mr-codec/src/plan_analysis/normalize.rs": "480c026f16570e2f9e246436bfdb4aaae15c7dffb84a8d46ea9c279f2b957dac",
+        "crates/mr-codec/tests/w14s2_plan.rs": "11988246a6644ae06d89e468baabb3d280fa1ada207dad9e5ce293c0eaa25090",
+        "design/SPEC_w14_stage2_plan_analysis.md": "2f03db863531e8dc4551fbc0d85b5ff0eb703b525216e48da2b378001b5b13c7",
+        "design/PLAN_build_w14-stage2-plan-analysis.md": "c8ffe751e996f18da511fc2050d19d006c1219b4091cffd9fb71868e9707485d"
+      },
+      "check_member_tree_sha256": "82daf08b076206ad85e60af96af60bcb16861461c7f66adc8a95d9ca9c30426a"
+    },
+    "baseline": {
+      "commit": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+      "sha256": {
+        "Cargo.toml": "8f3587a7d1fa87abd9dddcb52298b4b6d2e5e0c85d17eeeb89b74c8fa3139f94",
+        "Cargo.lock": "321c58dc24673c04a18fa3684092eecd9ff2688506d164a17c512ed495b17bf6",
+        "crates/mr-codec/src/template.rs": "29160bc149c7d344d0248fd05fa2b0e9fc091e162d83bd3bfb41674120567d31",
+        "crates/mr-codec/src/eval.rs": "5c3919213cf8cba6469f5ea643d7216e1ca7f89862dcb1cb74d5222fe0051078",
+        "crates/mr-codec/src/guard.rs": "b67d3a02c88e11610dc8eafc01eb3f58690bf9be0c62bdfb0d67fa65fd77abd8",
+        "crates/mr-codec/src/cost.rs": "4a172436f51cf0912c0faf7578163e8561e7225d4e41b3f56db376b6c4ad6b37"
+      },
+      "check_member_tree_sha256": "82daf08b076206ad85e60af96af60bcb16861461c7f66adc8a95d9ca9c30426a"
+    }
+  },
+  "runs": [
+    {
+      "client": "baseline-member-probe",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "expected_exit": 0
+    },
+    {
+      "client": "frozen-member-probe",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "expected_exit": 0
+    },
+    {
+      "client": "baseline-cost-probe",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "expected_exit": 0
+    },
+    {
+      "client": "frozen-cost-probe",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "expected_exit": 0
+    },
+    {
+      "client": "original-needs",
+      "compile_exit": 0,
+      "run_exit": 101,
+      "expected_exit": 101
+    },
+    {
+      "client": "replacement-needs",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "expected_exit": 0
+    },
+    {
+      "client": "negative-person-major",
+      "compile_exit": 0,
+      "run_exit": 101,
+      "expected_exit": 101
+    },
+    {
+      "client": "negative-reverse-person",
+      "compile_exit": 0,
+      "run_exit": 101,
+      "expected_exit": 101
+    },
+    {
+      "client": "negative-wrong-witness",
+      "compile_exit": 0,
+      "run_exit": 101,
+      "expected_exit": 101
+    },
+    {
+      "client": "negative-wrong-quorum",
+      "compile_exit": 0,
+      "run_exit": 101,
+      "expected_exit": 101
+    }
+  ],
+  "counts": {
+    "standalone_clients": 10,
+    "expected_positive_runs": 5,
+    "expected_original_failure_runs": 1,
+    "expected_negative_oracle_failures": 4
+  },
+  "negative_oracles": "Wrong expected results; these are not product implementation mutant receipts.",
+  "attempt_notes": "attempt01 preserves an initial Rust1.85 rustc mismatch with a library Cargo built using system Rust1.98.1; attempt02 preserves a corrected probe assumption: member_valid is lock/epoch validity, not writer sanity. Final clients enable debug assertions and overflow checks explicitly.",
+  "artifact_sha256": {
+    "attempt01-frozen-member-probe-compile.log": "39ed1c333dc6059648af031c49fc51cfcc605391edadc7c66dde883f992ad0ac",
+    "attempt01-original-needs-compile.log": "9202aadcb382d03e127e1bd2d105ba7b2d527e6ede044f80c230abc536c3ad9b",
+    "attempt01-replacement-needs-compile.log": "604ae413ffb38c519902526e2884bb78b0a6600b00724bb2076c7c9c48df6f82",
+    "attempt02-frozen-member-probe.log": "ae83bb3983d9053dee17422ca8a49b53b156665c42dc5e89141a6f44e79c5875",
+    "attempt02-member_probe.rs": "9360647ed966636351eeb8fef417f77f319e49495ed3d7b55213c0a184adff70",
+    "baseline-build.log": "3bc7f306f4aaa5d41aaca6a3cd44e478639eded26ba101980b4ed9dec50d7bc2",
+    "baseline-check_member_tree.rs": "82daf08b076206ad85e60af96af60bcb16861461c7f66adc8a95d9ca9c30426a",
+    "baseline-cost-probe-compile.log": "fe56832557162207bf85f7e45cb4b909e10e1b573100737b8454a8566bbfd3d7",
+    "baseline-cost-probe.log": "295569ab5a5e1f1ed8b3da9a75744ba5ae1fab6d0ca5adf59d35532d6b74c713",
+    "baseline-member-probe-compile.log": "ee778475794da25b9cfa4692762c1025cc9e4d1d371afe570e091347afde0f85",
+    "baseline-member-probe.log": "f1369756711167388bbd3cdfbdacff526349e80c6480502fe4b21eaa254ea637",
+    "cost_probe.rs": "4002f95dcf9838eac7e969cdc056f71812826699735778b62950230f3da15b33",
+    "first-results.txt": "667f8112e53d24e43dcd3a6572918246726fe607be2977fa2e0458475fbdac02",
+    "frozen-build.log": "25782c4317c739e72722f3d5d2efd59f87a36e41cc1cceebc1605e9b0bfc344f",
+    "frozen-check_member_tree.rs": "82daf08b076206ad85e60af96af60bcb16861461c7f66adc8a95d9ca9c30426a",
+    "frozen-cost-probe-compile.log": "e6f00cf736f5f742a030661d9a141c6cd31792fa1cce54a3a02ab0a6b243bba4",
+    "frozen-cost-probe.log": "f66e637f6fb6342bffd4cb5f0cfaee266474af77e873c556e7afdfa66c70e9a3",
+    "frozen-member-probe-compile.log": "8d81f539aba6d2960f16f70738a383131529d00f6facd2299fc9050a9add7711",
+    "frozen-member-probe.log": "8ad8817c29022418ec57c327c4fdd4e27440eaf9805242e51fd7b86c8d48a767",
+    "frozen-results.txt": "e9241c375ffa3e83fd7eb60a892e1269e32d0a1d4af3fd6bd4a6e3b703c36062",
+    "member_probe.rs": "dce57ae5ccc25da1693c898d2887d2f4de2749c067090b0d047e97457c579d80",
+    "negative-person-major-compile.log": "c538437349356539768151cb4f9e47c6663af784d2360137ab6e0e5021a1f53e",
+    "negative-person-major.log": "86eb8297dc6e814e9c426e9b97e94fc0eb3d9d2e81c13a12de8bb55b3bc88d7d",
+    "negative-person-major.rs": "442e90ca691dffc80d02f9fa8dd5a824fd29227017343f314d12339506a7d8b2",
+    "negative-results.txt": "cfb9fca8d5d829901cb905fe56aeff3f3199d37e60ac241b530b290d5a231503",
+    "negative-reverse-person-compile.log": "a44388765a18cfb93b3ee1f62e874c77c9c007b8ea56cafc8e1d4325cb273a5e",
+    "negative-reverse-person.log": "32605a625eb92732544afc77ff8181082e4e4c6aaacd28759108e3718894ee38",
+    "negative-reverse-person.rs": "26fd579f2f1392932471f63022cac4dcd01d5f3cb1d0153b8abf57048bbd01ec",
+    "negative-wrong-quorum-compile.log": "f981477fea1ec8025edc05a544901bd43ed5ca0c4b11c558b6e20c2290872227",
+    "negative-wrong-quorum.log": "be3d4ee2cdfcc5cdf90d2f79fda2c26acae3fbd1730d9a1a6f383f84f9a2a49f",
+    "negative-wrong-quorum.rs": "4f505701610a1bd6932e8df9130811f6d3cbb84efb5ca28875c3850127c8d5ae",
+    "negative-wrong-witness-compile.log": "5b7c802dd7cad96ee57d26f9a840b9bf52f02f62989324c224fc062ff1b1af59",
+    "negative-wrong-witness.log": "c3330d724490d68b53aceb7c591ce00907098ae28880b13b080f788f34b11cec",
+    "negative-wrong-witness.rs": "3c38be9c5e220defc719903357e9624acf740f21654d236e92e359bca00af7a0",
+    "original-needs-compile.log": "97afb3f24bc4b8079696ce2b06182406298fa5d9a2d7e7deef91cbda40fd7c81",
+    "original-needs.log": "c6f5fc8a561a0454abb4f1e5d34028cb73bd413867ff83d7b0179df67ba48851",
+    "original_w14s2_plan.rs": "11988246a6644ae06d89e468baabb3d280fa1ada207dad9e5ce293c0eaa25090",
+    "replacement-needs-compile.log": "7c80cf746899e202bebd89bc4068fc9c3ac51cb53b7805aa51a9ee529983d71a",
+    "replacement-needs.log": "0a578cdf936886e3122ec8375ed84c4a534bc5aeafa7456b63bd509d7cbd8b49",
+    "replacement.patch": "cd9eb8a0710f519fc95671b187209a87929f39c022540ca9a7404f5250c84a9c",
+    "replacement_block.rs": "66898069845631448c940193ff96c56df6d70ced33f7bc7d7ec416a10e58d15c",
+    "replacement_w14s2_plan.rs": "70aecd91c764bfa7d27a456fd77bd5251d839c89e64c3509657cd026177cda92",
+    "run-probes.py": "67c4d9b6262203a1820a81b3ab5c513167faf9723d69ac8ae0f219dde546047e"
+  }
+}

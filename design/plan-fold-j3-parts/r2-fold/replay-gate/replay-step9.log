@@ -1,0 +1,55 @@
+K1 crates/mr-codec/src/lost_text.rs: OK (append)
+K2 crates/mr-codec/src/kits.rs: OK (replace)
+K3 crates/mr-codec/src/handout.rs: OK (replace)
+K4 crates/mr-cli/tests/fj1_guard.rs: OK (insert-before)
+K5 crates/mr-cli/tests/fj2_guard.rs: OK (insert-before)
+K6 crates/mr-cli/tests/snapshots/gs__create_height31_out.txt: OK (insert-after)
+K7 crates/mr-cli/tests/snapshots/m13a_fold_r5__3of5_create.txt: OK (insert-after)
+K8 crates/mr-cli/tests/snapshots/m13a_fold_r5__block_table_seeds.txt: OK (insert-after)
+K9 crates/mr-cli/tests/snapshots/m13a_fold_r5__decaying_create.txt: OK (insert-after)
+K10 crates/mr-cli/tests/snapshots/m13a_fold_r5__nums_create.txt: OK (insert-after)
+K11 crates/mr-cli/tests/snapshots/m13a_fold_r5__oh_create.txt: OK (insert-after)
+K12 crates/mr-cli/tests/snapshots/m13a_fold_r5__oh_tr_create.txt: OK (insert-after)
+K13 crates/mr-cli/tests/snapshots/m13a_fold_r5__older12_create.txt: OK (insert-after)
+K14 crates/mr-cli/tests/snapshots/m13a_fold_r5__role_vault.txt: OK (insert-after)
+K15 crates/mr-cli/tests/snapshots/m13a_fold_r5__stress_create.txt: OK (insert-after)
+K16 crates/mr-cli/tests/snapshots/m13a_fold_r5__word1_abandon.txt: OK (insert-after)
+K17 crates/mr-cli/tests/snapshots/pe__create_height8_out.txt: OK (insert-after)
+K18 crates/mr-cli/tests/snapshots/cli_tests__m11_golden__member_hot_compromised_for_spend.snap: OK (replace)
+K19 crates/mr-cli/tests/snapshots/cli_tests__m11_golden__pinned_constants.snap: OK (replace)
+K20 design/TRACE_mr_v0_1.md: OK (insert-after)
+plan-edits: applied 20 edit(s) of step K to 20 file(s)
+build exit 0
+vectors exit 0
+29d90ce6007a8d8adc59c6f16fea6e8d21a33d38f4bd58ac6275ee940542f5d9  m10a_c1_vec_creator_ABH.json
+be49993802ce5df079b66eb645a7d65183cfcb6e382841256f0235ff4e9d9bec  m10a_c1_vec_creator_only_2of3.json
+ff1db34a4a8932f0eb4c882ffa5884abff15bf4d366a57690139950b8365cd13  m10a_c1_vec_partial_keyed.json
+ce3a8ceba5249a8b95f3fcbc033d9367514d536e97a9213f8e34e2f1dcefc41f  m10a_c1_vec_same_seed_multi2_not_survivable.json
+b9a505c8301cf764d1653ce9187c1b7ac3d935ab979f8e7acc2faf7a95e64da3  m10a_hot_vec_no_cold_owner_key.json
+0518c08e14768ce42f3c385efeceaf86af105d9f5d6be46d7638765eac3ea90d  m10a_hot_vec_parent_own_letter.json
+c6a64292ceeb50d0a69d0a9d5bee1a0cadd45350e65982a28439025db01f16c5  m10a_kit_vec_card_length.json
+17c6426b95bfc2f813cc45aa527f76416fb7cdee995e777be22ca870a0d4431c  m10a_kit_vec_heir_older2400_passes.json
+d39850126846c3cfc8d26492066adf3cf3c0460c453e511aecdea5177f74e588  m10a_kit_vec_hot_branch_after1300000.json
+e1cd6ff92eabf9347554e0ae035758b95cdbd76e5d48e4774f64bee1e7e523f2  m10a_kit_vec_or_i_older5000.json
+26980eab6b752f374b627effb113cbc84cb3e969c1bb9ad9348da7b124416f4b  m10a_kit_vec_owner_heir_hot_every_seat.json
+8f23cd297b062dcbc7f8760e2c9ea0838b4f09115a07ae6400b0bd78ef2115d1  m10a_kit_vec_r21i3_hot_kit.json
+4414f2f371c30fd96c598d2185197a01002372044a4cc695b8333f389b9e311c  m10a_kit_vec_roles_basic.json
+13
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  86.115s] 4200 tests run: 4181 passed, 19 failed, 36 skipped
+4140 rows with a Quote column: 3519 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before K that fail: none
+other failing tests: none
+later rows failing: 19
+rows that did not run: none
+step-ok
+regtest exit 0
+     Summary [  45.140s] 31 tests run: 31 passed, 0 skipped
+unexpected: 1
+[detached HEAD 344102f1] GREEN K: fold J slice J3, kits (lead's replay)
+ 33 files changed, 201 insertions(+), 56 deletions(-)

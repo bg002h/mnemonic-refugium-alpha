@@ -1,0 +1,17 @@
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-typed-mutations/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2m 03s
+────────────
+ Nextest run ID 3b67fa9d-918e-4d4d-a530-1c4afe2e5700 with nextest profile: default
+    Starting 10 tests across 1 binary (1192 tests skipped)
+        PASS [   0.022s] ( 1/10) mr-codec::codec_tests api::w14s2_typed_shapes_errors
+        PASS [   2.223s] ( 2/10) mr-codec::codec_tests api::w14s2_typed_band
+        PASS [   2.327s] ( 3/10) mr-codec::codec_tests api::w14s2_typed_kitview_refuges
+        PASS [   2.624s] ( 4/10) mr-codec::codec_tests api::w14s2_typed_callback_order
+        PASS [   4.258s] ( 5/10) mr-codec::codec_tests api::w14s2_typed_stdout_fields
+        PASS [   4.796s] ( 6/10) mr-codec::codec_tests api::w14s2_typed_late_unlock
+        PASS [   5.685s] ( 7/10) mr-codec::codec_tests api::w14s2_typed_failure_kind
+        PASS [   5.956s] ( 8/10) mr-codec::codec_tests api::w14s2_typed_alone_spend
+        PASS [   6.498s] ( 9/10) mr-codec::codec_tests api::w14s2_typed_creator_verdict
+        PASS [  37.686s] (10/10) mr-codec::codec_tests api::w14s2_typed_matches_print
+────────────
+     Summary [  37.689s] 10 tests run: 10 passed, 1192 skipped

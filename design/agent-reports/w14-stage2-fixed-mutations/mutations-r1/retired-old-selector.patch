@@ -1,0 +1,12 @@
+--- a/crates/mr-codec/src/fold_j_pages.in
++++ b/crates/mr-codec/src/fold_j_pages.in
+@@ -390,8 +390,7 @@
+ names a wallet of your own (you sign by an heir's path, after the
+ owner), or offers one "if you are an heir spending after the
+ owner" (this page's reader is), sweep it there with no change, never
+-to a card of this set (§7a); when it gives the ordinary owner/co-signer destination
+-without the heir alternative (you sign on the owner's path, with the other keys),
++to a card of this set (§7a); when it names only the address `mr address` gave (you sign on the owner's path, with the other keys),
+ send it to an address `mr address` gives on the live card, never to the retired
+ card that held it. This retired-card recovery rule takes precedence over the
+ ordinary FIXED/ETERNAL return-funds and migrate-on-spend advice; those instructions

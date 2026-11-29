@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": ".position(|p| !p.is_empty() && p.is_subset(closed))",
+ "new": ".take(1).position(|p| !p.is_empty() && p.is_subset(closed))"
+}

@@ -1,0 +1,3 @@
+## gift-any-creator
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_revocable_gift_negative_creator_holds_only_part']
+     ['Summary [   0.726s] 51 tests run: 50 passed, 1 failed, 0 skipped']

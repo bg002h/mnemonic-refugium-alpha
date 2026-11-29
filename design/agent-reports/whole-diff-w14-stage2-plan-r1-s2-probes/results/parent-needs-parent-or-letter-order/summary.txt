@@ -1,0 +1,5 @@
+## parent-needs-parent-or-letter-order
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_needs_witness_groups_in_seat_order_not_id_order', 'mr-codec::w14s2 w14s2_plan_actual_parity', 'mr-codec::w14s2 w14s2_plan_needs']
+     ['Summary [   0.576s] 56 tests run: 53 passed, 3 failed, 0 skipped']
+  lib: rc=100 compile_error=False fails=['mr-codec plan_analysis::tests::w14s2_plan_invariant_faults']
+     ['Summary [   0.103s] 3 tests run: 2 passed, 1 failed, 20 skipped']

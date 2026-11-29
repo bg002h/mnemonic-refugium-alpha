@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/paths.rs",
+ "old": "        && seen.insert(tree.id)\n",
+ "new": "        && { seen.insert(tree.id); true }\n"
+}

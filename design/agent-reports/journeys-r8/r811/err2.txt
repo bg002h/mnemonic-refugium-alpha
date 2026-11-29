@@ -1,0 +1,2 @@
+warning: test chains do not keep 10-minute blocks: the tip check and the dates are rough; check the tip by hand
+mr: member (7, 0) is invalid: a lock is outside its kind's range, so it has no script (spec §5)

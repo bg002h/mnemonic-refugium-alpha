@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/graph.rs",
+ "old": "Some(PlanSeedOrigin::Root { .. }) => problems.invalid(\n                            at,\n                            PlanIssueCode::InvalidRoot,\n                            \"roots belong implicitly to the creator; no direct root holdings\",\n                        ),",
+ "new": "Some(PlanSeedOrigin::Root { .. }) => {}"
+}

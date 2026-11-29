@@ -1,0 +1,6 @@
+## i-no-sort
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_issue_order_follows_request_field_order_then_index']
+     ['Summary [   0.654s] 56 tests run: 55 passed, 1 failed, 0 skipped']
+## l-groups-missing-field
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_issue_locations']
+     ['Summary [   0.655s] 56 tests run: 55 passed, 1 failed, 0 skipped']

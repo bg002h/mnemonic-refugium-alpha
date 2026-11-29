@@ -1,0 +1,210 @@
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/crates/mr-codec)
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/crates/mr-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 36s
+────────────
+ Nextest run ID b2b36243-21ad-47c5-9a22-ae42eff70060 with nextest profile: default
+    Starting 9 tests across 5 binaries (4495 tests skipped)
+        FAIL [   0.166s] (1/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_eternal
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_eternal ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_eternal
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3219 filtered out; finished in 0.16s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_eternal' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:179:5:
+    assertion `left == right` failed: independent complete advice items/order/prefix
+      left: ["  - migrate on spend: when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline"]
+     right: ["  - migrate on spend: ETERNAL refuges only. Check the refuge's kit notes before following this advice; if its choice is unknown, confirm it first. For an ETERNAL refuge, when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline. FIXED funds are not rolled forward (§7a)."]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.168s] (2/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_all_fixed
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_all_fixed ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_all_fixed
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3219 filtered out; finished in 0.16s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_all_fixed' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:179:5:
+    assertion `left == right` failed: independent complete advice items/order/prefix
+      left: ["  - migrate on spend: when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline"]
+     right: ["  - refuge 0 is fixed: no routine rollover. Leave other unspent outputs at their intended epoch. Any change kept in this refuge stays at the source member's epoch and policy; for birthday gifts, that is the epoch of the birthday being spent. Ordinary payments and recovery from compromise are still possible (§7a)."]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.172s] (3/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_mixed
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_mixed ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_mixed
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3219 filtered out; finished in 0.17s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_mixed' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:179:5:
+    assertion `left == right` failed: independent complete advice items/order/prefix
+      left: ["  - migrate on spend: when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline"]
+     right: ["  - refuge 0 is fixed: no routine rollover. Leave other unspent outputs at their intended epoch. Any change kept in this refuge stays at the source member's epoch and policy; for birthday gifts, that is the epoch of the birthday being spent. Ordinary payments and recovery from compromise are still possible (§7a).", "  - refuge 1: migrate on spend: ETERNAL refuges only. Check the refuge's kit notes before following this advice; if its choice is unknown, confirm it first. For an ETERNAL refuge, when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline. FIXED funds are not rolled forward (§7a)."]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.188s] (4/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3219 filtered out; finished in 0.18s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:231:9:
+    assertion `left == right` failed
+      left: 0
+     right: 2
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.191s] (5/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_gift_destination_runs
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_gift_destination_runs ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_gift_destination_runs
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3219 filtered out; finished in 0.19s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_gift_destination_runs' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:231:9:
+    assertion `left == right` failed
+      left: 0
+     right: 2
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.238s] (6/9) mr-codec::codec_tests api::w14s2_fixed_typed_parity
+  stdout ───
+
+    running 1 test
+    test api::w14s2_fixed_typed_parity ... FAILED
+
+    failures:
+
+    failures:
+        api::w14s2_fixed_typed_parity
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1202 filtered out; finished in 0.23s
+
+  stderr ───
+
+    thread '<unnamed>' panicked at crates/mr-codec/tests/api.rs:1096:13:
+    assertion `left == right` failed: independent items, order and two-space dash prefix
+      left: ["  - migrate on spend: when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline"]
+     right: ["  - refuge 0 is fixed: no routine rollover. Leave other unspent outputs at their intended epoch. Any change kept in this refuge stays at the source member's epoch and policy; for birthday gifts, that is the epoch of the birthday being spent. Ordinary payments and recovery from compromise are still possible (§7a).", "  - refuge 1 is fixed: no routine rollover. Leave other unspent outputs at their intended epoch. Any change kept in this refuge stays at the source member's epoch and policy; for birthday gifts, that is the epoch of the birthday being spent. Ordinary payments and recovery from compromise are still possible (§7a)."]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+    thread 'api::w14s2_fixed_typed_parity' panicked at crates/mr-codec/tests/api.rs:1999:10:
+    called `Result::unwrap()` on an `Err` value: Any { .. }
+
+        FAIL [   0.347s] (7/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_card_current_unchanged
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_card_current_unchanged ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_card_current_unchanged
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3219 filtered out; finished in 0.34s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_card_current_unchanged' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:179:5:
+    assertion `left == right` failed: independent complete advice items/order/prefix
+      left: ["  - migrate on spend: when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline"]
+     right: ["  - refuge 0 is fixed: no routine rollover. Leave other unspent outputs at their intended epoch. Any change kept in this refuge stays at the source member's epoch and policy; for birthday gifts, that is the epoch of the birthday being spent. Ordinary payments and recovery from compromise are still possible (§7a)."]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.455s] (8/9) mr-cli::cli_tests api_parity::fixed_advice_cli_parity
+  stdout ───
+
+    running 1 test
+    test api_parity::fixed_advice_cli_parity ... FAILED
+
+    failures:
+
+    failures:
+        api_parity::fixed_advice_cli_parity
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3219 filtered out; finished in 0.45s
+
+  stderr ───
+
+    thread 'api_parity::fixed_advice_cli_parity' panicked at crates/mr-cli/tests/api_parity.rs:196:9:
+    assertion `left == right` failed: actual CLI advice
+      left: ["  - migrate on spend: when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline"]
+     right: ["  - refuge 0 is fixed: no routine rollover. Leave other unspent outputs at their intended epoch. Any change kept in this refuge stays at the source member's epoch and policy; for birthday gifts, that is the epoch of the birthday being spent. Ordinary payments and recovery from compromise are still possible (§7a).", "  - refuge 1 is fixed: no routine rollover. Leave other unspent outputs at their intended epoch. Any change kept in this refuge stays at the source member's epoch and policy; for birthday gifts, that is the epoch of the birthday being spent. Ordinary payments and recovery from compromise are still possible (§7a)."]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.523s] (9/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_epochless
+  stdout ───
+
+    running 1 test
+    test w14s2_fixed_advice::w14s2_fixed_epochless ... FAILED
+
+    failures:
+
+    failures:
+        w14s2_fixed_advice::w14s2_fixed_epochless
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3219 filtered out; finished in 0.52s
+
+  stderr ───
+
+    thread 'w14s2_fixed_advice::w14s2_fixed_epochless' panicked at crates/mr-cli/tests/w14s2_fixed_advice.rs:179:5:
+    assertion `left == right` failed: independent complete advice items/order/prefix
+      left: ["  - migrate on spend: when you spend from an older epoch anyway, send the change and this member's other UTXOs to the current epoch at the same slot (slot 0 when `mr address` refuses that slot as open, §7a) in the same transaction; migrate in a low-fee period after the new epoch opens, not at the deadline; a consolidating sweep links this member's UTXOs on chain and, in `wsh`, reveals the heir key and deadline"]
+     right: ["  - refuge 1 is fixed: no routine rollover. Leave other unspent outputs at their intended epoch. Any change kept in this refuge stays at the source member's epoch and policy; for birthday gifts, that is the epoch of the birthday being spent. Ordinary payments and recovery from compromise are still possible (§7a)."]
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+────────────
+     Summary [   0.526s] 9 tests run: 0 passed, 9 failed, 4495 skipped
+        FAIL [   0.166s] (1/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_eternal
+        FAIL [   0.168s] (2/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_all_fixed
+        FAIL [   0.172s] (3/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_mixed
+        FAIL [   0.188s] (4/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs
+        FAIL [   0.191s] (5/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_gift_destination_runs
+        FAIL [   0.238s] (6/9) mr-codec::codec_tests api::w14s2_fixed_typed_parity
+        FAIL [   0.347s] (7/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_card_current_unchanged
+        FAIL [   0.455s] (8/9) mr-cli::cli_tests api_parity::fixed_advice_cli_parity
+        FAIL [   0.523s] (9/9) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_epochless
+error: test run failed

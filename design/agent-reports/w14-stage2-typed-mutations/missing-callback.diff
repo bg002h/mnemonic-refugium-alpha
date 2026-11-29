@@ -1,0 +1,13 @@
+diff --git i/crates/mr-codec/src/app/create.rs w/crates/mr-codec/src/app/create.rs
+index 1ad3fbd0..b5bede7d 100644
+--- i/crates/mr-codec/src/app/create.rs
++++ w/crates/mr-codec/src/app/create.rs
+@@ -4058,7 +4058,7 @@ fn run_numbered(
+     );
+     // API §3.7: complete views at this exact boundary. Keep later root
+     // fallible calls and every output channel at their existing sites.
+-    io.record_kits(&typed_kits);
++    let _ = &typed_kits;
+ 
+     // The report: the epoch axis. On a card with two or more shapes each
+     // shape's block opens with its name (spec §3 *Shapes*: "shape k (id …)"

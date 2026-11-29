@@ -1,0 +1,75 @@
+a5fa0c9e 1df21520 68dee3ec a26c08c8 af7c7ce1 b3ad9f2e 6b336a66 e1101e16 3a7d4f13 1ea41231
+B1 design/FOLLOWUPS.md: OK (replace)
+B2 design/FOLLOWUPS.md: OK (replace)
+B3 design/FOLLOWUPS.md: OK (replace)
+B4 design/FOLLOWUPS.md: OK (replace)
+B5 design/FOLLOWUPS.md: OK (replace)
+B6 design/FOLLOWUPS.md: OK (replace)
+B7 design/FOLLOWUPS.md: OK (replace)
+B8 design/FOLLOWUPS.md: OK (replace)
+B9 design/FOLLOWUPS.md: OK (replace)
+B10 design/FOLLOWUPS.md: OK (replace)
+B11 design/FOLLOWUPS.md: OK (replace)
+B12 design/FOLLOWUPS.md: OK (replace)
+B13 design/FOLLOWUPS.md: OK (replace)
+B14 design/FOLLOWUPS.md: OK (replace)
+B15 design/FOLLOWUPS.md: OK (replace)
+B16 design/FOLLOWUPS.md: OK (replace)
+B17 design/FOLLOWUPS.md: OK (replace)
+B18 design/FOLLOWUPS.md: OK (replace)
+B19 design/FOLLOWUPS.md: OK (replace)
+B20 design/FOLLOWUPS.md: OK (replace)
+B21 design/FOLLOWUPS.md: OK (replace)
+B22 design/FOLLOWUPS.md: OK (replace)
+B23 design/FOLLOWUPS.md: OK (replace)
+B24 design/FOLLOWUPS.md: OK (replace)
+plan-edits: applied 24 edit(s) of step B to 1 file(s)
+1
+crates/mr-cli/tests/all.rs
+crates/mr-cli/tests/fh_items.rs
+crates/mr-cli/tests/fi10_pointer.rs
+crates/mr-cli/tests/fj1_guard.rs
+crates/mr-cli/tests/fj1_proc.rs
+crates/mr-cli/tests/fj2_guard.rs
+crates/mr-cli/tests/fj2_pages.rs
+crates/mr-cli/tests/fj2_t21.rs
+crates/mr-cli/tests/m11_member.rs
+crates/mr-cli/tests/m12_fold_e45.rs
+crates/mr-cli/tests/m13a_create_kits.rs
+crates/mr-cli/tests/m14_regtest.rs
+crates/mr-codec/tests/jf2_items.rs
+crates/mr-codec/tests/jf3_items.rs
+crates/mr-codec/tests/m10a_kits.rs
+**FJ3 re-pinned test files** (Build impact (9), (10), (12), (13), (14)): the existing test files the J3 build changes, each for a J3 line its tests now pin: `crates/mr-cli/tests/all.rs`; `crates/mr-cli/tests/fh_items.rs`; `crates/mr-cli/tests/fi10_pointer.rs`; `crates/mr-cli/tests/fj1_guard.rs`; `crates/mr-cli/tests/fj1_proc.rs`; `crates/mr-cli/tests/fj2_guard.rs`; `crates/mr-cli/tests/fj2_pages.rs`; `crates/mr-cli/tests/fj2_t21.rs`; `crates/mr-cli/tests/m11_member.rs`; `crates/mr-cli/tests/m12_fold_e45.rs`; `crates/mr-cli/tests/m13a_create_kits.rs`; `crates/mr-cli/tests/m14_regtest.rs`; `crates/mr-codec/tests/jf2_items.rs`; `crates/mr-codec/tests/jf3_items.rs`; `crates/mr-codec/tests/m10a_kits.rs`.
+nextest exit 0
+doc exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+vendor exit 0
+trace exit 0
+trace-tests exit 0
+plan-edits-tests exit 0
+identity exit 0
+identity-i exit 0
+14 188
+rows exit 0
+regtest exit 0
+target/gate/nextest.log:     Summary [  85.760s] 4202 tests run: 4202 passed, 34 skipped
+target/gate/rows.log:     Summary [   2.396s] 188 tests run: 188 passed, 4048 skipped
+target/gate/regtest.log:     Summary [  45.602s] 31 tests run: 31 passed, 0 skipped
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+vendor-freshness: OK -- vendor/ satisfies Cargo.lock and both git sources are grounded.
+4140 rows with a Quote column: 3519 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+fold-j1-identity: crates/mr-codec/tests/vectors/fold_j1_identity.json matches (6 cards)
+fold-i-identity: crates/mr-codec/tests/vectors/fold_i_identity.json matches (7 cards)
+OK
+OK
+188
+close-msg-written
+M  design/FOLLOWUPS.md
+M  design/TRACE_mr_v0_1.md
+[detached HEAD fe289ad8] fold J slice J3: bookkeeping and phase-close gate (lead's replay)
+ 2 files changed, 27 insertions(+), 25 deletions(-)
+replay-no-push
+pushed

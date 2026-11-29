@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/graph.rs",
+ "old": "!(base..base + crate::bip85::GROWN_WINDOW).contains(n)",
+ "new": "!(base..base + crate::bip85::GROWN_WINDOW - 1).contains(n)"
+}

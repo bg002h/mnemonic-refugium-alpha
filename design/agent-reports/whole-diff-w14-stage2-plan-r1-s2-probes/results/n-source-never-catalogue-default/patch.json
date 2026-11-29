@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "source: if axis_input?.delta_blocks.is_none() && t.catalogue {",
+ "new": "source: if false {"
+}

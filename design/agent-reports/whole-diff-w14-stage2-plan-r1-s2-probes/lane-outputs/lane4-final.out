@@ -1,0 +1,27 @@
+## cat-swap-GiftSolo-GiftSoloTr
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_catalogue_wrapper_identity']
+     ['Summary [   1.400s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## g-heir-empty-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_heir_gift_cosigner_need_nonempty_holdings']
+     ['Summary [   1.247s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## g-rootchild-unlisted-ok
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_root_child_must_be_listed_by_some_role']
+     ['Summary [   0.751s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## h-union-check-removed
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.194s] 51 tests run: 51 passed, 0 skipped']
+## l-groups-missing-field
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.649s] 51 tests run: 51 passed, 0 skipped']
+## l-seat-group-field
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_issue_locations']
+     ['Summary [   0.539s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## n-delta-seconds-zero-ok
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.653s] 51 tests run: 51 passed, 0 skipped']
+## n-total-257
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_total_slots_cap_with_two_shapes']
+     ['Summary [   0.620s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## p-seats-unsorted
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.614s] 51 tests run: 51 passed, 0 skipped']

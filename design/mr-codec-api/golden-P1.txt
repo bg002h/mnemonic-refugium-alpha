@@ -1,0 +1,60 @@
+# P1 golden corpus baseline (design/SPEC_mr_codec_api.md section 5.2): two runs of
+# bash scripts/golden/run.sh /scratch/code/shibboleth/mr-api-baseline/target/debug/mr
+## run 1
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-build-codec-api/crates/mr-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 4.13s
+     Summary [ 149.592s] 4207 tests run: 4207 passed, 34 skipped
+mr runs: 15548; compared: 15525; differ: 0; not compared: 23
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_fifo_mode_kept
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_refused_before_output
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_socket_refused_before_output
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_refused_before_output
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_symlink_followed
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_unwritable_refused_before_output
+  not compared (heir file not a readable regular file): jf_items::m12_export_heir_file_own_anon_pipe_written
+  not compared (heir file not a readable regular file): jf_items::m12_export_heir_file_own_anon_pipe_written
+  not compared (stdin null, stdout closed, stderr pipe): m11_fold::m11_fold_stdout_closed_known_limit
+  not compared (stdin null, stdout other, stderr pipe): m11_fold::m11_fold_write_error_exits_nonzero
+  not compared (stdin null, stdout other, stderr pipe): m11_fold::m11_fold_write_error_exits_nonzero
+  not compared (stdin other, stdout pipe, stderr pipe): m13a_fold_r2::m13a_fold_r2_ignored_signal_stays_ignored
+  not compared (stdin other, stdout pipe, stderr pipe): m13a_fold_r2::m13a_fold_r2_stop_continue_keeps_echo_off
+  not compared (stdin other, stdout pipe, stderr pipe): m13a_fold_r2::m13a_fold_r2_ignored_signal_stays_ignored
+  not compared (stdin other, stdout pipe, stderr pipe): m13a_fold_review::m13a_fold_passphrase_prompt_echo_off
+  not compared (stdin other, stdout pipe, stderr pipe): m13a_fold_review::m13a_fold_passphrase_prompt_echo_off
+  not compared (listed test): pr51_build::pr54_sitting_empty_passphrase_value_is_no_passphrase
+  not compared (listed test): pr51_build::pr54_sitting_passphrase_with_no_reads_nothing_from_stdin
+  not compared (listed test): pr51_build::pr54_sitting_empty_passphrase_value_is_no_passphrase
+  not compared (listed test): pr51_build::pr54_sitting_passphrase_with_no_reads_nothing_from_stdin
+  not compared (listed test): pr51_build::pr54_sitting_empty_passphrase_value_is_no_passphrase
+  not compared (version stamp): version_stamp::audit_a_version_line_matches_this_checkout
+  not compared (version stamp): version_stamp::audit_a_version_line_names_the_commit
+corpus digest: 4ed7c4fe425a9b2bc9ece8e5f04ec58c5499a19443dfe86763bf786da8265893
+## run 2
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-build-codec-api/crates/mr-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 4.25s
+     Summary [ 149.500s] 4207 tests run: 4207 passed, 34 skipped
+mr runs: 15548; compared: 15525; differ: 0; not compared: 23
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_fifo_mode_kept
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_refused_before_output
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_socket_refused_before_output
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_refused_before_output
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_symlink_followed
+  not compared (heir file not a readable regular file): jf_items::jfm_export_heir_file_unwritable_refused_before_output
+  not compared (heir file not a readable regular file): jf_items::m12_export_heir_file_own_anon_pipe_written
+  not compared (heir file not a readable regular file): jf_items::m12_export_heir_file_own_anon_pipe_written
+  not compared (stdin null, stdout closed, stderr pipe): m11_fold::m11_fold_stdout_closed_known_limit
+  not compared (stdin null, stdout other, stderr pipe): m11_fold::m11_fold_write_error_exits_nonzero
+  not compared (stdin null, stdout other, stderr pipe): m11_fold::m11_fold_write_error_exits_nonzero
+  not compared (stdin other, stdout pipe, stderr pipe): m13a_fold_r2::m13a_fold_r2_ignored_signal_stays_ignored
+  not compared (stdin other, stdout pipe, stderr pipe): m13a_fold_r2::m13a_fold_r2_stop_continue_keeps_echo_off
+  not compared (stdin other, stdout pipe, stderr pipe): m13a_fold_r2::m13a_fold_r2_ignored_signal_stays_ignored
+  not compared (stdin other, stdout pipe, stderr pipe): m13a_fold_review::m13a_fold_passphrase_prompt_echo_off
+  not compared (stdin other, stdout pipe, stderr pipe): m13a_fold_review::m13a_fold_passphrase_prompt_echo_off
+  not compared (listed test): pr51_build::pr54_sitting_empty_passphrase_value_is_no_passphrase
+  not compared (listed test): pr51_build::pr54_sitting_passphrase_with_no_reads_nothing_from_stdin
+  not compared (listed test): pr51_build::pr54_sitting_empty_passphrase_value_is_no_passphrase
+  not compared (listed test): pr51_build::pr54_sitting_passphrase_with_no_reads_nothing_from_stdin
+  not compared (listed test): pr51_build::pr54_sitting_empty_passphrase_value_is_no_passphrase
+  not compared (version stamp): version_stamp::audit_a_version_line_matches_this_checkout
+  not compared (version stamp): version_stamp::audit_a_version_line_names_the_commit
+corpus digest: 4ed7c4fe425a9b2bc9ece8e5f04ec58c5499a19443dfe86763bf786da8265893

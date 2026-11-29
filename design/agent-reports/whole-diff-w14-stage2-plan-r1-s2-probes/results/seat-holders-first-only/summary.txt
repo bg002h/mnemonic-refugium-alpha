@@ -1,0 +1,3 @@
+## seat-holders-first-only
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_seat_holders_keep_every_role_of_one_person']
+     ['Summary [   0.686s] 51 tests run: 50 passed, 1 failed, 0 skipped']

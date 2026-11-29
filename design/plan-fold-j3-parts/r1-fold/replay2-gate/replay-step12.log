@@ -1,0 +1,43 @@
+16ba5bbf
+HEAD is now at 16ba5bbf Merge pull request #109 from bg002h/build/mr-fold-j2-manual
+T1 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T2 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T3 docs/manual/src/40-cli-reference/45-mr.md: OK (insert-after)
+T4 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T5 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T6 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T7 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T8 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T9 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T10 docs/manual/src/40-cli-reference/45-mr.md: OK (insert-before)
+T11 docs/manual/src/40-cli-reference/45-mr.md: OK (insert-before)
+T12 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T13 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T14 docs/manual/src/40-cli-reference/45-mr.md: OK (insert-before)
+T15 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T16 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T17 docs/manual/src/40-cli-reference/45-mr.md: OK (insert-before)
+T18 docs/manual/src/40-cli-reference/45-mr.md: OK (replace)
+T19 docs/manual/tests/cli-subcommands.list: OK (insert-after)
+plan-edits: applied 19 edit(s) of step T to 2 file(s)
+flags-checked
+pages: 26 checked, 0 differ
+guard-test exit 0
+mnemonic-build exit 0
+audit exit 0
+	--output /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/build/m-format-manual.html \
+	/scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/00-disclaimer.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/00-frontmatter.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/10-foundations/11-welcome.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/10-foundations/12-how-to-read.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/10-foundations/13-concept-signposts.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/20-quickstart/21-install.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/20-quickstart/22-first-bundle.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/20-quickstart/23-verify.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/20-quickstart/24-recover.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/30-workflows/31-singlesig-steel.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/30-workflows/32-multisig-2of3.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/30-workflows/33-taproot-multi.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/30-workflows/34-watch-only.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/30-workflows/35-recovery-paths.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/30-workflows/36-migration.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/30-workflows/37-wallet-export.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/30-workflows/38-bip85-children.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/30-workflows/39-cross-format-conversion.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/30-workflows/3A-bsms-round1-verify.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/30-workflows/3B-payload-unlock-refusals.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/40-cli-reference/41-mnemonic.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/40-cli-reference/42-md.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/40-cli-reference/43-ms.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/40-cli-reference/44-mk-cli.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/40-cli-reference/45-mr.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/45-foreign-formats.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/50-comparing/51-format-decision.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/50-comparing/52-toolkit-vs-ms-cli.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/50-comparing/53-toolkit-vs-md-cli.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/50-comparing/54-mformat-vs-others.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/50-comparing/55-singlesig-vs-multi.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/50-comparing/56-bip39-vs-bip38-pass.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/50-comparing/57-coredesc-vs-bip388.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/60-appendices/61-glossary.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/60-appendices/62-bip39-primer.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/60-appendices/63-bip32-primer.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/60-appendices/64-descriptors-primer.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/60-appendices/65-bch-codex-primer.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/60-appendices/66-test-seeds.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/60-appendices/67-troubleshooting.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/60-appendices/68-release-history.md /scratch/code/shibboleth/mt-j3-r1fold-replay/docs/manual/src/60-appendices/69-index-table.md
+OK anchor-check: 9 danglers in current run match baseline (no new, no shrunk)
+flag-lint-test exit 0
+
+12 passed, 0 failed
+pdf exit 0
+ M docs/manual/src/40-cli-reference/45-mr.md
+ M docs/manual/tests/cli-subcommands.list
+M  docs/manual/src/40-cli-reference/45-mr.md
+M  docs/manual/tests/cli-subcommands.list
+[detached HEAD dd6a1c46] manual: mr chapter, refugium fold J slice J3 (lead's replay)
+ 2 files changed, 1197 insertions(+), 19 deletions(-)
+replay-no-push
+manual-pushed
+Preparing worktree (detached HEAD 16ba5bbf)

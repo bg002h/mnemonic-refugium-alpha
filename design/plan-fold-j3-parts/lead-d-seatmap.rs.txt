@@ -1,0 +1,92 @@
+/// A shape's mapping from its own `@j` to card seats, and back (J3 plan
+/// must-decide `mr-fold-j3-r4-renumbered-shape-mapping`, review r4 I-1;
+/// spec §3 *Shapes*: "shape k ≥ 1 carries a mapping from its local `@j`
+/// to card seats"). Every reader that compares a shape's
+/// [`crate::eval::Evaluator::member_key_sets`] or `member_paths` with card
+/// seats maps through this one helper, by one rule: compare in card seats,
+/// call the shape's evaluator in its local seats, print card seats.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CardSeatMap {
+    /// The card seat of each local `@j`, by j.
+    seats: Vec<u8>,
+}
+
+impl CardSeatMap {
+    /// The map whose local `@j` is card seat `seats[j]` (a shape's
+    /// [`crate::card::CardShape::seats`]).
+    pub fn new(seats: Vec<u8>) -> CardSeatMap {
+        CardSeatMap { seats }
+    }
+
+    /// Whether every local `@j` is card seat j.
+    pub fn is_identity(&self) -> bool {
+        self.seats
+            .iter()
+            .enumerate()
+            .all(|(j, &i)| usize::from(i) == j)
+    }
+
+    /// The card seat of local `@j` (a `j` past the map is kept, as
+    /// [`crate::card::in_card_seats`] keeps it).
+    pub fn to_card(&self, j: u8) -> u8 {
+        self.seats.get(usize::from(j)).copied().unwrap_or(j)
+    }
+
+    /// The local `@j` of card seat `i`, `None` when the shape does not use
+    /// that seat.
+    pub fn to_local(&self, i: u8) -> Option<u8> {
+        self.seats
+            .iter()
+            .position(|&x| x == i)
+            .and_then(|j| u8::try_from(j).ok())
+    }
+
+    /// Each local seat of `s` as its card seat.
+    pub fn set_to_card(&self, s: &BTreeSet<u8>) -> BTreeSet<u8> {
+        s.iter().map(|&j| self.to_card(j)).collect()
+    }
+
+    /// Each card seat of `s` that the shape uses, as its local seat (a card
+    /// seat the shape does not use is left out).
+    pub fn set_to_local(&self, s: &BTreeSet<u8>) -> BTreeSet<u8> {
+        s.iter().filter_map(|&i| self.to_local(i)).collect()
+    }
+
+    /// `p` with its keys in card seats (its leaves and locks are node ids,
+    /// unchanged).
+    pub fn path_to_card(&self, p: &Path) -> Path {
+        Path {
+            keys: self.set_to_card(&p.keys),
+            ..p.clone()
+        }
+    }
+
+    /// `q` in card seats; [`Quorum::Sets`] sorted again by size, then by
+    /// card seats.
+    pub fn quorum_to_card(&self, q: &Quorum) -> Quorum {
+        match q {
+            Quorum::Sets(v) => {
+                let mut w: Vec<BTreeSet<u8>> = v.iter().map(|s| self.set_to_card(s)).collect();
+                w.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
+                Quorum::Sets(w)
+            }
+            Quorum::Groups { mand, groups } => Quorum::Groups {
+                mand: self.set_to_card(mand),
+                groups: groups
+                    .iter()
+                    .map(|(k, g)| (*k, self.set_to_card(g)))
+                    .collect(),
+            },
+            Quorum::Over => Quorum::Over,
+        }
+    }
+
+    /// [`crate::eval::Evaluator::member_key_sets`]' output in card seats,
+    /// each path in its order.
+    pub fn key_sets_to_card(&self, v: &[(Path, Quorum)]) -> Vec<(Path, Quorum)> {
+        v.iter()
+            .map(|(p, q)| (self.path_to_card(p), self.quorum_to_card(q)))
+            .collect()
+    }
+}
+

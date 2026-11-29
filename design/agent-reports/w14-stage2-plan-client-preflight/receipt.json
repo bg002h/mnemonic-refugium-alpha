@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-31",
+  "source_parent": "6d67c970",
+  "scope": "stub contract clients only; no analyzer invoked",
+  "initial_failure": "Generator omitted public typed leaf imports and retained nested super::Network qualification in external client; positive compile failed E0412/E0433. Corrected before PASS; failed logs retained.",
+  "final_stub_result": "PASS:43public type constructors/destructuring/field+variant+declared-trait checks and constant value/type (44schema items), function pointer; five intended compile failures",
+  "negative_clients": {
+    "CreateRequest": "E0308",
+    "Card": "E0308",
+    "Walk": "E0308",
+    "Path": "E0308",
+    "missing network": "E0061"
+  },
+  "inputs_at_checkpoint": {
+    "scripts/w14s2-plan/clients.py": "d5937f48b10199dc7c101d8d4dc1ce43dd779ecff54c6a44557e3cd7ce2563fd",
+    "scripts/w14s2-plan/signature.sh": "e7505d9810735c9b8e6f56fbe1316ee091c503b1fbab2429d4117604ca7ddb12",
+    "scripts/api-stub/plan.rs": "fe27a9cc532a72dea070694d5bdbe7d2d8e3b6911198af3d9c250c1d1944ede7",
+    "scripts/api-stub/lib_stub.rs": "ce078cd9c451d36cd02f406d4b8a22f5eefed7b98277d1de77236a412ea06cbd"
+  },
+  "logs_uncompressed_sha256": {
+    "r1-clients-positive.log": "ad151d8ec706b4f3e96a4f8cec761a43228d1ed6cd74bbdfd4a6c3320ab1749c",
+    "r1-clients-positive.rs": "b259f89bfb4e72d0c2e73cfe542585be650f1d34c861dc8172f07ac3cf919b98",
+    "r1-clients-worktree.log": "a3997e83d3db39a6985b07ca5f97a785f531e0727dad0bb078953581f8900a19",
+    "r1-runner.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r3-clients-negative-Card.log": "9286c6b81ee97cfebad235e1c85aacbbc2466a218e16b8432e70212cf67a541d",
+    "r3-clients-negative-Card.rs": "acc1830ad62f2e9446a669f90322546c42b4dc7ff2bc3b3d3b87d85e106431ff",
+    "r3-clients-negative-CreateRequest.log": "3ba1bedd52bf2aa770c3fc94ccf472c48fed48fd5c8cb72fba7932b4340633e2",
+    "r3-clients-negative-CreateRequest.rs": "9c917179b3f3907c642489bb9c09c41980ee38d4b71b8b5b0454b09b1414198d",
+    "r3-clients-negative-Path.log": "e67b32cf102da2947de9ebae94c77c068983420e7e6e2ceb054c2426d4501bc8",
+    "r3-clients-negative-Path.rs": "8dc08aa71c8355e26ea94ea38a5f532e9ddb9e05bd0f9bd260382f42adeb76d4",
+    "r3-clients-negative-Walk.log": "a61d47f28ff240039463fcbd43d4485755239576c2e1968198bbe1d584da965c",
+    "r3-clients-negative-Walk.rs": "85a97c81f07bfc2b3ad187b20cbc87a442ed758aaf6996cdf603a7b06f43e721",
+    "r3-clients-negative-network.log": "00e0bfcf4ca168bf629381865031d521dcad0064cb7787b83904015fd773750b",
+    "r3-clients-negative-network.rs": "a15a28b2ad24ff30c2c1762d4411812edd85f66d510b43b79ede26ef07897d05",
+    "r3-clients-positive.log": "97441470d18f982ed2ca0741d92dc4511b8d2a51ef608f0ff259207a858cbe95",
+    "r3-clients-positive.rs": "8f413e515f3b4fb59beccf23df11a2b1723ad08bf3602a9c201d819f63a531ce",
+    "r3-clients-worktree.log": "a3997e83d3db39a6985b07ca5f97a785f531e0727dad0bb078953581f8900a19",
+    "r3-runner.log": "088cc44f90ff65a02bccc3570b4db998a3591667071157c70d31c058963fd30d"
+  },
+  "runtime_adapter_after_pass": "Shell-only runtime branch now snapshots tracked HEAD diff into owned scratch and refuses untracked crate files. bash-n PASS; runtime mode cannot execute before implementation and is not claimed tested. Stub branch/compiled inputs unchanged after final PASS.",
+  "not_covered": "runtime API behavior, runtime signature mode, complete plan runner/evidence auditor, proof, real missing-test probe, independent plan acceptance"
+}

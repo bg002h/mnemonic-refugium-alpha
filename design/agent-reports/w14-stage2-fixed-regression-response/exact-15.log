@@ -1,0 +1,21 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 0.05s
+────────────
+ Nextest run ID 9441ec12-bdd7-43e7-8fea-6e8e89a9efdb with nextest profile: default
+    Starting 15 tests across 5 binaries (4495 tests skipped)
+        PASS [   0.202s] ( 1/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_compromised_runs
+        PASS [   0.221s] ( 2/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_address_refusal
+        PASS [   0.271s] ( 3/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_birthday_destination_runs
+        PASS [   0.373s] ( 4/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_gift_destination_runs
+        PASS [   0.389s] ( 5/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_card_current_unchanged
+        PASS [   0.423s] ( 6/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_all_fixed
+        PASS [   0.536s] ( 7/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_eternal
+        PASS [   0.587s] ( 8/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_mixed
+        PASS [   0.694s] ( 9/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_later_metadata
+        PASS [   0.698s] (10/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs
+        PASS [   0.700s] (11/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_owner_destination_runs
+        PASS [   0.768s] (12/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_epochless
+        PASS [   0.851s] (13/15) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_recipient_gift_runs
+        PASS [   1.725s] (14/15) mr-codec::codec_tests api::w14s2_fixed_typed_parity
+        PASS [   2.097s] (15/15) mr-cli::cli_tests api_parity::fixed_advice_cli_parity
+────────────
+     Summary [   2.100s] 15 tests run: 15 passed, 4495 skipped

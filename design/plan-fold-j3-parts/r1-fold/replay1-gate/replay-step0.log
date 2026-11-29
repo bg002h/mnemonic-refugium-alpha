@@ -1,0 +1,24 @@
+clippy 0.1.85 (4d91de4e48 2025-02-17)
+inputs-present
+9
+1
+1
+1
+mk 0.13.0
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+plan-edits: all 19 edit(s) of step E apply (--check: nothing written)
+base exit 0
+     Summary [  83.794s] 4012 tests run: 4012 passed, 35 skipped
+4140 rows with a Quote column: 3519 quote spec text, 621 cite none; 192 rows with a quote the spec does not hold (194 pieces: 0 new, 194 allowlisted); 0 stale allowlist entries; 0 unparsed

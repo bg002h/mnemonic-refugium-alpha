@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-31",
+  "baseline": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+  "gate_source_parent": "0fbce8d8",
+  "exit_code": 0,
+  "toolchain": "1.85.0",
+  "signature": [
+    "check",
+    "clippy all-targets -D warnings",
+    "doc -D warnings"
+  ],
+  "preflight_passed": 5,
+  "static_negative_probes": 7,
+  "behavioral_negative_probes": 1,
+  "compile_fail_probes": 2,
+  "rows": 18,
+  "catalogue": 10,
+  "inputs": {
+    "scripts/gate-w14s2-plan-spec.sh": "4d357e7440e6f5d1a4697380c9457c2593da14b7e573b343a64a3a7c29b36d8e",
+    "scripts/w14s2-plan/check.py": "6b92b734723e08772a59df194755089e8c14b06d33148e40730508e35ea62596",
+    "scripts/w14s2-plan/oracle.rs": "54a4395897a541fdcba06c25f858a06e4e8ffffc9cce11293bd86d099c8476a3",
+    "scripts/w14s2-plan/fixtures.json": "f2811207f4b3a8464616827835143afdf51827c3346b4386176dc32154d1f0e7",
+    "scripts/api-stub/plan.rs": "a79617c7f7839629293c7c7417d418525995794cff04e58bf623a8cf6b2361e5",
+    "scripts/api-stub/lib_stub.rs": "ce078cd9c451d36cd02f406d4b8a22f5eefed7b98277d1de77236a412ea06cbd",
+    "design/SPEC_w14_stage2_plan_analysis.md": "22c5f7d39602807ecca4998c9d55369deceec8f09b75b90c09cfdab77dafc876",
+    "design/TRACE_mr_v0_1.md": "02584e7937f8ca42ea22c483e5f032de76d0d554a14d732ae73a6d34ab6cb4ab"
+  },
+  "uncompressed_logs": {
+    "gate-r0-failed.log": "54bd94d6b7fb071711afb427c543e4216a961cae6204591bd5267c3107f0f7f9",
+    "gate-r1-pass.log": "25590f3230fab16f054238faa3db58a740f75f6e2fb71069fffd94dd5ef0efb4",
+    "wrong-fixture.log": "2de976faea8b1e75c5b0996f26cea825cf5eb02eed0d829a17a97c8fd5a8edd9",
+    "secret-request-compile-fail.log": "532d1ac568d0c64ccc2f4b29c2414d4ab535738d6b3168fe438974fe86de8f21",
+    "missing-network-compile-fail.log": "2df3ffa587f12a2a96d6b0d5c6b68d01708f8630ab12aab1430adb870655a945",
+    "oracle-list.txt": "a0723519b9fb703a27c9307af964f04b9b43b6bc4197567ea77bf22e83cc2349"
+  },
+  "initial_failure": "r0:4PASS/1FAIL DeltaMissing(height) in F0 fixture; corrected explicit delta plus raw-custom/reached-lock specification premises before review. Not a new-runtime RED run.",
+  "post_gate_changes": "Prose/status clarified mixed-axis horizon and existing root-mask letter boundary; static guards rerun. Compiled Rust/stub/oracle/fixture/gate inputs unchanged from successful r1. Existing main-spec/API text byte-preserved outside additive sections.",
+  "not_covered": "New analyzer runtime, graph/closure/renewed DP proof, full suite/actual parity, GUI consent or independent review."
+}

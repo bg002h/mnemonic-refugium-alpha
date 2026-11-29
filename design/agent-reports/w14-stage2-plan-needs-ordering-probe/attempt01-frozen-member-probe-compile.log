@@ -1,0 +1,34 @@
+$ rustup run 1.85.0 rustc --edition=2024 /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/member_probe.rs --extern mr_codec=/scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib -L dependency=/scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/deps -C opt-level=2 -o /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/frozen-member-probe
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+ --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/member_probe.rs:1:5
+  |
+1 | use mr_codec::{eval::{self, EpochAxis, Evaluator}, guard, template::{self, Keys}, Network};
+  |     ^^^^^^^^
+  |
+  = note: the following crate versions were found:
+          crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+  = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+  --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/member_probe.rs:40:25
+   |
+40 |                         mr_codec::paths::Quorum::Sets(sets) => {
+   |                         ^^^^^^^^
+   |
+   = note: the following crate versions were found:
+           crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+   = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `mr_codec` compiled by an incompatible version of rustc
+  --> /scratch/code/shibboleth/mr-w14s2-plan-analysis-build/design/agent-reports/w14-stage2-plan-needs-ordering-probe/member_probe.rs:58:44
+   |
+58 |     std::thread::Builder::new().stack_size(mr_codec::par::STACK_BYTES)
+   |                                            ^^^^^^^^
+   |
+   = note: the following crate versions were found:
+           crate `mr_codec` compiled by <unknown rustc version>: /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/target/debug/libmr_codec.rlib
+   = help: please recompile that crate using this compiler (rustc 1.85.0 (4d91de4e4 2025-02-17)) (consider running `cargo clean` first)
+
+error: aborting due to 3 previous errors
+
+For more information about this error, try `rustc --explain E0514`.

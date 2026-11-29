@@ -1,0 +1,30 @@
+## cat-swap-Gift-GiftTr
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_catalogue_wrapper_identity']
+     ['Summary [   0.759s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## g-creator-count
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_missing_creator_alone_is_refused']
+     ['Summary [   0.776s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## g-rootchild-index-lower
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   1.536s] 51 tests run: 51 passed, 0 skipped']
+## h-budget-default-small
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.660s] 51 tests run: 51 passed, 0 skipped']
+## l-group-origin-field
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_issue_locations']
+     ['Summary [   1.339s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## l-refuge-loc-never-id
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_issue_locations']
+     ['Summary [   0.613s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## n-delta-blocks-zero-ok
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.509s] 51 tests run: 51 passed, 0 skipped']
+## n-person-hash-name
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_role_name_grammar_each_forbidden_character']
+     ['Summary [   0.613s] 51 tests run: 50 passed, 1 failed, 0 skipped']
+## p-number-0
+  pub: rc=0 compile_error=False fails=[]
+     ['Summary [   0.664s] 51 tests run: 51 passed, 0 skipped']
+## signs-nothing-empty
+  pub: rc=100 compile_error=False fails=['mr-codec::r1s2 probe_signs_nothing_when_holding_only_other_refuge_seats']
+     ['Summary [   0.558s] 51 tests run: 50 passed, 1 failed, 0 skipped']

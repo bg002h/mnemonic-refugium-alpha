@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/issues.rs",
+ "old": "        self.issues\n            .sort_by_key(|issue| (field_order(&issue.field), issue.input_index));",
+ "new": ""
+}

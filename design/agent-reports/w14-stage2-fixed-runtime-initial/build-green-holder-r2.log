@@ -1,0 +1,9 @@
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-fixed-build/crates/mr-cli)
+    Finished `test` profile [optimized + debuginfo] target(s) in 20.19s
+────────────
+ Nextest run ID 94467947-5f31-4931-8d0a-086219538a97 with nextest profile: default
+    Starting 2 tests across 5 binaries (4508 tests skipped)
+        PASS [   0.526s] (1/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_unknown_destination_runs
+        PASS [   0.603s] (2/2) mr-cli::cli_tests w14s2_fixed_advice::w14s2_fixed_owner_destination_runs
+────────────
+     Summary [   0.607s] 2 tests run: 2 passed, 4508 skipped

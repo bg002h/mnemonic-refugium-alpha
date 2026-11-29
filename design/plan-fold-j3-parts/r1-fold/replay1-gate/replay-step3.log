@@ -1,0 +1,19 @@
+L1 crates/mr-codec/src/lost.rs: OK (replace)
+L2 crates/mr-codec/src/lost.rs: OK (replace)
+plan-edits: applied 2 edit(s) of step L to 1 file(s)
+build exit 0
+fmt exit 0
+clippy exit 0
+rustdoc exit 0
+doctest exit 0
+nextest exit 100
+     Summary [  85.294s] 4200 tests run: 4015 passed, 185 failed, 36 skipped
+4140 rows with a Quote column: 3519 quote spec text, 621 cite none; 187 rows with a quote the spec does not hold (189 pieces: 0 new, 189 allowlisted); 0 stale allowlist entries; 0 unparsed
+rows homed at or before L that fail: none
+other failing tests: none
+later rows failing: 185
+rows that did not run: none
+step-ok
+unexpected: 1
+[detached HEAD 68dee3ec] GREEN L: fold J slice J3, lost.rs (lead's replay)
+ 1 file changed, 1009 insertions(+), 9 deletions(-)

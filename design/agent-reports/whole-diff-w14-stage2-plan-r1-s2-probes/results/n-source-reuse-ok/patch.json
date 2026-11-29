@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "Some(old) if *old != t.text => {",
+ "new": "Some(old) if false && *old != t.text => {"
+}

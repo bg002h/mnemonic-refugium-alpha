@@ -1,0 +1,107 @@
+{'KILLED': 98, 'PROBE-ONLY': 61, 'SURVIVED': 39}
+
+## SURVIVED
+  c-refuges-count-valid-only <- 
+  g-dup-hot-index <- 
+  g-rootchild-index-lower <- 
+  gift-any-creator-broad <- 
+  gift-nolock-broad <- 
+  gift-subset-broad <- 
+  h-creator-roots-empty-ok <- 
+  h-union-check-removed <- 
+  i-no-dedup <- 
+  n-anchor-h-incl <- 
+  n-delta-blocks-zero-ok <- 
+  n-delta-seconds-zero-ok <- 
+  opens-wait-min-broad <- 
+  opens-wait-seconds-1-broad <- 
+  p-no-prereq-unique <- 
+  p-number-0 <- 
+  project-groups-sorted-broad <- 
+  project-letters-skip-root-broad <- 
+  project-letters-skip-root <- 
+  q-axis <- 
+  q-count-none-default <- 
+  q-enum-other-err <- 
+  q-idlimit <- 
+  q-lock-domain <- 
+  q-map-contains <- 
+  q-map-contig <- 
+  q-map-dup-stored <- 
+  q-map-ids-unique <- 
+  q-map-len <- 
+  q-map-stored-unique <- 
+  q-rows <- 
+  q-slotcount <- 
+  q-tree-eq-evwalk <- 
+  q-tree-eq-walk <- 
+  r-cross-limit-off <- 
+  r-holder-count-default <- 
+  r-needs-count-default <- 
+  r-union-count-default <- 
+  regrow-allow-empty <- 
+
+## PROBE-ONLY
+  c-paths-unavailable-ignored <- probe_counts_paths_never_omits_an_unavailable_refuge
+  cat-swap-Gift-GiftTr <- probe_catalogue_wrapper_identity
+  cat-swap-GiftSolo-GiftSoloTr <- probe_catalogue_wrapper_identity
+  cat-swap-OwnerHeir-OwnerHeirTr <- probe_catalogue_wrapper_identity
+  cat-swap-ThreeOfFiveTwoHeirs-ThreeOfFiveTwoHeirsTr <- probe_catalogue_wrapper_identity
+  cat-swap-TwoOfThreeHeir-TwoOfThreeHeirTr <- probe_catalogue_wrapper_identity
+  creator-gift-closed <- probe_revocable_gift_uses_creator_root_closure
+  g-cosigner-rootchild-ok <- probe_cosigner_cannot_hold_root_child
+  g-creator-count <- probe_missing_creator_alone_is_refused
+  g-direct-root-ok <- probe_direct_root_holding_refused
+  g-dup-root-child-index <- probe_duplicate_deterministic_root_child_other_letters
+  g-gift-hot-ok <- probe_gift_cannot_directly_hold_hot_child
+  g-heir-empty-ok <- probe_heir_gift_cosigner_need_nonempty_holdings
+  g-hot-collide-others-ok <- probe_hot_letter_collisions
+  g-hot-letter-collision-ok <- probe_hot_letter_collisions
+  g-hot-multi-ok <- probe_two_hot_children_refused
+  g-indep-vs-mask-ok <- probe_independent_group_cannot_reuse_root_made_letter
+  g-person-unknown-ok <- probe_role_for_undeclared_person_is_refused
+  g-root-masks-overlap-ok <- probe_root_masks_overlap_two_roots_same_letter
+  g-root-window-upper <- probe_root_index_window_edges
+  g-rootchild-letter-A-ok <- probe_root_child_letter_a_refused
+  g-rootchild-unlisted-ok <- probe_root_child_must_be_listed_by_some_role
+  gift-any-creator <- probe_revocable_gift_negative_creator_holds_only_part
+  gift-nolock <- probe_revocable_gift_negative_locked_creator_path
+  gift-subset <- probe_revocable_gift_gift_holds_part_of_path
+  h-budget-default-huge <- probe_default_collaborator_budget_exact_at_65536_and_exhausted_beyond
+  h-budget-default-small <- probe_default_collaborator_budget_exact_at_65536_and_exhausted_beyond
+  h-gift-const-false <- probe_revocable_gift_gift_holds_part_of_path,probe_revocable_gift_negative_no_gift_seat_on_paths,probe_revocable_gift_positive
+  i-no-sort <- probe_issue_order_follows_request_field_order_then_index
+  i-sort-index-first <- probe_issue_order_follows_request_field_order_then_index
+  l-dup-id-index <- probe_issue_locations
+  l-group-origin-field <- probe_issue_locations
+  l-groups-missing-field <- probe_issue_locations
+  l-missing-held-field <- probe_issue_locations
+  l-missing-held-index <- probe_issue_locations
+  l-refuge-loc-always-id <- probe_issue_locations
+  l-refuge-loc-index0 <- probe_issue_locations
+  l-refuge-loc-never-id <- probe_issue_locations
+  l-seat-group-field <- probe_issue_locations
+  l-seat-undeclared-index <- probe_issue_locations
+  l-template-line <- probe_issue_locations
+  l-template-source <- probe_issue_locations
+  n-accept-tip-always <- probe_main_tip_refusal_needs_accept
+  n-accept-tip-never <- probe_main_tip_refusal_needs_accept
+  n-dupname-after-first <- probe_issue_locations
+  n-person-colon-name <- probe_role_name_grammar_each_forbidden_character
+  n-person-comma-name <- probe_role_name_grammar_each_forbidden_character
+  n-person-eq-name <- probe_role_name_grammar_each_forbidden_character
+  n-person-hash-name <- probe_role_name_grammar_each_forbidden_character
+  n-total-257 <- probe_total_slots_cap_with_two_shapes
+  opens-time-ge <- probe_time_lock_reached_at_tip_time
+  opens-wait-min <- probe_two_waits_use_larger_wait_in_opens
+  opens-wait-seconds-1 <- probe_time_wait_opens_display_uses_decoded_seconds
+  p-cond-min <- probe_two_waits_use_larger_wait_in_opens
+  p-cond-time-false <- probe_time_lock_reached_at_tip_time
+  p-cond-time-lt <- probe_time_lock_reached_at_tip_time
+  p-seats-unsorted <- probe_later_shape_multikey_path_seats_ascending_stored
+  project-groups-sorted <- probe_needs_witness_groups_in_seat_order_not_id_order
+  revocable-opens-nonempty <- probe_revocable_gift_negative_locked_creator_path
+  seat-holders-first-only <- probe_seat_holders_keep_every_role_of_one_person
+  signs-nothing-empty <- probe_signs_nothing_when_holding_only_other_refuge_seats
+
+## PENDING

@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "refuges: refuge_issues.fact(Some(req.refuges.len()), At::field(\"refuges\")),",
+ "new": "refuges: refuge_issues.fact(Some(req.refuges.len().min(8)), At::field(\"refuges\")),"
+}

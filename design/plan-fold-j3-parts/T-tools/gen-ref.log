@@ -1,0 +1,105 @@
+  `--held <value>`: give the seats whose seeds you hold, as `-
+  `--held none` names no seat: give it alone, or only the seat
+  give the card's strings: `mr lost-or-stolen MR1_CARD … ITEM 
+  `<value>` is not an item: name `root`, `@<i>`, `ms1@<i>`, `s
+  `--destroyed @<i>`: name what was destroyed: `ms1@<i>` (its 
+  `--destroyed @<L>`: name what was destroyed: `ms1@<L>` (its 
+  `<item>` is named both plain and with `--destroyed`: name it
+  name what is lost, stolen, compromised or destroyed: one or 
+  say which seats' seeds you hold now, as a plate or on a sign
+  `root` needs `--root-letters`: copy the letters from every l
+  warning: card <d> is retired: `<item>` names its seat @<i>'s
+  warning: card <d> is retired: `hot` names its hot child <P>/
+  `<item>`: card <d> is an addendum of set <parent set id>, an
+  `<item>`: card <d> has no seat @<i>; its seats are <list>
+  `hot`: this card has no hot seat; name the signer by the sea
+  `<item>`: seat @<h> is the hot seat: name the hot device, an
+  `<item>`: letter <L> fills no seat of this card and is not t
+  `<item>`: letter <L> is seat @<i>'s: name it as `@<i>`, `ms1
+  `<item>`: letter <L> is the hot seat @<h>'s child: name the 
+  `--root-letters`: letter <L> fills no seat of the cards give
+  tip = <height>, ≈ <date>; this must be the current tip
+  this verdict covers only the cards given; this set may have 
+  you hold seats <list>
+  you hold no seat of this card
+  EMERGENCY. Whoever holds <what> can spend <spend> now withou
+  Whoever holds <what> can also spend <spend> now: <letters> t
+  <Shape> opens to them <opening>.
+  Not an emergency today. Whoever holds <what> cannot spend an
+  Not an emergency today. Whoever holds <what> cannot spend an
+  <shape>: still spendable now by <letters> (its <path> path)
+  <shape>: frozen until height <h>, then spendable by <letters
+  <shape>: spendable by <letters> <n> blocks after each deposi
+  <shape>: frozen until height <h>, then spendable by <letters
+  <shape>: never spendable again: its funds are lost
+  sweep <shape> now by its <path> path
+  then make a successor replacing seats <list>
+  seat @<i> (letter <L>): counted as gone: <why>; whoever stil
+  its root plate and a signer holding it are destroyed, and `m
+  its ms1 plate and a signer holding it are destroyed
+  ; if a root made <L>, its root plate still carries it: run t
+  with `--held @<i>` in place of `--held none`
+  adding `--held @<i>`
+  seat @<h> (hot): counted as gone: its parent <P>'s plates an
+  no seat is left without a plate or signer: every shape spend
+  `--destroyed`: if anyone could have reached <what> before it
+  the hot device is gone: set up the hot wallet again on a new
+  the hot device is gone: the successor's new hot child replac
+  `mk1@<i>`: make a copy from another kit
+  `card`: make a copy from another kit
+  `journal`: rewrite it from your kit notes and cards
+  your hot wallet's seed is a child of <P>: sweep it first; it
+  sweep order: <list>
+  Treat as stolen (recommended): take no address from shapes <
+  Treat as stolen (recommended): take no address from shapes <
+  If you are certain no one has <what>: 
+  engrave a new ms1 plate of <L> from a signer that shows its 
+  restore a new signer from <L>'s ms1 plate, or, if a root mad
+  set up the hot wallet again on a new device from <P>'s same 
+  set up the hot wallet on a new device from the successor's n
+  keep the root plate as lost only if you saw it destroyed: th
+  nothing moves; write it in the journal
+  This is privacy only: whoever holds <what> sees <exposed>; n
+  the templates and every seat's xpub, so every address and ba
+  seat @<i>'s xpub, and with a card every address and balance 
+  your kits and funds as you wrote them
+  COMPROMISED SEAT @<i> (letter <L>) <date>: take no address f
+  journal: DATE: <what> reported missing or taken; treated as 
+  journal: DATE: <what> destroyed; seats <list> left only on s
+  ; seats <list> left with no plate or signer
+  this card has no path convention: its successor is a full mo
+  fresh letter <L>: choose word 1 from <L>'s words (<first> … 
+  the hot seat's new parent seed, which fills no seat: 
+  load each new seed's words on a clean signer (never one that
+  seat @<i> (letter <L>): export its key at <path>
+  seat @<h> is the hot seat: the successor takes the next hot 
+  ; `--retire-child <P>/<len>/I` below names one other child o
+  seat @<h> is the hot seat and its parent <P> (seat @<p>) is 
+  seat @<h> is the hot seat and its parent <P>, which fills no
+  then run this, KEY each seat's key exported as above and WOR
+  , <file> holding every shape of this set's chain (the predec
+   (… also takes every consent flag, such as `--hot-cold-seed`
+  if a root made any seed of this set, add `--root-letters` wi
+  Or, to give seats <list> a new root's children instead of or
+  ; the hot seat's new parent <P'> is then the new root's chil
+  this chain fails a chain-wide check (above): no successor ca
+  card <d> is an addendum of set <parent set id>: a successor 
+  you can sweep every deposit to <shape> older than <n> blocks
+  you cannot sweep <shape> now with the seeds you hold.
+   Its <path> path opens to you <opening>; then sweep it with 
+   With <letters> as well (from their holders or the estate), 
+   No path of it opens to the seeds you hold: tell the holders
+  a deposit at another epoch may open sooner or later: run `mr
+  E and S: the epoch and slot of a member that holds funds (`m
+  Everything stored with a stolen item is suspect: name too, p
+  seat @<i> (letter <L>): assumed safe, since you did not name
+  seat @<h> (hot): assumed safe, since you did not name it
+  <L> now exists only on your signer, unless you hold its own 
+  <L> now exists only on its holder's signer, unless their kit
+  <L> now exists only on its holder's signer: tell them to eng
+  <L>'s signer is gone: restore a new signer from <source>
+  the root plate on the offline computer (see `mr procedure re
+  , or its own ms1 plate where a kit other than the creator's 
+  <L>'s ms1 plate
+  Was anything else stored with <what>? Name it too: plain if 
+gen: 110 markers expanded

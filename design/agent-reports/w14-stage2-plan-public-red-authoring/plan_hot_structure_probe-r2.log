@@ -1,0 +1,4 @@
+wsh(multi(2,@0,@1)): Err(HotSeatTest { seat: 0, rule: 2 })
+wsh(thresh(2,pk(@1),a:or_i(pk(@0),pk(@2)),s:pk(@3))): Err(HotSeatTest { seat: 1, rule: 2 })
+wsh(thresh(2,pk(@1),a:or_i(pk(@0),older(144)),s:pk(@2))): parse md1 cannot carry this template: not a descriptor: typecheck: fragment «thresh(2,pk([8dfc9b34/270028'/1'/1']tpubDDkrVKw3EAxVEBesNLF1rFqCrWoi2zosYJ1ahiTSRrwPKCVCACnDrohNBZmoZ5xH8xuJt6kANdeucez8LQVURKxufrJhPUzoJeEyxTjVTX5/<0;1>/*),a:or_i(pk([4ba43603/270028'/1'/0']tpubDCX5QMn8JjFNS2h1ehxpmvSv6L5whNNKxjNcborF5SqNfmppa8rF6RWta2v5woWw4EC45pHV6Ak6WMGpSvY2L62UdVwFiQyi18MQYAjt3o4/<0;1>/*),older(144)),s:pk([56c4fac3/270028'/1'/2']tpubDDfnV8H386GMFhTZaA1e739KXBWbz4CB7NhzCo1nAVPk9LtQeHEavmMYN1GxE77Ps57fyp5b4xrirMdGkduu4iPRoAsLfnYKSp7Nbbu2ZMZ/<0;1>/*))» sub-fragment 1 is not a unit (does not put exactly 1 on the stack given a satisfying input)
+wsh(or_d(pk(@0),and_v(v:pkh(@1),after(1260000)))): Ok(())

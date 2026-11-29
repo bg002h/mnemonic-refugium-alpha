@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "gifted |= !keys.is_disjoint(gift);",
+ "new": "gifted |= keys.is_subset(gift);"
+}

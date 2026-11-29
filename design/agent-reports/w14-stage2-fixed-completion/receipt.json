@@ -1,0 +1,30 @@
+{
+  "status": "merged and installed; owned FIXED correction debts closed",
+  "mr_merge": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+  "mr_final_head": "07029b4f6698c0b9f9429a572d95cd9c68a53cc4",
+  "toolkit_merge": "c0a99dfba5382e1b4cf533e6486b377cc39eb21a",
+  "ci": "10SUCCESS/1SKIP; macOS skip has CI run decision SUCCESS",
+  "merge_check": "PASS on exact final head",
+  "reviews": "two complementary whole-diff reviews0C/0I; one evidence-wording Nit deferred",
+  "held_prs": [
+    125,
+    126
+  ],
+  "ancestry_verified": true,
+  "remote_merged_heads_deleted": true,
+  "local_branches_worktrees_preserved": true,
+  "installed_version": "mr 0.1.0-dev (5b9a17bb)",
+  "validation_reused_from": "caa90bf8; runtime/test/workflow inputs unchanged after41ee012f review, except earlier reviewed portability workflowad960189",
+  "not_complete": "W14 stage2 public-plan analysis and GUI, stages3\u20135 remain",
+  "install_uncompressed_sha256": "894f9c06200903dffb94f90ec8c1643a4405e4316d4e89b9cbbeeab05ca43769",
+  "artifacts": {
+    "install.log.gz": "a5e36a28245d526515b510e5a4d83c758b9517e1dd90a53fec23beec8fb65075",
+    "mr-fixed-ancestry.json": "2649aa15a399ac33194d8a59ae849a3d9c7568f01dc6397ac5c0d5c6768de214",
+    "mr-fixed-install-receipt.json": "cbb662216f31a04ebb45abcd58e02eab423b16b1cf8f653b909792e08be736cb",
+    "mr-integration-pr127.json": "a5c79396b78194e6c8b489577e871c509f098381a7cac9c62b2c93e80f68b465",
+    "mr-pr127-mergecheck-07029b4f.log": "3712f29a3da9b648cc532a372cffb85f038bcf3af08e4ba6a4dea0a1e1358e4e",
+    "mr-pr127-merged.json": "00c224f32c86beca1826a997a7b8265c6173dce9c93e1c112eef056863eae024",
+    "completion-static.log": "c912e5d4d0cab13b87848ce1530e31eb7e0b63ce52883b05cedc0c5fa06cbed5"
+  },
+  "completion_metadata_gate": "PASS static spec/TRACE/inventory38/coverage67; no runtime rerun for metadata"
+}

@@ -1,0 +1,2 @@
+PASS: 14 TRACE obligations + 1 CLI companion; 67 coverage paragraphs; 33 existing tests
+BASELINE ONLY: 12 TRACE RED + 2 TRACE GREEN; companion RED. Failure reasons require review.

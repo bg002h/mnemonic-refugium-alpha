@@ -1,0 +1,5 @@
+{
+ "file": "spending.rs",
+ "old": "            if budget.is_some_and(|budget| steps >= budget) {\n                return Err(CollaborationFailure::Limit(steps));\n            }\n            // Exact for every bounded draft run. The unbounded actual adapter\n            // never uses this counter to terminate or classify its result.\n            steps = steps.saturating_add(1);",
+ "new": "            steps = steps.saturating_add(1);\n            if budget.is_some_and(|budget| steps >= budget) {\n                return Err(CollaborationFailure::Limit(steps));\n            }"
+}

@@ -1,0 +1,353 @@
+{
+  "baseline": "5b9a17bb42f2037449ef0e4026f1dddfebf86aca",
+  "rows": [
+    "w14s2_plan_catalogue",
+    "w14s2_plan_mapping",
+    "w14s2_plan_people_groups",
+    "w14s2_plan_partial",
+    "w14s2_plan_invalid",
+    "w14s2_plan_holds_not_alone",
+    "w14s2_plan_regrow",
+    "w14s2_plan_root_hot",
+    "w14s2_plan_pending_indices",
+    "w14s2_plan_timing",
+    "w14s2_plan_no_epoch",
+    "w14s2_plan_limits",
+    "w14s2_plan_invariants",
+    "w14s2_plan_collaborators",
+    "w14s2_plan_needs",
+    "w14s2_plan_actual_parity",
+    "w14s2_plan_comparison_basis"
+  ],
+  "catalogue": [
+    {
+      "name": "owner-heir",
+      "variant": "OwnerHeir",
+      "paths": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "quorums": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "owner-heir-tr",
+      "variant": "OwnerHeirTr",
+      "paths": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "quorums": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "2of3-heir",
+      "variant": "TwoOfThreeHeir",
+      "paths": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "quorums": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "2of3-heir-tr",
+      "variant": "TwoOfThreeHeirTr",
+      "paths": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "quorums": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "3of5-2heirs",
+      "variant": "ThreeOfFiveTwoHeirs",
+      "paths": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "quorums": [
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "3of5-2heirs-tr",
+      "variant": "ThreeOfFiveTwoHeirsTr",
+      "paths": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "quorums": [
+        3,
+        1,
+        1
+      ]
+    }
+  ],
+  "mapping": {
+    "first": "wsh(or_d(pk(@1),and_v(v:pkh(@0),after(1260000))))",
+    "typed_to_stored": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "later_canonical": [
+      "wsh(sortedmulti(1,@0,@2))",
+      "tr(@1,{and_v(v:pk(@0),older(52560)),pk(@2)})"
+    ],
+    "local_to_stored": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0,
+        2
+      ]
+    ],
+    "path_counts": [
+      2,
+      1,
+      3
+    ],
+    "first_delta_blocks": 52560
+  },
+  "timing": {
+    "height": 1250000,
+    "time": 1800000000,
+    "lead_blocks": 4320,
+    "lead_seconds": 2592000,
+    "epochs": [
+      0,
+      1
+    ],
+    "locks": [
+      [
+        1260000,
+        1312560
+      ],
+      [
+        1312560,
+        1365120
+      ]
+    ],
+    "height_offset": 100,
+    "band_seconds": [
+      57000,
+      63000
+    ],
+    "wait_blocks": 144,
+    "wait_display_seconds": 77760,
+    "delta_duration": "1 epoch ≈ 347 … 383 days",
+    "no_epoch_height": 499999999,
+    "reached_lead_days": 0
+  },
+  "threshold": {
+    "signing_sets": 12870,
+    "groups_quorum": 8,
+    "over_quorums": [
+      8,
+      7
+    ],
+    "combinations": [
+      [
+        14,
+        7,
+        3432
+      ],
+      [
+        15,
+        7,
+        6435
+      ]
+    ],
+    "products": [
+      [
+        64,
+        64,
+        4096
+      ],
+      [
+        64,
+        65,
+        4160
+      ]
+    ]
+  },
+  "scope": "Existing codec primitive preflight and independent arithmetic only. No new analyzer, root/role graph, limit proof, GUI or actual admission acceptance.",
+  "review_fixtures": {
+    "root_duplicates": [
+      {
+        "indices": [
+          null,
+          null
+        ],
+        "origins": [
+          "Current",
+          "Current"
+        ]
+      },
+      {
+        "indices": [
+          null,
+          274124
+        ],
+        "origins": [
+          "Current",
+          "Current"
+        ]
+      },
+      {
+        "indices": [
+          274124,
+          274125
+        ],
+        "origins": [
+          "Current",
+          "Current"
+        ]
+      },
+      {
+        "indices": [
+          null,
+          null
+        ],
+        "origins": [
+          "Current",
+          "Earlier"
+        ]
+      }
+    ],
+    "root_id": 100,
+    "child_ids": [
+      101,
+      102
+    ],
+    "child_letter": "B",
+    "regrow_later": {
+      "template": "wsh(or_i(pk(@0),and_v(v:pk(@1),after(1260000))))",
+      "delta_blocks": 52560,
+      "paths": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "creator_seats": [
+        1
+      ],
+      "qualifying_path": 2
+    },
+    "needs_projection": [
+      {
+        "groups": [
+          201,
+          202
+        ],
+        "letters": [
+          "D",
+          "B"
+        ],
+        "actual": [
+          "B",
+          "D"
+        ]
+      },
+      {
+        "groups": [
+          301,
+          302
+        ],
+        "letters": [
+          "B",
+          "B"
+        ],
+        "actual": [
+          "B"
+        ]
+      }
+    ],
+    "neutral_hot_witness": {
+      "parent_group": 401,
+      "parent_letter": "B",
+      "child_group": 402,
+      "child_letter": "H",
+      "other_group": 403,
+      "other_letter": "D",
+      "planned_groups": [
+        402,
+        403
+      ],
+      "projected_letters": [
+        "D",
+        "H"
+      ],
+      "domain": "neutral-projection-only"
+    }
+  }
+}

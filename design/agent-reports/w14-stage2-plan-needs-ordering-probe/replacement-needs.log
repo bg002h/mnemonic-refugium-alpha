@@ -1,0 +1,7 @@
+$ /scratch/code/shibboleth/mr-w14-plan-needs-architect-probe-20261031/replacement-needs --exact w14s2_plan_needs --nocapture
+
+running 1 test
+test w14s2_plan_needs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.01s
+

@@ -1,0 +1,31 @@
+{
+  "baseline_checkpoint": "0bd7bff2",
+  "scoped_response_review": "d04e90c9:0C/0I/0M/0N",
+  "runtime_changes": [
+    "per-shape checklist using current FIXED metadata and each own epoch axis",
+    "qualified ordinary rollover/owner/unknown and concrete source choice",
+    "conditional non-ended deadline helper; original argv/guard branches retained",
+    "one of 13 generated pages changed: An heir finds a chain in the kit"
+  ],
+  "initial_exact": {
+    "run": 15,
+    "passed": 13,
+    "failed": 2,
+    "cause": "new owner/unknown receiving legs lacked the issued kit checks for plate-only seats; existing seat-binding guard correctly refused"
+  },
+  "fixture_response": "Extract actual issued kit seat checks before receiving requests; no automatic retries/overrides; source-policy/address assertions retained",
+  "focused_after_response": {
+    "run": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "ci": "Add compiled FIXED inventory on Linux and Windows; explicit Python setup and Bash command execution",
+  "limits": [
+    "Full final selection, legacy suite, snapshots, mutants, manual pin and product review remain owed."
+  ],
+  "sha256": {
+    "build-green-15-r1.log": "8bf345b7067ad3d5fb44922ef72cac23a03d341a95cc623cb05dd94419b8a8a1",
+    "build-green-holder-r2.log": "12d667c8b538ac49c08f04b92d25c6fa8f87c2a018a108844aca4ac0ee3e55f0",
+    "generated-pages-r1.log": "36d68228572984bf097ffc1dc0e4edb14f3ba21e824d5cb09f603e3d93737a42"
+  }
+}

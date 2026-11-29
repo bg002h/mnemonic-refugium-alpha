@@ -1,0 +1,29 @@
+--- base/crates/mr-codec/src/plan_analysis/paths.rs	2026-10-31 11:52:53.000000000 -0700
++++ lane7/crates/mr-codec/src/plan_analysis/paths.rs	2026-10-31 23:59:34.543397747 -0700
+@@ -30,6 +30,7 @@
+     IdBeyondLimit,
+     ChangedSlotZero,
+     Counting,
++    NoWitness,
+     Collapsed,
+ }
+ 
+@@ -146,6 +147,8 @@
+             #[cfg(test)]
+             let count = if matches!(_options.fault, Some(Fault::Counting)) {
+                 Err(CountingFailure::Limit)
++            } else if matches!(_options.fault, Some(Fault::NoWitness)) {
++                Ok(None)
+             } else {
+                 count
+             };
+--- base/crates/mr-codec/src/plan_analysis/tests.rs	2026-10-31 11:52:53.000000000 -0700
++++ lane7/crates/mr-codec/src/plan_analysis/tests.rs	2026-10-31 23:59:06.366314480 -0700
+@@ -109,6 +109,7 @@
+                 Fault::IdBeyondLimit,
+                 Fault::ChangedSlotZero,
+                 Fault::Counting,
++                Fault::NoWitness,
+                 Fault::Collapsed,
+             ] {
+                 let result = test_analyze(&req, Some(fault));

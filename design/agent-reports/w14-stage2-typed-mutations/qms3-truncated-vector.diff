@@ -1,0 +1,13 @@
+diff --git i/crates/mr-codec/src/api.rs w/crates/mr-codec/src/api.rs
+index e0ea2128..1e9a2dcf 100644
+--- i/crates/mr-codec/src/api.rs
++++ w/crates/mr-codec/src/api.rs
+@@ -156,7 +156,7 @@ impl Io for Capture<'_> {
+         self.inner.record_kits(kits);
+     }
+     fn record_failure(&mut self, kind: &typed::FailureKind) {
+-        self.failure = Some(kind.clone());
++        self.failure = Some(match kind { typed::FailureKind::CreatorCannotSpend { refuges } => typed::FailureKind::CreatorCannotSpend { refuges: refuges.iter().copied().take(1).collect() }, _ => kind.clone() });
+         self.inner.record_failure(kind);
+     }
+     fn record_closing_checklist(&mut self, lines: &[String]) {

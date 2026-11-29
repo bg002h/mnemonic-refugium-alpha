@@ -1,0 +1,16 @@
+{
+  "card": "mr1uzc4lcq5ratmxgqyppqqxpxpgnxjakqqn88sqp29vxg03ds5ak",
+  "decode": {
+    "ok": false,
+    "refusal": "card version 7 is reserved and never written: this string is most likely one chunk of a chunk set (chunk strings begin mr1l); give every chunk of the set"
+  },
+  "decode_strings": {
+    "ok": false,
+    "refusal": "card version 7 is reserved and never written: this string is most likely one chunk of a chunk set (chunk strings begin mr1l); give every chunk of the set"
+  },
+  "name": "m4_hdr_vec_version7_single_refused",
+  "note": "M7's owner-heir classic card with its card version set to 7 (the top three bits of its first symbol 111), the rest unchanged: a single string refused as the version is read, named as most likely one chunk of a chunk set; decoded for testnet",
+  "trace_rows": [
+    "m4_hdr_vec_version7_single_refused"
+  ]
+}

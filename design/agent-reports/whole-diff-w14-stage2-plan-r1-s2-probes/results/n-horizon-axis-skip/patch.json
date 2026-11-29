@@ -1,0 +1,5 @@
+{
+ "file": "plan_analysis/normalize.rs",
+ "old": "        if p.horizon.is_some()\n            && shape_values.iter().all(Option::is_some)",
+ "new": "        if false\n            && shape_values.iter().all(Option::is_some)"
+}

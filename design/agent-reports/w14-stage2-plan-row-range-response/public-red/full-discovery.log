@@ -1,0 +1,3 @@
+   Compiling mr-cli v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/crates/mr-cli)
+   Compiling mr-codec v0.1.0-dev (/scratch/code/shibboleth/mr-w14s2-plan-analysis-build/crates/mr-codec)
+    Finished `test` profile [optimized + debuginfo] target(s) in 40.75s
