@@ -36,5 +36,7 @@ jobs:
         run: cargo fmt --all --check
       - name: clippy
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Allow unprivileged user namespaces (the mr-sitting tests run under unshare -rnm)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: nextest
-        run: cargo nextest run --workspace --locked
+        run: cargo nextest run --workspace --locked --no-fail-fast
