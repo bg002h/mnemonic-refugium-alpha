@@ -505,3 +505,78 @@ fn m13a_fold_r2_questions_after_template_refusals() {
     ok(&o);
     has(&o, "name of the device");
 }
+
+// ---- spec section 18 item 2: the label of `--passphrase-stdin` at a terminal -----
+
+/// `spawn_on` for an argument list (the twin `spawn_on` takes a `Cr`).
+#[cfg(target_os = "linux")]
+fn spawn_args(args: &[String], p: &pty::Pty) -> std::process::Child {
+    use std::process::{Command, Stdio};
+    Command::new(env!("CARGO_BIN_EXE_mr"))
+        .args(args)
+        .stdin(Stdio::from(p.slave.try_clone().expect("slave")))
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("run mr")
+}
+
+/// Row `pp_rv_stdin_terminal_label`: `export CARD_FP --seeds - TIP
+/// --passphrase-stdin 1` at a pseudo-terminal prints the label "seed 1's
+/// passphrase (not shown):" once with the echo off, the passphrase is nowhere in
+/// the captured output, exit 0.
+#[cfg(target_os = "linux")]
+#[test]
+fn pp_rv_stdin_terminal_label() {
+    let card = crate::pp_rv_items::card("CARD_FP");
+    let args: Vec<String> = [
+        "--network",
+        "signet",
+        "export",
+        card.as_str(),
+        "--seeds",
+        "-",
+        "--height",
+        "300000",
+        "--time",
+        "1700000000",
+        "--passphrase-stdin",
+        "1",
+    ]
+    .iter()
+    .map(|x| (*x).to_owned())
+    .collect();
+    let mut p = pty::open();
+    let mut child = spawn_args(&args, &p);
+    let tap = Tap::on(&mut child);
+    assert!(
+        tap.wait_for("then an empty line to end:", 1),
+        "no seeds prompt"
+    );
+    p.type_line(&format!(
+        "{}\n{}\n\n",
+        crate::pp_rv_items::SEED_A,
+        crate::pp_rv_items::SEED_Z
+    ));
+    let label = "seed 1's passphrase (not shown):";
+    assert!(tap.wait_for(label, 1), "no label");
+    assert!(p.wait_echo(false), "the label turns the echo off");
+    p.type_line("TREZOR\n");
+    assert!(p.wait_echo(true), "the echo is back after the line");
+    let o = child.wait_with_output().expect("wait");
+    ok(&o);
+    let screen = p.screen();
+    let captured = format!("{}{}", out(&o), String::from_utf8_lossy(&o.stderr));
+    assert!(!screen.contains("TREZOR"), "typed passphrase echoed");
+    assert!(!captured.contains("TREZOR"), "{captured}");
+    // `Tap` took stderr while the run went on; the label is on it once.
+    assert_eq!(
+        tap.0
+            .lock()
+            .expect("lock")
+            .windows(label.len())
+            .filter(|w| *w == label.as_bytes())
+            .count(),
+        1
+    );
+}

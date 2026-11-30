@@ -725,7 +725,7 @@ fn m13b_fold_vec_partial_keyed_other_legs() {
         &o,
         "seat 0: the card carries its xpub and seed 1 derives another",
     );
-    let a = with(&["--seeds", &a2bc]);
+    let a = with(&["--seeds", &a2bc, "--accept-unconfirmed-seeds"]);
     let refs: Vec<&str> = a.iter().map(String::as_str).collect();
     let o = on_card("export", &card, net, &refs);
     ok(&o);

@@ -200,7 +200,7 @@ fn jf8_pr64_2_bag_label_names_the_sheets_values() {
     let (id, digest) = (created_id(&o), created_digest(&o));
     let label = bag_label(&o, "carol");
     let want = format!(
-        "once open, run `mr verify MR1_CARD --network testnet --digest {digest}` first, then `mr export MR1_CARD --network testnet --seeds - --keys THEIR_KIT_MK1_PLATES THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED) to find this set's funds, HEIGHT and TIME the chain tip's height and time when you run it, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments on the sheet in this bag, each with its flag, as the sheet prints it (a seed with a passphrase cannot fill its seats in `export` yet"
+        "once open, run `mr verify MR1_CARD --network testnet --digest {digest}` first, then `mr export MR1_CARD --network testnet --seeds - --keys THEIR_KIT_MK1_PLATES THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED) to find this set's funds, HEIGHT and TIME the chain tip's height and time when you run it, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments on the sheet in this bag, each with its flag, as the sheet prints it (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)"
     );
     assert!(label.contains(&want), "{label}");
     // The sheet prints those values, one per seat carol's seed does not fill.
@@ -219,12 +219,10 @@ fn jf8_pr64_2_bag_label_passphrase_clause_names_the_value_sources() {
     let o = fp_kits().run();
     code(&o, 0);
     let label = bag_label(&o, "carol");
-    assert!(
-        label.contains(
-            "this bag holds no mk1 plate of seat @2: for each such seat a seed with a passphrase fills, give that seat's mk1 plate in `--keys`, the creator's extra plate of it if the creator kept one, with the value on its label, or the mk1 plate of it in a helper's, a co-signer's or another kit that holds one, with that kit's `--seat-check` value for the seat, returned to where you took it afterwards; without it `export` cannot find that seat's funds until `mr` takes passphrases"
-        ),
-        "{label}"
-    );
+    // Item 10 (e): the bracketed tail is gone; a seed given with its passphrase
+    // fills its seats, so the label says only the clause.
+    assert!(label.contains("(a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)"), "{label}");
+    assert!(!label.contains("this bag holds no mk1 plate"), "{label}");
 }
 
 #[test]
@@ -236,7 +234,7 @@ fn jf8_pr64_2_open_kit_note_names_its_values() {
     let digest = created_digest(&o);
     let carol = notes(&o, "carol");
     let want = format!(
-        "to find this set's funds, run `mr verify MR1_CARD --network testnet --digest {digest}` first, then `mr export MR1_CARD --network testnet --seeds - --keys THEIR_KIT_MK1_PLATES THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED), MR1_CARD and THEIR_KIT_MK1_PLATES this kit's card and mk1 plates, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it (a seed with a passphrase cannot fill its seats in `export` yet"
+        "to find this set's funds, run `mr verify MR1_CARD --network testnet --digest {digest}` first, then `mr export MR1_CARD --network testnet --seeds - --keys THEIR_KIT_MK1_PLATES THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED), MR1_CARD and THEIR_KIT_MK1_PLATES this kit's card and mk1 plates, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)"
     );
     assert!(carol.iter().any(|n| n.starts_with(&want)), "{carol:#?}");
     // The kit's notes give the values the line names.
@@ -2098,10 +2096,13 @@ fn jf8_pr64_11_passphrase_holders_line_takes_the_kit_values() {
         .run_in("jf8-pass\njf8-pass\n");
     code(&o, 0);
     let l = checklist_line(&o, "seed 1 (letter A) has a passphrase");
-    assert!(
-        l.ends_with("its holder runs `mr verify MR1_CARD --network testnet --keys THEIR_KIT_MK1_PLATES \"THEIR_DEVICE_RECORD\" THEIR_KIT_SEAT_CHECKS` at their kit"),
-        "{l}"
+    // Spec section 18 item 10 (c): one line, no command of its own; the
+    // holder's run is their kit's own `mr verify` line, with the flag.
+    assert_eq!(
+        l,
+        "seed 1 (letter A) has a passphrase: each `mr verify` run above that types seed 1, and each run of its holder's at their kit, adds `--passphrase-stdin N`, N its position among the seeds that run types, and takes its passphrase on the line after the empty line that ends the seeds"
     );
+    assert!(!l.contains("THEIR_DEVICE_RECORD"), "{l}");
 }
 
 /// The "seat i: letter L typed, not checked against a seed" line of seat
@@ -2737,6 +2738,53 @@ fn jf8_pr64_14_a_wrong_passphrase_that_a_given_card_disproves_leads_the_refusal(
     let o = sitting(&cold, &hot, &records, i, "no", None);
     let t = text(&o);
     assert!(!t.contains("the passphrase typed here is wrong"), "{t}");
+}
+
+#[test]
+fn pp_rv_parentage_given_wrong_refusal() {
+    // Spec section 18 item 11 (e): the run of
+    // `jf8_pr64_14_a_wrong_passphrase_that_a_given_card_disproves_leads_the_refusal`
+    // with no passphrase typed and `--passphrase-file A=<file>` added: the
+    // lead reads "given here" and ends "run this check again with seed A's
+    // right passphrase".
+    let (cold, hot, records, i) = parentage_fixture(true);
+    let f = scratch(
+        "pp_rv_parentage_given_wrong_refusal",
+        "not-the-passphrase\n",
+    );
+    let c = oh_hot().seeds_of(&[1]);
+    let seeds = seeds_arg(&[&SeedSpec::tag(0, c13::TAG), &c.owners[1]]);
+    let mut v = args("verify", &hot, &["--network", "testnet", "--seeds", &seeds]);
+    v.extend([
+        "--hot-record".to_owned(),
+        format!("A/24/{i}"),
+        "--hot-key".to_owned(),
+    ]);
+    v.extend(records.iter().cloned());
+    v.extend(
+        [
+            "--hot-parent-passphrase",
+            "yes",
+            "--first-hot-child",
+            "A",
+            "--passphrase-file",
+        ]
+        .map(str::to_owned),
+    );
+    v.push(format!("A={f}"));
+    v.extend(["--sibling".to_owned(), cold.join(" ")]);
+    let o = c13::run_with_stdin(&v, "");
+    code(&o, 1);
+    let right = seed_a(true).master_fingerprint();
+    let t = text(&o);
+    assert!(
+        t.contains(&format!(
+            "'s seat @0 has letter A with fingerprint {right}: if that is seed A, the passphrase given here is wrong; run this check again with seed A's right passphrase; hot child 24/{i} of seed A does not match this card and its record: its "
+        )),
+        "{t}"
+    );
+    assert!(!t.contains("typed here is wrong"), "{t}");
+    assert!(!t.contains("type it again"), "{t}");
 }
 
 #[test]

@@ -657,8 +657,8 @@ fn rr_text_legs() {
                 "not the hand-back's records given to `create`",
             ),
             (
-                "SEEDS_YOU_HOLD every word set `mr child` printed for this card, and every other seed your role lists that has no passphrase of its own",
-                "SEEDS_YOU_HOLD every seed your role lists that has no passphrase of its own",
+                "SEEDS_YOU_HOLD every word set `mr child` printed for this card, and every other seed your role lists",
+                "SEEDS_YOU_HOLD every seed your role lists",
             ),
         ],
     );
@@ -2371,7 +2371,10 @@ fn ms_w1t_verify_card_passphrase() {
                 keys,
                 ..Default::default()
             };
-            a.passphrase = strs(pass);
+            a.passphrase = strs(pass)
+                .into_iter()
+                .map(zeroize::Zeroizing::new)
+                .collect();
             let o = api::verify(a, mr_codec::Network::Signet, &mut ScriptedIo::new(""));
             let last = o.stdout().lines().last().unwrap_or_default().to_owned();
             let msg = o.result.as_ref().err().map(|f| f.message.clone());

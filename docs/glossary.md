@@ -2,7 +2,9 @@
 
 One meaning per word.
 The owner agreed the first block on 2026-11-02 (Stage 2 GUI journey walk,
-W9-W11); the identifier entries are being added by a recon agent.
+W9-W11); the identifier entries were added and reviewed the same day. The
+entries under "Sitting and triage" and the kit digest were added on
+2026-11-28 and cite mnemonic-refugium master 25051a06.
 
 **Citations.** Lines move with edits, so every line cite here is a claim
 about one commit, written `FILE@COMMIT:Lnnnn`: `SPEC@71fa9dcb:L15475` is
@@ -22,6 +24,7 @@ the entries were read at (all origin heads on 2026-11-02):
 | mnemonic-toolkit | master | 368ec33a | 2026-11-02 |
 | refugium-wallet | main | b0086d5 | 2026-11-01 |
 | mnemonic-engrave (me) | master | 1b502102 | 2026-11-02 |
+| mnemonic-refugium (2026-11-28 entries) | master | 25051a06 | 2026-11-25 |
 
 ## The card and its parts
 
@@ -111,6 +114,26 @@ the entries were read at (all origin heads on 2026-11-02):
   `m/Pr'/coin'/(32·r + i)'`, Pr = 270028 the purpose number on the card, i
   the seat, r its key round (SPEC@71fa9dcb:L11706-11716). The card carries no origin
   paths; the decoder rebuilds them.
+
+## Sitting and triage
+
+`SITTING` is `design/SPEC_mr_sitting.md`.
+
+- **sitting**: the plan-driven session of `mr-sitting sit` on the offline
+  computer (SITTING@25051a06:L83-84): it makes the seeds of the plan mr-gui
+  exported, and writes the hand-back, "each seed's public keys and
+  fingerprints, and no secret", from which mr-gui makes the card
+  (glossary.rs@25051a06:L22, in `crates/mr-sitting/src/`). **`mr-sitting`**
+  is the program, Linux only (SITTING@25051a06:L30-31); it also checks plates
+  and runs `mr root`'s and `mr child`'s jobs. `mr-sitting glossary` prints
+  its own terms.
+- **`lost-or-stolen`** (`mr lost-or-stolen`): "A stateless triage verb: it
+  reads the cards it is given and prints what to do. It writes nothing, keeps
+  no state and refuses nothing because of the urge. It works from any kit"
+  (SPEC@25051a06:L24022-24025). Its ITEMs name what is lost, stolen or
+  destroyed: a carrier of a seat's seed, an ms1 or mk1 plate, a signer, the
+  hot device, the root plate, a card copy or the journal
+  (SPEC@25051a06:L24050-24065).
 
 ## The whole thing (owner's terms, 2026-11-02)
 
@@ -267,6 +290,12 @@ a set id, a digest or an identity check.
   `pred_digest`, 64 bits (SPEC@71fa9dcb:L11113-11122). Printed at decode.rs@71fa9dcb:L60,
   member.rs@71fa9dcb:L176 and in kit notes (mr-codec kits.rs@71fa9dcb:L4169). Not the set id: two
   cards with different seat maps share a set id and differ in digest.
+- **kit digest** (`KIT_DIGEST` in the card check of `create` and
+  `upgrade`): not an identifier of its own but the **card digest** a kit's
+  notes record, "the card digest your kit notes give, never <digest>, the
+  one this run prints" (guard.rs@25051a06:L3178; SPEC@25051a06:L26590-26598,
+  errata E101). A re-minted card is checked against it with `mr verify
+  MR1_CARD --digest KIT_DIGEST`.
 - **chunk-set id** (mr: chunk header field; md, mk and mt carry the same
   field, see those entries). 20 bits in the 37-bit chunk header: "a 20-bit
   **chunk-set id**, the first 20 bits of `SHA-256("mr1/chunks" ‖ content)`"

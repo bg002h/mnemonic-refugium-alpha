@@ -155,13 +155,21 @@ fn is_wallet(e: &Enumerated, want: &[Xpub]) -> bool {
 }
 
 fn seat_export(sc: &SeatingCard, keys: &[KeyInput], seeds: &[&SeedSpec]) -> Seating {
+    try_seat_export(sc, keys, seeds).unwrap()
+}
+
+fn try_seat_export(
+    sc: &SeatingCard,
+    keys: &[KeyInput],
+    seeds: &[&SeedSpec],
+) -> Result<Seating, mr_codec::Error> {
     let items: Vec<String> = seeds.iter().map(|s| seed_item(s)).collect();
     let refs: Vec<&str> = items.iter().map(String::as_str).collect();
     let set = mr_codec::seeds::read_seeds(&refs, &Default::default()).unwrap();
     let mut inputs = SeatingInputs::new(SeatVerb::Export);
     inputs.keys = keys;
     inputs.seeds = Some(&set);
-    seat(sc, &inputs).unwrap()
+    seat(sc, &inputs)
 }
 
 #[test]
@@ -223,6 +231,7 @@ fn m12_export_seatings_property_seed_in_group() {
     // offered one at a time).
     let sorted = "wsh(sortedmulti(2,@0,@1,@2))";
     let mut cases = 0;
+    let mut refused = 0;
     for template in [MULTI, sorted] {
         for letters in [[0u8, 1, 0], [1, 0, 0]] {
             for fps in [false, true] {
@@ -275,7 +284,25 @@ fn m12_export_seatings_property_seed_in_group() {
                             let mut strings: Vec<String> = s0.iter().cloned().collect();
                             strings.extend(shared.iter().cloned());
                             let keys = read_keys(&strings);
-                            let s = seat_export(&sc, &keys, seeds);
+                            let s = match try_seat_export(&sc, &keys, seeds) {
+                                Ok(s) => s,
+                                Err(e) => {
+                                    // Spec section 18 item 5 (architect P3
+                                    // ruling): a card that declares the
+                                    // seat's fingerprint refuses a seed of
+                                    // its letter that has no seat's.
+                                    assert!(
+                                        fps && seeds.iter().any(|x| x.0 == stranger_a.0)
+                                            && matches!(
+                                                e,
+                                                mr_codec::Error::SeatNoFingerprintSeed { .. }
+                                            ),
+                                        "fps {fps}: {e:?}"
+                                    );
+                                    refused += 1;
+                                    continue;
+                                }
+                            };
                             if s.undecided.is_empty() {
                                 continue;
                             }
@@ -328,6 +355,7 @@ fn m12_export_seatings_property_seed_in_group() {
         }
     }
     assert!(cases >= 100, "{cases} cases with an undecided group");
+    assert!(refused > 0, "no fingerprint refusal was reached");
 }
 
 #[test]
@@ -343,7 +371,12 @@ fn m12_export_try_seatings_seed_in_group_emitted() {
     let owner_b = fx.owners[1].clone();
     let b = fx.plate_of(1, &owner_b, false, None);
     let c = fx.plate_of(1, &other(2, "e46-foreign"), false, None);
-    let whole = run(&fx, Some(&seeds_of(&[&owner_a, &owner_b])), &[], &[]);
+    let whole = run(
+        &fx,
+        Some(&seeds_of(&[&owner_a, &owner_b])),
+        &[],
+        &["--accept-unconfirmed-seeds"],
+    );
     code(&whole, 0);
     let want: BTreeSet<String> = member_descs(&whole).iter().map(|d| scripts(d)).collect();
     assert!(!want.is_empty(), "{}", all(&whole));
@@ -351,9 +384,10 @@ fn m12_export_try_seatings_seed_in_group_emitted() {
         &fx,
         Some(&seeds_of(&[&owner_a])),
         &[b, c],
-        &["--try-seatings"],
+        &["--try-seatings", "--accept-unconfirmed-seeds"],
     );
     code(&o, 0);
+    has(&o, W6);
     let text = out(&o);
     let counts = count_line(&text);
     assert_eq!(counts.len(), 1, "{text}");
@@ -391,3 +425,6 @@ fn m12_export_try_seatings_decided_unlabelled() {
     assert!(labels(&text).is_empty(), "{text}");
     assert!(!text.contains("  stem: "), "{text}");
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

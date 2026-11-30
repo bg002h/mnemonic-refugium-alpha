@@ -142,7 +142,7 @@ fn pr37_verify_seat_lines_unagreed_line_names_each_seed() {
         has(
             &v,
             &format!(
-                "seat @2: seed {n} derives another xpub: a wrong seed or passphrase (`verify` takes no passphrase: if your seed has one, compare the xpub your signer shows at the line's origin path with the line), a line copied wrong, or the card's key at this seat is not seed {n}'s (the card is wrong: deposit nothing to it)"
+                "seat @2: seed {n} derives another xpub: a wrong seed or passphrase (check the seed words and its passphrase (no passphrase was given)), a line copied wrong, or the card's key at this seat is not seed {n}'s (the card is wrong: deposit nothing to it)"
             ),
         );
     }

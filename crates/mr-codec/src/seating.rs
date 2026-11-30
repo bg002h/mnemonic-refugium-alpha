@@ -1886,12 +1886,23 @@ impl Seating {
     /// ([`crate::render::no_seat_check_line`]), or, in `export`, some seat
     /// is undecided, whose key a seating places (review r233 I-3).
     pub fn no_seat_check_line(&self) -> Option<String> {
+        self.no_seat_check_line_but(&BTreeSet::new())
+    }
+
+    /// [`Seating::no_seat_check_line`] when `confirmed` seats (candidates a
+    /// `--seat-check` value confirms in `export`, spec §18 item 6) count as
+    /// decided.
+    pub fn no_seat_check_line_but(&self, confirmed: &BTreeSet<u8>) -> Option<String> {
         let keyless = self.keyless();
         if !keyless.is_empty() {
             return Some(crate::render::no_seat_check_line(&keyless));
         }
         let undecided: Vec<String> = (0..self.seats.len() as u8)
-            .filter(|i| self.seats[usize::from(*i)].is_none() && !self.unused.contains(i))
+            .filter(|i| {
+                self.seats[usize::from(*i)].is_none()
+                    && !self.unused.contains(i)
+                    && !confirmed.contains(i)
+            })
             .map(|i| format!("@{i}"))
             .collect();
         match undecided.as_slice() {
@@ -1927,6 +1938,44 @@ pub fn seat_checks_in(
 ) -> Option<Vec<String>> {
     let keys: Vec<Option<Xpub>> = seats.iter().map(|f| f.as_ref().map(|f| f.xpub)).collect();
     crate::render::seat_checks_used(set_id, &keys, unused)
+}
+
+/// The warning of a run that goes on with seeds nothing on the card confirms
+/// (spec §5c "Nothing on the card checks a seed"): `spend` is `member
+/// --for-spend`'s and `export`'s wording of the harm. `with_passphrase` holds
+/// the input positions of the seeds item 1 gave a passphrase, in ascending
+/// order: the `mr verify` command carries `--passphrase-stdin <n>` for each
+/// and its gloss names them (spec §18 item 7 (i)).
+pub fn unconfirmed_seeds_warning(
+    spend: bool,
+    network: Network,
+    with_passphrase: &[usize],
+) -> String {
+    let harm = if spend {
+        "a wrong seed or passphrase gives descriptors that find nothing"
+    } else {
+        "a wrong passphrase gives a valid address you cannot spend from"
+    };
+    let mut flags = String::new();
+    for n in with_passphrase {
+        flags.push_str(&format!(" --passphrase-stdin {n}"));
+    }
+    let gloss = if with_passphrase.is_empty() {
+        String::new()
+    } else {
+        let names: Vec<String> = with_passphrase
+            .iter()
+            .map(|n| format!("seed {n}"))
+            .collect();
+        format!(
+            "; then, after the empty line that ends the seeds, the passphrase of {}, one line each, in that order",
+            names.join(" and of ")
+        )
+    };
+    format!(
+        "nothing on this card checks these seeds: {harm}; check with `mr verify {} --network {network} --seeds -{flags} --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS{gloss}), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each",
+        crate::guard::CARD_PLACEHOLDER
+    )
 }
 
 /// ", sc:\<x\>" for seat `i`, or nothing when no seat check is computed.
@@ -2625,6 +2674,28 @@ impl<'c, 'i> Seater<'c, 'i> {
 
     fn pos(&self, si: usize) -> usize {
         self.seeds[si].position()
+    }
+
+    /// The input positions of the seeds item 1 gave a passphrase, ascending
+    /// (spec §18 item 7 (i)).
+    fn passphrase_positions(&self) -> Vec<usize> {
+        let mut v: Vec<usize> = self
+            .seeds
+            .iter()
+            .filter(|s| s.has_passphrase())
+            .map(|s| s.position())
+            .collect();
+        v.sort_unstable();
+        v
+    }
+
+    /// Whether the seed at position `n` was given a passphrase (the
+    /// "a passphrase was given" clause of the read verbs' refusals, spec §18
+    /// item 4).
+    fn seed_given_passphrase(&self, n: usize) -> bool {
+        self.seeds
+            .iter()
+            .any(|s| s.position() == n && s.has_passphrase())
     }
 
     fn fp(&self, si: usize) -> Fingerprint {
@@ -3590,6 +3661,7 @@ impl<'c, 'i> Seater<'c, 'i> {
                         kind: key.kind(),
                         plate: key.position,
                         no_passphrase: self.takes_no_passphrase(),
+                        given: self.seed_given_passphrase(n),
                         same_fp,
                         fp_differs,
                     });
@@ -3634,6 +3706,7 @@ impl<'c, 'i> Seater<'c, 'i> {
                             kind: key.kind(),
                             plate: key.position,
                             no_passphrase: self.takes_no_passphrase(),
+                            given: self.seed_given_passphrase(n),
                             same_fp: None,
                             fp_differs: None,
                         });
@@ -4113,8 +4186,17 @@ impl<'c, 'i> Seater<'c, 'i> {
             if cands.is_empty() {
                 continue;
             }
+            // `export` refuses as the other verbs do at the first seat of
+            // the letter whose declared fingerprint is not `00000000` (spec
+            // §18 item 5); only the `00000000` seats (and a seat declaring
+            // none) keep their candidates.
+            let declared =
+                |i: usize| self.seat_fp[i].is_some_and(|f| f != Fingerprint::from([0u8; 4]));
             if self.verb != SeatVerb::Export {
                 return Err(self.no_fingerprint_seed(seats[0], l)?);
+            }
+            if let Some(&i) = seats.iter().find(|&&i| declared(i)) {
+                return Err(self.no_fingerprint_seed(i, l)?);
             }
             let classes: BTreeSet<Option<Fingerprint>> =
                 seats.iter().map(|&i| self.seat_fp[i]).collect();
@@ -4132,49 +4214,20 @@ impl<'c, 'i> Seater<'c, 'i> {
                     });
                 }
                 self.out.candidates.insert(i as u8, cs);
-                // A wrong seed or a wrong passphrase looks the same here
-                // (errata E52 R2-20, after E50's read-verb wording): each
-                // candidate's fingerprint beside the card's.
-                let theirs: Vec<String> = cands.iter().map(|&si| self.fp(si).to_string()).collect();
                 let card_fp = self.seat_fp[i].map(|f| f.to_string()).unwrap_or_default();
                 let zero_fp = card_fp == "00000000";
-                let tail = if card_fp.is_empty() {
-                    String::new()
-                } else if zero_fp {
+                let tail = if zero_fp {
                     // 00000000 is no seed's fingerprint but the absence of
                     // one: nothing here disproves the seed (errata E53 nit,
                     // journey J7 N-1).
                     ": the card's fingerprint for this seat is 00000000, which only says none is known, so nothing here disproves the seed (the key it gives did not match)".to_owned()
-                } else if list.len() == 1 {
-                    format!(
-                        ": seed {} has fp {}, not the card's {card_fp}: a wrong seed or a wrong passphrase? (`export` takes no passphrase): if the seed has one, leave it out and give seat @{i}'s mk1 plate with `--keys`",
-                        list[0], theirs[0]
-                    )
                 } else {
-                    format!(
-                        ": seeds {} have fps {}, not the card's {card_fp}: a wrong seed or a wrong passphrase? (`export` takes no passphrase): if a seed has one, leave it out and give seat @{i}'s mk1 plate with `--keys`",
-                        list.join(", "),
-                        theirs.join(", ")
-                    )
+                    String::new()
                 };
                 if zero_fp {
                     self.out.candidate_notes.push(format!(
                         "candidate: seat @{i}, letter {}: the card's fingerprint for this seat is 00000000 (none is known), so no given seed is disproved by it",
                         letter_char(l)
-                    ));
-                } else if !card_fp.is_empty() {
-                    let fps: Vec<String> = cands
-                        .iter()
-                        .map(|&si| format!("{} (fp {})", self.pos(si), self.fp(si)))
-                        .collect();
-                    self.out.candidate_notes.push(format!(
-                        "candidate: seat @{i}, letter {}: {} there, not the card's {card_fp}: a wrong seed or a wrong passphrase? (`export` takes no passphrase): if a seed has one, leave it out and give seat @{i}'s mk1 plate with `--keys`",
-                        letter_char(l),
-                        if fps.len() == 1 {
-                            format!("seed {} is tried", fps[0])
-                        } else {
-                            format!("seeds {} are tried", fps.join(", "))
-                        }
                     ));
                 }
                 self.out.warnings.push(format!(
@@ -4426,6 +4479,7 @@ impl<'c, 'i> Seater<'c, 'i> {
             seed_fp: given.map(|si| self.fp(si).to_string()).unwrap_or_default(),
             card_fp: self.seat_fp[i].map(|f| f.to_string()).unwrap_or_default(),
             no_passphrase: self.takes_no_passphrase(),
+            given: given.is_some_and(|si| self.seeds[si].has_passphrase()),
             mint,
             language: given
                 .map(|si| self.seeds[si].language())
@@ -4753,28 +4807,30 @@ impl<'c, 'i> Seater<'c, 'i> {
     }
 
     /// The clause a seed that disagrees with the plate filling its seat
-    /// gets where the seed would sign: `member --for-spend`, and `export`,
-    /// which takes no passphrase (errata E56 "Nits batch B"; journey J7
-    /// N-2).
+    /// gets where the seed would sign: `member --for-spend`, and `export`
+    /// (errata E56 "Nits batch B"; journey J7 N-2; spec section 18 item 7
+    /// (e): `export` takes the passphrase flags, so it has `member`'s text).
     fn signs_nothing(&self, n: usize) -> String {
         match self.verb {
-            SeatVerb::ForSpend => {
+            SeatVerb::ForSpend | SeatVerb::Export => {
                 format!("; seed {n} signs nothing here: a wrong seed or a wrong passphrase?")
             }
-            SeatVerb::Export => format!(
-                "; seed {n} signs nothing here: a wrong seed or a wrong passphrase? (`export` takes no passphrase: leave such a seed out)"
-            ),
             _ => String::new(),
         }
     }
 
-    /// `verify`, `member` and `address` (and `member --for-spend`), which
-    /// take no passphrase yet (FOLLOWUP `mr-m11-passphrase-prompt`): their
-    /// refusals of a seed say so (errata E52 R2-7).
+    /// `verify`, `export`, `member` and `address` (and `member
+    /// --for-spend`), whose refusals of a seed end in the clause that names
+    /// the seed words and its passphrase (spec §18 item 4; errata E52 R2-7,
+    /// E107).
     fn takes_no_passphrase(&self) -> bool {
         matches!(
             self.verb,
-            SeatVerb::Verify | SeatVerb::Member | SeatVerb::Address | SeatVerb::ForSpend
+            SeatVerb::Verify
+                | SeatVerb::Export
+                | SeatVerb::Member
+                | SeatVerb::Address
+                | SeatVerb::ForSpend
         )
     }
 
@@ -4834,6 +4890,7 @@ impl<'c, 'i> Seater<'c, 'i> {
                             kind: r.kind(),
                             plate: pos,
                             no_passphrase: self.takes_no_passphrase(),
+                            given: self.seed_given_passphrase(n),
                             same_fp: Some((fp.to_string(), plates::show_path(&self.paths[i]))),
                             fp_differs: None,
                         });
@@ -5084,15 +5141,10 @@ impl<'c, 'i> Seater<'c, 'i> {
                         seats: unconfirmed.join(", "),
                     });
                 }
-                let harm = if spend {
-                    "a wrong seed or passphrase gives descriptors that find nothing"
-                } else {
-                    "a wrong passphrase gives a valid address you cannot spend from"
-                };
-                self.out.warnings.push(format!(
-                    "nothing on this card checks these seeds: {harm}; check with `mr verify {} --network {} --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each",
-                    crate::guard::CARD_PLACEHOLDER,
-                    self.card.network
+                self.out.warnings.push(unconfirmed_seeds_warning(
+                    spend,
+                    self.card.network,
+                    &self.passphrase_positions(),
                 ));
             }
         }
@@ -5191,6 +5243,7 @@ impl<'c, 'i> Seater<'c, 'i> {
                     seed: n,
                     letter: letter_char(l),
                     fingerprint: f,
+                    given: self.seed_given_passphrase(n),
                     child: format!("{}/{}", h.length.words(), h.index),
                 };
                 if self.hands_out() {
@@ -5232,6 +5285,7 @@ impl<'c, 'i> Seater<'c, 'i> {
                             letter: letter_char(l),
                             fingerprint: f,
                             sibling: true,
+                            given: self.seed_given_passphrase(n),
                             seat: None,
                         });
                     }
@@ -5741,6 +5795,7 @@ pub fn create_letters(seats: &[CreateSeat], inputs: &LetterInputs) -> Result<Cre
                         letter: letter_char(s.letter()),
                         fingerprint: s.master_fingerprint().to_string(),
                         sibling: false,
+                        given: false,
                         seat: Some(seats[i].typed),
                     });
                 }
@@ -5864,6 +5919,7 @@ pub fn create_letters(seats: &[CreateSeat], inputs: &LetterInputs) -> Result<Cre
                 letter: letter_char(s.letter()),
                 fingerprint: s.master_fingerprint().to_string(),
                 sibling: false,
+                given: false,
                 seat: None,
             });
         }

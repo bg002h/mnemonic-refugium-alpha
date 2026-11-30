@@ -158,7 +158,9 @@ pub(super) fn known<T>(fact: &PlanFact<T>) -> Option<&T> {
     }
 }
 
-/// Incremental build only: downstream result helpers have not yet been implemented.
+/// Placeholder for the holder facts that `normalize` and `paths` set before
+/// `holders::populate` runs. `analyze` always runs it, and it overwrites every
+/// refuge's `seats`, `alone`, `needs` and `creator`, so this text reaches no result.
 pub(super) fn pending<T>(mut issues: Problems, at: Location) -> PlanFact<T> {
     if issues.is_empty() {
         issues.unavailable(

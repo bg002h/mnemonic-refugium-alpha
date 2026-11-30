@@ -20,6 +20,29 @@
 - `mr export` prints a `--next` member target the row check refuses on an addendum with shape 0's keys at the
   card seats its mapping names; it put card seat j's key at shape 0's `@j` (another seed's key in the printed
   descriptors), or refused for want of a parent seat the addendum does not use.
+- A time lock equal to `--time` is not reached: Core's `IsFinalTx` (BIP 113) cannot mine it in the next block. A
+  height lock at or below `--height` is reached, as before; a time lock now only below `--time`. `member
+  --for-spend`, the openings, the refuges' `<when>`, `lost-or-stolen`'s e_s and the typed plan's `reached` read
+  it so: a holder was told "open now" one block early. The opening of the thief's keys still counts it reached, so the
+  `lost-or-stolen` verdict stays urgent at that boundary. No flag, text or exit code changes (erratum E102).
+- `mr create --root-record` checks a root-made seat of an excluded letter (a co-signer's or executor's letter, or a
+  letter no role lists) against the hand-back's record, as any other seat: a key the root's child does not derive is
+  refused with the existing ST-RR-06 refusal, exit 1, and no card. It minted the card at exit 0, its kits saying the
+  root made that seat. A `--seeds` seed's letter stays left out: the `--seeds` checks hold its key to the seed.
+- `mr create` prints "seed <L> is in two kits: each copy is a theft target" for every seed two or more roles list, once per
+  seed, with `B` and `B#<fp>` on an unshared letter read as one seed (spec §5c); it missed a seed one role lists
+  bare and another by its fingerprint. The kit notes' extra-plate verify line leaves out the plate's own seed however
+  the list spells it, and a role that lists one seed twice (`B,B#<fp>`) is refused: "`<item>` is listed twice".
+- mr-codec: `api::record_plates` refuses a record that satisfies no seat at its path (spec §4), and a record bound
+  `@i=` to a seat it does not satisfy or that the card does not have (code 1, no plate for any key); it minted a
+  plate with the record's own fingerprint. No `mr` text changes.
+- `mr-sitting` (no changelog of its own; listed here) gains `kit-write --kit FILE` (writes the kit payload plan
+  mr-gui saved to the SeedHammer), `kit-wipe` (overwrites the SeedHammer's kit payload with random bytes) and
+  `erase-sealed` (erases a sitting's sealed payload); each needs the SeedHammer in BOOTSEL mode and picotool on
+  `PATH`. The sitting gains a Steel plates step that runs picotool, `practice` serves the SeedHammer emulator page
+  (README "Install / update"), and `glossary` gains a 22nd entry, `bootsel`. Ctrl-C, SIGTERM or SIGHUP during the
+  three kit commands no longer leaves `refugium-device-<pid>.bin` behind; a signal before picotool's first device
+  step stops the command with the new text ST-KIT-14, exit 1.
 
 ## mr [0.1.0-alpha.2] — 2026-11-22
 

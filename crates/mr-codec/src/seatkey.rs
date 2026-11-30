@@ -429,12 +429,16 @@ pub fn check(lines: &[SeatKeyLine], set: &SeedSet, network: Network) -> Result<V
             });
         }
         if let Some(fp) = l.fingerprint.filter(|f| *f != zero) {
+            // Item 7 (f): "a passphrase was given" when item 1 gave one to a
+            // given seed of the line's letter.
+            let given = cands.iter().any(|&k| set.seeds[k].has_passphrase());
             cands.retain(|&k| set.seeds[k].master_fingerprint() == fp);
             if cands.is_empty() {
                 return Err(Error::SeatLineFingerprint {
                     seat: l.seat,
                     letter: letter_char(l.letter),
                     fingerprint: fp.to_string(),
+                    given,
                 });
             }
         }
@@ -462,6 +466,10 @@ pub fn check(lines: &[SeatKeyLine], set: &SeedSet, network: Network) -> Result<V
             return Err(Error::SeatLineXpub {
                 seat: l.seat,
                 seeds: cands.iter().map(|&k| set.seeds[k].position()).collect(),
+                given: cands
+                    .iter()
+                    .map(|&k| set.seeds[k].has_passphrase())
+                    .collect(),
             });
         }
     }

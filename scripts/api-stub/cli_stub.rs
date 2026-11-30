@@ -99,7 +99,7 @@ impl crate::verify::VerifyArgs {
     /// B1-2: moves every field into a `VerifyRequest` (the secrets moved, never copied),
     /// leaving this empty.
     pub fn take_request(&mut self) -> VerifyRequest {
-        let crate::verify::VerifyArgs { card, seat_lines, set_id, digest, against, keys, seeds, seat_checks, chain, hot_record, hot_key, hot_parent_passphrase, passphrase, hot_parent_fp, sibling, sibling_keys, bundle_card, retire_child, compromised, first_hot_child, hot_on, card_order, key_owner } = self;
+        let crate::verify::VerifyArgs { card, seat_lines, set_id, digest, against, keys, seeds, passphrase_stdin: _, passphrase_file: _, passphrase_flag, seat_checks, chain, hot_record, hot_key, hot_parent_passphrase, passphrase, hot_parent_fp, sibling, sibling_keys, bundle_card, retire_child, compromised, first_hot_child, hot_on, card_order, key_owner } = self;
         VerifyRequest {
             card: take(card),
             seat_lines: take(seat_lines),
@@ -108,6 +108,7 @@ impl crate::verify::VerifyArgs {
             against: take(against),
             keys: keys.take_request(),
             seeds: seeds.take_request(),
+            passphrase_flag: take(passphrase_flag),
             seat_checks: seat_checks.take_request(),
             chain: chain.take_request(),
             hot_record: take(hot_record),
@@ -132,12 +133,14 @@ impl crate::export::ExportArgs {
     /// B1-2: moves every field into a `ExportRequest` (the secrets moved, never copied),
     /// leaving this empty.
     pub fn take_request(&mut self) -> ExportRequest {
-        let crate::export::ExportArgs { card, more, keys, seeds, height, time, horizon, epochs, exhaustive, next, history, child, try_seatings, heir_file, no_child_discovery, seat_checks } = self;
+        let crate::export::ExportArgs { card, more, keys, seeds, passphrase_stdin: _, passphrase_file: _, passphrase, passphrase_flag, height, time, horizon, epochs, exhaustive, next, history, child, try_seatings, heir_file, no_child_discovery, accept_unconfirmed_seeds, seat_checks } = self;
         ExportRequest {
             card: take(card),
             more: take(more),
             keys: keys.take_request(),
             seeds: seeds.take_request(),
+            passphrase: take(passphrase),
+            passphrase_flag: take(passphrase_flag),
             height: take(height),
             time: take(time),
             horizon: take(horizon),
@@ -150,6 +153,7 @@ impl crate::export::ExportArgs {
             try_seatings: take(try_seatings),
             heir_file: take(heir_file),
             no_child_discovery: take(no_child_discovery),
+            accept_unconfirmed_seeds: take(accept_unconfirmed_seeds),
             seat_checks: seat_checks.take_request(),
         }
     }
@@ -159,7 +163,7 @@ impl crate::address::AddressArgs {
     /// B1-2: moves every field into a `AddressRequest` (the secrets moved, never copied),
     /// leaving this empty.
     pub fn take_request(&mut self) -> AddressRequest {
-        let crate::address::AddressArgs { card, epoch, slot, shape, index, keys, seeds, tip, change, guards, accept_stub_mismatch, accept_unconfirmed_seeds, seat_checks, min_deposit, compromised, chain, kits_updated } = self;
+        let crate::address::AddressArgs { card, epoch, slot, shape, index, keys, seeds, passphrase_stdin: _, passphrase_file: _, passphrase, passphrase_flag, tip, change, guards, accept_stub_mismatch, accept_unconfirmed_seeds, seat_checks, min_deposit, compromised, chain, kits_updated } = self;
         AddressRequest {
             card: take(card),
             epoch: take(epoch),
@@ -168,6 +172,8 @@ impl crate::address::AddressArgs {
             index: take(index),
             keys: keys.take_request(),
             seeds: seeds.take_request(),
+            passphrase: take(passphrase),
+            passphrase_flag: take(passphrase_flag),
             tip: tip.take_request(),
             change: take(change),
             guards: guards.take_request(),

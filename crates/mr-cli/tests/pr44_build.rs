@@ -531,9 +531,11 @@ fn pr44_export_per_seating_missing_head() {
             &p[1],
             "--next",
             "0:1/1",
+            "--accept-unconfirmed-seeds",
         ],
     );
     code(&o, 0);
+    has(&o, W6);
     let lines = out_lines(&o);
     // Heads are matched by their seating tag, not by seating number: the
     // seating order is not the rule (PR 44 Minors re-check, Nit 3).
@@ -849,3 +851,6 @@ fn pr44_keys_file_stripped_refusal_file_form() {
     );
     lacks(&o, "shell");
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

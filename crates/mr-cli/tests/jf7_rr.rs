@@ -611,7 +611,7 @@ fn jf7_rr_b_n1_missing_hot_seat_names_no_other_verb() {
     code(&o, 1);
     let t = text(&o);
     assert!(
-        t.contains("or its parent seed, if it has no passphrase (`mr` takes none here)"),
+        t.contains("or its parent seed (with `--passphrase-stdin N` if it has a passphrase)"),
         "{t}"
     );
     assert!(!t.contains("`member` takes none"), "{t}");

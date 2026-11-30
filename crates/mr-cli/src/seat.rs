@@ -33,6 +33,13 @@ pub struct SeedArgs {
     // E92) the lines arrive joined by commas in one value, so no break is seen.
     #[arg(long, num_args = 1.., value_name = "-")]
     pub seeds: Vec<String>,
+    /// A file of seeds only you can read (mode 600): one seed per line (its
+    /// words, or its ms1 plate), as typed at the `--seeds -` prompt; repeat
+    /// for each file, in seed order.
+    // Errata E106: read by `common::read_seeds_files` into `seeds` before
+    // the run, then emptied; the library never sees a path.
+    #[arg(long, value_name = "file", conflicts_with = "seeds")]
+    pub seeds_file: Vec<std::path::PathBuf>,
     /// The wordlist of seed n: `<n>=<lang>` (english, japanese, korean,
     /// spanish, chinese-simplified, chinese-traditional, french, italian,
     /// czech, portuguese).
@@ -49,6 +56,7 @@ impl crate::seat::SeedArgs {
     pub fn take_request(&mut self) -> SeedRequest {
         let crate::seat::SeedArgs {
             seeds,
+            seeds_file: _,
             seed_language,
             accept_seed_language,
         } = self;
@@ -83,6 +91,10 @@ impl std::fmt::Debug for SeedArgs {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("SeedArgs")
             .field("seeds", &format_args!("[{} seeds]", self.seeds.len()))
+            .field(
+                "seeds_file",
+                &format_args!("[{} files]", self.seeds_file.len()),
+            )
             .field("seed_language", &self.seed_language)
             .field("accept_seed_language", &self.accept_seed_language)
             .finish()

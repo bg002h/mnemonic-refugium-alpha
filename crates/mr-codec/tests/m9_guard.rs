@@ -807,7 +807,7 @@ fn unengraved(extra: Vec<char>, replaces: bool) -> Unengraved {
 fn m9_guard_unrecoverable_line_keys() {
     let want = "this set is unrecoverable until this card is engraved and `mr verify MR1_CARD \
                 --network testnet --set-id a1b2c3d4 --seeds - --keys \
-                \"KEY_1\" \"KEY_2\"` (at its seeds prompt, SEEDS_YOU_HOLD) passes, MR1_CARD being this card's strings, SEEDS_YOU_HOLD every seed your role lists that has no passphrase of its own, one seed per line (a seed with its own passphrase is given by its seat's record or plate in `--keys`), and KEY_1, KEY_2 and so on the record or plate of each seat, one quoted value each";
+                \"KEY_1\" \"KEY_2\"` (at its seeds prompt, SEEDS_YOU_HOLD) passes, MR1_CARD being this card's strings, SEEDS_YOU_HOLD every seed your role lists, one seed per line (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds), and KEY_1, KEY_2 and so on the record or plate of each seat, one quoted value each";
     for (extra, replaces) in [(vec![], false), (vec!['B', 'C'], true)] {
         let lines = guard::unengraved_lines(&unengraved(extra, replaces));
         assert_eq!(
@@ -828,7 +828,7 @@ fn m9_guard_unengraved_text() {
             "set id a1b2c3d4".to_owned(),
             "this set is unrecoverable until this card is engraved and `mr verify MR1_CARD \
              --network testnet --set-id a1b2c3d4 --seeds - --keys \
-             \"KEY_1\" \"KEY_2\"` (at its seeds prompt, SEEDS_YOU_HOLD) passes, MR1_CARD being this card's strings, SEEDS_YOU_HOLD every seed your role lists that has no passphrase of its own, one seed per line (a seed with its own passphrase is given by its seat's record or plate in `--keys`), and KEY_1, KEY_2 and so on the record or plate of each seat, one quoted value each"
+             \"KEY_1\" \"KEY_2\"` (at its seeds prompt, SEEDS_YOU_HOLD) passes, MR1_CARD being this card's strings, SEEDS_YOU_HOLD every seed your role lists, one seed per line (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds), and KEY_1, KEY_2 and so on the record or plate of each seat, one quoted value each"
                 .to_owned(),
             // Spec PR 31 (§6, owner 2026-10-04): co-signers and open heirs.
             "each co-signer, and each heir whose card is open, runs `mr verify MR1_CARD --network testnet --seeds - --keys \
@@ -4694,6 +4694,11 @@ fn every_error() -> Vec<Error> {
             letter: 'A',
             count: Q,
         },
+        Error::PassphraseLetterFlag {
+            flag: "--passphrase-file",
+            letter: 'A',
+            count: Q,
+        },
         Error::PassphraseTwice(3),
         Error::Word1NotInList {
             j: 3,
@@ -5037,6 +5042,7 @@ fn every_error() -> Vec<Error> {
             reason: s("bad"),
         },
         Error::SeatNoFingerprintSeed {
+            given: false,
             seat: 3,
             letter: 'A',
             seed: 0,
@@ -5047,6 +5053,7 @@ fn every_error() -> Vec<Error> {
             language: String::new(),
         },
         Error::SeatNoFingerprintSeed {
+            given: false,
             seat: 3,
             letter: 'A',
             seed: 2,
@@ -5057,6 +5064,9 @@ fn every_error() -> Vec<Error> {
                 "`mk encode --xpub tpubD --origin-fingerprint deadbeef --origin-path \"m/270028'/1'/3'\" --policy-id-stub abcd0123`",
             ),
             language: s("Spanish"),
+        },
+        Error::ExportSeatsUnconfirmed {
+            seats: s("@1, @2"),
         },
         Error::SeatZeroFingerprint {
             seat: 3,
@@ -5146,6 +5156,7 @@ fn every_error() -> Vec<Error> {
             seed_letter: 'B',
         },
         Error::SeedPlateDisagree {
+            given: false,
             seat: 3,
             seed: 1,
             kind: "record",
@@ -5155,6 +5166,7 @@ fn every_error() -> Vec<Error> {
             fp_differs: None,
         },
         Error::SeedPlateDisagree {
+            given: false,
             seat: 3,
             seed: 1,
             kind: "plate",
@@ -5164,6 +5176,7 @@ fn every_error() -> Vec<Error> {
             fp_differs: None,
         },
         Error::SeedPlateDisagree {
+            given: false,
             seat: 3,
             seed: 1,
             kind: "plate",
@@ -5173,6 +5186,7 @@ fn every_error() -> Vec<Error> {
             fp_differs: Some(Box::new((s("cafebabe"), s("deadbeef"), s("deadbeef")))),
         },
         Error::SeedPlateDisagree {
+            given: false,
             seat: 3,
             seed: 1,
             kind: "record",
@@ -5182,6 +5196,7 @@ fn every_error() -> Vec<Error> {
             fp_differs: None,
         },
         Error::SeedNotHotParent {
+            given: false,
             seed: 12,
             letter: 'A',
             fingerprint: s("deadbeef"),
@@ -5190,6 +5205,7 @@ fn every_error() -> Vec<Error> {
         Error::NoSeedChecked,
         Error::SeedEmpty(2),
         Error::SeedFillsNoSeat {
+            given: false,
             seed: 12,
             letter: 'D',
             fingerprint: s("deadbeef"),
@@ -5224,6 +5240,7 @@ fn every_error() -> Vec<Error> {
             derives: Some(1),
         },
         Error::SeedFillsNoSeat {
+            given: false,
             seed: 12,
             letter: 'D',
             fingerprint: s("deadbeef"),
@@ -5231,6 +5248,7 @@ fn every_error() -> Vec<Error> {
             seat: None,
         },
         Error::SeedFillsNoSeat {
+            given: false,
             seed: 12,
             letter: 'D',
             fingerprint: s("deadbeef"),
@@ -5327,10 +5345,12 @@ fn every_error() -> Vec<Error> {
             seat: 2,
             letter: 'C',
             fingerprint: s("0a1b2c3d"),
+            given: false,
         },
         Error::SeatLineXpub {
             seat: 2,
             seeds: vec![1, 3],
+            given: vec![false, false],
         },
         Error::SeatLineNetwork {
             seat: 2,

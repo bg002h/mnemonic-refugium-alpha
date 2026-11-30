@@ -1369,8 +1369,10 @@ fn fi_shapes_export_stem_per_shape() {
         .collect();
     let mut rest = s(&["--epochs", "0..0", "--no-child-discovery", "--seeds"]);
     rest.push(words.join(","));
+    rest.push("--accept-unconfirmed-seeds".to_owned());
     let o = verb("export", None, &card, &rest);
     code(&o, 0);
+    has(&o, W6);
     let text = out(&o);
     assert!(text.contains("seating 2 of 2"), "{text}");
     let stems: Vec<&str> = text
@@ -1721,3 +1723,6 @@ fn api_member_policy_shape_one_matches_cli() {
         assert!(text.lines().any(|l| l == line), "{line}\n{text}");
     }
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

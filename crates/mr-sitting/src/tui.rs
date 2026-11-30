@@ -1144,6 +1144,10 @@ impl<P: Port> Ui for Tui<P> {
     }
 
     fn say_final(&mut self, text: &str) {
+        // A valve report not yet shown is printed first, never lost.
+        if let Some(t) = crate::valve::take_report() {
+            self.finals.push(t);
+        }
         self.finals.push(text.to_owned());
     }
 
@@ -1377,5 +1381,41 @@ mod signal_stop_tests {
         );
         // SAFETY: the write end is ours and unused.
         unsafe { libc::close(fds[1]) };
+    }
+}
+
+#[cfg(test)]
+mod final_report_tests {
+    use super::*;
+    use std::sync::{Arc, Mutex};
+
+    struct Keep(Arc<Mutex<Vec<String>>>);
+    impl Port for Keep {
+        fn size(&mut self) -> (u16, u16) {
+            (80, 24)
+        }
+        fn write(&mut self, _frame: &Zeroizing<String>) {}
+        fn event(&mut self) -> Event {
+            Event::Eof
+        }
+        fn leave(&mut self, finals: Vec<String>) {
+            *self.0.lock().expect("lock") = finals;
+        }
+    }
+
+    /// FOLLOWUPS r4-memlock-valve-report-lost: a valve report not yet shown
+    /// is not lost when the only text left is a final status line; it is
+    /// printed on leaving the TUI, before that line.
+    #[test]
+    fn ms_hard_valve_report_final_line() {
+        let got = Arc::new(Mutex::new(Vec::new()));
+        let mut t = Tui::with_port(Keep(Arc::clone(&got)), true);
+        crate::valve::fire_for_test(12);
+        t.say_final("the stop text");
+        drop(t);
+        let f = got.lock().expect("lock").clone();
+        assert_eq!(f.len(), 2, "{f:?}");
+        assert!(f[0].contains("lock its memory in RAM"), "{f:?}");
+        assert_eq!(f[1], "the stop text");
     }
 }

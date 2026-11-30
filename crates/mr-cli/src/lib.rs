@@ -21,6 +21,7 @@ pub mod lost_or_stolen;
 pub mod member;
 pub mod noecho;
 pub mod out;
+pub mod passphrase;
 pub mod procedure;
 pub mod repair;
 pub mod request;
@@ -238,6 +239,9 @@ pub fn parse_cli(args: &[String]) -> Result<Cli, clap::Error> {
         sm.ids().any(|i| i.as_str() == "min_lead")
             && sm.value_source("min_lead") == Some(ValueSource::CommandLine)
     }));
+    if let Some((_, sm)) = m.subcommand() {
+        passphrase::note_order(sm);
+    }
     let mut cli = Cli::from_arg_matches(&m)?;
     if let (Command::Create(a), Some(sm)) = (&mut cli.command, m.subcommand_matches("create")) {
         a.record_order(sm);
@@ -432,6 +436,7 @@ fn m11_fold_seed_args_debug_redacted() {
     let words = mr_codec::corpus_m10a::test_words(0, "m11");
     let a = seat::SeedArgs {
         seeds: vec![words.clone(), mr_codec::corpus_m10a::test_words(1, "m11")],
+        seeds_file: Vec::new(),
         seed_language: Vec::new(),
         accept_seed_language: Vec::new(),
     };
@@ -448,6 +453,7 @@ fn m11_fold_report_debug_redacted() {
     let words = mr_codec::corpus_m10a::test_words(0, "m11");
     let a = seat::SeedArgs {
         seeds: vec![words.clone()],
+        seeds_file: Vec::new(),
         seed_language: Vec::new(),
         accept_seed_language: Vec::new(),
     };
@@ -1067,34 +1073,96 @@ fn pr48_export_written_form_note_tagged_per_card() {
 }
 
 /// Errata E92: every argv refusal of `--seeds` and `--passphrase` first,
-/// then the seeds of `--seeds -` on stdin, before every other question.
+/// then the seeds of `--seeds -` on stdin, before every other question;
+/// errata E106: at the same turn, the seeds of `--seeds-file` from their
+/// files instead.
 fn seeds_from_stdin(c: &mut Command) -> Result<(), Failure> {
-    // A run whose own argv refusal follows (`verify --passphrase`,
-    // `create --root` other than `-`, a `root…` passphrase) asks nothing.
+    // The read verbs' passphrase flags (spec §18 item 2): their syntax and
+    // the missing `--seeds` are refused before any question.
+    let mut plan = passphrase::Plan::default();
+    // A run whose own argv refusal follows (`create --root` other than `-`,
+    // a `root…` passphrase) asks nothing.
     let (seeds, left) = match c {
         Command::Create(a) => {
             common::seeds_check(&a.seeds.seeds)?;
             let keys = common::passphrase_keys(&a.passphrase, true)?;
             let left = keys.iter().any(Option::is_none) || a.root.iter().any(|v| v != "-");
-            (&mut a.seeds.seeds, left)
+            (&mut a.seeds, left)
         }
         Command::Upgrade(a) => {
             common::seeds_check(&a.seeds.seeds)?;
             common::passphrase_keys(&a.passphrase, false)?;
-            (&mut a.seeds.seeds, false)
+            (&mut a.seeds, false)
         }
         Command::Verify(a) => {
-            let left = !a.passphrase.is_empty();
-            (&mut a.seeds.seeds, left)
+            common::seeds_check(&a.seeds.seeds)?;
+            // `verify --passphrase` is refused (exit 2), as it always was.
+            if !a.passphrase.is_empty() {
+                // `--passphrase` requires `--hot-record` (clap), whose value
+                // parsed already: its letter names the seed's flags.
+                let l = a
+                    .hot_record
+                    .as_deref()
+                    .and_then(|r| mr_codec::hotrecord::split_value(r, false).ok())
+                    .map_or('A', |(c, _)| char::from(b'A' + c.parent));
+                return Err(verify::passphrase_refused(l));
+            }
+            plan = passphrase::Plan::check(
+                &a.passphrase_stdin,
+                &a.passphrase_file,
+                !a.seeds.seeds.is_empty() || !a.seeds.seeds_file.is_empty(),
+            )?;
+            (&mut a.seeds, false)
         }
-        Command::Member(a) => (&mut a.seeds.seeds, false),
-        Command::Address(a) => (&mut a.seeds.seeds, false),
-        Command::Export(a) => (&mut a.seeds.seeds, false),
+        Command::Member(a) => {
+            common::seeds_check(&a.seeds.seeds)?;
+            plan = passphrase::Plan::check(
+                &a.passphrase_stdin,
+                &a.passphrase_file,
+                !a.seeds.seeds.is_empty() || !a.seeds.seeds_file.is_empty(),
+            )?;
+            (&mut a.seeds, false)
+        }
+        Command::Address(a) => {
+            common::seeds_check(&a.seeds.seeds)?;
+            plan = passphrase::Plan::check(
+                &a.passphrase_stdin,
+                &a.passphrase_file,
+                !a.seeds.seeds.is_empty() || !a.seeds.seeds_file.is_empty(),
+            )?;
+            (&mut a.seeds, false)
+        }
+        Command::Export(a) => {
+            common::seeds_check(&a.seeds.seeds)?;
+            plan = passphrase::Plan::check(
+                &a.passphrase_stdin,
+                &a.passphrase_file,
+                !a.seeds.seeds.is_empty() || !a.seeds.seeds_file.is_empty(),
+            )?;
+            (&mut a.seeds, false)
+        }
         _ => return Ok(()),
     };
-    common::seeds_check(seeds)?;
+    common::seeds_check(&seeds.seeds)?;
     if left {
+        // The files are not read: the run meets its refusal as a
+        // `--seeds -` run does, its seeds value the unread `-`.
+        if !std::mem::take(&mut seeds.seeds_file).is_empty() {
+            seeds.seeds = vec!["-".to_owned()];
+        }
         return Ok(());
     }
-    common::ask_seeds(seeds)
+    if !seeds.seeds_file.is_empty() {
+        let files = std::mem::take(&mut seeds.seeds_file);
+        common::read_seeds_files(&files, &mut seeds.seeds)?;
+    } else {
+        common::ask_seeds(&mut seeds.seeds)?;
+    }
+    match c {
+        Command::Verify(a) => plan.read(&mut a.passphrase, &mut a.passphrase_flag),
+        Command::Member(a) => plan.read(&mut a.passphrase, &mut a.passphrase_flag),
+        Command::Address(a) => plan.read(&mut a.passphrase, &mut a.passphrase_flag),
+        Command::Export(a) => plan.read(&mut a.passphrase, &mut a.passphrase_flag),
+        _ => Ok(()),
+    }
 }

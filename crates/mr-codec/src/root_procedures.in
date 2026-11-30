@@ -308,9 +308,10 @@ Export again first: each seat's key from its loaded signer now (a
 co-signer from theirs), never the file given to `create`; a seat whose
 signer is not at the sitting gives its mk1 plate. List every word set `mr
 child` printed for this card in `--seeds` (leaving out an heir's gives
-exit 1), and every other seed your role lists that has no passphrase of
-its own (a seed of yours no root made: its ms1 plate, or its words); a
-seed with its own passphrase is given by its seat's record in `--keys`.
+exit 1), and every other seed your role lists (a seed of yours no root
+made: its ms1 plate, or its words); a seed with a passphrase adds
+`--passphrase-stdin N`, N its position among the seeds typed, and its
+passphrase on the line after the empty line that ends the seeds.
 Without that seed in `--seeds`, a signer that took a passphrase before
 its key was first exported passes unseen.
 
@@ -345,9 +346,9 @@ its key was first exported passes unseen.
   or plate does not help: its signer took a passphrase (or held other
   words) when the key you gave `create` was exported, so the card itself
   declares the wrong key for that seat. Deposit nothing. **Never leave
-  the seed out of `--seeds` to make the line pass**: `mr`'s "if seed N
-  has one, leave it out" is only for a seed that really has its own
-  passphrase. Never wipe that signer: its seed is yours from before.
+  the seed out of `--seeds` to make the line pass**: a seed that really
+  has its own passphrase is given with it, by `--passphrase-stdin N`,
+  never left out. Never wipe that signer: its seed is yours from before.
   - First, on that signer with no passphrase entered, check its master
     fingerprint: if it is not X, the plate or words you gave in `--seeds`
     are not this signer's seed; stop, change nothing, and find the seed's
@@ -378,8 +379,9 @@ its key was first exported passes unseen.
     again the same way, giving `create` that seed as a seed with its own
     passphrase, by today's rules (`--seeds` and its passphrase, which
     prints the passphrase warning), beside its record. In the `verify`
-    line it is then left out of `--seeds`, and its record in `--keys`
-    fills its seat.
+    line it is then given in `--seeds` (a seed with a passphrase adds
+    `--passphrase-stdin N`, N its position among the seeds typed, and its
+    passphrase on the line after the empty line that ends the seeds).
 - **A signer that exports no fingerprint.** Write in place of `00000000`
   the fingerprint `create` printed for that seat ("seat @I: the key's
   fingerprint 00000000 is replaced by … FP"), as `[FP/PATH]XPUB`, or the

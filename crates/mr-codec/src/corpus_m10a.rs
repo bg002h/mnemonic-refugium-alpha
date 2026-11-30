@@ -163,6 +163,7 @@ impl SeedsCase {
                     (key, Zeroizing::new(p.clone()))
                 })
                 .collect(),
+            passphrase_flags: Vec::new(),
             argv_breaks: BTreeSet::new(),
         }
     }

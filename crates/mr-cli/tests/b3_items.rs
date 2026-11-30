@@ -8,9 +8,9 @@
 use std::process::Output;
 
 use crate::fj1_common::{
-    Cmd, Made, address_lines, all, at4_line, at5_line, err, exit, fill, has_line, holds, key,
-    kit_fills, lacks, lines_starting, made_from, mk_cmd_of, ms1, out, plate_of, rec, run, seed,
-    span_args, words, xpub_of,
+    Cmd, Made, address_lines, all, at4_line, at5_line, check_args, err, exit, fill, has_line,
+    holds, key, kit_fills, lacks, lines_starting, made_from, mk_cmd_of, ms1, out, plate_of, rec,
+    run, seed, span_args, words, xpub_of,
 };
 use crate::jf_items::THREE_OF_FIVE_HEIRS;
 use crate::jf8_pr64::{child_of, parentage_fixture, seed_a, sitting_on};
@@ -49,28 +49,35 @@ pub(crate) fn co_pair(no_fp: bool) -> (Made, Made) {
 /// item (3a): `{seat}`, `{letter}`, `{card}` and `{chain}` filled by
 /// [`at5_want`]; `{clause}` is where item (3a)'s clause goes (spec §5d AT5,
 /// each `\"` read as `"`, line breaks as one space).
-const AT5_LINE: &str = "to sign for shape 0 with the signer holding seat @{seat} (letter {letter}), register its policy: `mr member {card} --network testnet --epoch 0 --slot 0 --for-spend --as policy --height H --time T --seeds - --keys KIT_PLATES KIT_SEAT_CHECKS {chain}` (at its seeds prompt, KIT_SEEDS), KIT_SEEDS this kit's seeds (words or ms1 plates, one seed per line), KIT_PLATES this kit's mk1 plates (one quoted value each) and KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, leaving `--seeds -` out when no seed is given and `--keys` out when no mk1 plate is given; a seed with a passphrase cannot be given here (`mr member` takes no passphrase yet): leave it out of KIT_SEEDS and, for each seat of shape 0 with its letter, give that seat's mk1 plate in `--keys`, a copy from a kit of this set that holds one or, where none does, the plate `mk encode` mints from the `[fingerprint/path]xpub` record its signer exports at that seat's path: give that record in `--keys` in the plate's place, and `mr member` refuses it, exit 1, and prints that `mk encode` command (one record per run); run it, and give the plate it prints in the record's place{clause}; for another member, ask the creator for its `--epoch` and `--slot`. Registering to sign needs no `--kits-updated`";
+const AT5_LINE: &str = "to sign for shape 0 with the signer holding seat @{seat} (letter {letter}), register its policy: `mr member {card} --network testnet --epoch 0 --slot 0 --for-spend --as policy --height H --time T --seeds - --keys KIT_PLATES KIT_SEAT_CHECKS {chain}` (at its seeds prompt, KIT_SEEDS), KIT_SEEDS this kit's seeds (words or ms1 plates, one seed per line), KIT_PLATES this kit's mk1 plates (one quoted value each) and KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, leaving `--seeds -` out when no seed is given and `--keys` out when no mk1 plate is given; a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds{clause}; for another member, ask the creator for its `--epoch` and `--slot`. Registering to sign needs no `--kits-updated`";
 
-/// Item (3a)'s clause, from "; the seats whose master fingerprint this card
-/// declares are" to "until `mr` takes passphrases" (spec §5d AT5), `{fp}`
-/// being <FP_SEATS>.
-const AT5_CLAUSE: &str = "; the seats whose master fingerprint this card declares are {fp}; at a seat not among them nothing checks a new export's passphrase (a wrong one gives another key, and `mr member` prints its policy all the same), so take that record only from the device record this kit keeps for the seat (a card without fingerprints asks the creator's kit to keep every seat's device record), never from a new export, and where this kit keeps none, register no policy here with that seed; a plate so minted carries no master fingerprint, so that seat's own signer cannot register this policy until `mr` takes passphrases";
+/// Spec section 18 item 10 (h): the sentence AT5 prints only on a card
+/// without the Fingerprints TLV, `{card}` and `{chain}` the printed
+/// `mr verify`'s (each `\"` read as `"`).
+const AT5_NOFP: &str = "; this card carries no fingerprints, so only a `--seat-check` value checks that passphrase here (`mr member --for-spend` takes no record and refuses no unconfirmed seed): where this kit's notes give no `--seat-check` value, first run `mr verify {card} --network testnet {chain}` with this command's `--seeds`, passphrase flags, `--keys` and `--seat-check` values, and \"SEAT=RECORD\" added to `--keys` for each seat this command's seeds fill that they leave unconfirmed, SEAT the seat (`@0`, `@1`, …) and RECORD the device record this kit keeps for that seat, never a new export; it must say \"verify: passed\" (a seed and a record that give different keys are refused); then add `--seat-check SEAT=sc:X` to this command for each such seat, X from that run's \"record K → seat SEAT, sc:X\" line, kept nowhere; where this kit keeps no such record, register no policy here with that seed";
+
+/// Spec section 18 item 10 (g): the sentence AT4 prints only on a card
+/// without the Fingerprints TLV.
+const AT4_NOFP: &str = "; this card carries no fingerprints, so only a `--seat-check` value or a device record checks that passphrase here: where this kit's notes give no `--seat-check` value, add \"SEAT=RECORD\" to `--keys` for each seat that seed fills, SEAT the seat (`@0`, `@1`, …) and RECORD the device record this kit keeps for that seat, never a new export (a seed and a record that give different keys are refused), and where this kit keeps no such record, take no address here with that seed";
+
+/// Item 10 (g) and (h)'s passphrase words, on every card.
+const PP_KIT: &str = "; a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds";
 
 /// [`AT5_LINE`] for `card`'s shape 0, seat `seat` of letter `letter`, its
 /// chain the card `parent`; with item (3a)'s clause for <FP_SEATS> `fp`, or
 /// today's line (`fp` None).
-fn at5_want(card: &Made, parent: &Made, seat: u8, letter: char, fp: Option<&str>) -> String {
-    let clause = fp.map_or_else(String::new, |f| AT5_CLAUSE.replace("{fp}", f));
+fn at5_want(card: &Made, parent: &Made, seat: u8, letter: char, nofp: bool) -> String {
+    let clause = if nofp { AT5_NOFP } else { "" };
     let chain = match parent.strings.as_slice() {
         [one] => format!("--card {one}"),
         many => format!("--card \"{}\"", many.join(" ")),
     };
     AT5_LINE
+        .replace("{clause}", clause)
         .replace("{seat}", &seat.to_string())
         .replace("{letter}", &letter.to_string())
         .replace("{card}", &card.strings.join(" "))
         .replace("{chain}", &chain)
-        .replace("{clause}", &clause)
 }
 
 /// COnA's seat @2 AT5 command, taken out of COnA's stdout and filled as
@@ -105,6 +112,102 @@ fn at5_record_route(cona: &Made, rec: &str) -> (String, Output) {
     (cmd, o)
 }
 
+/// Item 10 (h)'s route at COnA's seat @2 (a kit of seeds B, C and F, B with
+/// passphrase `pp` by `--passphrase-stdin 1`, F's mk1 plate its one plate,
+/// no `--seat-check` value): the printed `mr verify` with this command's
+/// `--keys` and the kept record `rec` for @0, the seat seed B fills, must
+/// pass; its "record K → seat @0, sc:X" value (X = [`COSA_SC0`]) is then
+/// given to the printed `mr member`, whose output is returned.
+fn at5_value_route(cona: &Made, rec_b: &str, pp: &str) -> Output {
+    let line = at5_line(cona, 0, 2);
+    let seeds = [words('B', 0), words('C', 1), words('F', 2)];
+    let flag = ["--passphrase-stdin".to_owned(), "1".to_owned()];
+    // F's mk1 plate: the `mk encode` command `mr` prints for a record of
+    // this card (as for RB, `b3_at5_unchecked_runs`), for F2r0.
+    let f2 = rec('F', 2, 0);
+    let f_xpub = f2.rsplit_once(']').expect("record").1;
+    let f_plate = plate_of(&format!(
+        "mk encode --xpub {f_xpub} --privacy-preserving --origin-path \"m/270028'/1'/2'\" --policy-id-stub a235ee75"
+    ));
+    let mut v = clause_verify_args(&line, &seeds, &[f_plate.clone(), format!("@0={rec_b}")]);
+    v.extend(flag.iter().cloned());
+    let o = crate::m13a_common::run_with_stdin(&v, &format!("{pp}\n"));
+    exit(&o, 0);
+    let last = out(&o).lines().last().unwrap_or_default().to_owned();
+    assert!(last.starts_with("verify: passed"), "last line {last:?}");
+    let sc = out(&o)
+        .lines()
+        .filter(|l| l.starts_with("record "))
+        .find_map(|l| l.split_once(" → seat @0, sc:").map(|(_, x)| x))
+        .unwrap_or_else(|| panic!("no record line in:\n{}", out(&o)))
+        .trim()
+        .to_owned();
+    assert_eq!(sc, COSA_SC0);
+    let mut w = fill(
+        &span_args(&line, "mr member "),
+        &kit_fills(&seeds, &[f_plate], &[format!("@0=sc:{sc}")]),
+    );
+    w.extend(flag);
+    crate::m13a_common::run_with_stdin(&w, &format!("{pp}\n"))
+}
+
+/// Item 10 (h) with Brian's option A, at COnA's seat @2 of a kit with no mk1
+/// plate (seeds B, C and F, B with passphrase `pp` by `--passphrase-stdin
+/// 1`): the printed `mr verify` with this command's `--seeds`, passphrase
+/// flags, `--keys` (the kept record RB for @0, and for @2, the seat seed F
+/// fills and leaves unconfirmed, F2r0 when `rec_f`) and `--seat-check`
+/// values (the kit's note value for @2 when not `rec_f`) must pass; its
+/// "record K → seat SEAT, sc:X" values are then given, with the kit's, to
+/// the printed `mr member` with no `--keys`, whose output is returned.
+fn at5_noplate_route(cona: &Made, rec_b: &str, pp: &str, rec_f: bool) -> Output {
+    let line = at5_line(cona, 0, 2);
+    let seeds = [words('B', 0), words('C', 1), words('F', 2)];
+    let flag = ["--passphrase-stdin".to_owned(), "1".to_owned()];
+    let mut keys = vec![format!("@0={rec_b}")];
+    let mut checks: Vec<String> = Vec::new();
+    if rec_f {
+        keys.push(rec_at_seat('F', 2));
+    } else {
+        checks.push(format!("@2=sc:{COSA_SC2}"));
+    }
+    let mut v = clause_verify_args(&line, &seeds, &keys);
+    v.extend(check_args(&checks));
+    v.extend(flag.iter().cloned());
+    let o = crate::m13a_common::run_with_stdin(&v, &format!("{pp}\n"));
+    exit(&o, 0);
+    let t = out(&o);
+    let last = t.lines().last().unwrap_or_default().to_owned();
+    assert!(last.starts_with("verify: passed"), "last line {last:?}");
+    let sc = |seat: &str| -> String {
+        t.lines()
+            .filter(|l| l.starts_with("record "))
+            .find_map(|l| {
+                l.split_once(&format!(" → seat {seat}, sc:"))
+                    .map(|(_, x)| x.trim().to_owned())
+            })
+            .unwrap_or_else(|| panic!("no record line for {seat} in:\n{t}"))
+    };
+    let mut given = vec![format!("@0=sc:{}", sc("@0"))];
+    assert_eq!(sc("@0"), COSA_SC0);
+    if rec_f {
+        assert_eq!(sc("@2"), COSA_SC2);
+        given.push(format!("@2=sc:{}", sc("@2")));
+    } else {
+        given.extend(checks);
+    }
+    let mut w = fill(
+        &span_args(&line, "mr member "),
+        &kit_fills(&seeds, &[], &given),
+    );
+    w.extend(flag);
+    crate::m13a_common::run_with_stdin(&w, &format!("{pp}\n"))
+}
+
+/// `@<seat>=<record>`: the record of seed `l` at `seat`'s origin path, round 0.
+fn rec_at_seat(l: char, seat: u8) -> String {
+    key(l, seat, 0)
+}
+
 /// COnA's mk1 key of seat @0 (RB: the device record the kit keeps), as the
 /// policy line prints it.
 const RB_TPUB: &str = "tpubDCnNZtA1GoJkgADUpHPpeazBYpftbNpte4wJUF9WSnLNQVuqjENzbFtrMfxCgEyNXtKQ7VbsXhXa7rcz4p1rwBW4WsQKDS5NdwVTZvYphLN";
@@ -113,41 +216,55 @@ const RB_TYPO_TPUB: &str = "tpubDDaabg389XZyR68yxPvKFRJGPxJ3kx25g8yE7issMEx16Fsm
 
 #[test]
 fn b3_at5_unchecked_text() {
-    // COnA: the card declares no fingerprint, so <FP_SEATS> is "none"; COA's
-    // two seats @0 and @2 declare theirs.
-    for (no_fp, fp) in [(true, "none"), (false, "@0 and @2")] {
+    // Spec section 18 item 10 (h): COnA declares no fingerprint, so its AT5
+    // lines carry the no-fingerprints sentence; COA's do not.
+    for no_fp in [true, false] {
         let (base, add) = co_pair(no_fp);
         let want: Vec<String> = [(0u8, 'B'), (2, 'F')]
             .iter()
-            .map(|&(seat, letter)| at5_want(&add, &base, seat, letter, Some(fp)))
+            .map(|&(seat, letter)| at5_want(&add, &base, seat, letter, no_fp))
             .collect();
         let got = lines_starting(&add, "to sign for shape");
-        assert_eq!(got.len(), 2, "AT5 lines of the card with <FP_SEATS> {fp}");
+        assert_eq!(got.len(), 2, "AT5 lines of the card, no_fp {no_fp}");
         for l in &got {
-            holds(
-                l,
-                "; the seats whose master fingerprint this card declares are",
+            assert_eq!(l.matches(PP_KIT).count(), 1, "{l}");
+            assert_eq!(
+                l.matches("this card carries no fingerprints").count(),
+                usize::from(no_fp),
+                "{l}"
             );
+            lacks(l, "cannot be given here");
         }
-        assert_eq!(got, want, "AT5 lines of the card with <FP_SEATS> {fp}");
-        let clause = AT5_CLAUSE.replace("{fp}", fp);
-        for (i, l) in got.iter().enumerate() {
-            // The clause once, right after the record route's last words, and
-            // each line otherwise today's, byte for byte.
-            assert_eq!(l.matches(&clause).count(), 1, "{l}");
-            let after = format!("give the plate it prints in the record's place{clause}");
-            holds(l, &after);
-            let today = at5_want(&add, &base, [0u8, 2][i], ['B', 'F'][i], None);
-            assert_eq!(l.replacen(&clause, "", 1), today, "{l}");
-        }
+        assert_eq!(got, want, "AT5 lines of the card, no_fp {no_fp}");
     }
-    // Run what you print: the record route (as `b3_at5_unchecked_runs`).
+    // Run what you print: the value route (as `b3_at5_unchecked_runs`).
     let (_, cona) = co_pair(true);
-    let (_, o) = at5_record_route(&cona, &s2_rb());
-    holds(
-        &out(&o),
-        "policy (for registration on a signer holding seat @2):",
+    let o = at5_value_route(&cona, &s2_rb(), "pp-test");
+    exit(&o, 0);
+    let t = out(&o);
+    has_line(
+        &t,
+        "policy (for registration on a signer holding one of seats @0, @2):",
     );
+    has_line(
+        &t,
+        &format!("policy key @0: [1b2d827a/270028'/1'/0']{RB_TPUB}"),
+    );
+    // Option A: the same at a kit with no mk1 plate, the seat @2 the seeds
+    // fill and leave unconfirmed given by its note value or by F2r0.
+    for rec_f in [false, true] {
+        let o = at5_noplate_route(&cona, &s2_rb(), "pp-test", rec_f);
+        exit(&o, 0);
+        let t = out(&o);
+        has_line(
+            &t,
+            "policy (for registration on a signer holding one of seats @0, @2):",
+        );
+        has_line(
+            &t,
+            &format!("policy key @0: [1b2d827a/270028'/1'/0']{RB_TPUB}"),
+        );
+    }
 }
 
 #[test]
@@ -184,145 +301,92 @@ fn b3_at5_unchecked_runs() {
 
 // ---- step 2: item (4), AT4's kept-record route ---------------------------
 
-/// AT4's passphrase clause, from "a seed with a passphrase cannot be given
-/// here" to "`mr member` run," (spec §5d AT4, each `\"` read as `"`), with
-/// `{fp}` <FP_SEATS>, `{card}` the new card's strings and `{chain}` <chain
-/// cards>.
-const AT4_CLAUSE: &str = "a seed with a passphrase cannot be given here (`mr address` takes no passphrase yet): leave it out of KIT_SEEDS; the seats whose master fingerprint this card declares, where a record's passphrase is checked, are {fp}; for each seat with that seed's letter and, where that seed is the hot child's parent and this kit holds no hot child's ms1 plate, for the hot seat, add \"SEAT=RECORD\" to `--keys`, SEAT the seat (`@0`, `@1`, …) and RECORD the `[fingerprint/path]xpub` record its signer, or for the hot seat the hot device, exports at the seat's origin path (for the hot seat in place of \"HOT_RECORD\"); at a seat not among them, where nothing checks a new export's passphrase, RECORD is instead the device record this kit keeps for that seat, never a new export, and \"SEAT=RECORD\" is added the same way, with its kept record, for every other seat not among them that this kit's seeds fill (a card without fingerprints asks the creator's kit to keep every seat's device record); where this kit keeps no record of such a seat, take no address here with that seed, since `mr address` takes no passphrase yet; then run `mr verify {card} --network testnet {chain}` with this command's `--seeds` and `--keys`, which must say \"verify: passed\" (a record it refuses for its fingerprint was exported with a wrong passphrase or from another wallet: export it again), and add `--seat-check SEAT=sc:X` for each such seat, X from that run's \"record K → seat SEAT, sc:X\" line; this command then refuses, exit 1, naming one such seat and printing the `mk encode` command that mints its mk1 plate: run that, give the plate in place of that seat's \"SEAT=RECORD\", and run this command again until it prints the address; once the addresses are taken, keep none of these with this kit's seeds except each device record this kit kept before this run: keep it as before, for the next `mr address`, `mr verify` and `mr member` run,";
+/// The anchor of AT5's `mr verify` (item 10 (h), a card without the
+/// Fingerprints TLV).
+const AT5_VERIFY_ANCHOR: &str = "first run `mr verify ";
 
-/// <chain cards> for the cards `parents`, as the printed line gives them
-/// (`--card <strings>`, a chunked card's strings in one double-quoted value).
-fn chain_flags(parents: &[&Made]) -> String {
-    parents
-        .iter()
-        .map(|p| match p.strings.as_slice() {
-            [one] => format!("--card {one}"),
-            many => format!("--card \"{}\"", many.join(" ")),
-        })
-        .collect::<Vec<_>>()
-        .join(" ")
-}
-
-/// [`AT4_CLAUSE`] filled for `card` (its chain `parents`) and <FP_SEATS> `fp`.
-fn at4_clause(card: &Made, parents: &[&Made], fp: &str) -> String {
-    AT4_CLAUSE
-        .replace("{fp}", fp)
-        .replace("{card}", &card.strings.join(" "))
-        .replace("{chain}", &chain_flags(parents))
-}
-
-/// The anchor of AT4's passphrase clause `mr verify` (the first `mr verify`
-/// after it; the line's first is `--digest`'s).
-const HOT_SEAT_ANCHOR: &str = "for the hot seat, add \"SEAT=RECORD\"";
-
-/// The passphrase clause's `mr verify` of AT4 line `line`, with `seeds` and
-/// `keys` given as this command's `--seeds` and `--keys`.
-pub(crate) fn clause_verify(line: &str, seeds: &[String], keys: &[String]) -> Output {
+/// The arguments of AT5 line `line`'s `mr verify`, with `seeds` and `keys`
+/// given as this command's `--seeds` and `--keys`.
+pub(crate) fn clause_verify_args(line: &str, seeds: &[String], keys: &[String]) -> Vec<String> {
     let at = line
-        .find(HOT_SEAT_ANCHOR)
-        .unwrap_or_else(|| panic!("no passphrase clause in:\n{line}"));
+        .find(AT5_VERIFY_ANCHOR)
+        .unwrap_or_else(|| panic!("no `mr verify` step in:\n{line}"));
     let mut w = span_args(&line[at..], "mr verify ");
     w.push("--seeds".to_owned());
     w.extend(seeds.iter().cloned());
     w.push("--keys".to_owned());
     w.extend(keys.iter().cloned());
-    run(&w)
+    w
 }
 
-/// Stderr's first line that begins "mr: ".
-fn mr_line(o: &Output) -> String {
-    err(o)
-        .lines()
-        .find(|l| l.starts_with("mr: "))
-        .unwrap_or_else(|| panic!("no mr: line in:\n{}", crate::fj1_common::all(o)))
-        .to_owned()
+/// AT5 line `line`'s `mr verify` run, as [`clause_verify_args`].
+pub(crate) fn clause_verify(line: &str, seeds: &[String], keys: &[String]) -> Output {
+    run(&clause_verify_args(line, seeds, keys))
 }
 
 /// Alice's seat check of RB at seat @0 and of F2r0 at seat @2 on COnA.
 const COSA_SC0: &str = "152b-f288-07eb-111a-2a23-ff71-4218-a928";
 const COSA_SC2: &str = "d37f-8abc-bee9-bf43-2f8f-21ea-3595-ddc4";
 
-/// Follows AT4's kept-record route at Alice's COnA kit (TRACE
-/// `b3_at4_kept_record_runs`): seeds C and F, the kept device records of
-/// @0 (RB, seed B's, with a passphrase) and @2 (F2r0), neither among
-/// <FP_SEATS>. Step (1) the line's `mr verify`, step (2) its `mr address`
-/// command (refused for @0's record, with the `mk encode` that mints its
-/// plate), step (3) that plate in the record's place; returns step (3)'s
-/// output.
-fn kept_record_route(cona: &Made) -> Output {
+/// Follows AT4's route at Alice's COnA kit (item 10 (g), a card without
+/// the Fingerprints TLV and a kit with no `--seat-check` value): its
+/// `mr address` with seeds B, C and F, B's passphrase `pp` by
+/// `--passphrase-stdin 1`, "@0=RB", the device record the kit keeps for the
+/// seat seed B fills, and the kit's notes value [`COSA_SC2`] for seat @2
+/// (seed F's; none for @0). Returns the run's output.
+fn kept_record_route(cona: &Made, pp: &str) -> Output {
     let line = at4_line(cona, None);
-    let seeds = vec![words('C', 1), words('F', 2)];
-    let rb = s2_rb();
-    let f2 = rec('F', 2, 0);
-    // (1) `mr verify` with this command's `--seeds` and both kept records.
-    let mut keys = vec![format!("@0={rb}"), format!("@2={f2}")];
-    let o = clause_verify(&line, &seeds, &keys);
-    exit(&o, 0);
-    let t = out(&o);
-    holds(&t, &format!("record 1 → seat @0, sc:{COSA_SC0}"));
-    holds(&t, &format!("record 2 → seat @2, sc:{COSA_SC2}"));
-    let last = t.lines().last().unwrap_or_default();
-    assert!(last.starts_with("verify: passed"), "last line {last:?}");
-    // (2) the `mr address` command, each `--seat-check SEAT=sc:X`.
-    let checks = vec![format!("@0=sc:{COSA_SC0}"), format!("@2=sc:{COSA_SC2}")];
-    let words_ = span_args(&line, "mr address ");
-    let o = run(&fill(&words_, &kit_fills(&seeds, &keys, &checks)));
-    exit(&o, 1);
-    assert!(
-        mr_line(&o).starts_with("mr: seat @0, letter B: no seed and no plate given (record 1 at its path confirms a seat a seed fills, and never supplies its key here)"),
-        "{}",
-        mr_line(&o)
+    let seeds = vec![words('B', 0), words('C', 1), words('F', 2)];
+    let keys = vec![format!("@0={}", s2_rb())];
+    let mut w = fill(
+        &span_args(&line, "mr address "),
+        &kit_fills(&seeds, &keys, &[format!("@2=sc:{COSA_SC2}")]),
     );
-    holds(&err(&o), "mint it from the record: `mk encode");
-    // (3) that command's plate in place of "@0=RB".
-    keys[0] = plate_of(&mk_cmd_of(&err(&o)));
-    let o = run(&fill(&words_, &kit_fills(&seeds, &keys, &checks)));
-    exit(&o, 0);
-    has_line(
-        &out(&o),
-        "address (receive, index 0, shape 0 (id f25a3090)): tb1qw3utdksz3pvczzrl68w3ewkyvx456cn2wqqkwghjzt7ayamqswls8jz9jw",
-    );
-    o
+    w.extend(["--passphrase-stdin".to_owned(), "1".to_owned()]);
+    crate::m13a_common::run_with_stdin(&w, &format!("{pp}\n"))
 }
+
+/// CO's (and COnA's) address at index 0.
+const KEPT_ADDRESS: &str = "address (receive, index 0, shape 0 (id f25a3090)): tb1qw3utdksz3pvczzrl68w3ewkyvx456cn2wqqkwghjzt7ayamqswls8jz9jw";
 
 #[test]
 fn b3_at4_kept_record_text() {
+    // Spec section 18 item 10 (g): the passphrase words on every card, the
+    // no-fingerprints sentence only on COnA.
     for (no_fp, fp) in [(true, "none"), (false, "@0 and @2")] {
         let (base, add) = co_pair(no_fp);
         let line = at4_line(&add, None);
-        holds(
-            &line,
-            "RECORD is instead the device record this kit keeps for that seat, never a new export",
-        );
-        holds(
-            &line,
-            "except each device record this kit kept before this run",
-        );
+        assert_eq!(line.matches(PP_KIT).count(), 1, "{line}");
+        assert_eq!(line.matches(AT4_NOFP).count(), usize::from(no_fp), "{line}");
         lacks(&line, "if it is not among them");
         lacks(&line, "keep none of these with this kit's seeds once");
-        // The clause whole, once, and the rest of the line today's.
-        let clause = at4_clause(&add, &[&base], fp);
-        assert_eq!(line.matches(&clause).count(), 1, "{line}");
-        assert_eq!(line, s2_at4_want(&add, None, &[&base], fp));
+        lacks(&line, "cannot be given here");
+        let want = s2_at4_want(&add, None, &[&base], fp);
+        let want = if no_fp {
+            want.replacen("; H and T are", &format!("{AT4_NOFP}; H and T are"), 1)
+        } else {
+            want
+        };
+        assert_eq!(line, want);
     }
     // Run what you print: the route (as `b3_at4_kept_record_runs`).
     let (_, cona) = co_pair(true);
-    kept_record_route(&cona);
+    let o = kept_record_route(&cona, "pp-test");
+    exit(&o, 0);
+    has_line(&out(&o), KEPT_ADDRESS);
 }
 
 #[test]
 fn b3_at4_kept_record_runs() {
     let (_, cona) = co_pair(true);
-    kept_record_route(&cona);
-    // RED (today and after): step (1) without the kept record of @2.
-    let line = at4_line(&cona, None);
-    let seeds = vec![words('C', 1), words('F', 2)];
-    let o = clause_verify(&line, &seeds, &[format!("@0={}", s2_rb())]);
+    let o = kept_record_route(&cona, "pp-test");
+    exit(&o, 0);
+    has_line(&out(&o), KEPT_ADDRESS);
+    // The same run with a wrong passphrase: refused, exit 1, no address ((g):
+    // "a seed and a record that give different keys are refused").
+    let o = kept_record_route(&cona, "pp-tset");
     exit(&o, 1);
-    assert_eq!(
-        mr_line(&o),
-        "mr: seat @2 is not confirmed: give its device record, exported at m/270028'/1'/2', or mk1 plate with `--keys`, or your kit notes' `--seat-check` values"
-    );
+    lacks(&out(&o), "address (");
 }
 
 /// Plan row `b3_at4_at5_hot_seat_text`: HNQ1, the hot parent's successor
@@ -335,9 +399,9 @@ fn b3_at4_at5_hot_seat_text() {
     let hnq = s2_hnq(None, &rs);
     let hnq1 = s2_hnq(Some(&hnq), &rs);
     assert_eq!(hnq1.set_id, "ed2581feca3fa839");
-    let fp = "@0, @1 and @2";
-    // AT4: the clause whole on both shapes' lines.
-    let clause4 = at4_clause(&hnq1, &[&hnq], fp);
+    // AT4: the clause whole on both shapes' lines (a fingerprint card: it goes
+    // on to "; H and T are", item 10 (g)).
+    let clause4 = "; a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds; H and T are";
     for k in [0usize, 1] {
         let line = at4_line(&hnq1, Some(k));
         lacks(&line, "if it is not among them");
@@ -347,10 +411,9 @@ fn b3_at4_at5_hot_seat_text() {
             "AT4 line, shape {k}:\n{line}"
         );
     }
-    // AT5: the clause once on each of the four lines, right after the
-    // hot-parent clause's last words on shape 1 (the hot shape), right after
-    // the record route's on shape 0.
-    let clause5 = AT5_CLAUSE.replace("{fp}", fp);
+    // AT5: the clause once on each of the four lines (item 10 (h): a
+    // fingerprint card's text ends there).
+    let clause5 = "leaving `--seeds -` out when no seed is given and `--keys` out when no mk1 plate is given; a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds; for another member, ask the creator for its `--epoch` and `--slot`";
     let lines = lines_starting(&hnq1, "to sign for shape");
     assert_eq!(lines.len(), 4, "{lines:?}");
     for k in [0usize, 1] {
@@ -359,14 +422,9 @@ fn b3_at4_at5_hot_seat_text() {
             .filter(|l| l.starts_with(&format!("to sign for shape {k} ")))
             .collect();
         assert_eq!(of_shape.len(), 2, "shape {k}: {lines:?}");
-        let before = if k == 1 {
-            "exports at the hot seat's path"
-        } else {
-            "give the plate it prints in the record's place"
-        };
         for l in of_shape {
             assert_eq!(l.matches(&clause5).count(), 1, "AT5 line, shape {k}:\n{l}");
-            holds(l, &format!("{before}{clause5}"));
+            holds(l, clause5);
         }
     }
 }

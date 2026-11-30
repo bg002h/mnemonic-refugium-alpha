@@ -16017,3 +16017,50 @@ and `ms combine` printed bare exits 64 for any share (it takes the shares as arg
 now has its own text naming what it is and the runnable `ms combine --to ms1 -` over the set's distributed shares;
 the other-index text names the same command. Reading the index-`s` string as the seed it encodes (BIP 93 L169) is
 not done here (FOLLOWUPS `mr-secret-share-read-path`). Exit 1, stdout and every other refusal are unchanged.
+
+## E106 (erratum): `--seeds-file <file>` reads the seeds from a private file (owner ruling 2026-11-28)
+
+§5c (Recovery from seeds: seating by letter), §7 Input and output, every verb that takes `--seeds` (create, upgrade, verify, member, address, export). E92 left one way to give seeds, the prompt of `--seeds -`; a file was given as stdin (`--seeds - < FILE`), which takes stdin from the passphrase prompts, makes a set of one-seed files a `cat` away, and lets `mr` read a file every user can read. `--seeds-file <file>`, repeatable up to 16 times (a 17th is refused before any file is opened, exit 1: "`--seeds-file` is given <n> times, more than 16: put several seeds in one file, one per line") and refused beside `--seeds` (exit 2), reads the seeds from each file in the order given, each file's seeds after the previous file's, in the prompt's grammar: one seed per line, a line's commas also separating seeds, the seeds ending at the first empty line (blank lines before the first seed, and one leading byte-order mark, are skipped; only empty lines may follow the end). It is read at the seeds' turn of E92 and never in a run that E92 has ask nothing (that run meets its own refusal as the `--seeds -` run does); no prompt is printed, so stdin is left to the passphrase prompts. Each file is checked on its path, so a device is never opened and a FIFO others can reach is refused before its open waits for a writer, and again on its open descriptor; it is refused (exit 1), named by its place `<k>` among the `--seeds-file` values and never by its path or content: unreadable ("`--seeds-file` <k>: cannot read the file: <error kind>"), not a regular file or a FIFO ("`--seeds-file` <k> is not a file: give the path of a file holding the seeds"), on unix another user's ("`--seeds-file` <k> is a file of another user: a seeds file is private to whoever runs `mr`: give a file of your own") or one with any group or other permission, a FIFO included ("`--seeds-file` <k> can be read or written by other users (mode <ooo>): a seeds file is private: run `chmod 600` on it (on a drive without file modes, copy it to a private file on this computer's own disk first), or type the seeds at the prompt with `--seeds -`"; an anonymous pipe, as `<(…)` gives, reads 0600 on Linux), larger than 64 KiB ("`--seeds-file` <k> is larger than 64 KiB: a seeds file holds seed words or ms1 plates, one seed per line"), not UTF-8 ("`--seeds-file` <k> is not UTF-8 text: a seeds file holds seed words or ms1 plates, one seed per line"), holding text after an empty line ("`--seeds-file` <k> has text after an empty line: a seeds file holds the seeds only, one per line, with no empty line between them"), or holding no seed ("`--seeds-file` <k> holds no seed"). A run that read its files prints on stderr, at once, "note: the seeds were read from `--seeds-file`; a seeds file is a plaintext copy of each seed in it: keep it on this offline computer, and delete it when it is no longer needed", preceded, where `mr` cannot read file modes, by "note: `mr` cannot check who can read a file on this system: make sure only you can read the `--seeds-file` file". The mode check does not see grants an access-control list makes outside the mode bits (macOS extended ACLs). `mr` never writes a seeds file, and every command it prints keeps `--seeds -`; wherever a synopsis shows `--seeds …`, read `--seeds - | --seeds-file <file> …`. The library's request is unchanged (in-process callers give the seeds' text). Justification: Brian 2026-11-28 ("1 c": FIX_sec_seeds_from_file §7 option (c)); FOLLOWUPS `mr-create-seeds-from-file`; review `agent-reports/review-fix-seeds-file-r0.md`.
+
+## E107 (erratum): the read verbs take a passphrase, and `export` refuses an unchecked seed (owner rulings 2026-11-23, 2026-11-24)
+
+§5c (the fingerprint refusal's tail; "Two seeds with the same letter"; the read verbs' seed
+refusals), §7 Input and output and the synopses of `export`, `verify`, `member` and `address`;
+spec §18. `export`, `verify`, `member` and `address` took no passphrase, so a seed with one was
+left out or derived other keys: `export` kept such a seed as a labelled candidate at a seat whose
+declared fingerprint it failed, exit 0 (E52 R2-20, owner ruling 2026-10-02), and on a card without
+fingerprints emitted the seat's descriptors from an unchecked seed, exit 0. They now take a seed's
+passphrase with `--passphrase-stdin <n>` (one line of stdin after the seeds, read once, a label
+and the echo off only at a terminal) or `--passphrase-file <n>=<path>`, by the convention's byte
+rule (one trailing line end dropped; a control character, U+FEFF, an empty value or non-UTF-8
+refused); `export` refuses a seat whose declared fingerprint (not 00000000) no given seed has, as
+the other three verbs do, and refuses the seats seeds fill that nothing confirms (on a card without
+fingerprints, or at a 00000000 seat) unless `--accept-unconfirmed-seeds`, as `member` and
+`address` do; the refusal tail "(`verify`, `member` and `address` take no passphrase yet: …)" (E52
+R2-7) becomes "check the seed words and its passphrase (no passphrase was given | a passphrase was
+given), or …". `verify`'s `--seat-lines` form takes the flags, and its parentage form takes them
+for seed L only, in the prompt's place and read once (§7 `verify`'s sentences on a `--passphrase`
+value for seed L, which E91 set aside, apply again to the flags, but for the no-seat parent's one
+more question, which is retired). The kit notes, the closing checklist's per-seed step, the
+root procedures and mr-sitting's skipped-check line no longer tell a holder to leave a seed with
+a passphrase out or to give a record or plate for it (wherever §5c, §5d, §6 and §7 still say a
+read verb takes no passphrase or "until `mr` takes passphrases", read §18 item 10's texts), and the
+four verbs warn, then go on, on a passphrase longer than 100 characters or outside printable
+ASCII. The commands `mr` prints that type a run's seeds (`export`'s spend lines and `stem:` lines,
+`member --for-spend`'s recipe commands, the unconfirmed-seeds warning's `mr verify` command) carry
+`--passphrase-stdin <m>` for each seed given a passphrase, with a header or gloss clause saying
+where to type it (§18 item 7 (i)); a spend line that carries one keeps each `--seat-check` value that confirmed a
+seat its seeds fill; a kit's `mr export` command (a sealed heir's bag label, an open
+heir's or an executor's kit notes) carries `--accept-unconfirmed-seeds` and a gloss when nothing its
+notes give can confirm the seat its seeds fill (item 6), and a `--seat-check` value for any seat
+confirms a seed at a `00000000` seat; the AT14 and AT5 steps on a card without fingerprints keep the
+kept-record check where the kit gives no `--seat-check` value (item 10 (g), (h)). Texts, exit codes
+and edge cases: §18 items 1 to 12. Justification: Brian, sweep P3,
+2026-11-23 ("REFUSE", superseding R2-20; the read verbs gain passphrase input via stdin and via a
+file, no interactive prompt), Brian 2026-11-23 (the convention's flag spellings; a label only at
+a terminal; typed once to read; the 1 to 100 printable ASCII limit for what is created or
+engraved), Brian 2026-11-24 ("Refuse unless flag" on a card with no fingerprints; and, on the
+first draft's four open points, coordinator `status/brian-rulings-2026-11-24.md:37`: the label
+names the seed, both other `verify` forms take the flags, this unit rewrites the kit texts, and
+the verbs warn on such a passphrase); the refusal template by the architect (coordinator
+`agent-reports/architect-secret-ci-decisions-1124.md` Q2).

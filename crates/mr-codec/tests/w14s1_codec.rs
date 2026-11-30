@@ -799,6 +799,17 @@ fn w14s1_hdr_cards_unchanged_at_31_or_less() {
         "m10a_refuse_ms1_secret_share.json",
         "m10a_refuse_ms1_share.json",
     ];
+    // The three seating refusal vectors whose text the read-verbs build
+    // regenerates (spec section 18 item 4: the fingerprint clause; the fourth
+    // vector it changes, `m10a_seat_vec_a0_keyed_card.json`, is in `E98`):
+    // left out of the hash like `E98`; their refusal text is pinned by the
+    // corpus replay tests. The hash over the other 401 files, measured at
+    // origin/master over its own files by the same rule, equals this tree's.
+    const PP_RV: [&str; 3] = [
+        "m10a_refuse_seat_keyed_needs_fingerprint.json",
+        "m10a_refuse_seat_no_fingerprint_match.json",
+        "m10a_refuse_seat_seed_plate_disagree.json",
+    ];
     // Measured at the base with `git show 96fcc847:<path>` over every file
     // `git ls-tree --name-only 96fcc847 crates/mr-codec/tests/vectors/`
     // lists but EXCEPT and STAGE2 (414 files), sorted by name, each hashed as
@@ -813,7 +824,7 @@ fn w14s1_hdr_cards_unchanged_at_31_or_less() {
     // file is not at the base; the other is one of the 405). Measured at
     // origin/master e9789e446 over its 404 files by the same rule, equal to the
     // hash of this tree's 404 (the two earlier hashes were over 405 files).
-    const BASE: &str = "fdb72035d5841ff0acf00720e880b207bd864c9eb3f9c2ee513ae68a73ebd68a";
+    const BASE: &str = "4dea98924a6b4378505961b36aa944fd3f8ce39785792a2290cea3c7aa0d3a5a";
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/vectors");
     let mut names: Vec<String> = std::fs::read_dir(&dir)
         .unwrap()
@@ -825,10 +836,11 @@ fn w14s1_hdr_cards_unchanged_at_31_or_less() {
                 && !E90.contains(&n.as_str())
                 && !E98.contains(&n.as_str())
                 && !E104.contains(&n.as_str())
+                && !PP_RV.contains(&n.as_str())
         })
         .collect();
     names.sort();
-    assert_eq!(names.len(), 404);
+    assert_eq!(names.len(), 401);
     let mut h = Sha256::new();
     for n in &names {
         h.update(n.as_bytes());

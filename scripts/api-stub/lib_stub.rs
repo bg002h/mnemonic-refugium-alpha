@@ -573,7 +573,11 @@ pub mod app {
             /// Seed L's BIP-39 passphrase, by its input position (`<n>=…`) or its
             /// letter, in place of the prompt (the parentage form only; it stays in
             /// the shell's history).
-            pub passphrase: Vec<String>,
+            pub passphrase: Vec<zeroize::Zeroizing<String>>,
+            /// The flag that gave `passphrase` entry k (`"--passphrase-stdin"` or
+            /// `"--passphrase-file"`); an entry with no flag at its index is
+            /// `--passphrase`'s.
+            pub passphrase_flag: Vec<&'static str>,
             /// Seed L's master fingerprint, as the mint was given it.
             pub hot_parent_fp: Option<String>,
             /// A history card the mint was given with `--sibling` (a chunked
@@ -620,6 +624,14 @@ pub mod app {
             pub keys: KeyRequest,
             /// The seeds and their per-seed flags (`--seeds`, `--seed-language`, `--accept-seed-language`).
             pub seeds: SeedRequest,
+            /// A seed's BIP-39 passphrase, each entry `<n>=<passphrase>` (n the
+            /// seed's input position or a letter one given seed has), read and
+            /// checked by the caller (spec §18 item 8).
+            pub passphrase: Vec<zeroize::Zeroizing<String>>,
+            /// The flag that gave `passphrase` entry k (`"--passphrase-stdin"` or
+            /// `"--passphrase-file"`), which the refusals of that entry name; an
+            /// entry with no flag at its index is `--passphrase`'s.
+            pub passphrase_flag: Vec<&'static str>,
             /// The tip's block height (with --time; `blocks` in your node's
             /// `bitcoin-cli getblockchaininfo`): the default scan, epochs 0 … e_hi.
             pub height: Option<u32>,
@@ -656,6 +668,8 @@ pub mod app {
             /// Leave out the child discovery scan (account 0 of each given seed's
             /// BIP-85 children 0 … 15, both lengths, four purposes).
             pub no_child_discovery: bool,
+            /// Use seeds nothing on the card confirms.
+            pub accept_unconfirmed_seeds: bool,
             /// The `--seat-check` values.
             pub seat_checks: SeatCheckRequest,
         }
@@ -679,6 +693,14 @@ pub mod app {
             pub keys: KeyRequest,
             /// The seeds and their per-seed flags (`--seeds`, `--seed-language`, `--accept-seed-language`).
             pub seeds: SeedRequest,
+            /// A seed's BIP-39 passphrase, each entry `<n>=<passphrase>` (n the
+            /// seed's input position or a letter one given seed has), read and
+            /// checked by the caller (spec §18 item 8).
+            pub passphrase: Vec<zeroize::Zeroizing<String>>,
+            /// The flag that gave `passphrase` entry k (`"--passphrase-stdin"` or
+            /// `"--passphrase-file"`), which the refusals of that entry name; an
+            /// entry with no flag at its index is `--passphrase`'s.
+            pub passphrase_flag: Vec<&'static str>,
             /// The tip (`--height`, `--time`, `--accept-tip`).
             pub tip: TipRequest,
             /// The change chain (/c+1/*) instead of the receive chain.

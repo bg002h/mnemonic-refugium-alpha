@@ -40,6 +40,15 @@ pub struct VerifyArgs {
     pub keys: KeyArgs,
     #[command(flatten)]
     pub seeds: SeedArgs,
+    /// A seed's BIP-39 passphrase, one line read from stdin after the seeds (echo off on a terminal): give `<n>` (its input position) or `<letter>` (a letter one given seed has), never the passphrase itself
+    #[arg(long, value_name = "n", allow_hyphen_values = true)]
+    pub passphrase_stdin: Vec<String>,
+    /// A seed's BIP-39 passphrase, read from a file: give `<n>=<path>` (`<n>` its input position) or `<letter>=<path>` (a letter one given seed has); one line end at the file's end is dropped
+    #[arg(long, value_name = "n>=<path", allow_hyphen_values = true)]
+    pub passphrase_file: Vec<String>,
+    /// The flag that gave each `passphrase` entry (never a flag).
+    #[arg(skip)]
+    pub passphrase_flag: Vec<&'static str>,
     #[command(flatten)]
     pub seat_checks: seat::SeatCheckArgs,
     #[command(flatten)]
@@ -62,15 +71,16 @@ pub struct VerifyArgs {
     /// Whether seed L had a passphrase when the hot child was made.
     #[arg(long, value_name = "yes|no", requires = "hot_record", value_parser = ["yes", "no"])]
     pub hot_parent_passphrase: Option<String>,
-    /// Refused (exit 2): seed L's passphrase is asked on stdin when
-    /// `--hot-parent-passphrase yes`
+    /// Refused (exit 2): give a seed's passphrase with `--passphrase-stdin`
+    /// or `--passphrase-file`
     #[arg(
         long,
         value_name = "n>=<-",
         requires = "hot_record",
-        allow_hyphen_values = true
+        allow_hyphen_values = true,
+        value_parser = zeroizing
     )]
-    pub passphrase: Vec<String>,
+    pub passphrase: Vec<zeroize::Zeroizing<String>>,
     /// Seed L's master fingerprint, as the mint was given it.
     #[arg(long, value_name = "fp", requires = "hot_record", value_parser = crate::create::parse_hot_parent_fp)]
     pub hot_parent_fp: Option<String>,
@@ -117,6 +127,9 @@ impl crate::verify::VerifyArgs {
             against,
             keys,
             seeds,
+            passphrase_stdin: _,
+            passphrase_file: _,
+            passphrase_flag,
             seat_checks,
             chain,
             hot_record,
@@ -142,6 +155,7 @@ impl crate::verify::VerifyArgs {
             against: take(against),
             keys: keys.take_request(),
             seeds: seeds.take_request(),
+            passphrase_flag: take(passphrase_flag),
             seat_checks: seat_checks.take_request(),
             chain: chain.take_request(),
             hot_record: take(hot_record),
@@ -162,13 +176,21 @@ impl crate::verify::VerifyArgs {
     }
 }
 
+/// A `--passphrase` value of the clap flag, kept in memory that scrubs itself.
+fn zeroizing(s: &str) -> Result<zeroize::Zeroizing<String>, String> {
+    Ok(zeroize::Zeroizing::new(s.to_owned()))
+}
+
+/// The refusal of `verify --passphrase` (exit 2), before any question
+/// (spec section 18 item 7 (g)); `l` is the letter of `--hot-record`.
+pub fn passphrase_refused(l: char) -> Failure {
+    Failure::usage(format!(
+        "`verify` takes no `--passphrase`: give seed {l}'s passphrase with `--passphrase-stdin {l}` or `--passphrase-file {l}=PATH`, or type it at the prompt `--hot-parent-passphrase yes` asks with when neither is given; a passphrase is never typed on the command line"
+    ))
+}
+
 /// Runs `mr verify` on its parsed flags (design/SPEC_mr_codec_api.md section 4.3).
 pub fn run_args(a: &mut VerifyArgs, network: Network, r: &mut Report) -> Result<u8, Failure> {
-    if !a.passphrase.is_empty() {
-        return Err(Failure::usage(
-            "`verify` takes no `--passphrase`: it asks for the hot child's parent's passphrase on stdin, twice, when `--hot-parent-passphrase yes` is given; a passphrase is never typed on the command line",
-        ));
-    }
     let o = mr_codec::api::verify(
         a.take_request(),
         network,

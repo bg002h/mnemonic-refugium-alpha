@@ -283,8 +283,18 @@ fn m12_export_vec_stranger_seed() {
     for (want_k, count) in [(false, 2u128), (true, 4)] {
         let a2 = stranger(0, "stranger", want_k);
         let s = seeds_of(&[h, child, &a2]);
-        let o = export_tip(&fx, &["--seeds", &s, "--keys", &a_plate]);
+        let o = export_tip(
+            &fx,
+            &[
+                "--seeds",
+                &s,
+                "--keys",
+                &a_plate,
+                "--accept-unconfirmed-seeds",
+            ],
+        );
         code(&o, 0);
+        has(&o, W6);
         assert_eq!(seating_count(&out(&o)), vec![count], "{}", all(&o));
         has(
             &o,
@@ -296,9 +306,18 @@ fn m12_export_vec_stranger_seed() {
         // With --child 2=A/24/0: 2 seatings whatever A′'s child's letter.
         let o = export_tip(
             &fx,
-            &["--seeds", &s, "--keys", &a_plate, "--child", "2=A/24/0"],
+            &[
+                "--seeds",
+                &s,
+                "--keys",
+                &a_plate,
+                "--child",
+                "2=A/24/0",
+                "--accept-unconfirmed-seeds",
+            ],
         );
         code(&o, 0);
+        has(&o, W6);
         assert_eq!(seating_count(&out(&o)), vec![2], "{}", all(&o));
         if want_k {
             has(
@@ -319,8 +338,18 @@ fn m12_export_vec_two_parent() {
     for (want_k, count) in [(false, 2u128), (true, 4)] {
         let a2 = stranger(0, "parent", want_k);
         let s = seeds_of(&[a, &a2]);
-        let o = export_tip(&fx, &["--seeds", &s, "--keys", &h_plate]);
+        let o = export_tip(
+            &fx,
+            &[
+                "--seeds",
+                &s,
+                "--keys",
+                &h_plate,
+                "--accept-unconfirmed-seeds",
+            ],
+        );
         code(&o, 0);
+        has(&o, W6);
         assert_eq!(seating_count(&out(&o)), vec![count], "{}", all(&o));
     }
 }
@@ -379,9 +408,11 @@ fn m12_export_vec_r21i1_no_child_tried() {
             &p[1],
             &p[2],
             "--no-child-discovery",
+            "--accept-unconfirmed-seeds",
         ],
     );
     code(&o, 0);
+    has(&o, W6);
     assert_eq!(seating_count(&out(&o)), vec![1]);
     has(&o, "rule: @0=plate 1, @1=plate 2, @2=plate 3, @3=seed 1");
     lacks(&o, "child 24/");
@@ -400,12 +431,16 @@ fn m12_export_fp_unmatched_candidates() {
         &fx,
         &["--epochs", "0..0", "--seeds", &s, "--keys", &p[0], &p[1]],
     );
-    code(&o, 0);
+    // Spec section 18 item 5 (architect P3 ruling): the card declares seat
+    // @2's fingerprint and no seed has it, so `export` refuses with item 4's
+    // text; no candidate, no seating count, no descriptor.
+    code(&o, 1);
     has(
         &o,
-        "seat @2, letter C: no given seed has its fingerprint; seeds 1, 2 are tried there as candidates",
+        "mr: seat @2, letter C: no given seed has its fingerprint; seed 1 has this letter but fp ",
     );
-    assert_eq!(seating_count(&out(&o)), vec![2]);
+    lacks(&o, "tried there as candidates");
+    assert!(seating_count(&out(&o)).is_empty(), "{}", out(&o));
 }
 
 /// Seats 3 and 4 of letter C (different fingerprints unless `equal`),
@@ -431,39 +466,46 @@ fn tlv_case(equal: bool, n: usize) -> std::process::Output {
     export(&fx, &a)
 }
 
+/// A `tlv_case` run is refused at seat @3 (item 5): exit 1, item 4's text,
+/// no seating count, no descriptor.
+fn assert_refused_c(o: &std::process::Output) {
+    code(o, 1);
+    has(
+        o,
+        "mr: seat @3, letter C: no given seed has its fingerprint; seed 1 has this letter but fp ",
+    );
+    assert!(seating_count(&out(o)).is_empty(), "{}", out(o));
+    lacks(o, "descriptor");
+}
+
 #[test]
 fn m12_export_tlv_seating_factor() {
     // n!/(n − k)! with n ≥ k; k!/(k − n)! with n < k.
     // One candidate for two seats: each seating leaves a seat missing, so
     // the card emits no member and the run is refused, its count line
     // printed (errata E51 item 3, review r1-I-2).
-    let o = tlv_case(false, 1);
-    code(&o, 1);
-    assert_eq!(seating_count(&out(&o)), vec![2]);
-    has(&o, "missing: no descriptor is emitted for it");
-    let o = tlv_case(false, 2);
-    assert_eq!(seating_count(&out(&o)), vec![2]);
-    let o = tlv_case(true, 2);
-    assert_eq!(seating_count(&out(&o)), vec![2]);
+    // Spec section 18 item 5 (architect P3 ruling): the card declares seats
+    // @3 and @4's fingerprints and no seed has them, so each run is refused
+    // at seat @3 with item 4's text, and no seating count is printed.
+    for (equal, n) in [(false, 1), (false, 2), (true, 2)] {
+        assert_refused_c(&tlv_case(equal, n));
+    }
 }
 
 #[test]
 fn m12_export_vec_tlv_factor_6_12_20_30() {
-    for (n, want) in [(3, 6u128), (4, 12), (5, 20)] {
-        let o = tlv_case(false, n);
-        code(&o, 0);
-        assert_eq!(seating_count(&out(&o)), vec![want], "{n}");
-    }
-    let o = tlv_case(false, 6);
-    code(&o, 1);
-    has(
-        &o,
-        "30 seatings exceed the bound 4! = 24: raise K with `--try-seatings K`",
-    );
-    for (n, want) in [(3, 3u128), (4, 4), (5, 5)] {
-        let o = tlv_case(true, n);
-        code(&o, 0);
-        assert_eq!(seating_count(&out(&o)), vec![want], "equal, {n}");
+    // Spec section 18 item 5 (architect P3 ruling): the factor is gone; each
+    // run is refused at seat @3 with item 4's text (no count, no bound).
+    for (equal, n) in [
+        (false, 3),
+        (false, 4),
+        (false, 5),
+        (false, 6),
+        (true, 3),
+        (true, 4),
+        (true, 5),
+    ] {
+        assert_refused_c(&tlv_case(equal, n));
     }
 }
 
@@ -478,9 +520,19 @@ fn m12_export_letter_candidates_scan() {
     let s = seeds_of(&[c1, &c2]);
     let o = export(
         &fx,
-        &["--epochs", "0..0", "--seeds", &s, "--keys", &p[0], &p[1]],
+        &[
+            "--epochs",
+            "0..0",
+            "--seeds",
+            &s,
+            "--keys",
+            &p[0],
+            &p[1],
+            "--accept-unconfirmed-seeds",
+        ],
     );
     code(&o, 0);
+    has(&o, W6);
     assert_eq!(seating_count(&out(&o)), vec![2]);
     let fp1 = c1.seed().unwrap().master_fingerprint();
     let fp2 = c2.seed().unwrap().master_fingerprint();
@@ -513,3 +565,6 @@ fn m12_export_vec_r18m3_old_new_rounds() {
     has(&o, "no seat of this card");
     assert_eq!(descs_at(&out(&o), [0, 999]).len(), 4);
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

@@ -349,7 +349,7 @@ fn sw1122b_holder_check_names_wrong_card() {
     let o2 = crate::fj1_common::run(&v);
     dump("SEATLINES", &o2);
     code(&o2, 1);
-    assert!(err(&o2).contains("mr: seat @1: seed 1 derives another xpub: a wrong seed or passphrase (`verify` takes no passphrase: if your seed has one, compare the xpub your signer shows at the line's origin path with the line), a line copied wrong, or the card's key at this seat is not seed 1's (the card is wrong: deposit nothing to it)"), "{}", err(&o2));
+    assert!(err(&o2).contains("mr: seat @1: seed 1 derives another xpub: a wrong seed or passphrase (check the seed words and its passphrase (no passphrase was given)), a line copied wrong, or the card's key at this seat is not seed 1's (the card is wrong: deposit nothing to it)"), "{}", err(&o2));
     wrong_card_verify_refused(&o);
 }
 

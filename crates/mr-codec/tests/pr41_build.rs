@@ -307,7 +307,7 @@ fn pr41_placeholder_passphrase_holder() {
     assert_eq!(
         lines,
         vec![
-            "seed 2 (letter B) has a passphrase, which `mr verify`'s card form cannot take yet: leave seed 2 out of `--seeds` in every `mr verify` run above and confirm seats @1, @3 by their device records in `--keys`; its holder runs `mr verify MR1_CARD --network signet --keys THEIR_KIT_MK1_PLATES \"THEIR_DEVICE_RECORD\" THEIR_KIT_SEAT_CHECKS` at their kit".to_owned()
+            "seed 2 (letter B) has a passphrase: each `mr verify` run above that types seed 2, and each run of its holder's at their kit, adds `--passphrase-stdin N`, N its position among the seeds that run types, and takes its passphrase on the line after the empty line that ends the seeds".to_owned()
         ]
     );
 }

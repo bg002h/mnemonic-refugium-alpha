@@ -998,6 +998,8 @@
 ["fix_pp_create_argv_value_refused", "not printed"]
 ["fix_pp_verify_passphrase_refused", "not printed"]
 ["fix_seeds_argv_value_refused", "not printed"]
+["fix_seeds_file_reads", "not printed"]
+["fix_seeds_file_every_verb", "not printed"]
 ["sw1122_verify_only_filled_kept_record_text", "printed"]
 ["sw1122_verify_only_filled_kept_record_runs", "printed"]
 ["sw1122b_holder_check_names_wrong_card", "printed"]
@@ -1009,3 +1011,53 @@
 ["m13a_create_ms1_share_combine_runs", "printed"]
 ["m10a_seeds_ms1_secret_share_refused", "not printed"]
 ["m10a_seeds_ms1_share_refused", "not printed"]
+# pp-mr-read-verbs P3 (architect P3b Q2): the four rows about item 6's printed
+# commands, each test running one as printed (the warning's `mr verify`, the
+# `--next` command, the heir kit's `mr export`, the scan line).
+["pp_rv_export_next_same_arguments", "printed"]
+["pp_rv_export_nofp_accept_warns", "printed"]
+["pp_rv_kit_export_line_accepts_when_nothing_confirms", "printed"]
+["pp_rv_scan_line_carries_flag_nofp", "printed"]
+# pp-mr-read-verbs P3 (architect P3b Q2): flagged only by their test file's W6,
+# item 6's warning text these tests assert (its backticked `mr verify`); each row
+# is about no command mr prints. pp_rv_export_nofp_accept_warns runs W6's command.
+["m12_export_child_entry_four_purposes", "not printed"]
+["m12_export_print_child_hint", "not printed"]
+["m12_export_vec_stranger_seed", "not printed"]
+["m12_export_vec_two_parent", "not printed"]
+["m12_export_vec_r21i1_no_child_tried", "not printed"]
+["m12_export_cheap_wallet", "not printed"]
+["m12_export_flag_child", "not printed"]
+["m12_export_kind2_derivation", "not printed"]
+["m12_export_child_position", "not printed"]
+["m12_export_child_unconfirmed_label", "not printed"]
+["m12_export_child_discovery", "not printed"]
+["m12_export_discovery_skip_exact_account", "not printed"]
+["m12_export_stray_seed_whole_fill_count", "not printed"]
+["jf_export_wrong_seed_warns", "not printed"]
+["jf3_6_export_restore_names_child", "not printed"]
+["jf3_nit_zero_fingerprint_candidate_is_not_a_wrong_seed", "not printed"]
+["jf4_1m5_declared_child_line_is_flagged", "not printed"]
+["current_chain_export_spend_line_carries_only_its_set", "not printed"]
+["pr44_export_per_seating_missing_head", "not printed"]
+# pp-mr-read-verbs P4: the rows about a command mr prints (the spend lines, the stem, the
+# recipe, the warning's `mr verify`), each test running it as printed; and the four rows about
+# a note or refusal text whose backticked spans name flags, not a command to run.
+["pp_rv_export_spend_line_carries_passphrase_flag", "printed"]
+["pp_rv_export_spend_line_carries_seed_seat_value", "printed"]
+["pp_rv_export_spend_line_flag_renumbered", "printed"]
+["pp_rv_export_stem_carries_passphrase_flag", "printed"]
+["pp_rv_member_recipe_carries_passphrase_flag", "printed"]
+["pp_rv_spend_line_value_refuses_mistyped_passphrase", "printed"]
+["pp_rv_warn_unconfirmed_verify_carries_flag", "printed"]
+["pp_rv_passphrase_note_new_flags", "not printed"]
+["pp_rv_verify_card_form_note", "not printed"]
+["pp_rv_verify_hot_record_passphrase_text", "not printed"]
+["pp_rv_verify_seat_lines_text", "not printed"]
+# pp-mr-read-verbs P5: the warning rows; they check a warning or refusal text, no command mr prints.
+["pp_rv_warn_seat_lines", "not printed"]
+# pp-mr-read-verbs P7: item 10 rows; the AT14 and AT5 rows run the command the line prints, the procedure row compares words.
+["pp_rv_at14_nofp_no_value_record", "printed"]
+["pp_rv_at5_nofp_no_value_record_route", "printed"]
+["pp_rv_at5_nofp_value_checks_passphrase", "printed"]
+["pp_rv_root_procedure_words", "not printed"]

@@ -597,7 +597,10 @@ fn fj3_kit_outputs_gain_only_j3_lines() {
     // are put back to their text before E88 first (`g_unstage_e88`). Errata E101:
     // the card check is taken out first (`g_unstage_e101`). Errata E102: the
     // heir vector's time lock, equal to its tip's time, is taken out before
-    // that (`g_unstage_e102`).
+    // that (`g_unstage_e102`). Spec §18 item 6: the card-length vector's two
+    // kit-line flags and glosses are taken out before that (`g_unstage_rv6`).
+    // Spec §18 item 10: its kit and checklist texts are put back to the
+    // base's before that (`g_unstage_rv10`).
     let text = std::fs::read_to_string(k_base_file())
         .expect("tests/fj3_base/kits.json (the RED step captures it)");
     let base: serde_json::Value = serde_json::from_str(&text).expect("json");
@@ -623,7 +626,8 @@ fn fj3_kit_outputs_gain_only_j3_lines() {
                         &g_unstage_s2(
                             name,
                             &crate::fj1_guard::g_unstage_e88(&g_unstage_e101(&g_unstage_e102(
-                                name, stripped
+                                name,
+                                &g_unstage_rv6(name, &g_unstage_rv10(name, stripped))
                             )))
                         )
                     )
@@ -763,4 +767,87 @@ fn g_unstage_e102(name: &str, text: &str) -> String {
         "{name}: E102's six time-lock texts"
     );
     text.replace(G_E102_TEXT, "")
+}
+
+/// Spec §18 item 6 (pp-mr-read-verbs P3): a kit's `mr export` command
+/// carries `--accept-unconfirmed-seeds` after EXECUTOR_KIT_SEAT_CHECKS, and
+/// its seeds gloss names the seat nothing checks, exactly when the kit's
+/// notes give no `--seat-check` value and the card neither keys nor
+/// declares a fingerprint other than `00000000` for a seat its seeds fill.
+/// Of the golden outputs, the card-length vector alone meets it (executor
+/// carol's kit and heir bob's, seat @2). Its two flags and two glosses are
+/// taken out first, in that output only (the gloss as `old_form` left it,
+/// inside `--seeds "THEIR_OWN_SEED…"`); any other output that gains them
+/// still fails the hash.
+const G_RV6_VECTOR: &str = "vector/m10a_kit_vec_card_length.json";
+const G_RV6_GLOSS: &str = "; `--accept-unconfirmed-seeds` because nothing on this card checks your seed at seat @2: check it first, with its passphrase, by the `mr verify` line your kit notes give for it";
+const G_RV6_FLAG: &str = " --accept-unconfirmed-seeds";
+
+fn g_unstage_rv6(name: &str, text: &str) -> String {
+    if name != G_RV6_VECTOR {
+        return text.to_owned();
+    }
+    assert_eq!(
+        text.matches(G_RV6_GLOSS).count(),
+        2,
+        "{name}: item 6's two kit-line glosses"
+    );
+    let text = text.replace(G_RV6_GLOSS, "");
+    assert_eq!(
+        text.matches(G_RV6_FLAG).count(),
+        2,
+        "{name}: item 6's two kit-line flags"
+    );
+    text.replace(G_RV6_FLAG, "")
+}
+
+/// Spec §18 item 10 (pp-mr-read-verbs P7): the kit notes' and the closing
+/// checklist's passphrase texts, (a), (e), (f) and (h), put back to the
+/// base's, innermost in the chain (item 10 is the newest change). Each pair
+/// is (new, old) as `base_form` leaves them, replaced in its outputs only and
+/// asserted once each, in order; any other output that gains an item 10 text
+/// still fails the hash. (h)'s old text names the card's <FP_SEATS>.
+const G_RV10_CLAUSE: &str = "a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds";
+const G_RV10_A_NEW: &str = "every seed your role lists, comma-separated inside the one pair of quotes, or one pair of quotes each (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)";
+const G_RV10_A_OLD: &str = "every seed your role lists that has no passphrase of its own, comma-separated inside the one pair of quotes, or one pair of quotes each (a seed with its own passphrase is given by its seat's record or plate in `--keys`)";
+const G_RV10_H_NEW: &str = "; a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds";
+const G_RV10_H_OLD: &str = "; a seed with a passphrase cannot be given here (`mr member` takes no passphrase yet): leave it out of KIT_SEEDS and, for each seat of shape 0 with its letter, give that seat's mk1 plate in `--keys`, a copy from a kit of this set that holds one or, where none does, the plate `mk encode` mints from the `[fingerprint/path]xpub` record its signer exports at that seat's path: give that record in `--keys` in the plate's place, and `mr member` refuses it, exit 1, and prints that `mk encode` command (one record per run); run it, and give the plate it prints in the record's place; the seats whose master fingerprint this card declares are {fp}; at a seat not among them nothing checks a new export's passphrase (a wrong one gives another key, and `mr member` prints its policy all the same), so take that record only from the device record this kit keeps for the seat (a card without fingerprints asks the creator's kit to keep every seat's device record), never from a new export, and where this kit keeps none, register no policy here with that seed; a plate so minted carries no master fingerprint, so that seat's own signer cannot register this policy until `mr` takes passphrases";
+const G_RV10_E_ANCHOR: &str = "this kit's notes give, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it (";
+const G_RV10_E_OLD_EVERY: &str = "a seed with a passphrase cannot fill its seats in `export` yet, as `mr` takes no passphrase: leave it out of `--seeds`, and drop `--seeds` when every seed you hold has one; this kit holds no mk1 plate of seat @1: for each such seat a seed with a passphrase fills, give that seat's mk1 plate in `--keys`, the creator's extra plate of it if the creator kept one, with the value on its label, or the mk1 plate of it in a helper's, a co-signer's or another kit that holds one, with that kit's `--seat-check` value for the seat, returned to where you took it afterwards; without it `export` cannot find that seat's funds until `mr` takes passphrases";
+const G_RV10_F_OLD: &str = "a seed with a passphrase cannot fill its seats in `export` yet, as `mr` takes no passphrase: leave it out of `--seeds`, since that kit's plates fill its seats; when every seed you hold has one, give no `--seeds`: the plates still find this set's funds, and you spend them with your signer";
+
+fn g_unstage_rv10(name: &str, text: &str) -> String {
+    let clause = format!("({G_RV10_CLAUSE})");
+    let pairs: Vec<(String, String)> = match name {
+        "run/a" | "run/ah" => vec![(
+            G_RV10_H_NEW.to_owned(),
+            G_RV10_H_OLD.replace("{fp}", "@0 and @3"),
+        )],
+        "run/s" | "run/s0" => vec![(
+            G_RV10_H_NEW.to_owned(),
+            G_RV10_H_OLD.replace("{fp}", "@0, @1 and @2"),
+        )],
+        "run/every" => vec![
+            (
+                format!("{G_RV10_E_ANCHOR}{G_RV10_CLAUSE})"),
+                format!("{G_RV10_E_ANCHOR}{G_RV10_E_OLD_EVERY})"),
+            ),
+            (clause.clone(), format!("({G_RV10_F_OLD})")),
+        ],
+        "vector/m10a_kit_vec_card_length.json" => {
+            vec![(clause.clone(), format!("({G_RV10_F_OLD})"))]
+        }
+        n if n.starts_with("file/") => vec![(G_RV10_A_NEW.to_owned(), G_RV10_A_OLD.to_owned())],
+        _ => Vec::new(),
+    };
+    let mut text = text.to_owned();
+    for (new, old) in &pairs {
+        assert_eq!(
+            text.matches(new.as_str()).count(),
+            1,
+            "{name}: item 10's text once: {new}"
+        );
+        text = text.replacen(new.as_str(), old, 1);
+    }
+    text
 }

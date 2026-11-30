@@ -87,7 +87,7 @@ fn pr37_seatkey_unagreed_line_fails_per_seed() {
     let b = SeedSpec::tag(1, "pr37");
     let text = |seed: usize| {
         format!(
-            "seat @2: seed {seed} derives another xpub: a wrong seed or passphrase (`verify` takes no passphrase: if your seed has one, compare the xpub your signer shows at the line's origin path with the line), a line copied wrong, or the card's key at this seat is not seed {seed}'s (the card is wrong: deposit nothing to it)"
+            "seat @2: seed {seed} derives another xpub: a wrong seed or passphrase (check the seed words and its passphrase (no passphrase was given)), a line copied wrong, or the card's key at this seat is not seed {seed}'s (the card is wrong: deposit nothing to it)"
         )
     };
     // No fingerprint: seeds 1 and 3 have letter C, neither agrees.
@@ -99,7 +99,7 @@ fn pr37_seatkey_unagreed_line_fails_per_seed() {
     )
     .unwrap_err();
     assert!(
-        matches!(&e, Error::SeatLineXpub { seat: 2, seeds } if *seeds == [1, 3]),
+        matches!(&e, Error::SeatLineXpub { seat: 2, seeds, .. } if *seeds == [1, 3]),
         "{e:?}"
     );
     assert_eq!(e.to_string(), format!("{}\n{}", text(1), text(3)));

@@ -9,7 +9,8 @@ lockfiles, CI definitions and the specifications for them. It complements the no
 specification and the user manual, and where it disagrees with the code or the
 specifications they win.
 
-**Scope.** The `mr` CLI, the `mr-codec` library and the `mr-gui` desktop wallet. The
+**Scope.** The `mr` CLI, the `mr-sitting` offline program, the `mr-codec` library and
+the `mr-gui` desktop wallet. The
 `ms1`, `mk1` and `md1` formats it builds on are described in the
 [constellation guide](https://github.com/bg002h/mnemonic-toolkit/tree/master/docs/architecture).
 The separate `mnemonic-gui` utility is a different application. Device and firmware
@@ -20,7 +21,8 @@ integration is not described here.
 | Repository | Crate (binary) | Owns |
 | --- | --- | --- |
 | mnemonic-refugium | [`mr-codec`](../../crates/mr-codec) | The card format and wallet mathematics: framing, headers, cards, epochs, seats, identity, descriptor and address rendering, guards, repair; and the application layer (`app`) behind the `api` surface. No CLI dependencies |
-| mnemonic-refugium | [`mr-cli`](../../crates/mr-cli) (`mr`) | Argument parsing and ordering, terminal interaction, final stream writes, CLI-only verbs |
+| mnemonic-refugium | [`mr-cli`](../../crates/mr-cli) (`mr`) | Argument parsing and ordering, terminal interaction, final stream writes, CLI-only verbs; also a library target (`mr_cli`) that `mr-sitting` reuses |
+| mnemonic-refugium | [`mr-sitting`](../../crates/mr-sitting) (`mr-sitting`) | The offline Sitting, Linux only: the plan-driven session that makes a plan's seeds and plates and writes the hand-back, plate checks, the closing check, `root` and `child` (sharing `mr`'s bodies), and writing or erasing the SeedHammer's payloads through picotool |
 | [refugium-wallet](https://github.com/bg002h/refugium-wallet/tree/main/crates) | `refugium-node` | The Bitcoin Core client: RPC, credentials, connection checks, jobs |
 | refugium-wallet | `refugium-view` | GUI-free view models, state machines, request construction, gates and effectful runners for each screen |
 | refugium-wallet | `mr-gui` | The launcher, Slint wiring, worker threads, presentation and platform integration |
@@ -32,6 +34,10 @@ integration is not described here.
 ```mermaid
 flowchart TD
   CLI["mr-cli (mr)"] --> CODEC["mr-codec"]
+  SIT["mr-sitting"] --> CLI
+  SIT --> CODEC
+  GUI -.->|"starts in a terminal; plan, hand-back and kit payload plan files"| SIT
+  SIT -->|"picotool, BOOTSEL"| SH["SeedHammer"]
   GUI["mr-gui"] --> VIEW["refugium-view"]
   GUI --> NODE["refugium-node"]
   GUI --> CODEC
@@ -40,6 +46,10 @@ flowchart TD
   CODEC --> FMT["md-codec / mk-codec / ms-codec / miniscript"]
   NODE -->|"loopback JSON-RPC, cookie auth"| CORE["Bitcoin Core"]
 ```
+
+`mr-gui` does not link `mr-sitting`: it exports the plan, starts `mr-sitting sit` in a
+terminal (or shows the command to copy) and reads the files it writes back, through
+the readers and writers of `mr_codec::sitting`, so both sides parse one format.
 
 The wallet takes `mr-codec` by git revision, not from a path, so the GUI can lag
 `mnemonic-refugium`; a new codec API is unavailable to it until that pin is moved on
@@ -56,6 +66,15 @@ recover exact-bit payloads, shapes, seats and paths, a template is interpreted a
 epoch, and `lower` and `render` produce member descriptors and addresses. Guards add
 operational admission checks. Chains and addenda evaluate through the chain module,
 so deriving from an isolated card can miss chain context.
+
+**Offline Sitting.** mr-gui exports a plan; `mr-sitting sit`, on an offline computer,
+makes the plan's seeds (drawn, grown from a root or brought), has their plates written
+or engraved, and writes a hand-back of public keys and fingerprints from which mr-gui
+mints the card. A closing check then reads the card back and works out each seat's
+key again from the seeds the sitting holds. After the sitting, mr-gui saves a kit
+payload plan of the public cards, and `mr-sitting kit-write` writes it to the
+SeedHammer; `kit-wipe` and `erase-sealed` overwrite or erase its payloads. The
+normative text is [SPEC_mr_sitting.md](../../design/SPEC_mr_sitting.md).
 
 **Identity.** The set id excludes horizon, bundle, seat-letter and own-wallet
 metadata; the card digest covers every field. Equal set ids do not prove identical
@@ -91,9 +110,11 @@ not a screen's appearance, for what is real.
 with a one-job lock and centralised reply classification; there is no background
 polling. Its method set has no signing, finalization or broadcast, so Send only
 builds and saves an unsigned PSBT. Core owns the watch-wallet files. The application
-keeps remembered cookie paths and scan records under the platform config directory
-and writes user-selected files such as kit notes and PSBTs. There is no encrypted
-profile store.
+keeps remembered cookie paths, scan records and a few convenience settings (the
+local settings, the grid's settings and the last save file's path) under the
+platform config directory, and writes user-selected files such as password-sealed
+save files of Create and Restore work, kit notes, kit payload plans, the Sitting's
+plan and PSBTs. There is no encrypted profile store.
 
 ## Invariants
 
@@ -118,7 +139,8 @@ profile store.
 | GUI gates, state and invalidation | `refugium-view` | Scripted-Core and model tests, Slint callbacks |
 | RPC, credentials, jobs | `refugium-node` | Failure transitions, transport and regtest tests |
 | Layout, interaction, launcher | `mr-gui` | Accessibility, headless UI, platform and screenshot checks |
-| Device or offline Sitting behavior | Future integration owners | Current plans and the verified firmware handoff |
+| Offline Sitting behavior | `mr-sitting`; the sitting files in `mr-codec` `sitting` | [SPEC_mr_sitting.md](../../design/SPEC_mr_sitting.md) and its [TRACE](../../design/TRACE_mr_sitting.md), the wallet's Sitting screens, the toolkit `mr-sitting` manual chapter |
+| Device firmware behavior | Future integration owners | Current plans and the verified firmware handoff |
 
 ## Specifications and further reading
 
@@ -126,6 +148,8 @@ profile store.
   [TRACE](../../design/TRACE_mr_v0_1.md) rows (one rule, one test) and
   [errata](../../design/SPEC_ERRATA_mr_v0_1.md).
 - API contract: [SPEC_mr_codec_api.md](../../design/SPEC_mr_codec_api.md).
+- Offline Sitting: [SPEC_mr_sitting.md](../../design/SPEC_mr_sitting.md) and
+  [the kit day](../../design/SPEC_sitting_kit_day.md).
 - Design and plans: [W-14 roles and seeds](../../design/DESIGN_w14_refugium_roles_seeds.md);
   the [original plan](../../design/IMPLEMENTATION_PLAN_mr_v0_1.md) is frozen.
 - Debt and deferred work: [FOLLOWUPS](../../design/FOLLOWUPS.md), and the wallet's

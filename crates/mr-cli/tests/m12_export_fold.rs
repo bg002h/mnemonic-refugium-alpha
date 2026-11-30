@@ -59,8 +59,11 @@ fn m12_export_vec_two_seat_letter_plate_vs_seed() {
             seeds_of(&[&fx.owners[0], &stranger]),
             seeds_of(&[&stranger]),
         ] {
-            let o = run(&fx, Some(&s), &p, &[]);
+            let o = run(&fx, Some(&s), &p, &["--accept-unconfirmed-seeds"]);
             code(&o, 0);
+            // The stranger's whole fill: nothing checks it without
+            // fingerprints (spec section 18 item 6).
+            assert_eq!(all(&o).contains(W6), !fps, "{}", all(&o));
             let got = member_descs(&o);
             assert!(
                 want.is_subset(&got),
@@ -170,7 +173,12 @@ fn m12_export_seatings_property_plates_kept() {
                 let odd = SeedSpec::tag(*l, "prop-odd");
                 for mix in [vec![&own], vec![&odd], vec![&own, &odd]] {
                     let s = seeds_of(&mix);
-                    let o = run(&fx, Some(&s), &p, &["--try-seatings", "6"]);
+                    let o = run(
+                        &fx,
+                        Some(&s),
+                        &p,
+                        &["--try-seatings", "6", "--accept-unconfirmed-seeds"],
+                    );
                     code(&o, 0);
                     let got = member_descs(&o);
                     assert!(
@@ -383,14 +391,33 @@ fn m12_export_discovery_skip_exact_account() {
         account: 5,
     }]);
     let s = seeds_of(&[&fx.owners[0]]);
-    let o = export_tip(&fx, &["--seeds", &s, "--keys", &fx.plate(2)]);
+    let o = export_tip(
+        &fx,
+        &[
+            "--seeds",
+            &s,
+            "--keys",
+            &fx.plate(2),
+            "--accept-unconfirmed-seeds",
+        ],
+    );
     code(&o, 0);
+    has(&o, W6);
     let t = out(&o);
     assert_eq!(lines_with(&t, "discovery: ").len(), 128, "{t}");
     has(&o, "discovery: child 24/0 of seed A, BIP 86 account 0");
     // At account 0 the entry scans them: skipped.
     let fx = r21_fx(false);
-    let o = export_tip(&fx, &["--seeds", &s, "--keys", &fx.plate(2)]);
+    let o = export_tip(
+        &fx,
+        &[
+            "--seeds",
+            &s,
+            "--keys",
+            &fx.plate(2),
+            "--accept-unconfirmed-seeds",
+        ],
+    );
     assert_eq!(lines_with(&out(&o), "discovery: ").len(), 124);
 }
 
@@ -484,3 +511,6 @@ fn m12_export_heir_file_undecided_reason() {
     has(&o, "seats @0, @1 are undecided");
     assert!(!path.exists(), "no heir file is written");
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

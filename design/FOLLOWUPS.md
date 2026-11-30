@@ -1203,7 +1203,7 @@ The `<short-id>` is a stable handle. Reference it from commit messages when clos
   - **M0g (remaining surface):** BIP 388 policy text and `member --as policy`; `compromise_plan`; `manual_commands`; `rebuild_from_plates`; a differing-character count over `repair`; `handout_consents` as data: a parser of the kit notes' consent lines that refuses any line it cannot read exactly, yields only `--reorder-slot`, `--lockup-slot`, `--lockup-no-window` (never `--open-slot`, still asked at every hand-out), plus the composer of the app's "consented <date>" replacement line, which the parser reads back. Done: tests on the M15 vectors; existing CLI paths corpus byte-identical; the parser round-trips every line mr and the composer print, refuses altered lines, never yields an unstated consent, and on a line naming `--open-slot` `hand_out` still asks the open-member confirmation (end to end).
   M0e (minting from the hot child's public record) is not in this entry: it waits on the spec thread's `mr-gui-m0e-hot-child-public-record`.
 - **Why deferred:** starts after `mr-gui-m1-catchup`; each phase follows this repo's process (plan, R0 to GREEN, one TDD implementer per phase, whole-diff review).
-- **Status:** `open` (not started; waits on M-1)
+- **Status:** `open`. Not "not started" (verified 2026-11-28 incomplete-CLI survey): `mr_codec::api` (`api.rs`) exists, with `create`, `create_typed`, `verify`, `export`, `record_plates`, `address`, `first_receivable_epoch`, `member_policy` and `analyze_create_plan`; the M0a-M0g calls named above (`create_plan`, `verify_plate`, `plates_to_destroy`, `hand_out`, `compromise_plan`, `handout_consents`, …) are not in it. Was: not started; waits on M-1.
 - **Tier:** `cross-repo`
 - **Companion:** `bg002h/refugium-wallet` `design/FOLLOWUPS.md` entry `mr-gui-m0-library-api` (`319d28d`).
 
@@ -4209,7 +4209,7 @@ The `<short-id>` is a stable handle. Reference it from commit messages when clos
 - **Why not folded:** the J3 plan's must-decides stay `member`-scoped (the report: "Scope stays `member`"); this audit is a separate J3 item by the owner's ruling.
 - **Owning phase:** fold J J3 plan (in J3 scope by Brian's ruling 2026-10-16; decided before the J3 build's RED commit).
 - **Disposition** (the J3 plan, step M; its audit table, `design/PLAN_build_fold-j3.md` step M *The audit*, 46 readers): 24 wrong readers, each measured, fixed in step M through the shape's mapping (`CardShape::card_seat_map()` for the comparing readers, `CardShape::in_card_seats` for finished lines, as `create` maps a later shape's) and pinned by a row; 2 wrong readers no fixture reaches (`create`'s same-seed lines and its `CostUnsignable` text on an addendum's shape 0), filed as `mr-fold-j3-audit-unreached-readers`; 2 kept (`member`'s `script:` line, Build impact (13); `create`'s "template, in the stored numbering" line); 18 right; Build impact (14). J3 plan review r1 M I-1 added reader 47 (`create`'s slot table and row echo of an addendum's shape 0), wrong, fixed by step M (edit M43) and pinned by leg 4 of `fj3_create_addendum_shape0_lines`.
-- **Status:** `owed-to-build` (Build impact (14))
+- **Status:** `resolved 7133e5ce` (Build impact (14) of `mr-fold-j3-build`, RED 9f1fdba0; verified 2026-11-28 incomplete-CLI survey: `export::member_unlocks` takes a `CardSeatMap`, `export.rs:927-935`; row `fj3_export_renumbered_member_labels`)
 - **Tier:** `v0.1-blocker`
 
 ### `mr-fold-j3-plan-open-questions` — fold J J3 plan: J3-PLAN-OPEN Q1 to Q9, answered
@@ -4551,7 +4551,7 @@ The `<short-id>` is a stable handle. Reference it from commit messages when clos
 - **How the build applies it:** at step A the implementer applies this text and leg as written, with no stop-and-ask (the text is decided). The leg's expected line is the exact line `common::public_text` prints for it ("mr: `--role`: {why}; write `--role NAME=ROLE[:LETTERS]`"). No new TRACE row. If the text cannot be applied as written: stop and ask.
 - **Why not folded into the plan:** the addendum's r2 was its LAST round (owner ruling 2026-10-15): an Important goes to the build; this one goes with its answer decided.
 - **Owning phase:** the J1 build, step A; closed by its GREEN A commit; checked by the build's whole-diff review.
-- **Status:** `owed-to-build`
+- **Status:** `resolved` (the J1 build, RED 4fc748a6, last GREEN f6b5e609, as `mr-fold-j1-build`; verified 2026-11-28 incomplete-CLI survey: the creator text is `kits.rs:2514`, its leg `fj1_add.rs:207` in `fj1_add_hot_and_bundle_flags_usage`; the step-A GREEN commit itself is not named here)
 - **Tier:** `v0.1-blocker`
 
 ### `mr-fold-j1-addendum-r2-deferred-minors` — J1 build addendum review r2: the Nit, deferred
@@ -5206,7 +5206,7 @@ The `<short-id>` is a stable handle. Reference it from commit messages when clos
 - **What:** a way for `mr create` to read `--seeds` material from a file (or stdin redirected from a file), then move every test, example and printed command that puts test-wallet words in argv (incl. the API build's PAR-5 and PAR-6) onto it. It is a flag change: the toolkit manual's `mr` chapter changes in lockstep.
 - **Ruling:** Brian 2026-10-19, MD-P1 (a) "but add a mandatory followup for mr create --seeds from file". Not optional; may not be re-parked without Brian's word.
 - **Owning phase:** the next mr spec round (the API r2 spec or an earlier small-change batch, whichever comes first).
-- **Status:** open (mandatory).
+- **Status:** resolved 2026-11-28 by errata E106 (`--seeds-file <file>`, design `design/FIX_seeds_file_flag.md`; Brian 2026-11-28 chose option (c) of `design/FIX_sec_seeds_from_file.md` §7). E92 had already moved every printed command and test off argv (`--seeds -`).
 
 
 ### `mr-api-input-weight` — give the GUI each input's spend weight so Send can fund `-tr` members
@@ -6385,10 +6385,10 @@ companion `w14-stage2-presitting-analysis-api`, then `w14-stage2-gui-spec`.
 Specification: `SPEC_w14_stage2_plan_analysis.md` §11; phase W14S2PLAN.
 The current signature/draft is not runtime acceptance.
 
-1. `w14-plan-build-1` — **owed-to-build**: distinct API/types, immutable public
+1. `w14-plan-build-1` — **closed** (built in PR 130, merge `656f684f`; whole-diff r1-r4, r4 0C/0I; verified 2026-11-28 incomplete-CLI survey: `plan_analysis.rs:12-17` runs normalize, `paths::populate`, `holders::populate`): distinct API/types, immutable public
    normalization, mappings and per-fact statuses/dependencies; all catalogue
    and multi-refuge conditional facts. Close with GREEN commit and review.
-2. `w14-plan-build-2` — **owed-to-build**: neutral computations shared with actual
+2. `w14-plan-build-2` — **closed** (built in PR 130, merge `656f684f`; whole-diff r1-r4, r4 0C/0I; verified 2026-11-28 incomplete-CLI survey): neutral computations shared with actual
    reporting, preserved admission/callback/output, renewed unique-ID/counting
    proof and separate collaborator budget. Close with GREEN commit and review.
    Inherited acceptance I-1 (architect report `architect-w14-plan-hot-needs.md`,
@@ -6397,10 +6397,10 @@ The current signature/draft is not runtime acceptance.
    parity, and the shared neutral child-identity projection in the existing
    private invariant companion. Scoped correction review accepted (R1 report304115d3,
    zero-finding R2 reportaa421189); runtime acceptance remains owed.
-3. `w14-plan-build-3` — **owed-to-build**: all 18 W14S2PLAN rows, independent
+3. `w14-plan-build-3` — **closed** (built in PR 130, merge `656f684f`; whole-diff r1-r4, r4 0C/0I; verified 2026-11-28 incomplete-CLI survey; PR 130's phase-close count matched 18 of 18 W14S2PLAN rows): all 18 W14S2PLAN rows, independent
    expectations and compiled negative mutants; exact discovery and full
    applicable runtime/CLI/API/Core/CI gates. Static/signature checks do not close it.
-4. `w14-plan-build-4` — **owed-to-build**: normalized comparison projections and
+4. `w14-plan-build-4` — **closed** (built in PR 130, merge `656f684f`; whole-diff r1-r4, r4 0C/0I; verified 2026-11-28 incomplete-CLI survey; `holders.rs:267-276` sets every refuge's `seats`, `alone`, `needs`, `creator`; the GUI phase stays owed as `w14-stage2-gui-spec`): normalized comparison projections and
    explicit later GUI consent/generation/actual-binding/final-success obligations
    preserved in handoff; GUI implementation/pin update remain its later phase.
 
@@ -6978,17 +6978,17 @@ W14-S2 step (3) ".;": the owner/co-signer and unknown-holder DESTINATION texts e
   - **(14)** procedure pages in `root_procedures.in`: `closed`.
   - **(15)** `SPEC_refugium_mr1.md` rewritten to the stage-3 texts at build time: `closed`.
   - **(16)** `SPEC_mr_codec_api.md`: `#[non_exhaustive]`, `RootMaskEmpty` removed: `closed`.
-  - **(17)** toolkit manual `45-mr.md` reference and texts sections (lockstep PR, `ci/toolkit-manual.rev` bump; the `mr child` refusals list gains 3.2's nothing-to-walk text, last): `owed-to-build`.
-  - **(18)** manual and page: the first sitting steps 2, 3, 7: `owed-to-build`.
-  - **(19)** manual and page: When create refuses a root: `owed-to-build`.
-  - **(20)** manual and page: Restoring from the root plate: `owed-to-build`.
-  - **(21)** manual and page: Recovery without mr (step 3, the C6 aid): `owed-to-build`.
-  - **(22)** manual and page: Rehearsing the root (no text change; confirm): `owed-to-build`.
+  - **(17)** toolkit manual `45-mr.md` reference and texts sections (lockstep PR, `ci/toolkit-manual.rev` bump; the `mr child` refusals list gains 3.2's nothing-to-walk text, last): `closed` (toolkit PR 147, merge `3753b5c7`, pinned in `ci/toolkit-manual.rev` by `e5f19eee` in PR 160, merge `08b6ccb7`; verified 2026-11-28 incomplete-CLI survey: e.g. `45-mr.md:676-682` matches `root_procedures.in:116-124`).
+  - **(18)** manual and page: the first sitting steps 2, 3, 7: `closed` (toolkit PR 147, merge `3753b5c7`, pinned in `ci/toolkit-manual.rev` by `e5f19eee` in PR 160, merge `08b6ccb7`; verified 2026-11-28 incomplete-CLI survey: e.g. `45-mr.md:676-682` matches `root_procedures.in:116-124`).
+  - **(19)** manual and page: When create refuses a root: `closed` (toolkit PR 147, merge `3753b5c7`, pinned in `ci/toolkit-manual.rev` by `e5f19eee` in PR 160, merge `08b6ccb7`; verified 2026-11-28 incomplete-CLI survey: e.g. `45-mr.md:676-682` matches `root_procedures.in:116-124`).
+  - **(20)** manual and page: Restoring from the root plate: `closed` (toolkit PR 147, merge `3753b5c7`, pinned in `ci/toolkit-manual.rev` by `e5f19eee` in PR 160, merge `08b6ccb7`; verified 2026-11-28 incomplete-CLI survey: e.g. `45-mr.md:676-682` matches `root_procedures.in:116-124`).
+  - **(21)** manual and page: Recovery without mr (step 3, the C6 aid): `closed` (toolkit PR 147, merge `3753b5c7`, pinned in `ci/toolkit-manual.rev` by `e5f19eee` in PR 160, merge `08b6ccb7`; verified 2026-11-28 incomplete-CLI survey: e.g. `45-mr.md:676-682` matches `root_procedures.in:116-124`).
+  - **(22)** manual and page: Rehearsing the root (no text change; confirm): `closed` (toolkit PR 147, merge `3753b5c7`, pinned in `ci/toolkit-manual.rev` by `e5f19eee` in PR 160, merge `08b6ccb7`; verified 2026-11-28 incomplete-CLI survey: e.g. `45-mr.md:676-682` matches `root_procedures.in:116-124`).
   - **(23)** spec section 8.1's new rows and 8.2's changed tests; `w14s3_child_no_card_every_letter` is partial-command advice (P: its test runs the no-card refusal's printed `--letters B,…,P` in a `mr child` command it types; `runs nothing printed` in the allowlist): `closed`.
   - **(24)** `bash scripts/w14s3-spec-gate.sh --built` passes on the build: `closed`.
   - **(25)** `fj1_base` and `fj2_base` `runs.json` re-captured, diff only the stage-3 lines: `closed`.
 - **Owning phase:** the W-14 stage 3 build.
-- **Status:** `owed-to-build`
+- **Status:** `closed` (every item closed; the build is PR 160, merge `08b6ccb7`)
 
 ### `w14s3-spec-1` — first sitting step 1 and the roles sentence still say the root "makes" letters
 
@@ -8268,7 +8268,7 @@ W14-S2 step (3) ".;": the owner/co-signer and unknown-holder DESTINATION texts e
 
 ### `xr-create-shapes-fix`
 
-- **Status:** `owed-to-build`
+- **Status:** `resolved dc3a816b` (GREEN; RED 2db7b42b; PR 178, merge `d83ec24c`; verified 2026-11-28 incomplete-CLI survey: rows R1-R10 exist, in `fj1_succ.rs`, `fi4_shapes.rs`, `fi6_create_root.rs`, `fi8_checklist.rs`, `jf8_d_items.rs` and mr-codec `tests/api.rs`)
 - **Owning phase:** XRCS (`design/FIX_xr_create_shapes.md`)
 - **Source:** coordinator `agent-reports/xr-grade-mr-2.md` job mr-6 (xhigh review pass 2: s14 C-1, Critical; s14 I-1, I-2, s11 I-1, I-2, Important; Q1 taken yes; two lines of s11 I-2's class)
 - **Tier:** mr (code, spec, TRACE) and toolkit (manual)
@@ -9925,8 +9925,8 @@ Filed unfixed from design/agent-reports/review-plan-w1-sitting-r2.md; no plan ed
 - [mr-ms-s-index-case-compare-unkilled] status=open grade=N kind=test owner=none filed=2026-11-24 src=coordinator/agent-reports/review-fix-bh-mr-ms-s-index-r1.md#m-2 :: the index-s compare in seeds.rs read_ms1 is eq_ignore_ascii_case but ms-codec lowercases the index first (envelope.rs:104-106), so no row kills a case-sensitive mutant; the uppercase leg of m10a_seeds_ms1_secret_share_refused exercises ms-codec's lowercasing.
 - [mr-ms1-stdin-no-echo-note] status=open grade=N kind=ux owner=none filed=2026-11-24 src=coordinator/agent-reports/review-fix-bh-mr-ms-s-index-r1.md#n-5 :: at a terminal ms reads shares with echo off and no prompt (parse.rs:148-151); mr's stdin instruction for `ms combine --to ms1 -` and `ms repair --ms1 -` does not say the typing is not shown.
 - [mr-fix-tests-that-change-w14s1] status=open grade=N kind=tooling owner=none filed=2026-11-24 src=coordinator/agent-reports/build-fix-bh-mr-ms-s-index.md :: a FIX that adds or re-derives a corpus vector must list w14s1_hdr_cards_unchanged_at_31_or_less (E-array, count, BASE hash) and the trace-runs-rows advisory flag in its tests-that-change list; FIX mr-ms-s-index omitted both (found at build).
-- [pp-mr-read-verbs-r3-i1-spend-line-row-ref] status=owed-to-build grade=I kind=test owner=pp-mr-read-verbs filed=2026-11-24 src=coordinator/agent-reports/review-plan-mr-read-verbs-r3.md#i-1 repo=mr :: RED row pp_rv_spend_line_value_refuses_mistyped_passphrase runs the spend line that row pp_rv_export_spend_line_carries_seed_seat_value prints (not "that last row", now the stem row since fold ca8b77456), as printed with EPOCH 0, SLOT 0, HEIGHT 300000, TIME 1700000000, stdin A, Z, empty line, TREZOX: rc=1 "not `--seat-check` value"; with TREZOR: rc=0; fix spec SPEC_refugium_mr1.md Build impact 5 and plan row text before the build.
-- [pp-mr-read-verbs-r3-i2-p1-compile-sites] status=owed-to-build grade=I kind=test owner=pp-mr-read-verbs filed=2026-11-24 src=coordinator/agent-reports/review-plan-mr-read-verbs-r3.md#i-2 repo=mr :: P1's GREEN commit changes the two other setters of VerifyRequest.passphrase with its type (compile fix, behaviour unchanged, not a re-expectation): mr-sitting closing.rs:343 `req.passphrase = passphrases;` and crates/mr-codec/tests/sitting.rs:2374 `a.passphrase = strs(pass).into_iter().map(zeroize::Zeroizing::new).collect();`; without it R4 forces a STOP at P1.
+- [pp-mr-read-verbs-r3-i1-spend-line-row-ref] status=closed@f7ae78847249397a7c5dc72d6b99c884b756e806 grade=I kind=test owner=pp-mr-read-verbs filed=2026-11-24 src=coordinator/agent-reports/review-plan-mr-read-verbs-r3.md#i-1 repo=mr :: RED row pp_rv_spend_line_value_refuses_mistyped_passphrase runs the spend line that row pp_rv_export_spend_line_carries_seed_seat_value prints (not "that last row", now the stem row since fold ca8b77456), as printed with EPOCH 0, SLOT 0, HEIGHT 300000, TIME 1700000000, stdin A, Z, empty line, TREZOX: rc=1 "not `--seat-check` value"; with TREZOR: rc=0; fix spec SPEC_refugium_mr1.md Build impact 5 and plan row text before the build.
+- [pp-mr-read-verbs-r3-i2-p1-compile-sites] status=closed@7e199a59bb8905d65aac25f89f1314a39baf61eb grade=I kind=test owner=pp-mr-read-verbs filed=2026-11-24 src=coordinator/agent-reports/review-plan-mr-read-verbs-r3.md#i-2 repo=mr :: P1's GREEN commit changes the two other setters of VerifyRequest.passphrase with its type (compile fix, behaviour unchanged, not a re-expectation): mr-sitting closing.rs:343 `req.passphrase = passphrases;` and crates/mr-codec/tests/sitting.rs:2374 `a.passphrase = strs(pass).into_iter().map(zeroize::Zeroizing::new).collect();`; without it R4 forces a STOP at P1.
 - [pp-mr-read-verbs-r3-m1-stdin-for-l-card] status=open grade=M kind=test owner=pp-mr-read-verbs filed=2026-11-24 src=coordinator/agent-reports/review-plan-mr-read-verbs-r3.md#m-1 repo=mr :: Plan seams put pp_rv_parentage_stdin_for_l on a mint_yes card (seed L fills no seat); spec and R3 need seated_card with seated_sitting.
 - [pp-mr-read-verbs-r3-m2-pty-spawn] status=open grade=M kind=test owner=pp-mr-read-verbs filed=2026-11-24 src=coordinator/agent-reports/review-plan-mr-read-verbs-r3.md#m-2 repo=mr :: Terminal row needs a spawn_on twin taking an argument list (spawn_on takes a Cr) and types seeds A, Z and the empty line before TREZOR.
 - [pp-mr-read-verbs-r3-m3-kit-row-count] status=open grade=M kind=test owner=pp-mr-read-verbs filed=2026-11-24 src=coordinator/agent-reports/review-plan-mr-read-verbs-r3.md#m-3 repo=mr :: R1's matched count 1 has no exception for pp_rv_kit_export_line_accepts_when_nothing_confirms, which the spec lets the build leave unwritten when its condition is unreachable.

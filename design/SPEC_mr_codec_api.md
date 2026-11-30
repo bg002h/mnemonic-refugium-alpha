@@ -319,14 +319,17 @@ let descriptors = o.result.unwrap().1; // 34 WatchDescriptor
 
 One request per verb and per flag group, each the twin of a clap struct of
 `mr-cli`, with **the same field names and types**, so the moved code reads
-`a.<field>` exactly as before:
+`a.<field>` exactly as before, except that the twins of the four read verbs
+(`ExportArgs`, `AddressArgs`, `MemberArgs`, `VerifyArgs`) also hold two parsed
+fields, `passphrase_stdin` and `passphrase_file` (each `Vec<String>`), which stay
+in `mr-cli` and have no request field (spec §18 item 8):
 
 | Request (`app/request.rs`) | Twin (stays in `mr-cli`) | Fields | Derives | `Default` | `Drop` scrubs |
 |---|---|---|---|---|---|
 | `CreateRequest` | `create.rs:CreateArgs` | 71 | none | by hand: `min_lead: 30`, the rest the field type's | `passphrase`, `word1`, `hot_record` |
-| `VerifyRequest` | `verify.rs:VerifyArgs` | 23 | `Default` | derived | `hot_record`, `passphrase` |
-| `ExportRequest` | `export.rs:ExportArgs` | 16 | `Default` | derived | (its `SeedRequest`) |
-| `AddressRequest` | `address.rs:AddressArgs` | 17 | `Default` | derived | (its `SeedRequest`) |
+| `VerifyRequest` | `verify.rs:VerifyArgs` | 24 | `Default` | derived | `hot_record`, `passphrase` |
+| `ExportRequest` | `export.rs:ExportArgs` | 19 | `Default` | derived | (its `SeedRequest`) |
+| `AddressRequest` | `address.rs:AddressArgs` | 19 | `Default` | derived | (its `SeedRequest`) |
 | `KeyRequest` | `seat.rs:KeyArgs` | 2 | `Debug, Default, Clone` | derived | none |
 | `SeedRequest` | `seat.rs:SeedArgs` | 3 | `Default`; `Debug` by hand (the seed count only) | derived | `seeds` |
 | `SeatCheckRequest` | `seat.rs:SeatCheckArgs` | 1 | `Debug, Default, Clone` | derived | none |
@@ -336,7 +339,8 @@ One request per verb and per flag group, each the twin of a clap struct of
 
 A flattened group (`#[command(flatten)] keys: KeyArgs`) is the nested
 request (`keys: KeyRequest`). The `#[arg(skip)]` fields
-(`shape_flag_order`, `card_order`, `key_owner`) are plain fields that `mr`
+(`shape_flag_order`, `card_order`, `key_owner`, and the read verbs'
+`passphrase` and `passphrase_flag`) are plain fields that `mr`
 fills from its parser. `card_order` may be empty: every `--sibling`, then
 every `--bundle-card` (`create/sibling.rs` L885-L893). `key_owner` has
 exactly one entry per `sibling_keys` value, `Some(i)` its card's index in
@@ -1437,6 +1441,8 @@ pub struct MemberRequest {
     pub slot: usize,
     pub keys: KeyRequest,
     pub seeds: SeedRequest,
+    pub passphrase: Vec<Zeroizing<String>>,
+    pub passphrase_flag: Vec<&'static str>,
     pub tip: TipRequest,
     pub guards: GuardRequest,
     pub accept_stub_mismatch: bool,

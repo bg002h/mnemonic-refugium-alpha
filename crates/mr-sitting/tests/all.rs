@@ -12,6 +12,9 @@ mod rootchild;
 #[path = "closing.rs"]
 mod closing;
 #[cfg(target_os = "linux")]
+#[path = "harness_send.rs"]
+mod harness_send;
+#[cfg(target_os = "linux")]
 #[path = "kit.rs"]
 mod kit;
 #[cfg(target_os = "linux")]

@@ -472,8 +472,8 @@ fn jf2_7_passphrase_seed_lines() {
     assert_eq!(
         lines,
         vec![
-            "seed 2 (letter B) has a passphrase, which `mr verify`'s card form cannot take yet: leave seed 2 out of `--seeds` in every `mr verify` run above and confirm seats @1, @3 by their device records in `--keys`; its holder runs `mr verify MR1_CARD --network signet --keys THEIR_KIT_MK1_PLATES \"THEIR_DEVICE_RECORD\" THEIR_KIT_SEAT_CHECKS` at their kit".to_owned(),
-            "seed 1 (letter A) has a passphrase, which `mr verify`'s card form cannot take yet: in every `mr verify` run above give the hot child's own words in place of seed 1 (they fill hot seat @0)".to_owned(),
+            "seed 2 (letter B) has a passphrase: each `mr verify` run above that types seed 2, and each run of its holder's at their kit, adds `--passphrase-stdin N`, N its position among the seeds that run types, and takes its passphrase on the line after the empty line that ends the seeds".to_owned(),
+            "seed 1 (letter A) has a passphrase: each `mr verify` run above that types seed 1, and each run of its holder's at their kit, adds `--passphrase-stdin N`, N its position among the seeds that run types, and takes its passphrase on the line after the empty line that ends the seeds".to_owned(),
         ]
     );
     assert!(passphrase_seed_lines(Network::Signet, &[]).is_empty());
@@ -589,7 +589,7 @@ fn jf2_7_passphrase_hot_parent_with_seats() {
     assert_eq!(
         lines,
         vec![
-            "seed 1 (letter A) has a passphrase, which `mr verify`'s card form cannot take yet: leave seed 1 out of `--seeds` in every `mr verify` run above and confirm seat @1 by its device record in `--keys`, and give the hot child's own words in place of seed 1 (they fill hot seat @0); its holder runs `mr verify MR1_CARD --network testnet --keys THEIR_KIT_MK1_PLATES \"THEIR_DEVICE_RECORD\" THEIR_KIT_SEAT_CHECKS` at their kit".to_owned(),
+            "seed 1 (letter A) has a passphrase: each `mr verify` run above that types seed 1, and each run of its holder's at their kit, adds `--passphrase-stdin N`, N its position among the seeds that run types, and takes its passphrase on the line after the empty line that ends the seeds".to_owned(),
         ]
     );
 }
@@ -1026,6 +1026,7 @@ fn jf2_r1m4_seat_no_fingerprint_seed_names_seat_at() {
     // r1 M-4: "seat @0, letter A: ... give seat 0's mk1 plate" mixed the two
     // numberings in one sentence.
     let e = Error::SeatNoFingerprintSeed {
+        given: false,
         seat: 0,
         letter: 'A',
         seed: 1,

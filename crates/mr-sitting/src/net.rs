@@ -326,6 +326,53 @@ impl Ui for LineUi {
     fn ask_z(&mut self) -> Option<zeroize::Zeroizing<String>> {
         read_line_z(0)
     }
+
+    /// A passphrase: the terminal's echo is off for the read (when stdin is
+    /// a terminal), as the TUI's raw mode has it.
+    fn ask_hidden(&mut self) -> Option<zeroize::Zeroizing<String>> {
+        let off = echo_off(0);
+        let r = self.ask_z();
+        if off {
+            restore_echo();
+            // The Enter was not echoed: end the line the prompt began.
+            let _ = std::io::Write::write_all(&mut std::io::stderr(), b"\n");
+        }
+        r
+    }
+}
+
+/// The termios `echo_off` changed, for [`restore_echo`] (also the signal
+/// stop's).
+static ECHO_SAVED: std::sync::Mutex<Option<(i32, libc::termios)>> = std::sync::Mutex::new(None);
+
+/// Turns `ECHO` off on `fd` when it is a terminal; `true` when it did.
+fn echo_off(fd: i32) -> bool {
+    // SAFETY: a zeroed termios is a valid out-value for tcgetattr.
+    let mut t: libc::termios = unsafe { std::mem::zeroed() };
+    // SAFETY: a valid pointer; a non-terminal `fd` just fails.
+    if unsafe { libc::tcgetattr(fd, &mut t) } != 0 || t.c_lflag & libc::ECHO == 0 {
+        return false;
+    }
+    *ECHO_SAVED
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner) = Some((fd, t));
+    let mut q = t;
+    q.c_lflag &= !libc::ECHO;
+    // SAFETY: a valid termios.
+    unsafe { libc::tcsetattr(fd, libc::TCSANOW, &q) };
+    true
+}
+
+/// Puts back what `echo_off` changed (a no-op when it changed nothing).
+pub fn restore_echo() {
+    let saved = ECHO_SAVED
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .take();
+    if let Some((fd, t)) = saved {
+        // SAFETY: a valid termios.
+        unsafe { libc::tcsetattr(fd, libc::TCSANOW, &t) };
+    }
 }
 
 /// One line from `fd`, read a byte at a time with no buffer of ours or
@@ -434,6 +481,51 @@ pub fn fire(network: &str, names: &str, ui: &mut dyn Ui) -> Result<(), Refused> 
 
 #[cfg(test)]
 mod tests {
+    /// FOLLOWUPS pp-s1-2: line mode's `ask_hidden` on a terminal turns echo
+    /// off for the read: the typed line is not echoed back, and the
+    /// terminal's echo is on again afterwards.
+    #[test]
+    fn ms_hard_line_ask_hidden_no_echo() {
+        use super::Ui;
+        let (mut m, mut s) = (0, 0);
+        // SAFETY: valid out-pointers; null name, termios and winsize.
+        let r = unsafe {
+            libc::openpty(
+                &mut m,
+                &mut s,
+                std::ptr::null_mut(),
+                std::ptr::null(),
+                std::ptr::null(),
+            )
+        };
+        assert_eq!(r, 0, "openpty");
+        // SAFETY: fd 0 becomes the terminal's slave side; each test is its
+        // own process under nextest.
+        assert!(unsafe { libc::dup2(s, 0) } >= 0);
+        let line = std::thread::spawn(|| super::LineUi.ask_hidden());
+        std::thread::sleep(std::time::Duration::from_millis(300));
+        let typed = b"hunter2 hunter2\n";
+        // SAFETY: `m` is the master side; `typed` is valid.
+        unsafe { libc::write(m, typed.as_ptr().cast(), typed.len()) };
+        let got = line.join().expect("thread");
+        assert_eq!(got.as_deref().map(String::as_str), Some("hunter2 hunter2"));
+        // SAFETY: a non-blocking read of the master side.
+        unsafe { libc::fcntl(m, libc::F_SETFL, libc::O_NONBLOCK) };
+        let mut buf = [0u8; 256];
+        // SAFETY: a valid buffer.
+        let n = unsafe { libc::read(m, buf.as_mut_ptr().cast(), buf.len()) };
+        let seen = if n > 0 { &buf[..n as usize] } else { &[][..] };
+        assert!(
+            !String::from_utf8_lossy(seen).contains("hunter2"),
+            "the typed line was echoed: {seen:?}"
+        );
+        // SAFETY: a zeroed termios is a valid out-value.
+        let mut t: libc::termios = unsafe { std::mem::zeroed() };
+        // SAFETY: fd 0 is the slave side.
+        assert_eq!(unsafe { libc::tcgetattr(0, &mut t) }, 0);
+        assert!(t.c_lflag & libc::ECHO != 0, "echo is restored");
+    }
+
     /// Secret defect w3-c1 (line mode): a typed line is read with no
     /// buffer, so a second reader of the same descriptor still gets the next
     /// line whole; the line end (LF or CRLF) is dropped; a last line with no

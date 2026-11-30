@@ -946,15 +946,48 @@ fn child_text_of(hot: &HotEntry) -> String {
 /// whatever the parent's passphrase, which `export` cannot take; the run's
 /// network and tip are filled in, the card and the child's words left as
 /// MR1_CARD and HOT_CHILD_WORDS ([`cheap_hot_wallet_glosses`]).
-pub fn cheap_hot_wallet_scan_command(hot: &HotEntry, network: Network, tip: Tip) -> String {
+pub fn cheap_hot_wallet_scan_command(
+    hot: &HotEntry,
+    network: Network,
+    tip: Tip,
+    card: &crate::card::Card,
+) -> String {
+    // The run's seeds nothing on the card confirms, `export` refuses
+    // without the flag (spec §18 item 6).
+    let flag = if hot_seat_unconfirmed(card, hot) {
+        " --accept-unconfirmed-seeds"
+    } else {
+        ""
+    };
     format!(
-        "mr export {} --network {network} --seeds - --child 1={} --height {} --time {} --next 0:{}",
+        "mr export {} --network {network} --seeds - --child 1={} --height {} --time {} --next 0:{}{flag}",
         guard::CARD_PLACEHOLDER,
         child_text_of(hot),
         tip.height,
         tip.time,
         cheap_hot_wallet_entry(hot)
     )
+}
+
+/// Whether the card neither keys nor declares a fingerprint other than
+/// `00000000` for a seat the entry's child fills: nothing on it checks that
+/// child (spec §18 item 6).
+pub fn hot_seat_unconfirmed(card: &crate::card::Card, hot: &HotEntry) -> bool {
+    let seats = card.card_seats();
+    card.seat_letters
+        .iter()
+        .enumerate()
+        .filter(|(_, l)| **l == hot.child_letter)
+        .any(|(i, _)| {
+            let keyed = seats.xpubs.get(i).is_some_and(Option::is_some);
+            let declared = seats
+                .fingerprints
+                .get(i)
+                .copied()
+                .flatten()
+                .is_some_and(|f| f.to_string() != "00000000");
+            !keyed && !declared
+        })
 }
 
 /// What the scan command's MR1_CARD and HOT_CHILD_WORDS stand for (spec §5c,
@@ -974,11 +1007,17 @@ pub fn cheap_hot_wallet_glosses(set_id: &str, hot: &HotEntry) -> String {
 /// M-3): the thief can drain it at once, so what it holds is swept first,
 /// to a place (a) or (c) of the rule names. The scan command and its
 /// glosses are `create`'s, with this run's tip.
-pub fn cheap_hot_wallet_line(hot: &HotEntry, set_id: &str, network: Network, tip: Tip) -> String {
+pub fn cheap_hot_wallet_line(
+    hot: &HotEntry,
+    set_id: &str,
+    network: Network,
+    tip: Tip,
+    card: &crate::card::Card,
+) -> String {
     format!(
         "the cheap hot wallet {}: the thief can drain it at once (see what it holds with `{}` (at its seeds prompt, HOT_CHILD_WORDS), {}); sweep what it holds first, if you can race the thief, to (a) or (c) above, and count it as lost (§7a step (2))",
         cheap_hot_wallet_entry(hot),
-        cheap_hot_wallet_scan_command(hot, network, tip),
+        cheap_hot_wallet_scan_command(hot, network, tip, card),
         cheap_hot_wallet_glosses(set_id, hot)
     )
 }

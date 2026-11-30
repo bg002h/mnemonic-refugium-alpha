@@ -9,6 +9,8 @@
 #                          RP-series devices in BOOTSEL mode were found." and exits <code>
 #   FAKE_PICOTOOL_VERSION  the `version` line
 #   FAKE_PICOTOOL_DIRTY    `<call>:<offset>`: that `erase` leaves the byte at <offset> 0x00
+#   FAKE_PICOTOOL_SHORT    `<call>:<n>`: that `save` call writes only the first <n> bytes of the
+#                          region to its file (a short read-back)
 #   FAKE_PICOTOOL_SIGNAL   `<call>:<SIG>`: that call first sends SIG (e.g. TERM) to its parent,
 #                          mr-sitting, then goes on as usual
 # Every `load` call also keeps a copy of its file argument as load-<call>.bin, a failed
@@ -66,6 +68,9 @@ case "$1" in
   save)
     if [ "$#" -eq 7 ] && [ "$2" = -r ] && [ "$6" = -t ] && [ "$7" = bin ]; then
       cp "$(reg "$3")" "$5" || exit 1
+      case ${FAKE_PICOTOOL_SHORT:-} in
+        "$call":*) head -c "${FAKE_PICOTOOL_SHORT#*:}" "$(reg "$3")" > "$5" ;;
+      esac
       exit 0
     fi
     ;;

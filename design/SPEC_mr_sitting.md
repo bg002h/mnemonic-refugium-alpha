@@ -193,7 +193,9 @@ again, and a refusal then stops the session (ST-NET-06, the wipe of §3.5, exit 
   input there is the stop of §3.5.
 - **Wipe** (session end, any stop, SIGINT, SIGTERM, SIGHUP, TUI Ctrl-C, end of input in line mode,
   a panic): every regular file in the folder is overwritten in place with zero bytes of its
-  length, `fsync`ed, unlinked; then the folder is removed; then the lock file is unlinked. A
+  length, `fsync`ed, unlinked; then the folder is removed. The lock file is never unlinked: ending the session
+  releases the `flock` only (a later start takes the same file; secmn R12, architect 2026-11-24: an unlink let
+  two starters hold "the" lock on different inodes). A
   wipe failure prints ST-HARD-02 and the exit code stays the stop's.
 - Every secret buffer (draws, words, entropy, passphrases, ms1 strings, typed plates) is a
   `Zeroizing` value and is dropped before exit.

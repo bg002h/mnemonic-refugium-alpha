@@ -210,14 +210,14 @@ fn kit_plate(o: &Output, i: u8) -> String {
 /// THEIR_SEED / THEIR_OWN_SEED `seed`, THEIR_KIT_PLATES and
 /// THEIR_KIT_MK1_PLATES `plates`, THEIR_KIT_SEAT_CHECKS `values` (each with
 /// its flag), and the record `[00000000/<path>]XPUB` with XPUB `xpub`.
-fn follow_verify(
+fn follow_verify_args(
     words: &[String],
     card: &[String],
     seed: &str,
     plates: &[String],
     values: &[String],
     xpub: &Xpub,
-) -> Output {
+) -> Vec<String> {
     let mut v: Vec<String> = Vec::new();
     for w in &words[1..] {
         match w.as_str() {
@@ -248,7 +248,19 @@ fn follow_verify(
             }
         }
     }
-    mr(&v)
+    v
+}
+
+/// [`follow_verify_args`], run.
+fn follow_verify(
+    words: &[String],
+    card: &[String],
+    seed: &str,
+    plates: &[String],
+    values: &[String],
+    xpub: &Xpub,
+) -> Output {
+    mr(&follow_verify_args(words, card, seed, plates, values, xpub))
 }
 
 #[test]
@@ -428,9 +440,12 @@ fn jf8_e_pr69_2_checklist_gives_the_zero_seat_its_own_line_and_each_holder_passe
 
 #[test]
 fn jf8_e_pr69_2_passphrase_step_names_the_zero_record_and_followed_passes() {
-    // Spec §6 (spec PR 69 (2)): the passphrase step names, for a seat the
-    // card declares `00000000` for, the record in the form the card
-    // declares; its holder's run, followed with that record, passes.
+    // Spec section 18 item 10 (c) (pp-mr-read-verbs P7), replacing spec PR
+    // 69 (2)'s clause: the passphrase step names no record ("a `00000000`
+    // seat keeps §6's own line for every seed"); that line names the record
+    // in the form the card declares, and the holder's run (bob's co-signer
+    // line), followed with that record and seed B typed with
+    // `--passphrase-stdin 1`, passes; with a wrong passphrase it fails.
     let mut u = z1();
     u.owners[1] = SeedSpec::with_passphrase(1, m13b_common::TAG, "jf8e-pw");
     u.record_over.insert(1, zero_record(&u, 1));
@@ -439,14 +454,20 @@ fn jf8_e_pr69_2_passphrase_step_names_the_zero_record_and_followed_passes() {
     let o = u.run_in("jf8e-pw\njf8e-pw\n");
     assert_eq!(o.status.code(), Some(0), "{}", text(&o));
     let line = checklist_line(&o, "seed 1 (letter B) has a passphrase");
-    let p = u.path(1);
-    assert!(
-        line.ends_with(&format!(
-            "; for seat @1 the record is `\"[00000000/{p}]XPUB\"`, XPUB the xpub their signer exports at {p}, the record written with 00000000 in place of its fingerprint, as the card declares"
-        )),
-        "{line}"
+    assert_eq!(
+        line,
+        "seed 1 (letter B) has a passphrase: each `mr verify` run above that types seed 1, and each run of its holder's at their kit, adds `--passphrase-stdin N`, N its position among the seeds that run types, and takes its passphrase on the line after the empty line that ends the seeds"
     );
-    let words = verify_words(&line);
+    let p = u.path(1);
+    let zero = checklist_line(&o, "the holder of seat @1's seed gives");
+    assert!(
+        zero.ends_with(&format!(
+            "`\"[00000000/{p}]XPUB\"`, XPUB the xpub their signer exports at {p}, the record written with 00000000 in place of its fingerprint, as the card declares"
+        )),
+        "{zero}"
+    );
+    let cosigner = checklist_line(&o, "each co-signer, and each heir whose card is open, runs");
+    let words = verify_words(&cosigner);
     let mut v: Vec<String> = words
         .iter()
         .map(|w| {
@@ -459,16 +480,20 @@ fn jf8_e_pr69_2_passphrase_step_names_the_zero_record_and_followed_passes() {
         .collect();
     v.retain(|w| w != "THEIR_KIT_SEAT_CHECKS" || !kit_values(&o, "bob").is_empty());
     let card = c13::card_strings(&o);
-    let r = follow_verify(
+    let mut args = follow_verify_args(
         &v,
         &card,
-        "",
+        &s,
         &[kit_plate(&o, 0)],
         &kit_values(&o, "bob"),
         &u.xpub(1),
     );
+    args.extend(["--passphrase-stdin".to_owned(), "1".to_owned()]);
+    let r = c13::run_with_stdin(&args, "jf8e-pw\n");
     assert_eq!(r.status.code(), Some(0), "{}", text(&r));
     has(&r, "verify: passed");
+    let r = c13::run_with_stdin(&args, "jf8e-pv\n");
+    assert_eq!(r.status.code(), Some(1), "{}", text(&r));
 }
 
 // ---- (3) `upgrade` at a seat the md1 declares `00000000` for ----------------
@@ -835,6 +860,71 @@ fn jf8_e_pr69_6_typo_passphrase_parent_is_compared_with_the_given_card() {
     );
 }
 
+/// [`parentage`] with seed A's passphrase given by `--passphrase-stdin A`
+/// (spec section 18 item 11), its line the one stdin line after the seeds.
+fn parentage_given(cold: &[String], hot: &[String], pass: &str) -> Output {
+    let parent = SeedSpec::with_passphrase(0, c13::TAG, pass)
+        .seed()
+        .expect("seed");
+    let child = parent
+        .bip85_child(mr_codec::header::ChildLength::Words24, 0)
+        .expect("child");
+    let coin = Network::Testnet.coin_type();
+    let records: Vec<String> = [86, 84, 49, 44]
+        .map(|x| format!("m/{x}'/{coin}'/0'"))
+        .into_iter()
+        .chain(["m/270028'/1'/0'".to_owned()])
+        .map(|p| c13::record_of(&child, &p, Network::Testnet))
+        .collect();
+    let seeds = seeds_arg(&[&SeedSpec::tag(0, c13::TAG), &SeedSpec::tag(1, c13::TAG)]);
+    let mut v = args("verify", hot, &["--network", "testnet", "--seeds", &seeds]);
+    v.extend([
+        "--hot-record".to_owned(),
+        "A/24/0".to_owned(),
+        "--hot-key".to_owned(),
+    ]);
+    v.extend(records);
+    v.extend(["--hot-parent-passphrase", "yes", "--first-hot-child", "A"].map(str::to_owned));
+    v.extend(["--passphrase-stdin", "A"].map(str::to_owned));
+    v.extend(["--sibling".to_owned(), cold.join(" ")]);
+    c13::run_with_stdin(&v, &format!("{pass}\n"))
+}
+
+#[test]
+fn pp_rv_parentage_given_wrong_warning() {
+    // Spec section 18 item 11 (e): the run of
+    // `jf8_e_pr69_6_typo_passphrase_parent_is_compared_with_the_given_card`
+    // with the passphrase given by `--passphrase-stdin A`: the warning reads
+    // "given here" and ends "run this check again with seed A's right
+    // passphrase"; the prompt's words are not printed.
+    let (cold, hot) = hot_from("jf8e-typo");
+    let hot = c13::card_strings(&hot);
+    let o = parentage_given(&cold, &hot, "jf8e-typo");
+    code(&o, 0);
+    let typo = SeedSpec::with_passphrase(0, c13::TAG, "jf8e-typo")
+        .seed()
+        .expect("seed")
+        .master_fingerprint();
+    let right = SeedSpec::with_passphrase(0, c13::TAG, "jf8e-true")
+        .seed()
+        .expect("seed")
+        .master_fingerprint();
+    let cold_id = card_set_id(&cold);
+    has(
+        &o,
+        &format!(
+            "warning: seed A as given here, with the passphrase given, has master fingerprint {typo}, but set {cold_id}'s seat @0 has letter A with fingerprint {right}: if that is seed A, the passphrase given here is wrong, and the fingerprint this run prints for seed A is not the one to keep; run this check again with seed A's right passphrase"
+        ),
+    );
+    for no in [
+        "typed here is wrong",
+        "type seed A's passphrase again",
+        "typed a second time",
+    ] {
+        lacks(&o, no);
+    }
+}
+
 #[test]
 fn jf8_e_pr69_6_right_passphrase_parent_passes_with_add_this_line() {
     let (cold, hot) = hot_from("jf8e-true");
@@ -1025,7 +1115,7 @@ fn jf8_e_pr69_17_missing_hot_seat_names_its_plate_and_followed_hands_out() {
     code(&o, 1);
     has(
         &o,
-        ": the hot seat is child 24/0 of seed A: give the hot child's own words, or its parent seed, if it has no passphrase (`mr` takes none here), with `--seeds`, or the hot seat's mk1 plate with `--keys`, which a kit that lists neither seed A nor `hot` holds",
+        ": the hot seat is child 24/0 of seed A: give the hot child's own words, or its parent seed (with `--passphrase-stdin N` if it has a passphrase), with `--seeds`, or the hot seat's mk1 plate with `--keys`, which a kit that lists neither seed A nor `hot` holds",
     );
     lacks(&o, "no kit holds an mk1 plate for it");
     // Followed with bob's kit plate of seat @0 (the printed `mk encode`

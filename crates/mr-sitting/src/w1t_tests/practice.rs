@@ -1,6 +1,6 @@
-//! W1T S33 rows (plan section 3): practice mode, §T12. The library's files
-//! are empty at S33 and the practice code is a skeleton, so every row here
-//! fails (on `unimplemented!()` or on a missing text) until S34 and S35.
+//! W1T S33 rows (plan section 3): practice mode, §T12. Written RED at S33,
+//! when the library was empty; S34 and S35 built the practice code and the
+//! case library (`practice/`), and the rows pass.
 use super::{Driver, screen};
 use crate::practice::{self, Case, values};
 use std::collections::BTreeSet;

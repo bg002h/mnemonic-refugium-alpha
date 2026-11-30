@@ -2103,6 +2103,34 @@ fn api_address_owner_heir() {
     );
 }
 
+/// Spec section 18 item 8 (row `pp_rv_lib_entry_without_flag_names_passphrase`): a
+/// `passphrase` entry with no `passphrase_flag` entry names `--passphrase`; with
+/// one, the flag that gave it.
+#[test]
+fn pp_rv_lib_entry_without_flag_names_passphrase() {
+    const A: &str = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon art";
+    const Z: &str = "zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo vote";
+    for (flags, want) in [
+        (Vec::new(), "`--passphrase 3`: there is no seed 3 (2 given)"),
+        (
+            vec!["--passphrase-file"],
+            "`--passphrase-file 3`: there is no seed 3 (2 given)",
+        ),
+    ] {
+        let (code, msg) = on_stack(move || {
+            let mut req = address_req();
+            req.seeds.seeds = vec![format!("{A},{Z}")];
+            req.passphrase = vec![Zeroizing::new("3=TREZOR".to_owned())];
+            req.passphrase_flag = flags;
+            let o = api::address(req, Network::Signet, &mut ScriptedIo::new(""));
+            let msg = o.result.as_ref().err().map(|f| f.message.clone());
+            (o.code(), msg)
+        });
+        assert_eq!(code, 1);
+        assert_eq!(msg.as_deref(), Some(want));
+    }
+}
+
 #[test]
 fn api_export_heir_file_refused() {
     let (code, msg, out) = on_stack(|| {

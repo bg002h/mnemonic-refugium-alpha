@@ -350,12 +350,39 @@ impl Live {
         self.child.id()
     }
 
-    /// Sends `line` and a line end.
+    /// Waits (at most 60 seconds) until the child has exited.
+    pub fn wait_exited(&mut self) {
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+        while self.child.try_wait().expect("try_wait").is_none() {
+            assert!(std::time::Instant::now() < deadline, "child still running");
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+    }
+
+    /// Sends `line` and a line end. A broken pipe is no panic when the child
+    /// has exited (it refused and left before this line): the test's later
+    /// assertions on the exit status and output judge the run. A broken pipe
+    /// on a child still running after 5 seconds panics.
     pub fn send(&mut self, line: &str) {
         let si = self.stdin.as_mut().expect("stdin open");
-        si.write_all(line.as_bytes()).expect("write stdin");
-        si.write_all(b"\n").expect("write stdin");
-        si.flush().expect("flush stdin");
+        let r = si
+            .write_all(line.as_bytes())
+            .and_then(|()| si.write_all(b"\n"))
+            .and_then(|()| si.flush());
+        match r {
+            Ok(()) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => {
+                let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+                while self.child.try_wait().expect("try_wait").is_none() {
+                    assert!(
+                        std::time::Instant::now() < deadline,
+                        "write stdin: {e:?} and the child has not exited"
+                    );
+                    std::thread::sleep(std::time::Duration::from_millis(10));
+                }
+            }
+            Err(e) => panic!("write stdin: {e:?}"),
+        }
     }
 
     /// Reads stderr until it holds `needle` at least `nth` times (1-based),

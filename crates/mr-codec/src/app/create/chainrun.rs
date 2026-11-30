@@ -1789,7 +1789,7 @@ pub(crate) fn at5_lines(
     let given: Vec<Vec<String>> = run.cards.iter().map(|c| c.strings.clone()).collect();
     let net = network.to_string();
     let hot = hot_seat_of(card);
-    let fp_seats = fp_seats_of(card);
+    let fingerprints = card.card_seats().fingerprints.iter().any(Option::is_some);
     let mut out = Vec::new();
     for k in 0..card.shape_count() {
         let Ok(shape) = card.shape(k) else { continue };
@@ -1808,25 +1808,12 @@ pub(crate) fn at5_lines(
                     (card.shape_count() >= 2).then_some(k),
                     uses_hot,
                     &given,
-                    &fp_seats,
+                    fingerprints,
                 ),
             ));
         }
     }
     out
-}
-
-/// \<FP_SEATS\> (mr-batch-2 item (4); AT5's too, mr-batch-3 item (3a)): the
-/// seats whose Fingerprints TLV entry is a fingerprint other than
-/// `00000000`, ascending.
-fn fp_seats_of(card: &Card) -> Vec<u8> {
-    card.card_seats()
-        .fingerprints
-        .iter()
-        .enumerate()
-        .filter(|(_, f)| f.is_some_and(|f| f != bitcoin::bip32::Fingerprint::default()))
-        .map(|(i, _)| i as u8)
-        .collect()
 }
 
 /// A card's hot seat (the seat of its hot entry's child letter).
@@ -1847,7 +1834,7 @@ pub(crate) fn at4_lines(
     let given: Vec<Vec<String>> = run.cards.iter().map(|c| c.strings.clone()).collect();
     let net = network.to_string();
     let hot = hot_seat_of(card);
-    let fp_seats = fp_seats_of(card);
+    let fingerprints = card.card_seats().fingerprints.iter().any(Option::is_some);
     (0..card.shape_count())
         .map(|k| {
             let uses_hot = hot.is_some_and(|h| {
@@ -1862,7 +1849,7 @@ pub(crate) fn at4_lines(
                 &card.digest().to_hex(),
                 if uses_hot { hot_path } else { None },
                 &given,
-                &fp_seats,
+                fingerprints,
             )
         })
         .collect()

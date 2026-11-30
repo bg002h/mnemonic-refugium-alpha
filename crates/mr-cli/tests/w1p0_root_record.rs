@@ -249,8 +249,8 @@ fn st_rr_08(k42: &str) -> String {
     );
     let b = span(
         &a,
-        "SEEDS_YOU_HOLD every word set `mr child` printed for this card, and every other seed your role lists that has no passphrase of its own",
-        "SEEDS_YOU_HOLD every seed your role lists that has no passphrase of its own",
+        "SEEDS_YOU_HOLD every word set `mr child` printed for this card, and every other seed your role lists",
+        "SEEDS_YOU_HOLD every seed your role lists",
     );
     let from = "for a word set `mr child` printed";
     let at = b.find(from).expect("the third span's start");

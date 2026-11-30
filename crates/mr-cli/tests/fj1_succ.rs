@@ -1408,7 +1408,7 @@ fn fj1_succ_at4_at5() {
                 &s_.digest,
                 None,
                 &given,
-                &[0, 1, 2],
+                true,
             )
         })
         .collect();
@@ -1431,7 +1431,7 @@ fn fj1_succ_at4_at5() {
                 Some(k),
                 false,
                 &given,
-                &[0, 1, 2],
+                true,
             ));
         }
     }

@@ -286,6 +286,17 @@ fn m12_fold_usage_error_closed_list() {
             "member.rs",
             "member needs the keys: --keys MK1_PLATES or --seeds -",
         ),
+        // Spec §18 item 3 (a), (b): a `--passphrase-stdin` or
+        // `--passphrase-file` value that is no key, refused (exit 2) before
+        // any question.
+        (
+            "passphrase.rs",
+            "`{STDIN}` value {}: give the seed's position in `--seeds` (from 1) or its letter (A to P), never the passphrase itself",
+        ),
+        (
+            "passphrase.rs",
+            "`{FILE}` value {}: give KEY=PATH, KEY the seed's position in `--seeds` (from 1) or its letter (A to P) and PATH the file that holds its passphrase, never the passphrase itself",
+        ),
         // Fold I (spec §7 `mr root`): a flip count other than 237, read
         // from stdin ("usage, \"coins: give exactly 237 flips …\"").
         // Fold J, slice J1 (spec §7 `mr procedure`): an unknown page name,
@@ -307,7 +318,7 @@ fn m12_fold_usage_error_closed_list() {
         // Errata E91: `verify` given any `--passphrase` (exit 2).
         (
             "verify.rs",
-            "`verify` takes no `--passphrase`: it asks for the hot child's parent's passphrase on stdin, twice, when `--hot-parent-passphrase yes` is given; a passphrase is never typed on the command line",
+            "`verify` takes no `--passphrase`: give seed {l}'s passphrase with `--passphrase-stdin {l}` or `--passphrase-file {l}=PATH`, or type it at the prompt `--hot-parent-passphrase yes` asks with when neither is given; a passphrase is never typed on the command line",
         ),
         ("verify.rs", "--against needs an md1 card"),
         // The parentage form's `--hot-record` and `--hot-parent-fp`, read

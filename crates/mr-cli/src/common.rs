@@ -573,7 +573,7 @@ pub fn clap_message(
                 // this note; `verify` without `--hot-record` is clap's
                 // missing-argument error.
                 if arg == "--passphrase" {
-                    m.push_str("\n\n  note: `member`, `address`, `export` and `verify`'s card form take no passphrase; `create` and `upgrade` do (`--passphrase N=-`, the passphrase then typed at its prompt), and `verify`'s parentage form takes the hot child's parent's: leave a seed that has one out and give its seat's mk1 plate with `--keys` (in `verify`, also its device record)");
+                    m.push_str("\n\n  note: `member`, `address`, `export` and `verify` take a seed's passphrase with `--passphrase-stdin N` or `--passphrase-file N=PATH` (N the seed's position in `--seeds`, from 1, or its letter), never on the command line (`verify`'s parentage form takes seed L's only); `create` and `upgrade` take `--passphrase N=-`");
                 }
                 m
             } else {
@@ -653,7 +653,7 @@ pub fn clap_message(
                 && subcommand(args) == Some("verify")
                 && v.iter().any(|a| a.starts_with("--hot-record"))
             {
-                m.push_str("\n\n  note: `verify`'s card form takes no passphrase; its parentage form (`--hot-record`) takes the hot child's parent's: leave a seed that has one out and give its seat's mk1 plate with `--keys`, and its device record");
+                m.push_str("\n\n  note: `verify` takes a seed's passphrase with `--passphrase-stdin N` or `--passphrase-file N=PATH` (N the seed's position in `--seeds`, from 1, or its letter), never on the command line; its parentage form (`--hot-record`) takes seed L's only, and asks for it on stdin, twice, when `--hot-parent-passphrase yes` is given without either flag");
             }
             m
         }
@@ -1040,7 +1040,21 @@ pub fn ask_seeds(values: &mut Vec<String>) -> Result<(), Failure> {
     let none = || Failure::fail("the seeds were asked for on stdin, and none were given");
     let text = ask_until_empty(SEEDS_PROMPT)?.ok_or_else(none)?;
     let mut joined = Zeroizing::new(String::with_capacity(text.len()));
+    join_seed_lines(&text, &mut joined);
+    drop(text);
+    if joined.is_empty() {
+        return Err(none());
+    }
+    values.zeroize();
+    values.push(std::mem::take(&mut *joined));
+    Ok(())
+}
+
+/// Appends each non-blank line of `text` to `joined`, commas between: the
+/// one `--seeds` value the library reads (a line's own commas stay).
+fn join_seed_lines(text: &str, joined: &mut String) {
     for line in text.lines() {
+        let line = line.trim_end_matches('\r');
         if line.trim().is_empty() {
             continue;
         }
@@ -1049,11 +1063,164 @@ pub fn ask_seeds(values: &mut Vec<String>) -> Result<(), Failure> {
         }
         joined.push_str(line);
     }
-    drop(text);
-    if joined.is_empty() {
-        return Err(none());
+}
+
+/// The most `--seeds-file` files one run reads (errata E106; a card has
+/// at most 16 seats).
+pub const SEEDS_FILE_COUNT_MAX: usize = 16;
+
+/// The largest `--seeds-file` file read (errata E106).
+pub const SEEDS_FILE_MAX: usize = 65_536;
+
+/// The stderr note after the `--seeds-file` files are read (errata E106).
+pub const SEEDS_FILE_NOTE: &str = "note: the seeds were read from `--seeds-file`; a seeds file is a plaintext copy of each seed in it: keep it on this offline computer, and delete it when it is no longer needed";
+
+/// The stderr note, first, where `mr` cannot read file modes (errata E106).
+pub const SEEDS_FILE_NO_MODES: &str = "note: `mr` cannot check who can read a file on this system: make sure only you can read the `--seeds-file` file";
+
+const SEEDS_FILE_ADVICE: &str = "a seeds file holds seed words or ms1 plates, one seed per line";
+
+fn seeds_file_unreadable(k: usize, e: &std::io::Error) -> Failure {
+    // The error's kind only: its text may carry the path (errata E47).
+    Failure::fail(format!(
+        "`--seeds-file` {k}: cannot read the file: {}",
+        e.kind()
+    ))
+}
+
+/// Opens a `--seeds-file` path: every check runs on the path first, so a
+/// device is never opened (an open can act on one) and a FIFO others can
+/// reach is refused before its open waits for a writer; the descriptor is
+/// checked again after (a path swapped between the two is refused then).
+fn seeds_file_open(k: usize, path: &std::path::Path) -> Result<std::fs::File, Failure> {
+    let meta = std::fs::metadata(path).map_err(|e| seeds_file_unreadable(k, &e))?;
+    seeds_file_check(k, &meta)?;
+    let file = std::fs::File::open(path);
+    file.map_err(|e| seeds_file_unreadable(k, &e))
+}
+
+/// `--seeds-file <file> …` (errata E106): each file, in order, checked on
+/// its open descriptor and read in the `--seeds -` prompt's grammar (one
+/// seed per line, a line's commas also separating seeds, an empty line
+/// ending the seeds); the lines of every file become the one `--seeds`
+/// value. A refusal names a file by its place `k` (from 1), never by its
+/// path or content. Every buffer that holds a seed is sized once, so no
+/// reallocation leaves an unscrubbed copy.
+pub fn read_seeds_files(
+    files: &[std::path::PathBuf],
+    values: &mut Vec<String>,
+) -> Result<(), Failure> {
+    use std::io::Read;
+    use zeroize::Zeroize;
+    if files.len() > SEEDS_FILE_COUNT_MAX {
+        return Err(Failure::fail(format!(
+            "`--seeds-file` is given {} times, more than {SEEDS_FILE_COUNT_MAX}: put several seeds in one file, one per line",
+            files.len()
+        )));
     }
+    let mut joined = Zeroizing::new(String::with_capacity(
+        files.len().saturating_mul(SEEDS_FILE_MAX + 1),
+    ));
+    for (i, path) in files.iter().enumerate() {
+        let k = i + 1;
+        let file = seeds_file_open(k, path)?;
+        let meta = file.metadata().map_err(|e| seeds_file_unreadable(k, &e))?;
+        seeds_file_check(k, &meta)?;
+        // Capacity above the `take` limit: `read_to_end` never grows it.
+        let mut bytes = Zeroizing::new(Vec::with_capacity(SEEDS_FILE_MAX + 64));
+        file.take(SEEDS_FILE_MAX as u64 + 1)
+            .read_to_end(&mut bytes)
+            .map_err(|e| seeds_file_unreadable(k, &e))?;
+        if bytes.len() > SEEDS_FILE_MAX {
+            return Err(Failure::fail(format!(
+                "`--seeds-file` {k} is larger than 64 KiB: {SEEDS_FILE_ADVICE}"
+            )));
+        }
+        let text = std::str::from_utf8(&bytes).map_err(|_| {
+            Failure::fail(format!(
+                "`--seeds-file` {k} is not UTF-8 text: {SEEDS_FILE_ADVICE}"
+            ))
+        })?;
+        let text = text.strip_prefix('\u{feff}').unwrap_or(text);
+        // The seeds end at the first empty line, as at the prompt; only
+        // empty lines may follow (a stdin file's passphrase lines are no
+        // seeds).
+        let (seeds, rest) = split_at_empty_line(text);
+        if rest.lines().any(|l| !l.trim().is_empty()) {
+            return Err(Failure::fail(format!(
+                "`--seeds-file` {k} has text after an empty line: a seeds file holds the seeds only, one per line, with no empty line between them"
+            )));
+        }
+        let before = joined.len();
+        join_seed_lines(seeds, &mut joined);
+        if joined.len() == before {
+            return Err(Failure::fail(format!("`--seeds-file` {k} holds no seed")));
+        }
+    }
+    if !cfg!(unix) {
+        Sink::stderr().line(format_args!("{SEEDS_FILE_NO_MODES}"));
+    }
+    Sink::stderr().line(format_args!("{SEEDS_FILE_NOTE}"));
     values.zeroize();
+    values.clear();
     values.push(std::mem::take(&mut *joined));
+    Ok(())
+}
+
+/// `text` up to its first empty (or blank) line after a seed line, and
+/// the rest; leading blank lines are skipped, not an end.
+fn split_at_empty_line(text: &str) -> (&str, &str) {
+    let mut seen = false;
+    let mut at = 0;
+    for line in text.split_inclusive('\n') {
+        let blank = line.trim().is_empty();
+        if blank && seen {
+            return (&text[..at], &text[at..]);
+        }
+        seen |= !blank;
+        at += line.len();
+    }
+    (text, "")
+}
+
+/// A `--seeds-file` is a regular file or a FIFO.
+fn seeds_file_kind(k: usize, meta: &std::fs::Metadata) -> Result<(), Failure> {
+    let ft = meta.file_type();
+    #[cfg(unix)]
+    let fifo = {
+        use std::os::unix as posix;
+        posix::fs::FileTypeExt::is_fifo(&ft)
+    };
+    #[cfg(not(unix))]
+    let fifo = false;
+    if !ft.is_file() && !fifo {
+        return Err(Failure::fail(format!(
+            "`--seeds-file` {k} is not a file: give the path of a file holding the seeds"
+        )));
+    }
+    Ok(())
+}
+
+/// The checks on an opened `--seeds-file` file: a regular file or a FIFO;
+/// on unix the user's own, with no group or other permission (an
+/// anonymous pipe, as `<(…)` gives, reads 0600 on Linux).
+fn seeds_file_check(k: usize, meta: &std::fs::Metadata) -> Result<(), Failure> {
+    seeds_file_kind(k, meta)?;
+    #[cfg(unix)]
+    {
+        use posix::fs::MetadataExt;
+        use std::os::unix as posix;
+        if meta.uid() != crate::export::effective_user() {
+            return Err(Failure::fail(format!(
+                "`--seeds-file` {k} is a file of another user: a seeds file is private to whoever runs `mr`: give a file of your own"
+            )));
+        }
+        let mode = meta.mode() & 0o777;
+        if mode & 0o077 != 0 {
+            return Err(Failure::fail(format!(
+                "`--seeds-file` {k} can be read or written by other users (mode {mode:03o}): a seeds file is private: run `chmod 600` on it (on a drive without file modes, copy it to a private file on this computer's own disk first), or type the seeds at the prompt with `--seeds -`"
+            )));
+        }
+    }
     Ok(())
 }

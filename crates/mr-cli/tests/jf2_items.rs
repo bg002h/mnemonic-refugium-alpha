@@ -920,12 +920,10 @@ fn jf2_5_keys_file_unreadable_plates_grouped() {
 
 // ---- R2-6: a wrong seed or passphrase is named ----------------------------
 
-/// The read verbs' no-passphrase note (errata E52 R2-7; FOLLOWUP
-/// `mr-m11-passphrase-prompt`), its tail after "leave it out".
-fn no_pass(n: usize, tail: &str) -> String {
-    format!(
-        " (`verify`, `member` and `address` take no passphrase yet: if seed {n} has one, leave it out{tail})"
-    )
+/// The read verbs' passphrase clause (spec section 18 item 4), after `lead`
+/// ("; " or " "): the seeds of these tests are given no passphrase.
+fn no_pass(lead: &str, tail: &str) -> String {
+    format!("{lead}check the seed words and its passphrase (no passphrase was given), or {tail}")
 }
 
 fn fp_of(spec: &mr_codec::corpus_m10a::SeedSpec) -> String {
@@ -947,8 +945,8 @@ fn jf2_6_read_verbs_name_seed_of_letter() {
         fp_of(&plain),
         fp_of(&fx.owners[1]),
         no_pass(
-            1,
-            " and give seat @1's mk1 plate with `--keys` (kits that do not hold seat @1's seed hold its mk1 plate; a set made without kits has an extra mk1 plate for seat @1, stored with another seed's ms1 plate (§1a): ask for a copy (an executor-mode heir's kit holds none: its executor's kit does))"
+            " ",
+            "give seat @1's mk1 plate with `--keys` (kits that do not hold seat @1's seed hold its mk1 plate; a set made without kits has an extra mk1 plate for seat @1, stored with another seed's ms1 plate (§1a): ask for a copy (an executor-mode heir's kit holds none: its executor's kit does))"
         )
     );
     let tip = tip_args();
@@ -1036,7 +1034,10 @@ fn jf2_7_read_verbs_say_no_passphrase() {
     assert_eq!(o.status.code(), Some(1), "{e}");
     // The fingerprint parenthesis follows the pinned text (review JF8-D r1
     // M-5), and the no-passphrase note follows it.
-    let want = format!("){}", no_pass(1, ", and record 3 fills the seat"));
+    let want = format!(
+        "){}",
+        no_pass("; ", "leave seed 1 out: record 3 fills the seat")
+    );
     assert!(
         e.contains("seat 1: seed 1 and record 3 give different keys: a wrong record, a wrong seed or a wrong passphrase; drop one or fix it (seed 1 has fingerprint "),
         "{e}"
@@ -1079,7 +1080,7 @@ fn jf2_7_read_verbs_say_no_passphrase() {
     assert_eq!(o.status.code(), Some(1), "{e}");
     let want = format!(
         "verify each card with the seeds of its own seats{}",
-        no_pass(1, " and give the hot child's own words in its place")
+        no_pass("; ", "give the hot child's own words in its place")
     );
     assert!(e.contains(&want), "{e}");
 }
@@ -1101,7 +1102,7 @@ fn jf2_7_create_checklist_passphrase_records_only() {
         .run_in("jf2-pass\njf2-pass\n");
     c13::ok(&o);
     let t = out(&o).replace("\r\n", "\n");
-    let want = "seed 1 (letter A) has a passphrase, which `mr verify`'s card form cannot take yet: leave seed 1 out of `--seeds` in every `mr verify` run above and confirm seat @0 by its device record in `--keys`; its holder runs `mr verify MR1_CARD --network testnet --keys THEIR_KIT_MK1_PLATES \"THEIR_DEVICE_RECORD\" THEIR_KIT_SEAT_CHECKS` at their kit";
+    let want = "seed 1 (letter A) has a passphrase: each `mr verify` run above that types seed 1, and each run of its holder's at their kit, adds `--passphrase-stdin N`, N its position among the seeds that run types, and takes its passphrase on the line after the empty line that ends the seeds";
     assert!(t.contains(want), "{t}");
     // A set with no passphrase seed has no such step.
     let o = c13::Cr::new(MULTI).seeds_of(&[0, 1, 2]).run();
@@ -1115,16 +1116,18 @@ fn jf2_7_create_checklist_passphrase_records_only() {
         "{}",
         out(&o)
     );
-    // The records-only run passes on the minted card.
+    // The step's run passes on the minted card: seed 1 typed with its
+    // passphrase (`--passphrase-stdin 1`, the passphrase on the line after the
+    // empty line that ends the seeds, item 10 (c)).
     let o = c
         .clone()
         .with(&["--seeds", &s, "--passphrase", "1=-"])
         .run_in("jf2-pass\njf2-pass\n");
     let card = c13::card_strings(&o);
-    let recs: Vec<String> = (0..3).map(|j| c.record(j)).collect();
-    let mut a = args("verify", &card, &["--network", "testnet", "--keys"]);
-    a.extend(recs);
-    let v = mr(&a);
+    let mut a = args("verify", &card, &["--network", "testnet", "--seeds"]);
+    a.push(s.clone());
+    a.extend(["--passphrase-stdin".to_owned(), "1".to_owned()]);
+    let v = c13::run_with_stdin(&a, "jf2-pass\n");
     assert_eq!(v.status.code(), Some(0), "{}", err(&v));
 }
 
@@ -1585,7 +1588,7 @@ fn jf2_7_create_passphrase_step_after_every_verify() {
         .position(|l| l.starts_with("seed 1 (letter A) has a passphrase"))
         .unwrap_or_else(|| panic!("{lines:#?}"));
     assert!(
-        lines[step].contains("in every `mr verify` run above"),
+        lines[step].contains("each `mr verify` run above that types seed 1, and each run of its holder's at their kit, adds `--passphrase-stdin N`"),
         "{}",
         lines[step]
     );
@@ -1949,7 +1952,7 @@ fn jf2_18_hot_seat_remedy_names_given_parent() {
     code(&o, 1);
     has(
         &o,
-        "seed A was given, but its child is not this seat's (a wrong seed, or one with a passphrase, which `export` does not take): give the child's own words with `--seeds` and `--child N=A/24/0`",
+        "seed A was given, but its child is not this seat's (a wrong seed or a wrong passphrase? check the seed words and its passphrase (no passphrase was given)): give the child's own words with `--seeds` and `--child N=A/24/0`",
     );
     lacks(&o, "give seed A with `--seeds`");
     // No seed of the parent's letter given: the old remedy.
@@ -1959,6 +1962,41 @@ fn jf2_18_hot_seat_remedy_names_given_parent() {
     );
     code(&o, 1);
     has(&o, "give seed A with `--seeds`, or the child's own words");
+}
+
+#[test]
+fn jf2_18_hot_seat_remedy_names_given_passphrase() {
+    // Spec section 18 item 7 (j): the same remedy says "a passphrase was
+    // given" when item 1 gave seed A one (here a wrong one).
+    let fx = hot_fx();
+    let p: Vec<String> = (0..3).map(|i| fx.plate(i)).collect();
+    let wrong = mr_codec::corpus_m10a::SeedSpec::with_passphrase(0, "A-wrong", "pw");
+    let s = seeds_of(&[&wrong]);
+    let dir = std::env::temp_dir().join(format!("jf2_18_pp_{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let f = dir.join("pp.txt");
+    std::fs::write(&f, "pw\n").unwrap();
+    let pf = format!("1={}", f.display());
+    let o = export_tip(
+        &fx,
+        &[
+            "--keys",
+            &p[0],
+            &p[1],
+            &p[2],
+            "--seeds",
+            &s,
+            "--passphrase-file",
+            &pf,
+            "--no-child-discovery",
+        ],
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+    code(&o, 1);
+    has(
+        &o,
+        "seed A was given, but its child is not this seat's (a wrong seed or a wrong passphrase? check the seed words and its passphrase (a passphrase was given)): give the child's own words with `--seeds` and `--child N=A/24/0`",
+    );
 }
 
 #[test]
@@ -2008,7 +2046,10 @@ fn jf2_20_export_candidate_shows_own_fingerprint() {
             "--no-child-discovery",
         ],
     );
-    code(&o, 0);
+    // Spec section 18 item 5 (architect P3 ruling): the card declares seat
+    // @2's fingerprint, so `export` refuses as the other verbs do, with
+    // item 4's text: exit 1, no descriptor, no `candidate:` line.
+    code(&o, 1);
     let cand_fp = c1.seed().unwrap().master_fingerprint().to_string();
     let card_fp = fx.owners[2]
         .seed()
@@ -2018,17 +2059,14 @@ fn jf2_20_export_candidate_shows_own_fingerprint() {
     let path = format!("/{}", fx.path(2).to_string().replace('\'', "h"));
     let o_out = out(&o);
     assert!(
-        o_out.contains(&format!("[{cand_fp}{path}")),
-        "candidate's own fingerprint missing:\n{o_out}"
+        !o_out.contains(&format!("[{cand_fp}{path}")),
+        "a descriptor on a refusal:\n{o_out}"
     );
-    assert!(
-        !o_out.contains(&format!("[{card_fp}{path}")),
-        "the card's fingerprint on a candidate's key:\n{o_out}"
-    );
+    assert!(!o_out.contains("candidate:"), "{o_out}");
     let e = err(&o);
     assert!(
         e.contains(&format!(
-            "seat @2, letter C: no given seed has its fingerprint; seed 1 is tried there as a candidate: seed 1 has fp {cand_fp}, not the card's {card_fp}: a wrong seed or a wrong passphrase? (`export` takes no passphrase)"
+            "mr: seat @2, letter C: no given seed has its fingerprint; seed 1 has this letter but fp {cand_fp}, not the card's {card_fp}: a wrong seed or a wrong passphrase? check the seed words and its passphrase (no passphrase was given), or give seat @2's mk1 plate with `--keys` (kits that do not hold seat @2's seed hold its mk1 plate; "
         )),
         "{e}"
     );
@@ -2809,24 +2847,25 @@ fn jf2_m1_export_candidate_marked_on_stdout_and_heir_file() {
             &ps,
         ],
     );
-    code(&o, 0);
+    // Spec section 18 item 5 (architect P3 ruling): the card declares seat
+    // @2's fingerprint, so `export` refuses with item 4's text: exit 1, no
+    // `candidate:` line, no heir file.
+    code(&o, 1);
     let cand_fp = c1.seed().unwrap().master_fingerprint().to_string();
     let card_fp = fx.owners[2]
         .seed()
         .unwrap()
         .master_fingerprint()
         .to_string();
-    let note = format!(
-        "candidate: seat @2, letter C: seed 1 (fp {cand_fp}) is tried there, not the card's {card_fp}: a wrong seed or a wrong passphrase? (`export` takes no passphrase): if a seed has one, leave it out and give seat @2's mk1 plate with `--keys`"
-    );
-    assert!(out(&o).lines().any(|l| l == note), "{}", out(&o));
-    let h = std::fs::read_to_string(&path)
-        .unwrap()
-        .replace("\r\n", "\n");
     assert!(
-        h.lines().any(|l| l == note || l == format!("# {note}")),
-        "{h}"
+        err(&o).contains(&format!(
+            "mr: seat @2, letter C: no given seed has its fingerprint; seed 1 has this letter but fp {cand_fp}, not the card's {card_fp}: a wrong seed or a wrong passphrase? check the seed words and its passphrase (no passphrase was given), or give seat @2's mk1 plate with `--keys` (kits that do not hold seat @2's seed hold its mk1 plate; "
+        )),
+        "{}",
+        err(&o)
     );
+    assert!(!out(&o).contains("candidate:"), "{}", out(&o));
+    assert!(!path.exists(), "an heir file on a refusal");
 }
 
 // ---- Nits batch A: R2-30 … R2-42 (errata E52) ----
@@ -3597,10 +3636,19 @@ fn jf2_48_export_wrong_parent_once() {
                 && (l.contains("wrong parent") || l.contains("passphrase is wrong"))
         })
         .count();
-    assert_eq!(diag, 1, "{e}");
+    // Spec section 18 item 5 (architect P3 ruling): the card declares seat
+    // @0's fingerprint, so `export` refuses first, with item 4's text, once.
+    assert_eq!(diag, 0, "{e}");
+    assert_eq!(
+        e.matches("mr: seat @0, letter A: no given seed has its fingerprint; seed 1 has this letter but fp ")
+            .count(),
+        1,
+        "{e}"
+    );
+    // The parent diagnoses are not printed: the refusal replaces them.
     assert!(
-        e.contains("seed 1 has letter A but its child 24/0 has letter"),
-        "the one that names the letters stays: {e}"
+        !e.contains("seed 1 has letter A but its child 24/0 has letter"),
+        "{e}"
     );
 }
 

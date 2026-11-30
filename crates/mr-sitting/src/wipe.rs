@@ -82,10 +82,10 @@ pub fn remove_link(path: &Path) -> std::io::Result<Option<String>> {
 }
 
 /// The session lock: an exclusive `flock` on
-/// `$XDG_RUNTIME_DIR/refugium-sitting.lock` (created 0600).
+/// `$XDG_RUNTIME_DIR/refugium-sitting.lock` (created 0600). The file is never
+/// unlinked: dropping the lock only releases the `flock` (spec §3.5).
 pub struct Lock {
     _file: File,
-    path: PathBuf,
 }
 
 /// Why the lock was not taken.
@@ -122,24 +122,7 @@ impl Lock {
                 LockError::Io(e)
             });
         }
-        Ok(Lock { _file: file, path })
-    }
-
-    /// Unlinks the lock file (the last step of the wipe).
-    pub fn unlink(self) {
-        drop(self);
-    }
-
-    /// The lock file's path.
-    pub fn path(&self) -> &Path {
-        &self.path
-    }
-}
-
-impl Drop for Lock {
-    fn drop(&mut self) {
-        // The last step of the wipe, a panic's included.
-        let _ = std::fs::remove_file(&self.path);
+        Ok(Lock { _file: file })
     }
 }
 
@@ -229,10 +212,11 @@ pub(crate) fn zero(p: &Path) -> std::io::Result<()> {
     use std::io::Write;
     use std::os::unix::fs::OpenOptionsExt;
     // O_NOFOLLOW: a link swapped in for the file after the caller's check is
-    // refused (ELOOP), never written through.
+    // refused (ELOOP), never written through. O_NONBLOCK: a FIFO swapped in
+    // fails the open (ENXIO) instead of blocking the wipe.
     let mut f = std::fs::OpenOptions::new()
         .write(true)
-        .custom_flags(libc::O_NOFOLLOW)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
         .open(p)?;
     let m = f.metadata()?;
     if !m.is_file() {
@@ -401,11 +385,10 @@ pub fn wipe_stale(dir: &Path, say: &mut dyn FnMut(&str)) -> Stale {
     }
 }
 
-/// Everything a signal or a stop must undo: the RAM folder, the lock file,
+/// Everything a signal or a stop must undo: the RAM folder
 /// and (once written) the hand-back's path for ST-END-04.
 struct Live {
     dir: Option<PathBuf>,
-    lock: Option<PathBuf>,
     hand_back: Option<PathBuf>,
     /// Every hand-back file this session renamed (§T7.4), in the order made.
     replaced: Vec<PathBuf>,
@@ -432,7 +415,6 @@ static WIPING: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 static LIVE: std::sync::Mutex<Live> = std::sync::Mutex::new(Live {
     dir: None,
-    lock: None,
     hand_back: None,
     replaced: Vec::new(),
     check: Check::NotRun,
@@ -447,11 +429,6 @@ fn live() -> std::sync::MutexGuard<'static, Live> {
 /// Records the RAM folder the signal path wipes (`None`: it is gone).
 pub fn register_dir(d: Option<PathBuf>) {
     live().dir = d;
-}
-
-/// Records the lock file the signal path unlinks (`None`: it is released).
-pub fn register_lock(p: Option<PathBuf>) {
-    live().lock = p;
 }
 
 /// Records that the hand-back is written, for ST-END-04.
@@ -833,12 +810,12 @@ pub fn install_signals_with(spawn: Spawn<'_>) {
 fn stop_on_signal() -> ! {
     use std::io::Write;
     crate::tui::restore_terminal();
-    let (dir, lock, hb, due, device, replaced) = {
+    crate::net::restore_echo();
+    let (dir, hb, due, device, replaced) = {
         let mut l = live();
         let replaced = clause_of(&l);
         (
             l.dir.take(),
-            l.lock.take(),
             l.hand_back.take(),
             l.check,
             l.device,
@@ -850,9 +827,6 @@ fn stop_on_signal() -> ! {
     };
     if let Some(d) = dir {
         wipe(&d, &remove_any, 1, &mut say);
-    }
-    if let Some(l) = lock {
-        let _ = std::fs::remove_file(l);
     }
     // A wipe the session began (the signal came during a stop) finishes first.
     let _busy = WIPING
@@ -1061,6 +1035,76 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).expect("make the folder");
         d
+    }
+
+    /// FOLLOWUPS w1-fold-m4-wipe-fifo-hang: `zero` on a FIFO (no reader)
+    /// returns an error at once; it never blocks the wipe.
+    #[test]
+    fn ms_hard_zero_fifo_no_hang() {
+        let dir = shm("fifo");
+        let fifo = dir.join("plates");
+        let c = std::ffi::CString::new(fifo.to_str().expect("utf8")).expect("nul");
+        // SAFETY: a NUL-terminated path.
+        assert_eq!(unsafe { libc::mkfifo(c.as_ptr(), 0o600) }, 0);
+        let (tx, rx) = std::sync::mpsc::channel();
+        let p = fifo.clone();
+        std::thread::spawn(move || {
+            let _ = tx.send(super::zero(&p).is_err());
+        });
+        let r = rx.recv_timeout(std::time::Duration::from_secs(5));
+        let _ = std::fs::remove_file(&fifo);
+        let _ = std::fs::remove_dir(&dir);
+        assert_eq!(r, Ok(true), "zero on a FIFO fails at once, never blocks");
+    }
+
+    /// FOLLOWUPS w1-fold-m3-wipe-nofollow-unpinned: `zero` on a link is
+    /// refused and the link's target keeps its bytes.
+    #[test]
+    fn ms_hard_zero_link_refused() {
+        let dir = shm("zlink");
+        let target = dir.join("precious");
+        std::fs::write(&target, b"keep me").expect("write");
+        let link = dir.join("plates");
+        std::os::unix::fs::symlink(&target, &link).expect("symlink");
+        let r = super::zero(&link);
+        let kept = std::fs::read(&target).expect("read back");
+        let _ = std::fs::remove_file(&link);
+        let _ = std::fs::remove_file(&target);
+        let _ = std::fs::remove_dir(&dir);
+        assert!(r.is_err(), "a link is refused, never written through");
+        assert_eq!(kept, b"keep me");
+    }
+
+    /// FOLLOWUPS w1-s2-m3-lock-take-nofollow-row: `Lock::take` with a link at
+    /// the lock path is `Err(LockError::Io)` and the link's target is not made.
+    #[test]
+    fn ms_hard_lock_take_link_refused() {
+        let dir = shm("tlink");
+        let target = dir.join("made-through-the-link");
+        std::os::unix::fs::symlink(&target, dir.join("refugium-sitting.lock")).expect("symlink");
+        let r = super::Lock::take(&dir);
+        let made = std::fs::symlink_metadata(&target).is_ok();
+        let _ = std::fs::remove_file(dir.join("refugium-sitting.lock"));
+        let _ = std::fs::remove_dir(&dir);
+        assert!(matches!(r, Err(super::LockError::Io(_))), "refused");
+        assert!(!made, "nothing is made through the link");
+    }
+
+    /// §3.5 (secmn R12, architect 2026-11-24): dropping the lock releases the
+    /// `flock` and never unlinks the lock file, so a later take works on the
+    /// same file.
+    #[test]
+    fn ms_hard_lock_file_kept() {
+        let dir = shm("keep");
+        let path = dir.join("refugium-sitting.lock");
+        let l = super::Lock::take(&dir).expect("take");
+        drop(l);
+        let kept = path.is_file();
+        let again = super::Lock::take(&dir).is_ok();
+        let _ = std::fs::remove_file(&path);
+        let _ = std::fs::remove_dir(&dir);
+        assert!(kept, "the lock file stays after the drop");
+        assert!(again, "the flock was released");
     }
 
     /// E-SIT-46: a link at `plates.tmp` in the RAM folder is unlinked, never

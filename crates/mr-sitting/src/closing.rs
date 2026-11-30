@@ -340,7 +340,7 @@ pub fn run_card(
     req.card = cards.to_vec();
     // The request wipes its own copies on drop; the inputs wipe theirs.
     req.seeds.seeds = seeds.iter().map(|s| s.to_string()).collect();
-    req.passphrase = passphrases.iter().map(|s| s.to_string()).collect();
+    req.passphrase = passphrases;
     req.keys.keys = records.to_vec();
     run_request(req, network, "")
 }

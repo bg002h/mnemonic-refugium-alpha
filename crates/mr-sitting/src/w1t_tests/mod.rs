@@ -3,6 +3,7 @@
 #![allow(dead_code)]
 
 mod bk;
+mod dropwipe;
 mod frame;
 mod kit;
 mod look;

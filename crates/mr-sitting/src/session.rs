@@ -378,9 +378,18 @@ impl Drop for Session<'_, '_> {
     fn drop(&mut self) {
         // A panic too: the RAM folder is wiped.
         if let Some(r) = self.ram.take() {
-            r.wipe(1, &mut |_| {});
+            wipe_on_drop(r, &mut |t| {
+                use std::io::Write;
+                let _ = writeln!(std::io::stderr(), "{t}");
+            });
         }
     }
+}
+
+/// The wipe of a session dropped without its own end (a panic): ST-HARD-02
+/// reaches `say` (stderr), as the signal path prints it, never a no-op.
+fn wipe_on_drop(r: wipe::Ram, say: &mut dyn FnMut(&str)) {
+    r.wipe(1, say);
 }
 
 const ST_PW_01: &str = "plates password. The SeedHammer cuts this sitting's seed plates on steel from a sealed payload, encrypted with this password: you type its words on the SeedHammer to open it. The password is words from the BIP-39 English list, drawn at random: you do not choose them, and you will write them down. It is not a seed passphrase and goes on no plate. mr-sitting erases the payload from the SeedHammer before the sitting ends; then destroy the paper. How many words, from 6 to 12? More words are stronger. Press Enter for 6, or type 6 to 12:";
@@ -1894,7 +1903,7 @@ impl Session<'_, '_> {
             }
         }
         format!(
-            "wallet check skipped: make no deposit until it is done. With the wallet card (its mr1 strings), mr-gui lists the checks to run before any deposit: run them on an offline computer that has mr, typing each seed's words from its plate{regrow}; a seed with a passphrase is checked as that list says for it (mr verify's wallet card check takes no passphrase: its holder loads the seed with its passphrase on their Coldcard, checks the fingerprint on the Coldcard's main screen, then, from mr-gui, registers this Refugium wallet on the Coldcard with its Skip Checks setting off), never by typing the seed without its passphrase"
+            "wallet check skipped: make no deposit until it is done. With the wallet card (its mr1 strings), mr-gui lists the checks to run before any deposit: run them on an offline computer that has mr, typing each seed's words from its plate{regrow}; a seed with a passphrase is typed with it (mr verify takes it with `--passphrase-stdin N`, N the seed's position, on the line after the empty line that ends the seeds), never without it"
         )
     }
 

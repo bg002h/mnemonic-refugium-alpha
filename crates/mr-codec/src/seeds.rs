@@ -924,6 +924,10 @@ pub struct SeedOptions {
     pub accept_12_word: BTreeSet<usize>,
     /// `--passphrase …=…`, in the order given.
     pub passphrases: Vec<(PassphraseKey, Zeroizing<String>)>,
+    /// The flag that gave `passphrases` entry k (`"--passphrase-stdin"` or
+    /// `"--passphrase-file"`), named by the refusals of that entry; an entry
+    /// with no flag at its index is `--passphrase`'s (spec §18 item 8).
+    pub passphrase_flags: Vec<&'static str>,
     /// The command line's own breaks between `--seeds` inputs (errata E53
     /// M-k): input positions `n` (from 1) after which the next input began
     /// a new command-line word, rather than following a comma inside the
@@ -932,6 +936,16 @@ pub struct SeedOptions {
     /// crosses none was joined by commas ([`Error::SeedWordsCommaJoined`]).
     /// Empty (the default) when the origin is not known: commas are blamed.
     pub argv_breaks: BTreeSet<usize>,
+}
+
+impl SeedOptions {
+    /// The flag that gave `passphrases` entry `i`.
+    fn passphrase_flag(&self, i: usize) -> &'static str {
+        self.passphrase_flags
+            .get(i)
+            .copied()
+            .unwrap_or("--passphrase")
+    }
 }
 
 impl std::fmt::Debug for SeedOptions {
@@ -1211,9 +1225,9 @@ pub fn read_seeds(inputs: &[&str], opts: &SeedOptions) -> Result<SeedSet, Error>
     for n in &opts.accept_12_word {
         in_range("--accept-12-word", *n)?;
     }
-    for (k, _) in &opts.passphrases {
+    for (i, (k, _)) in opts.passphrases.iter().enumerate() {
         if let PassphraseKey::Position(n) = k {
-            in_range("--passphrase", *n)?;
+            in_range(opts.passphrase_flag(i), *n)?;
         }
     }
 
@@ -1259,7 +1273,7 @@ pub fn read_seeds(inputs: &[&str], opts: &SeedOptions) -> Result<SeedSet, Error>
     // seed has it: the inputs of that letter that derive one seed under the
     // passphrase count once, and each gets it (the M10a fold, AB M-4).
     let mut pass: Vec<Option<&Zeroizing<String>>> = vec![None; count];
-    for (k, p) in &opts.passphrases {
+    for (i, (k, p)) in opts.passphrases.iter().enumerate() {
         let ns: Vec<usize> = match *k {
             PassphraseKey::Position(n) => vec![n],
             PassphraseKey::Letter(l) => {
@@ -1275,9 +1289,18 @@ pub fn read_seeds(inputs: &[&str], opts: &SeedOptions) -> Result<SeedSet, Error>
                     }
                 }
                 if groups.len() != 1 {
-                    return Err(Error::PassphraseLetter {
-                        letter: letter_char(l),
-                        count: groups.len(),
+                    let flag = opts.passphrase_flag(i);
+                    return Err(if flag == "--passphrase" {
+                        Error::PassphraseLetter {
+                            letter: letter_char(l),
+                            count: groups.len(),
+                        }
+                    } else {
+                        Error::PassphraseLetterFlag {
+                            flag,
+                            letter: letter_char(l),
+                            count: groups.len(),
+                        }
                     });
                 }
                 groups.remove(0).1
@@ -1396,6 +1419,54 @@ pub fn read_seeds(inputs: &[&str], opts: &SeedOptions) -> Result<SeedSet, Error>
         seeds,
         prints: Zeroizing::new(prints),
     })
+}
+
+/// The passphrase warning (spec section 18 item 12) for seed `n`'s `value`
+/// (after item 2's step 6, before NFKD), without its "warning: ": none for 1
+/// to 100 printable ASCII characters (U+0020 to U+007E), else its one line,
+/// "is longer than 100 characters" counting Unicode scalar values. It names no
+/// character, position or length beyond the two facts (rule 9).
+pub fn passphrase_warning(n: usize, value: &str) -> Option<String> {
+    let long = value.chars().count() > 100;
+    let odd = value.chars().any(|c| !('\u{20}'..='\u{7e}').contains(&c));
+    let why = match (long, odd) {
+        (false, false) => return None,
+        (true, false) => "is longer than 100 characters",
+        (false, true) => "holds a character outside printable ASCII",
+        (true, true) => {
+            "is longer than 100 characters and holds a character outside printable ASCII"
+        }
+    };
+    Some(format!(
+        "seed {n}'s passphrase {why}, so it cannot go on a plate or into a new kit (those take 1 to 100 printable ASCII characters); this run uses it as given"
+    ))
+}
+
+/// [`passphrase_warning`] for each seed that `--passphrase-stdin` or
+/// `--passphrase-file` gave a value, in seed-position order, `<n>` the seed's
+/// position. An entry with no flag (`--passphrase`, `create`'s and
+/// `upgrade`'s) draws none.
+pub fn passphrase_warnings(opts: &SeedOptions, set: &SeedSet) -> Vec<String> {
+    let mut due: std::collections::BTreeMap<usize, String> = std::collections::BTreeMap::new();
+    for (i, (k, p)) in opts.passphrases.iter().enumerate() {
+        if opts.passphrase_flag(i) == "--passphrase" {
+            continue;
+        }
+        let named: Vec<&Seed> = match *k {
+            PassphraseKey::Position(n) => set.at_position(n).into_iter().collect(),
+            PassphraseKey::Letter(l) => set
+                .seeds
+                .iter()
+                .filter(|s| s.letter() == l && s.passphrase.as_str() == p.as_str())
+                .collect(),
+        };
+        for s in named {
+            if let Some(w) = passphrase_warning(s.position(), p) {
+                due.insert(s.position(), w);
+            }
+        }
+    }
+    due.into_values().collect()
 }
 
 /// Items as "1", "1 and 2", "1, 2 and 3".

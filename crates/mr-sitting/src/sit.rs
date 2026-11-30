@@ -242,7 +242,6 @@ fn sit_start(a: &SitArgs, pr: Option<&crate::practice::Run>) -> Result<u8, Refus
             }
             match wipe::Lock::take(&dir) {
                 Ok(l) => {
-                    wipe::register_lock(Some(l.path().to_owned()));
                     // The stale wipe (§3.5), with the lock held, before any
                     // input file is read.
                     let stale = dir.join(wipe::Ram::NAME);
@@ -288,10 +287,8 @@ fn sit_start(a: &SitArgs, pr: Option<&crate::practice::Run>) -> Result<u8, Refus
     } else {
         Err(Refusal(wipe::ST_END_03.into(), 1))
     };
-    wipe::register_lock(None);
-    if let Some(l) = lock {
-        l.unlink();
-    }
+    // The lock file stays (spec 3.5); dropping the lock releases the flock.
+    drop(lock);
     result
 }
 

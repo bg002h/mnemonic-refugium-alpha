@@ -598,9 +598,18 @@ fn jf4_1m5_declared_child_line_is_flagged() {
     let s = seeds_of(&[&fx.owners[2], &fx.owners[1]]);
     let o = export_tip(
         &fx,
-        &["--seeds", &s, "--keys", &fx.plate(0), "--child", "2=A/24/0"],
+        &[
+            "--seeds",
+            &s,
+            "--keys",
+            &fx.plate(0),
+            "--child",
+            "2=A/24/0",
+            "--accept-unconfirmed-seeds",
+        ],
     );
     code(&o, 0);
+    has(&o, W6);
     let h = spend_headers(&out(&o));
     assert_eq!(h.len(), 1, "{}", out(&o));
     assert!(h[0].contains("`mr member` takes no `--child`"), "{}", h[0]);
@@ -1674,7 +1683,7 @@ fn jf4_13a_hot_seat_missing_says_no_kit_holds_its_plate() {
         &o,
         // Re-pinned by JF8 Part E (spec PR 69 (17)): the hot seat's mk1
         // plate, which a kit that lists neither seed A nor `hot` holds.
-        "the hot seat is child 24/0 of seed A: give the hot child's own words, or its parent seed, if it has no passphrase (`mr` takes none here), with `--seeds`, or the hot seat's mk1 plate with `--keys`, which a kit that lists neither seed A nor `hot` holds",
+        "the hot seat is child 24/0 of seed A: give the hot child's own words, or its parent seed (with `--passphrase-stdin N` if it has a passphrase), with `--seeds`, or the hot seat's mk1 plate with `--keys`, which a kit that lists neither seed A nor `hot` holds",
     );
     lacks(
         &o,
@@ -1972,7 +1981,7 @@ fn jf4_26_next_names_a_given_seed_of_the_entry_letter() {
     code(&o, 1);
     let e = err(&o);
     assert!(
-        e.contains("no given seed derives it: seed 2 (letter A) is given, but its child 24/0 is not this entry's (a wrong seed, or one with a passphrase, which `export` takes none for): give the child's own words with `--seeds` and `--child N=A/24/0`"),
+        e.contains("no given seed derives it: seed 2 (letter A) is given, but its child 24/0 is not this entry's (a wrong seed or a wrong passphrase? check the seed words and its passphrase (no passphrase was given)): give the child's own words with `--seeds` and `--child N=A/24/0`"),
         "{e}"
     );
     assert!(!e.contains("is not among the given seeds"), "{e}");
@@ -2409,11 +2418,15 @@ fn jf4_nit_j7n3_export_candidate_warning_has_a_next_step() {
             "--no-child-discovery",
         ],
     );
-    code(&o, 0);
+    // Spec section 18 item 5 (architect P3 ruling): the card declares seat
+    // @2's fingerprint, so `export` refuses with item 4's text, whose next
+    // step is the plate with `--keys`.
+    code(&o, 1);
     has(
         &o,
-        "(`export` takes no passphrase): if the seed has one, leave it out and give seat @2's mk1 plate with `--keys`",
+        "or give seat @2's mk1 plate with `--keys` (kits that do not hold seat @2's seed hold its mk1 plate;",
     );
+    lacks(&o, "(`export` takes no passphrase)");
 }
 
 #[test]
@@ -2625,7 +2638,7 @@ fn jf4_r1_m3_checklist_keys_placeholders_stand_for_one_value_each() {
         "this set is unrecoverable until this card is engraved and",
     );
     assert!(
-        l.contains("--keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, SEEDS_YOU_HOLD) passes, MR1_CARD being this card's strings, SEEDS_YOU_HOLD every seed your role lists that has no passphrase of its own, one seed per line (a seed with its own passphrase is given by its seat's record or plate in `--keys`), and KEY_1, KEY_2 and so on the record or plate of each seat, one quoted value each"),
+        l.contains("--keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, SEEDS_YOU_HOLD) passes, MR1_CARD being this card's strings, SEEDS_YOU_HOLD every seed your role lists, one seed per line (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds), and KEY_1, KEY_2 and so on the record or plate of each seat, one quoted value each"),
         "{l}"
     );
     let cmd = command_after(&l, "engraved and `");
@@ -2875,3 +2888,6 @@ fn jf4_r2_nb_ms1_piece_inside_an_mk1_string_is_named_not_appended() {
     assert_eq!(ea, ej, "the ms1 piece reads the same joined or apart");
     assert!(!ej.contains("ms1qqqqqqqq"), "{ej}");
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

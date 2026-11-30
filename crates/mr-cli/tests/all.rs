@@ -63,6 +63,8 @@ mod fi9_ms_cli;
 mod fi_final;
 #[path = "fix_seeds_argv.rs"]
 mod fix_seeds_argv;
+#[path = "fix_seeds_file.rs"]
+mod fix_seeds_file;
 #[path = "fj1_add.rs"]
 mod fj1_add;
 #[path = "fj1_gate.rs"]
@@ -289,6 +291,8 @@ mod output_errors;
 mod p13s_items;
 #[path = "pe_items.rs"]
 mod pe_items;
+#[path = "pp_rv_items.rs"]
+mod pp_rv_items;
 #[path = "pr31_heir_cards.rs"]
 mod pr31_heir_cards;
 #[path = "pr32_guard_horizon.rs"]

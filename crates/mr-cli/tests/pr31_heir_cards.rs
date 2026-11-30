@@ -136,7 +136,7 @@ fn pr31_create_default_heir_kit_sealed() {
     assert_eq!(
         b[4],
         format!(
-            "  bag label: \"sealed: the mr1 card of set {id} (digest {digest}) and 2 mk1 plates, for heir bob: open it only to recover this set's funds; first check that the seal is unbroken, and if it is broken tell the creator; once open, run `mr verify MR1_CARD --network testnet --digest {digest}` first, then `mr export MR1_CARD --network testnet --seeds - --keys THEIR_KIT_MK1_PLATES THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED) to find this set's funds, HEIGHT and TIME the chain tip's height and time when you run it, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments on the sheet in this bag, each with its flag, as the sheet prints it (a seed with a passphrase cannot fill its seats in `export` yet, as `mr` takes no passphrase: leave it out of `--seeds`, and drop `--seeds` when every seed you hold has one; this bag holds no mk1 plate of seat @2: for each such seat a seed with a passphrase fills, give that seat's mk1 plate in `--keys`, the creator's extra plate of it if the creator kept one, with the value on its label, or the mk1 plate of it in a helper's, a co-signer's or another kit that holds one, with that kit's `--seat-check` value for the seat, returned to where you took it afterwards; without it `export` cannot find that seat's funds until `mr` takes passphrases)\""
+            "  bag label: \"sealed: the mr1 card of set {id} (digest {digest}) and 2 mk1 plates, for heir bob: open it only to recover this set's funds; first check that the seal is unbroken, and if it is broken tell the creator; once open, run `mr verify MR1_CARD --network testnet --digest {digest}` first, then `mr export MR1_CARD --network testnet --seeds - --keys THEIR_KIT_MK1_PLATES THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED) to find this set's funds, HEIGHT and TIME the chain tip's height and time when you run it, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments on the sheet in this bag, each with its flag, as the sheet prints it (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)\""
         )
     );
     assert!(
@@ -258,7 +258,7 @@ fn pr31_create_executor_heir_kit() {
     assert_eq!(b[4], "  notes:");
     let notes = kit_notes(&o, "bob");
     assert!(notes.contains(
-        &"the card and the plates that find this set's funds are with executor carol: your seeds find and spend this set's funds only with that kit, or with the card of another kit and, unless the card carries every seat's xpub, its plates; with that kit, recovery is `mr verify MR1_CARD --network testnet --digest a32a10b0f239ccb1`, then `mr export MR1_CARD --network testnet --seeds - --keys EXECUTOR_KIT_PLATES EXECUTOR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED), MR1_CARD and EXECUTOR_KIT_PLATES the card and mk1 plates executor carol's kit holds for you, EXECUTOR_KIT_SEAT_CHECKS the `--seat-check` arguments executor carol's kit notes give for set 6f5c2e07d6fe16bf, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it (a seed with a passphrase cannot fill its seats in `export` yet, as `mr` takes no passphrase: leave it out of `--seeds`, since that kit's plates fill its seats; when every seed you hold has one, give no `--seeds`: the plates still find this set's funds, and you spend them with your signer)".to_owned()
+        &"the card and the plates that find this set's funds are with executor carol: your seeds find and spend this set's funds only with that kit, or with the card of another kit and, unless the card carries every seat's xpub, its plates; with that kit, recovery is `mr verify MR1_CARD --network testnet --digest a32a10b0f239ccb1`, then `mr export MR1_CARD --network testnet --seeds - --keys EXECUTOR_KIT_PLATES EXECUTOR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED), MR1_CARD and EXECUTOR_KIT_PLATES the card and mk1 plates executor carol's kit holds for you, EXECUTOR_KIT_SEAT_CHECKS the `--seat-check` arguments executor carol's kit notes give for set 6f5c2e07d6fe16bf, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)".to_owned()
     ), "{notes:#?}");
     assert!(notes.contains(
         &"this kit alone cannot find this set's funds: the card is with executor carol".to_owned()
@@ -637,7 +637,7 @@ fn pr31_verify_seat_lines_failures() {
     code(&v, 1);
     has(
         &v,
-        "seat @2: seed 1 derives another xpub: a wrong seed or passphrase (`verify` takes no passphrase: if your seed has one, compare the xpub your signer shows at the line's origin path with the line), a line copied wrong, or the card's key at this seat is not seed 1's (the card is wrong: deposit nothing to it)",
+        "seat @2: seed 1 derives another xpub: a wrong seed or passphrase (check the seed words and its passphrase (no passphrase was given)), a line copied wrong, or the card's key at this seat is not seed 1's (the card is wrong: deposit nothing to it)",
     );
     // A seed of another letter.
     let v = verify_lines(&seeds_arg(&[&SeedSpec::tag(1, m13a_common::TAG)]), &line);
@@ -888,8 +888,8 @@ fn pr31_create_checklist_heir_lines() {
 /// the card form too, the step being per holder.
 #[test]
 fn pr31_create_checklist_passphrase_clause() {
-    let card = "its holder runs `mr verify MR1_CARD --network testnet --keys THEIR_KIT_MK1_PLATES \"THEIR_DEVICE_RECORD\" THEIR_KIT_SEAT_CHECKS` at their kit";
-    let seat = "its holder compares the xpub their signer shows at each seat-key line's origin path with that line";
+    // Item 10 (c): one clause for every holder; no seat, card or hot-parent form.
+    let clause = "seed 1 (letter C) has a passphrase: each `mr verify` run above that types seed 1, and each run of its holder's at their kit, adds `--passphrase-stdin N`, N its position among the seeds that run types, and takes its passphrase on the line after the empty line that ends the seeds";
     let step = |c: &Cr, extra: &[&str]| {
         let o = c
             .clone()
@@ -904,26 +904,16 @@ fn pr31_create_checklist_passphrase_clause() {
             .unwrap_or_else(|| panic!("{cl:#?}"))
             .clone()
     };
-    // Held by a sealed heir alone (the creator holds A and B): seat form.
+    // Held by a sealed heir alone (the creator holds A and B).
     let mut c = multi().roles(&["alice=creator:A,B", "bob=heir:C"]);
     c.owners[2] = SeedSpec(format!("{}#pr31-pw", SeedSpec::tag(2, m13a_common::TAG).0));
-    let l = step(&c, &[]);
-    assert!(l.ends_with(&format!("; {seat}")), "{l}");
-    assert!(!l.contains("mr verify MR1_CARD"), "{l}");
-    // Held by the creator too: each holder gets their own instruction.
+    assert_eq!(step(&c, &[]), clause);
+    // Held by the creator too: the same clause.
     let mut c = multi().roles(&["alice=creator:A,B,C", "bob=heir:C"]);
     c.owners[2] = SeedSpec(format!("{}#pr31-pw", SeedSpec::tag(2, m13a_common::TAG).0));
-    let l = step(&c, &[]);
-    assert!(
-        l.ends_with(&format!(
-            "; {card}; for a holder whose card is sealed or with an executor, {}",
-            seat.replacen("its holder", "the holder", 1)
-        )),
-        "{l}"
-    );
-    // An open heir holds a loose card: card form only.
-    let l = step(&c, &["--heir-card", "bob=open"]);
-    assert!(l.ends_with(&format!("; {card}")), "{l}");
+    assert_eq!(step(&c, &[]), clause);
+    // An open heir holds a loose card: the same clause.
+    assert_eq!(step(&c, &["--heir-card", "bob=open"]), clause);
 }
 
 /// Spec §5c (L6489-L6495): a typed letter no given seed confirms, whose
@@ -1094,4 +1084,119 @@ fn pr31_verify_seat_lines_file_size_cap() {
     let v = verify_lines(&c, &small);
     code(&v, 0);
     has(&v, "verify: passed");
+}
+
+/// Spec §18 item 6: a kit's `mr export` line carries `--accept-unconfirmed-seeds`
+/// after THEIR_KIT_SEAT_CHECKS, with its gloss, exactly when that kit's notes
+/// give no `--seat-check` value and a seat the kit's seeds fill is one the card
+/// neither keys nor declares a fingerprint other than `00000000` for. Reached
+/// by an `upgrade` of an md1 that keys seat @0 and declares `00000000` for the
+/// heir's seat @1 (a fresh `create` keys no seat, so every kit with an unheld
+/// seat gets a value there).
+#[test]
+fn pp_rv_kit_export_line_accepts_when_nothing_confirms() {
+    let run = |mode: &str, keyed: &[u8]| {
+        let mut up =
+            m13b_common::Up::new(m13b_common::OH).roles(&["alice=creator:A", "bob=heir:B"]);
+        up.keyed = keyed.to_vec();
+        up.fp_over.insert(1, Some([0; 4]));
+        let r = up.record(1);
+        let (_, rest) = r.split_once('/').unwrap();
+        up.record_over.insert(1, format!("[00000000/{rest}"));
+        let owners = up.owners.clone();
+        let o = up
+            .with(&[
+                "--heir-card",
+                &format!("bob={mode}"),
+                "--accept-typed-letter",
+                "@1",
+            ])
+            .run();
+        (owners, r, o)
+    };
+    let flag = "THEIR_KIT_SEAT_CHECKS --accept-unconfirmed-seeds --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED; `--accept-unconfirmed-seeds` because nothing on this card checks your seed at seat @1: check it first, with its passphrase, by the `mr verify` line your kit notes give for it)";
+    let plain =
+        "THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED)";
+    // Open heir's kit notes, and the sealed heir's bag label: no value, flag.
+    for mode in ["open", "sealed"] {
+        let (_, _, o) = run(mode, &[0]);
+        code(&o, 0);
+        has(&o, flag);
+        lacks(&o, plain);
+    }
+    // The same card with seat @0 unkeyed: the heir's kit gives seat @0's
+    // value, so nothing needs the flag.
+    for mode in ["open", "sealed"] {
+        let (_, _, o) = run(mode, &[]);
+        code(&o, 0);
+        has(&o, plain);
+        lacks(&o, "THEIR_KIT_SEAT_CHECKS --accept-unconfirmed-seeds");
+    }
+    // Run what you print (architect P3b Q2): the open heir's `mr export`
+    // command, as printed, through the shell, its placeholders filled from
+    // bob's kit (the card, his mk1 plate of seat @0, no `--seat-check`
+    // value: his notes give none) and his own seed at its seeds prompt.
+    // The flag lets it run: exit 0, item 6's warning once, and seat @1's
+    // key, from his seed, in the descriptors.
+    let (owners, record, o) = run("open", &[0]);
+    code(&o, 0);
+    let t = out(&o);
+    let lines: Vec<&str> = t
+        .lines()
+        .filter(|l| l.contains("to find this set's funds, run "))
+        .collect();
+    assert_eq!(lines.len(), 1, "{t}");
+    let cmd = lines[0]
+        .split('`')
+        .find(|c| c.starts_with("mr export "))
+        .expect("the kit's `mr export` command");
+    assert!(cmd.contains(" --accept-unconfirmed-seeds "), "{cmd}");
+    assert!(crate::jf8_runprint::kit_values(&o, "bob").is_empty());
+    let plates: Vec<String> = crate::jf8_runprint::kit_plates(&o, "bob")
+        .iter()
+        .map(|p| format!("\"{p}\""))
+        .collect();
+    assert_eq!(plates.len(), 1, "{t}");
+    let filled = cmd
+        .replace("MR1_CARD", &crate::m13a_common::card_strings(&o).join(" "))
+        .replace("THEIR_KIT_MK1_PLATES", &plates.join(" "))
+        .replace(" THEIR_KIT_SEAT_CHECKS", "")
+        .replace("HEIGHT", "1000000")
+        .replace("TIME", "1900000000");
+    let rest = filled.strip_prefix("mr ").expect("an mr command");
+    let mut child = std::process::Command::new("sh")
+        .args(["-c", &format!("\"$MR_BIN\" {rest}")])
+        .env("MR_BIN", env!("CARGO_BIN_EXE_mr"))
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .expect("run sh");
+    {
+        use std::io::Write;
+        let mut i = child.stdin.take().expect("stdin");
+        let _ = i.write_all(format!("{}\n\n", ms1_of(&owners[1])).as_bytes());
+    }
+    let v = child.wait_with_output().expect("wait for sh");
+    code(&v, 0);
+    assert_eq!(
+        err(&v)
+            .matches("warning: nothing on this card checks these seeds: ")
+            .count(),
+        1,
+        "{filled}\n{}",
+        err(&v)
+    );
+    // Seed B's own fingerprint and seat @1's path (the record the card was
+    // made from, before its fingerprint was zeroed) key the descriptors.
+    let origin = record[1..]
+        .split_once(']')
+        .expect("record")
+        .0
+        .replace('\'', "h");
+    assert!(
+        out(&v).contains(&format!("[{origin}]")),
+        "{filled}\n{}",
+        out(&v)
+    );
 }

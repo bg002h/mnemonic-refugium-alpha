@@ -13,10 +13,15 @@ Status: pre-release 0.1.0-alpha.2; not v0.1.0. The design is
 what records the build since); `design/IDEA_refugium.md` is the
 original idea (F-682, copied from mnemonic-engrave).
 
-The Rust workspace has two crates:
+The Rust workspace has three crates:
 
 - `crates/mr-codec`: the reference library (no CLI dependencies).
 - `crates/mr-cli`: the `mr` binary, the verbs of spec §7.
+- `crates/mr-sitting`: the `mr-sitting` binary (Linux only), the program
+  that makes the seeds of a plan on the offline computer, checks plates
+  and writes the SeedHammer's kit payload (`design/SPEC_mr_sitting.md`).
+  Its manual chapter is the toolkit's
+  [`mr-sitting`](https://github.com/bg002h/mnemonic-toolkit/blob/master/docs/manual/src/40-cli-reference/46-mr-sitting.md).
 
 `mr` keeps its Refugium verbs. Only `repair` moves: the toolkit's `mnemonic repair` is planned to accept `mr1`, and `mr repair` is planned for removal. Until then, repair an `mr1` string with `mr repair <mr1 strings>`. Full table, for the other formats too: [Which tool owns which verb](https://github.com/bg002h/mnemonic-toolkit/blob/master/docs/manual/src/50-comparing/51-format-decision.md#which-tool-owns-which-verb).
 
@@ -55,11 +60,13 @@ yourself, for example `sudo install -D -m 0644 -t
 them, practice warns and lets you cut no steel plate.
 
 `mr --version` names the commit it was built from, for example
-`mr 0.1.0-alpha.2 (ee692025)`: compare it with master's head to see whether the
+`mr 0.1.0-alpha.2 (ee692025)`: compare it with the head of this repository's `main` branch to see whether the
 installed copy is current. `-dirty` after the hash means a tracked file
-differed from that commit (for `mr`, as of the last change to the two crates'
-sources or manifests; a `cargo install --git` build is always clean);
+differed from that commit (for `mr`, as of the last change to the workspace
+manifest, `Cargo.lock` or the three crates' sources or manifests; a `cargo
+install --git` build is always clean);
 `(unknown)` means the build could not read a git checkout of the repository
-(none there, no `git`, or git refused it). `mr-gui --version` prints the same
+(none there, no `git`, or git refused it). `mr-sitting --version` prints the
+same stamp as `mr`. `mr-gui --version` prints the same
 stamp, but its `-dirty` is as of the last commit or checkout only, and its
 reproducible Nix builds have no git checkout, so they print `(unknown)`.

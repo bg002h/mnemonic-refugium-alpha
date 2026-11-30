@@ -2609,7 +2609,7 @@ fn jf6_s50_7_open_heir_kit_names_verify_then_export() {
     let bob = kit_block(&o, "bob").join("\n");
     assert!(
         bob.contains(&format!(
-            "to find this set's funds, run `mr verify MR1_CARD --network testnet --digest {digest}` first, then `mr export MR1_CARD --network testnet --seeds - --keys THEIR_KIT_MK1_PLATES THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED), MR1_CARD and THEIR_KIT_MK1_PLATES this kit's card and mk1 plates, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it (a seed with a passphrase cannot fill its seats in `export` yet, as `mr` takes no passphrase: leave it out of `--seeds`, and drop `--seeds` when every seed you hold has one; this kit holds no mk1 plate of seat @1: "
+            "to find this set's funds, run `mr verify MR1_CARD --network testnet --digest {digest}` first, then `mr export MR1_CARD --network testnet --seeds - --keys THEIR_KIT_MK1_PLATES THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED), MR1_CARD and THEIR_KIT_MK1_PLATES this kit's card and mk1 plates, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)"
         )),
         "{bob}"
     );
@@ -4339,7 +4339,7 @@ fn jf6_n_j7_n2_export_seed_against_its_plate_says_it_signs_nothing() {
     let o = export_tip(&fx, &["--seeds", &wrong, "--keys", &p0, &p1, &p2]);
     has(
         &o,
-        "give different keys: the plate fills the seat; seed 1 signs nothing here: a wrong seed or a wrong passphrase? (`export` takes no passphrase: leave such a seed out)",
+        "give different keys: the plate fills the seat; seed 1 signs nothing here: a wrong seed or a wrong passphrase?",
     );
 }
 

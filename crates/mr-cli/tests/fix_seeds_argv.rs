@@ -162,14 +162,13 @@ fn fix_seeds_create_order() {
 fn fix_seeds_stdin_from_file() {
     let (fx, sd) = fx_seeds();
     let contents = format!("{}\n", sd.replace(',', "\n"));
-    let path = m11_common::scratch("fix_seeds_stdin_from_file.txt", &contents);
-    let file = std::fs::File::open(&path).expect("open seeds file");
+    let guard = m11_common::ScratchFile::new("fix_seeds_stdin_from_file.txt", &contents);
+    let file = std::fs::File::open(guard.path()).expect("open seeds file");
     let o = std::process::Command::new(env!("CARGO_BIN_EXE_mr"))
         .args(read_args("verify", &fx, &["-"]))
         .stdin(std::process::Stdio::from(file))
         .output()
         .expect("run mr");
-    std::fs::remove_file(&path).expect("remove seeds file");
     assert_eq!(code(&o), 0, "{}", all(&o));
     let out = m11_common::out(&o);
     assert!(out.contains("seed 1 → seat @0"), "{out}");
@@ -177,4 +176,21 @@ fn fix_seeds_stdin_from_file() {
     assert!(out.contains("verify: passed"), "{out}");
     assert!(m11_common::err(&o).contains(PROMPT));
     assert_no_seed_echo(&o, &sd, "from file");
+}
+
+/// A seeds fixture file is removed when its guard drops during a panic, so a
+/// failing test leaves no seeds in the target tmp folder.
+#[test]
+fn fix_seeds_scratch_file_removed_on_panic() {
+    let path = std::sync::Mutex::new(String::new());
+    let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let g = m11_common::ScratchFile::new("fix_seeds_scratch_guard.txt", "x\n");
+        *path.lock().unwrap() = g.path().to_owned();
+        assert!(std::path::Path::new(g.path()).exists(), "written");
+        panic!("a test failing while the fixture file exists");
+    }));
+    assert!(r.is_err());
+    let p = path.lock().unwrap().clone();
+    assert!(!p.is_empty());
+    assert!(!std::path::Path::new(&p).exists(), "left behind: {p}");
 }

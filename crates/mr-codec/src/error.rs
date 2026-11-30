@@ -805,7 +805,7 @@ pub fn t20_line_chain(net: &str, set_id: &str, chain: &[Vec<String>]) -> String 
         format!(" {}", crate::chain_text::chain_cards(chain))
     };
     format!(
-        "after `create`, export each seat's key again now from its loaded signer (a co-signer exports again from theirs; not the file given to `create`, which T20c already checked; a seat whose signer is not at this sitting: its mk1 plate) and run `mr verify MR1_CARD --network {net} --set-id {set_id} --seeds - --keys \"KEY_1\" \"KEY_2\"{cards}` (at its seeds prompt, SEEDS_YOU_HOLD), MR1_CARD being this card's strings, SEEDS_YOU_HOLD every word set `mr child` printed for this card, and every other seed your role lists that has no passphrase of its own: its ms1 plate or its words, one seed per line, and KEY_1, KEY_2 and so on those fresh records and plates, one quoted value each (a seed with its own passphrase is given by its seat's record in `--keys`): it passes when it exits 0 and prints, for your seat, a line beginning `record <k> → seat @<i>` (a `, sc:…` suffix follows; it is the seat check, not a failure). If your signer's export has no fingerprint (you wrote `00000000` for `create`), write in its place the fingerprint `create` printed for that seat, as `[<fp>/<path>]XPUB`: a record left at `00000000` always fails this line. Deposit nothing until it passes. Never leave a seed out of `--seeds` to make this line pass. If it fails, never wipe a signer that holds someone else's seed (an heir's, a co-signer's, or yours from before); for a word set `mr child` printed (`mr child`, on the offline computer, and its prompt are where the root's passphrase is typed, never this line or a signer): {T23}; {}",
+        "after `create`, export each seat's key again now from its loaded signer (a co-signer exports again from theirs; not the file given to `create`, which T20c already checked; a seat whose signer is not at this sitting: its mk1 plate) and run `mr verify MR1_CARD --network {net} --set-id {set_id} --seeds - --keys \"KEY_1\" \"KEY_2\"{cards}` (at its seeds prompt, SEEDS_YOU_HOLD), MR1_CARD being this card's strings, SEEDS_YOU_HOLD every word set `mr child` printed for this card, and every other seed your role lists: its ms1 plate or its words, one seed per line, and KEY_1, KEY_2 and so on those fresh records and plates, one quoted value each (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds): it passes when it exits 0 and prints, for your seat, a line beginning `record <k> → seat @<i>` (a `, sc:…` suffix follows; it is the seat check, not a failure). If your signer's export has no fingerprint (you wrote `00000000` for `create`), write in its place the fingerprint `create` printed for that seat, as `[<fp>/<path>]XPUB`: a record left at `00000000` always fails this line. Deposit nothing until it passes. Never leave a seed out of `--seeds` to make this line pass. If it fails, never wipe a signer that holds someone else's seed (an heir's, a co-signer's, or yours from before); for a word set `mr child` printed (`mr child`, on the offline computer, and its prompt are where the root's passphrase is typed, never this line or a signer): {T23}; {}",
         procedure_pointer(Procedure::WhenADay0CheckFails)
     )
 }
@@ -1093,8 +1093,8 @@ pub fn rr_t20_line(net: &str, set_id: &str) -> String {
     );
     let b = span(
         a,
-        "SEEDS_YOU_HOLD every word set `mr child` printed for this card, and every other seed your role lists that has no passphrase of its own",
-        "SEEDS_YOU_HOLD every seed your role lists that has no passphrase of its own",
+        "SEEDS_YOU_HOLD every word set `mr child` printed for this card, and every other seed your role lists",
+        "SEEDS_YOU_HOLD every seed your role lists",
     );
     let from = "for a word set `mr child` printed";
     let end_mark = "with other keys";
@@ -1453,6 +1453,22 @@ pub enum Error {
         grp(*count)
     )]
     PassphraseLetter {
+        /// The letter.
+        letter: char,
+        /// How many given seeds have it.
+        count: usize,
+    },
+
+    /// `--passphrase-stdin <letter>` or `--passphrase-file <letter>=…` when
+    /// not exactly one given seed has that letter (spec §18 item 3 (i)).
+    #[error(
+        "`{flag} {letter}`: {} given seeds have letter {letter}; give it by position, `{flag} N{}`",
+        grp(*count),
+        if *flag == "--passphrase-file" { "=PATH" } else { "" }
+    )]
+    PassphraseLetterFlag {
+        /// The flag that gave the entry.
+        flag: &'static str,
         /// The letter.
         letter: char,
         /// How many given seeds have it.
@@ -2436,7 +2452,7 @@ pub enum Error {
     /// R2-7; FOLLOWUP `mr-m11-passphrase-prompt`).
     #[error(
         "seat @{seat}, letter {letter}: no given seed has its fingerprint{}",
-        seat_no_fp_seed_tail(*.seat, *.seed, .seed_fp, .card_fp, *.no_passphrase, .mint, .language)
+        seat_no_fp_seed_tail(*.seat, *.seed, .seed_fp, .card_fp, *.no_passphrase, *.given, .mint, .language)
     )]
     SeatNoFingerprintSeed {
         /// The stored seat.
@@ -2449,8 +2465,13 @@ pub enum Error {
         seed_fp: String,
         /// The fingerprint the card declares for the seat.
         card_fp: String,
-        /// `verify`, `member` or `address`: the verb takes no passphrase.
+        /// `verify`, `member` or `address`: the verb names the passphrase
+        /// check in the tail (spec §18 item 4).
         no_passphrase: bool,
+        /// Whether `seed` was given a passphrase (`--passphrase-stdin` or
+        /// `--passphrase-file`): the tail says "a passphrase was given" or
+        /// "no passphrase was given".
+        given: bool,
         /// The ready `mk encode` command that mints the seat's plate, when
         /// a key for the seat is at hand (errata E53 batch N1, M-j); empty
         /// when none.
@@ -2608,7 +2629,7 @@ pub enum Error {
     /// `member --for-spend` (spec §5c: "the two must agree").
     #[error(
         "{}",
-        seed_plate_disagree_text(*.seat, *.seed, kind, *.plate, *.no_passphrase, .same_fp, .fp_differs)
+        seed_plate_disagree_text(*.seat, *.seed, kind, *.plate, *.no_passphrase, *.given, .same_fp, .fp_differs)
     )]
     SeedPlateDisagree {
         /// The stored seat.
@@ -2619,9 +2640,11 @@ pub enum Error {
         kind: &'static str,
         /// The plate's or record's position.
         plate: usize,
-        /// `verify`, `member` or `address`: the verb takes no passphrase
-        /// (errata E52 R2-7).
+        /// `verify`, `member` or `address`: the verb names the passphrase
+        /// check in the tail (spec §18 item 4).
         no_passphrase: bool,
+        /// Whether `seed` was given a passphrase.
+        given: bool,
         /// The seed, the card and the {kind} share one master fingerprint,
         /// so the seed and the card are right and the {kind}'s key is from
         /// another path: that fingerprint and the seat's path (errata E53
@@ -2639,7 +2662,7 @@ pub enum Error {
     /// letters at `create`"; errata E50). Names only public values.
     #[error(
         "seed {seed} (letter {letter}, fp {fingerprint}) derives no seat's key{}",
-        fills_no_seat_cause(*.seed, .letter, .sibling, *.seat)
+        fills_no_seat_cause(*.seed, .letter, .sibling, *.given, *.seat)
     )]
     SeedFillsNoSeat {
         /// The seed's position.
@@ -2652,6 +2675,8 @@ pub enum Error {
         /// of this letter, so the text names that cause and its remedy
         /// (review JF r2 m1); `false` in `create` and `upgrade`.
         sibling: bool,
+        /// Whether `seed` was given a passphrase (the `sibling` text says so).
+        given: bool,
         /// `create` and `upgrade`: the seat, typed `@j`, that no seed and
         /// no `--seat-map` gives a letter, when this seed may be its seed
         /// without its passphrase (errata E52 R2-6).
@@ -2731,8 +2756,8 @@ pub enum Error {
     /// card's seed of that letter (spec §5c L6239), which looks the same
     /// (review JF r2 m1).
     #[error(
-        "seed {seed} (letter {letter}, fp {fingerprint}) has the hot entry's parent letter, but its child {child} gives no seat's key: a wrong parent, a wrong passphrase, another card's seed of letter {letter}, or a card minted from another child's record? drop it or fix it, and verify each card with the seeds of its own seats{}{}",
-        no_passphrase_note(*.seed, " and give the hot child's own words in its place"),
+        "seed {seed} (letter {letter}, fp {fingerprint}) has the hot entry's parent letter, but its child {child} gives no seat's key: a wrong parent, a wrong passphrase, another card's seed of letter {letter}, or a card minted from another child's record? drop it or fix it, and verify each card with the seeds of its own seats; {}{}",
+        no_passphrase_note(*.given, "give the hot child's own words in its place"),
         seed_not_hot_parent_check(*.letter, child)
     )]
     SeedNotHotParent {
@@ -2744,6 +2769,8 @@ pub enum Error {
         fingerprint: String,
         /// The hot entry's child, `<words>/<index>`.
         child: String,
+        /// Whether `seed` was given a passphrase.
+        given: bool,
     },
     /// `verify`, `member` and `address`: seeds were given and none fills a
     /// seat or agrees with what fills it (errata E50 reading 2, option A:
@@ -2784,6 +2811,20 @@ pub enum Error {
     )]
     SeatsUnconfirmed {
         /// The seats ("@1, @2").
+        seats: String,
+    },
+    /// `export`: a seat a given seed fills, or a `00000000` seat given
+    /// seeds are tried at, that nothing confirms (spec §18 item 6): `member`'s
+    /// text without "or device records", which `export` refuses.
+    #[error(
+        "{} {seats} {} unconfirmed: nothing on this card checks {}; give {}, or your kit notes' `--seat-check` values, or pass `--accept-unconfirmed-seeds`",
+        if seats.contains(',') { "seats" } else { "seat" },
+        if seats.contains(',') { "are" } else { "is" },
+        if seats.contains(',') { "their seeds" } else { "its seed" },
+        if seats.contains(',') { "their plates" } else { "its plate" }
+    )]
+    ExportSeatsUnconfirmed {
+        /// The seats ("@1, @2"), in seat order.
         seats: String,
     },
     /// `create` or `upgrade` with fingerprints: a seat whose master
@@ -3023,7 +3064,7 @@ pub enum Error {
     /// has (spec §7 `verify`; the text *default*).
     #[error(
         "seat @{seat}: no given seed of letter {letter} has the line's fingerprint {fingerprint}: a wrong seed or passphrase, or a line copied wrong ({})",
-        SEAT_LINE_NO_PASSPHRASE
+        seat_line_check(*.given)
     )]
     SeatLineFingerprint {
         /// The line's seat.
@@ -3032,6 +3073,9 @@ pub enum Error {
         letter: char,
         /// The line's fingerprint.
         fingerprint: String,
+        /// Whether item 1 gave a passphrase to a given seed of the line's
+        /// letter (spec section 18 item 7 (f)).
+        given: bool,
     },
     /// A line no given seed agrees with (spec §7 `verify`): one failure line
     /// per seed it could take, the one its fingerprint picks or, on a line
@@ -3039,13 +3083,16 @@ pub enum Error {
     /// r140 N-1), joined by line breaks.
     #[error(
         "{}",
-        seat_line_xpub_text(*.seat, .seeds)
+        seat_line_xpub_text(*.seat, .seeds, .given)
     )]
     SeatLineXpub {
         /// The line's seat.
         seat: u8,
         /// The input positions of the seeds the line could take, in order.
         seeds: Vec<usize>,
+        /// For each of `seeds`, whether item 1 gave it a passphrase (spec
+        /// section 18 item 7 (f)).
+        given: Vec<bool>,
     },
     /// A seat-key line's xpub or origin-path coin type of another network
     /// than `--network` (spec §7 `verify`; the text *default*).
@@ -5183,11 +5230,17 @@ fn seed_key_other_path_cause(md1_key: bool, path: &str, seat: u32, derives: Opti
 /// and `upgrade` it is a wrong seed or passphrase, or, beside a seat that
 /// nothing gives a letter, that seat's seed without its passphrase (errata
 /// E52 R2-6).
-fn fills_no_seat_cause(seed: usize, letter: &char, sibling: &bool, seat: Option<u32>) -> String {
+fn fills_no_seat_cause(
+    seed: usize,
+    letter: &char,
+    sibling: &bool,
+    given: bool,
+    seat: Option<u32>,
+) -> String {
     if *sibling {
         format!(
-            ": a wrong seed, a wrong passphrase, or another card's seed of letter {letter}? drop it or fix it, and verify each card with the seeds of its own seats{}",
-            no_passphrase_note(seed, " and give its seat's mk1 plate with `--keys`")
+            ": a wrong seed, a wrong passphrase, or another card's seed of letter {letter}? drop it or fix it, and verify each card with the seeds of its own seats; {}",
+            no_passphrase_note(given, "give its seat's mk1 plate with `--keys`")
         )
     } else if let Some(j) = seat {
         format!(
@@ -5198,13 +5251,17 @@ fn fills_no_seat_cause(seed: usize, letter: &char, sibling: &bool, seat: Option<
     }
 }
 
-/// The read verbs' note on a seed that may need a passphrase (errata E52
-/// R2-7): `verify`, `member` and `address` take none yet (FOLLOWUP
-/// `mr-m11-passphrase-prompt`), so the seed is left out and `tail` says
-/// what confirms its seat instead.
-fn no_passphrase_note(seed: usize, tail: &str) -> String {
+/// The read verbs' clause on a seed that may carry a passphrase (spec §18
+/// item 4), without its lead-in: what to check, and `tail`, what to give
+/// instead. `given` is whether the seed was given a passphrase.
+fn no_passphrase_note(given: bool, tail: &str) -> String {
     format!(
-        " (`verify`, `member` and `address` take no passphrase yet: if seed {seed} has one, leave it out{tail})"
+        "check the seed words and its passphrase ({}), or {tail}",
+        if given {
+            "a passphrase was given"
+        } else {
+            "no passphrase was given"
+        }
     )
 }
 
@@ -5417,10 +5474,19 @@ fn no_tlv_letter_remedy(a: u8, b: u8, follows: bool) -> String {
     }
 }
 
-/// The next step a seat-key line's seed refusal gives a holder of a
-/// passphrase seed (errata E55 R5-4 (c); journey J7 M-5): `verify` takes no
-/// passphrase yet.
-const SEAT_LINE_NO_PASSPHRASE: &str = "`verify` takes no passphrase: if your seed has one, compare the xpub your signer shows at the line's origin path with the line";
+/// The next step a seat-key line's seed refusal gives (spec section 18 item
+/// 7 (f)): check the seed words and its passphrase, `given` saying whether
+/// one was given (item 4's clause).
+fn seat_line_check(given: bool) -> String {
+    format!(
+        "check the seed words and its passphrase ({})",
+        if given {
+            "a passphrase was given"
+        } else {
+            "no passphrase was given"
+        }
+    )
+}
 
 /// What [`Error::SeatLineMalformed`] adds to the spec's text: its cause.
 fn seat_line_why(why: &str) -> String {
@@ -5432,12 +5498,14 @@ fn seat_line_why(why: &str) -> String {
 }
 
 /// [`Error::SeatLineXpub`]'s text: one line per seed.
-fn seat_line_xpub_text(seat: u8, seeds: &[usize]) -> String {
+fn seat_line_xpub_text(seat: u8, seeds: &[usize], given: &[bool]) -> String {
     seeds
         .iter()
-        .map(|n| {
+        .zip(given)
+        .map(|(n, g)| {
+            let check = seat_line_check(*g);
             format!(
-                "seat @{seat}: seed {n} derives another xpub: a wrong seed or passphrase ({SEAT_LINE_NO_PASSPHRASE}), a line copied wrong, or the card's key at this seat is not seed {n}'s (the card is wrong: deposit nothing to it)"
+                "seat @{seat}: seed {n} derives another xpub: a wrong seed or passphrase ({check}), a line copied wrong, or the card's key at this seat is not seed {n}'s (the card is wrong: deposit nothing to it)"
             )
         })
         .collect::<Vec<_>>()
@@ -5516,7 +5584,7 @@ fn seat_missing_text(
         // mk1 plate in every kit that lists neither its parent nor `hot`.
         let parent = hot_parts(hot).map_or("L", |(_, _, p)| p);
         s.push_str(&format!(
-            ": the hot seat is {hot}: give the hot child's own words, or its parent seed, if it has no passphrase (`mr` takes none here), with `--seeds`, or the hot seat's mk1 plate with `--keys`, which a kit that lists neither seed {parent} nor `hot` holds{}",
+            ": the hot seat is {hot}: give the hot child's own words, or its parent seed (with `--passphrase-stdin N` if it has a passphrase), with `--seeds`, or the hot seat's mk1 plate with `--keys`, which a kit that lists neither seed {parent} nor `hot` holds{}",
             hot_rederive(hot)
         ));
     }
@@ -5566,12 +5634,14 @@ pub fn missing_too_text(also: &[(u8, char)], also_notes: &[String]) -> String {
 /// passphrase; when the seed's, the card's and the plate's master
 /// fingerprints are one, the plate's key was exported at another path
 /// (errata E53 batch N1, M-c).
+#[allow(clippy::too_many_arguments)]
 fn seed_plate_disagree_text(
     seat: u8,
     seed: usize,
     kind: &str,
     plate: usize,
     no_passphrase: bool,
+    given: bool,
     same_fp: &Option<(String, String)>,
     fp_differs: &Option<Box<(String, String, String)>>,
 ) -> String {
@@ -5609,7 +5679,13 @@ fn seed_plate_disagree_text(
     format!(
         "seat {seat}: seed {seed} and {kind} {plate} give different keys: a wrong {kind}, a wrong seed or a wrong passphrase; drop one or fix it{fp}{}",
         if no_passphrase {
-            no_passphrase_note(seed, &format!(", and {kind} {plate} fills the seat"))
+            format!(
+                "; {}",
+                no_passphrase_note(
+                    given,
+                    &format!("leave seed {seed} out: {kind} {plate} fills the seat")
+                )
+            )
         } else {
             String::new()
         }
@@ -5620,12 +5696,14 @@ fn seed_plate_disagree_text(
 /// letter, with both fingerprints (errata E52 R2-6, journeys J2 N3, J4 N4).
 /// In a verb without a passphrase it says where the seat's plate is held
 /// and how to mint it (errata E53 batch N1, M-j).
+#[allow(clippy::too_many_arguments)]
 fn seat_no_fp_seed_tail(
     seat: u8,
     seed: usize,
     seed_fp: &str,
     card_fp: &str,
     no_passphrase: bool,
+    given: bool,
     mint: &str,
     language: &str,
 ) -> String {
@@ -5659,22 +5737,25 @@ fn seat_no_fp_seed_tail(
     format!(
         "; seed {seed} has this letter but fp {seed_fp}, not the card's {card_fp}: a wrong seed or a wrong passphrase{lang}?{}{typo}",
         if no_passphrase {
-            no_passphrase_note(
-                seed,
-                &format!(
-                    " and give seat @{seat}'s mk1 plate with `--keys` ({}){}",
-                    kit_copy_text(seat),
-                    if mint.is_empty() {
-                        String::new()
-                    } else {
-                        // The mint comes from an unverified record: the comparison
-                        // first (spec §4, R7-1(c); whole-round review r2 M-1,
-                        // as r1 A M-1 for the missing-seat refusal).
-                        format!(
-                            ", or, once its seat check matches the seat holder's (a plate minted from a record is only filled: nothing on this card ties its key to this wallet), mint it: {mint}"
-                        )
-                    }
-                ),
+            format!(
+                " {}",
+                no_passphrase_note(
+                    given,
+                    &format!(
+                        "give seat @{seat}'s mk1 plate with `--keys` ({}){}",
+                        kit_copy_text(seat),
+                        if mint.is_empty() {
+                            String::new()
+                        } else {
+                            // The mint comes from an unverified record: the comparison
+                            // first (spec §4, R7-1(c); whole-round review r2 M-1,
+                            // as r1 A M-1 for the missing-seat refusal).
+                            format!(
+                                ", or, once its seat check matches the seat holder's (a plate minted from a record is only filled: nothing on this card ties its key to this wallet), mint it: {mint}"
+                            )
+                        }
+                    ),
+                )
             )
         } else {
             String::new()

@@ -264,9 +264,11 @@ fn current_chain_export_spend_line_carries_only_its_set() {
         .flag_card(&other)
         .seeds(&[words('B', 0), words('G', 3)])
         .keys(&[n.plate(1), n.plate(2)])
+        .with(&["--accept-unconfirmed-seeds"])
         .tip()
         .go();
     exit(&o, 0);
+    holds(&text(&o), W6);
     let ls = lines(&out(&o));
     let mut seen = false;
     for (i, l) in ls.iter().enumerate() {
@@ -333,3 +335,6 @@ fn current_chain_create_addendum_line_carries_the_set_peers() {
     exit(&set, 0);
     assert_eq!(answer(&printed, 0), answer(&set, 0), "{line}");
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

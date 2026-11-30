@@ -67,14 +67,55 @@ fn m12_export_flag_child() {
     let s = seeds_of(&[&fx.owners[2], &fx.owners[1]]);
     let o = export_tip(
         &fx,
-        &["--seeds", &s, "--keys", &fx.plate(0), "--child", "2=A/24/0"],
+        &[
+            "--seeds",
+            &s,
+            "--keys",
+            &fx.plate(0),
+            "--child",
+            "2=A/24/0",
+            "--accept-unconfirmed-seeds",
+        ],
     );
     code(&o, 0);
+    has(&o, W6);
     has(&o, "rule: @0=plate 1, @1=seed 2, @2=seed 1");
     for bad in ["2=A/25/0", "2=A", "x=A/24/0", "0=A/24/0"] {
         let o = export_tip(&fx, &["--seeds", &s, "--child", bad]);
         code(&o, 2);
     }
+}
+
+/// Spec section 18 item 1 (row `pp_rv_export_child_takes_passphrase`): a seed declared
+/// a child with `--child` takes a passphrase as any seed does, so the child given the
+/// passphrase "x" is another seed, refused as a wrong child is today.
+#[test]
+fn pp_rv_export_child_takes_passphrase() {
+    let fx = r21_fx(true);
+    let s = seeds_of(&[&fx.owners[2], &fx.owners[1]]);
+    let plate = fx.plate(0);
+    let run = |extra: &[&str], stdin: &str| {
+        let mut a = args("export", &fx.strings(), &[]);
+        a.extend(["--network".to_owned(), fx.network.to_string()]);
+        a.extend(tip_args());
+        a.extend(
+            ["--seeds", &s, "--keys", &plate, "--child", "2=A/24/0"]
+                .iter()
+                .chain(extra)
+                .map(|x| (*x).to_owned()),
+        );
+        crate::seeds_stdin::run(&a, stdin)
+    };
+    let o = run(&[], "");
+    code(&o, 0);
+    let o = run(&["--passphrase-stdin", "2"], "x\n");
+    code(&o, 1);
+    has(
+        &o,
+        "mr: seed 2 is not the hot child of set 9064b451a8b388fe",
+    );
+    assert!(!out(&o).contains("wsh("), "{}", all(&o));
+    assert!(!out(&o).contains("tr("), "{}", all(&o));
 }
 
 #[test]
@@ -94,8 +135,20 @@ fn m12_export_child_position() {
     let s = seeds_of(&[h, k, k]);
     for n in ["2", "3"] {
         let c = format!("{n}=A/24/0");
-        let o = export_tip(&fx, &["--seeds", &s, "--keys", &fx.plate(0), "--child", &c]);
+        let o = export_tip(
+            &fx,
+            &[
+                "--seeds",
+                &s,
+                "--keys",
+                &fx.plate(0),
+                "--child",
+                &c,
+                "--accept-unconfirmed-seeds",
+            ],
+        );
         code(&o, 0);
+        has(&o, W6);
         has(
             &o,
             &format!("seed {n} taken as child 24/0 of seed A on your word"),
@@ -177,7 +230,18 @@ fn m12_export_child_parent_conflict_warn() {
     // A seed of letter A whose child 24/0 has letter K but is not seed 1.
     let a2 = stranger(0, "conflict", true);
     let s = seeds_of(&[k, &a2]);
-    let o = export_tip(&fx, &["--seeds", &s, "--keys", &h, "--child", "1=A/24/0"]);
+    let o = export_tip(
+        &fx,
+        &[
+            "--seeds",
+            &s,
+            "--keys",
+            &h,
+            "--child",
+            "1=A/24/0",
+            "--accept-unconfirmed-seeds",
+        ],
+    );
     code(&o, 0);
     has(
         &o,
@@ -186,7 +250,18 @@ fn m12_export_child_parent_conflict_warn() {
     // Its child has another letter: (d)'s drop warning instead.
     let a3 = stranger(0, "conflict", false);
     let s = seeds_of(&[k, &a3]);
-    let o = export_tip(&fx, &["--seeds", &s, "--keys", &h, "--child", "1=A/24/0"]);
+    let o = export_tip(
+        &fx,
+        &[
+            "--seeds",
+            &s,
+            "--keys",
+            &h,
+            "--child",
+            "1=A/24/0",
+            "--accept-unconfirmed-seeds",
+        ],
+    );
     code(&o, 0);
     has(&o, "seed 2 has letter A but its child 24/0 has letter");
     has(
@@ -197,7 +272,18 @@ fn m12_export_child_parent_conflict_warn() {
     // The true parent: merged with the declared child, confirmed, no
     // warning.
     let s = seeds_of(&[k, &fx.owners[0]]);
-    let o = export_tip(&fx, &["--seeds", &s, "--keys", &h, "--child", "1=A/24/0"]);
+    let o = export_tip(
+        &fx,
+        &[
+            "--seeds",
+            &s,
+            "--keys",
+            &h,
+            "--child",
+            "1=A/24/0",
+            "--accept-unconfirmed-seeds",
+        ],
+    );
     code(&o, 0);
     lacks(&o, "drop `--child`");
     lacks(&o, "on your word");
@@ -209,9 +295,18 @@ fn m12_export_child_unconfirmed_label() {
     let s = seeds_of(&[&fx.owners[2], &fx.owners[1]]);
     let o = export_tip(
         &fx,
-        &["--seeds", &s, "--keys", &fx.plate(0), "--child", "2=A/24/0"],
+        &[
+            "--seeds",
+            &s,
+            "--keys",
+            &fx.plate(0),
+            "--child",
+            "2=A/24/0",
+            "--accept-unconfirmed-seeds",
+        ],
     );
     code(&o, 0);
+    has(&o, W6);
     has(
         &o,
         "seed 2 taken as child 24/0 of seed A on your word: check the plate's label",
@@ -233,8 +328,19 @@ fn m12_export_print_child_hint() {
     let s = seeds_of(&[&fx.owners[2]]);
     // The hot seat's plate too: a card that emits no member is refused
     // (errata E51 item 3, review r1-I-2).
-    let o = export_tip(&fx, &["--seeds", &s, "--keys", &fx.plate(0), &fx.plate(1)]);
+    let o = export_tip(
+        &fx,
+        &[
+            "--seeds",
+            &s,
+            "--keys",
+            &fx.plate(0),
+            &fx.plate(1),
+            "--accept-unconfirmed-seeds",
+        ],
+    );
     code(&o, 0);
+    has(&o, W6);
     has(
         &o,
         "seed A not given: if you hold this child's own plate, rerun with `--child N=A/24/0`",
@@ -243,7 +349,15 @@ fn m12_export_print_child_hint() {
     let s = seeds_of(&[&fx.owners[2], &fx.owners[1]]);
     let o = export_tip(
         &fx,
-        &["--seeds", &s, "--keys", &fx.plate(0), "--child", "2=A/24/0"],
+        &[
+            "--seeds",
+            &s,
+            "--keys",
+            &fx.plate(0),
+            "--child",
+            "2=A/24/0",
+            "--accept-unconfirmed-seeds",
+        ],
     );
     lacks(&o, "rerun with `--child");
 }
@@ -272,8 +386,17 @@ fn m12_export_entry_without_child_flag_no_children() {
 fn m12_export_child_entry_four_purposes() {
     let fx = r21_fx(false);
     let s = seeds_of(&[&fx.owners[0], &fx.owners[2]]);
-    let o = export_tip(&fx, &["--seeds", &s, "--no-child-discovery"]);
+    let o = export_tip(
+        &fx,
+        &[
+            "--seeds",
+            &s,
+            "--no-child-discovery",
+            "--accept-unconfirmed-seeds",
+        ],
+    );
     code(&o, 0);
+    has(&o, W6);
     let e = entry_lines(&o);
     assert_eq!(e.len(), 4, "{e:?}");
     // The written purpose first, then the other three.
@@ -309,8 +432,17 @@ fn m12_export_kind2_derivation() {
     // its wallet is not printed).
     let a2 = stranger(0, "kind2", true);
     let s = seeds_of(&[&fx.owners[0], &a2, &fx.owners[2]]);
-    let o = export_tip(&fx, &["--seeds", &s, "--no-child-discovery"]);
+    let o = export_tip(
+        &fx,
+        &[
+            "--seeds",
+            &s,
+            "--no-child-discovery",
+            "--accept-unconfirmed-seeds",
+        ],
+    );
     code(&o, 0);
+    has(&o, W6);
     let e = entry_lines(&o);
     assert_eq!(e.len(), 8, "{e:?}");
     assert_eq!(
@@ -344,7 +476,15 @@ fn m12_export_17th_seed_refused() {
         &fx,
         &["--seeds", &seeds_of(&refs[..16]), "--no-child-discovery"],
     );
-    code(&o, 0);
+    // Spec section 18 item 5 (architect P3 ruling): the card declares seat
+    // @0's fingerprint and no given seed of its letter has it, so `export`
+    // refuses with item 4's text (the cap does not).
+    code(&o, 1);
+    has(
+        &o,
+        "mr: seat @0, letter A: no given seed has its fingerprint; seed 1 has this letter but fp ",
+    );
+    lacks(&o, "export takes at most 16 seeds");
 }
 
 #[test]
@@ -478,8 +618,17 @@ fn m12_export_cheap_wallet() {
     let kid = fx.owners[1].seed().unwrap();
     let fp = kid.master_fingerprint();
     let s = seeds_of(&[&fx.owners[0], &fx.owners[2]]);
-    let o = export_tip(&fx, &["--seeds", &s, "--no-child-discovery"]);
+    let o = export_tip(
+        &fx,
+        &[
+            "--seeds",
+            &s,
+            "--no-child-discovery",
+            "--accept-unconfirmed-seeds",
+        ],
+    );
     code(&o, 0);
+    has(&o, W6);
     let t = out(&o);
     assert!(t.contains(&format!("  tr([{fp}/86h/1h/0h]")), "{t}");
     has(
@@ -519,8 +668,9 @@ fn m12_export_child_discovery() {
     // Less the child a child entry names: seed A's 24/0 at four purposes.
     let fx = r21_fx(false);
     let s = seeds_of(&[&fx.owners[0], &fx.owners[2]]);
-    let o = export_tip(&fx, &["--seeds", &s]);
+    let o = export_tip(&fx, &["--seeds", &s, "--accept-unconfirmed-seeds"]);
     code(&o, 0);
+    has(&o, W6);
     assert_eq!(discovery_labels(&o), 252);
     let t = out(&o);
     assert!(
@@ -695,3 +845,6 @@ fn m12_export_vec_r20i1_hot_seat_from_child() {
     );
     assert!(out(&o).contains(&format!("  tr([{fp}/86h/1h/0h]")));
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

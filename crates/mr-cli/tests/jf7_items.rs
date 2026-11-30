@@ -776,7 +776,7 @@ fn jf7_r7_20_missing_hot_seat_names_the_re_derive_and_the_passphrase() {
     code(&o, 1);
     let t = text(&o);
     assert!(
-        t.contains("or its parent seed, if it has no passphrase (`mr` takes none here)"),
+        t.contains("or its parent seed (with `--passphrase-stdin N` if it has a passphrase)"),
         "{t}"
     );
     assert!(t.contains("re-derive child 24/0 from seed A with its passphrase, if it has one, at m/83696968'/39'/0'/24'/0'"), "{t}");

@@ -229,8 +229,8 @@ const BASE_GLOSS: &[(&str, &str)] = &[
         "its ms1 plate or its words, comma-separated inside the one pair of quotes, or one pair of quotes each, and KEY_1",
     ),
     (
-        "one seed per line (a seed with its own passphrase is given by its seat's record or plate in `--keys`)",
-        "comma-separated inside the one pair of quotes, or one pair of quotes each (a seed with its own passphrase is given by its seat's record or plate in `--keys`)",
+        "one seed per line (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)",
+        "comma-separated inside the one pair of quotes, or one pair of quotes each (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)",
     ),
 ];
 

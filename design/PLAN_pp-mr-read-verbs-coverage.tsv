@@ -1,0 +1,287 @@
+# design/PLAN_pp-mr-read-verbs-coverage.tsv: every unit (sentence, bullet, table row) of spec section 18 and of
+# erratum E107 -> its row, "covered by <rows, tests, steps>", "not this plan's: <reason>" or "gap Gn" (a sentence
+# with no row anywhere; the plan's Gaps table). Columns: quote (the unit's first 110 characters, white space
+# joined), section, owner. Checked by scripts/plan-gate-mr-read-verbs.sh coverage.
+## 18. The read verbs take a passphrase; `export` refuses an unchecked seed (P3, pp-mr-read-verbs)	head	not this plan's: the section title
+**Status.** Spec PR (branch `spec/pp-mr-read-verbs`, from master `725d131d8`).	status	not this plan's: status: spec PR provenance (branch and base commit)
+`mr` (CLI): `export`, `verify`, `member` and `address` gain `--passphrase-stdin <n>` and `--passphrase-file <n	status	covered by pp_rv_export_passphrase_stdin, pp_rv_export_nofp_accept_warns, pp_rv_member_passphrase_file
+No wire change; no card, set or shape id changes; no layout value moves.	status	covered by corpus_drift_gate, m10a_corpus_committed, P8
+`create` and `upgrade` keep `--passphrase <n>=-` (E91) until unit pp-mr-reader.	status	covered by pp_rv_passphrase_note_new_flags
+The toolkit manual's `mr` chapter changes in lockstep (Build impact (6)).	status	covered by BI-6, M
+Errata E107.	status	not this plan's: erratum E107 is already in the spec PR (design/SPEC_ERRATA_mr_v0_1.md)
+The build closes the coordinator's secret rows `pp-s1-4` and `pp-s1-4-nofp-export-unconfirmed`, and the read-v	status	not this plan's: the coordinator closes the secret rows pp-s1-4 and pp-s1-4-nofp-export-unconfirmed after the build merges
+**What binds it.** Brian, sweep P3, 2026-11-23 (coordinator `memory/sweep-product-points-2026-11-23.md:15-19`)	binds	not this plan's: the binding rulings (rationale); the behaviour each one decides is items 1 to 12, mapped below
+Brian, 2026-11-23 (coordinator `memory/passphrase-convention-rulings-2026-11-23.md:9-24`): the flags are spell	binds	not this plan's: the binding rulings (rationale); the behaviour each one decides is items 1 to 12, mapped below
+The architect's convention (coordinator `agent-reports/architect-passphrase-convention-1123.md`, rules 2 to 5,	binds	not this plan's: the binding rulings (rationale); the behaviour each one decides is items 1 to 12, mapped below
+The architect's ruling on the refusal (coordinator `agent-reports/architect-secret-ci-decisions-1124.md` Q2, l	binds	not this plan's: the binding rulings (rationale); the behaviour each one decides is items 1 to 12, mapped below
+Brian, 2026-11-24 (coordinator `status/brian-rulings-2026-11-24.md:37`), on the four points the first draft le	binds	not this plan's: the binding rulings (rationale); the behaviour each one decides is items 1 to 12, mapped below
+Brian, 2026-11-23 (coordinator `memory/passphrase-convention-rulings-2026-11-23.md:14-25`): the limit for what	binds	not this plan's: the binding rulings (rationale); the behaviour each one decides is items 1 to 12, mapped below
+**1. The flags.** `export`, `verify` (its card form, its `--seat-lines` form and its parentage form, `--hot-re	item1	covered by pp_rv_export_passphrase_stdin, pp_rv_member_passphrase_file, pp_rv_address_passphrase_file_crlf, pp_rv_verify_passphrase_stdin, pp_rv_verify_seat_lines_passphrase_stdin, pp_rv_verify_hot_record_flag_taken
+- `--passphrase-stdin <n>`, repeatable: seed n's BIP-39 passphrase is one line of stdin. n is the seed's posit	item1	covered by pp_rv_export_passphrase_stdin, pp_rv_export_passphrase_stdin_crlf
+- `--passphrase-file <n>=<path>`, repeatable: seed n's BIP-39 passphrase is the whole content of the file at p	item1	covered by pp_rv_member_passphrase_file, pp_rv_member_passphrase_file_no_newline
+Each value is read once and never compared with a second typing (convention rule 5: the card's fingerprint is	item1	covered by pp_rv_export_passphrase_stdin
+The two flags may be mixed, each naming another seed.	item1	covered by pp_rv_two_seeds_stdin_and_file
+A seed given no passphrase has none, as today.	item1	covered by pp_rv_export_passphrase_stdin
+A seed declared a child with `export --child`, and an extra seed, take a passphrase as any seed does; nothing	item1	covered by pp_rv_export_child_takes_passphrase, pp_rv_extra_seed_letter_valid
+Help texts (the first line `mr <verb> --help` prints, which the manual's flag tables copy):	item1	covered by pp_rv_help_export_flags, pp_rv_help_member_flags, pp_rv_help_address_flags, pp_rv_help_verify_flags, pp_rv_help_export_accept
+- `--passphrase-stdin <n>`: "A seed's BIP-39 passphrase, one line read from stdin after the seeds (echo off on	item1	covered by pp_rv_help_export_flags, pp_rv_help_member_flags, pp_rv_help_address_flags, pp_rv_help_verify_flags
+- `--passphrase-file <n>=<path>`: "A seed's BIP-39 passphrase, read from a file: give `<n>=<path>` (`<n>` its	item1	covered by pp_rv_help_export_flags, pp_rv_help_member_flags, pp_rv_help_address_flags, pp_rv_help_verify_flags
+- `export`'s `--accept-unconfirmed-seeds`: "Use seeds nothing on the card confirms" (`member`'s and `address`'	item1	covered by pp_rv_help_export_accept
+**2. The order of reading, and the bytes.** A run takes these steps in this order and stops at the first refus	item2	covered by pp_rv_order_key_before_no_seeds, pp_rv_order_file_read_before_byte_rule, pp_rv_order_stdin_values_checked_first
+1. Every argument refusal (exit 2), E92's of `--seeds` and those of item 3 (a), (b).	item2	covered by pp_rv_stdin_key_not_echoed, pp_rv_file_value_not_echoed
+2. A passphrase flag on a run without `--seeds`: item 3 (c), before any question.	item2	covered by pp_rv_no_seeds
+3. The seeds, from stdin (E92).	item2	covered by pp_rv_export_passphrase_stdin
+4. Each `--passphrase-stdin` value, in command-line order: one line, the bytes up to and including the first L	item2	covered by pp_rv_export_passphrase_stdin, pp_rv_stdin_eof_refused
+5. Each `--passphrase-file` value, in command-line order: the whole file (a file that cannot be read: item 3 (	item2	covered by pp_rv_member_passphrase_file, pp_rv_file_unreadable
+6. Each value read, in that order, by the convention's byte rule (rule 3): (a) it must be UTF-8 (item 3 (d));	item2	covered by pp_rv_file_leading_space_kept, pp_rv_file_two_newlines_refused, pp_rv_order_stdin_values_checked_first
+7. The seeds the values name: item 3 (h) to (j).	item2	covered by pp_rv_key_no_seed, pp_rv_key_letter_none, pp_rv_one_seed_two_passphrases
+8. Item 12's warning, once for each seed whose value is due one, in seed-position order.	item2	covered by pp_rv_warn_two_seeds_once_each
+9. The run, as today, with each seed's passphrase (NFKD at derivation, §1a, unchanged).	item2	covered by pp_rv_export_passphrase_stdin
+Every form and verb takes steps 3 to 6 here, the parentage form (`verify --hot-record`) too; its steps 7 and 8	item2	covered by pp_rv_verify_hot_record_flag_taken, pp_rv_parentage_stdin_for_l
+On a terminal stdin, step 4 prints a label on stderr and turns the echo off while the line is typed, as E91's	item2	covered by pp_rv_stdin_terminal_label
+On a pipe or a file nothing is printed for it (Brian 2026-11-23: the label only when a person types).	item2	covered by pp_rv_export_passphrase_stdin
+No passphrase, no part of one and no length of one is ever printed (rule 9); item 12's warning says only that	item2	covered by pp_rv_stdin_key_not_echoed, pp_rv_file_value_not_echoed, pp_rv_warn_long_passphrase
+**3. The refusals of the flags.** <n> is the key as typed, a letter upper-cased; no text quotes a value's pass	item3	covered by pp_rv_stdin_key_not_echoed, pp_rv_file_value_not_echoed
+| (a) | a `--passphrase-stdin` value that is not a position or a letter A to P | 2 | ``--passphrase-stdin` val	item3	covered by pp_rv_stdin_key_not_echoed
+| (b) | a `--passphrase-file` value with no `=`, an empty path, or a key that is not a position or a letter A	item3	covered by pp_rv_file_value_not_echoed
+| (c) | either flag without `--seeds` | 1 | ``<flag>`: no --seeds given; a passphrase belongs to a seed given	item3	covered by pp_rv_no_seeds
+| (d) | a value that is not UTF-8 | 1 | ``--passphrase-stdin <n>`: the passphrase is not UTF-8 text`` (or `` `	item3	covered by pp_rv_file_not_utf8_refused
+| (e) | a control character or U+FEFF after step 6 (b) | 1 | ``--passphrase-stdin <n>`: the passphrase has <wh	item3	covered by pp_rv_file_two_newlines_refused, pp_rv_file_bom_refused, pp_rv_stdin_tab_refused
+| (f) | an empty value, or the end of input before the line | 1 | ``--passphrase-stdin <n>`: the passphrase is	item3	covered by pp_rv_stdin_eof_refused, pp_rv_file_empty_refused, pp_rv_file_newline_only_refused
+| (g) | a file that cannot be read (absent, no permission, a directory) | 1 | ``--passphrase-file <n>`: cannot	item3	covered by pp_rv_file_unreadable
+| (h) | a position past the seeds given, or 0 | 1 | ``<flag> <n>`: there is no seed <n> (<m> given)`` |	item3	covered by pp_rv_key_no_seed, pp_rv_key_mixed_flags_names_refused_entry
+| (i) | a letter that no given seed, or more than one, has | 1 | ``<flag> <L>`: <c> given seeds have letter <L	item3	covered by pp_rv_key_letter_none
+| (j) | one seed named twice, by any mix of keys and flags | 1 | `seed <n> is given two passphrases` (`create`	item3	covered by pp_rv_one_seed_two_passphrases
+A letter of a seed that fills no seat (an extra seed) is valid: the passphrase is that seed's.	item3	covered by pp_rv_extra_seed_letter_valid
+`verify`'s `--passphrase` stays refused (exit 2) and `member`, `address` and `export` take no `--passphrase` (	item3	covered by pp_rv_passphrase_note_new_flags, pp_rv_verify_card_form_note, pp_rv_verify_hot_record_passphrase_text, fix_pp_verify_passphrase_refused
+**4. The fingerprint refusal, in all four verbs** (§5c, a seat whose declared fingerprint no given seed has; a	item4	covered by pp_rv_member_fp_template, pp_rv_address_fp_template, pp_rv_verify_fp_template, pp_rv_export_fp_refused
+In `verify`, `member` (both forms), `address` and now `export`, the tail that names the seed (`error.rs:5194-5	item4	covered by pp_rv_member_wrong_passphrase_given, pp_rv_two_seeds_stdin_and_file, pp_rv_member_fp_template
+`create` and `upgrade` keep the tail without a clause, as today.	item4	covered by jf2_6_create_seed_no_letter_named
+Rendered, `member` on the card of row `pp_rv_member_fp_template`: "mr: seat @0, letter A: no given seed has it	item4	covered by pp_rv_member_fp_template
+The other three texts that end in `no_passphrase_note` in `verify`, `member` and `address` end in the same cla	item4	covered by jf_verify_hot_parent_named_letter_refused, jf_verify_sibling_same_letter_seed_text, jf_seat_plate_seat_wrong_seed_refused
+- the seed of the hot entry's parent letter (`error.rs:2724`): "… verify each card with the seeds of its own s	item4	covered by jf_verify_hot_parent_named_letter_refused, jf_seat_hot_parent_letter_not_exempt, jf_verify_warnings_before_error
+- a seed of a seat's letter that derives no seat's key (`fills_no_seat_cause`, `error.rs:5179`): "… verify eac	item4	covered by jf_verify_sibling_same_letter_seed_text
+- a seed and a plate or record that give different keys (`error.rs:5599-5601`): "… drop one or fix it<fp>; che	item4	covered by jf_seat_plate_seat_wrong_seed_refused, jf_seat_record_disagree_names_record, jf_seat_swapped_letters_refused, jf_seat_wrong_passphrase_refused
+**5. `export` on a fingerprint mismatch.** A seat of a card with a Fingerprints TLV whose declared fingerprint	item5	covered by pp_rv_export_fp_refused, pp_rv_export_fp_refused_flag_no_lift
+The candidate path for such a seat (`seating.rs:4116`@725d131d8 and its warning and note at `:4148-4185`) is g	item5	covered by pp_rv_export_fp_refused, m12_export_fp_unmatched_candidates
+`--accept-unconfirmed-seeds` does not lift this refusal.	item5	covered by pp_rv_export_fp_refused_flag_no_lift
+Where a letter's open seats include both such a seat and a `00000000` seat, this refusal is given, at the firs	item5	covered by pp_rv_export_fp_letter_order, pp_rv_export_fp_before_zero_same_letter
+A run with several cards stops at the first card, in the order given, whose seating refuses, as every `export`	item5	covered by pp_rv_export_cards_first_refuses
+The `export` exceptions at `seating.rs:3925`, `:4014` and `:5257`@725d131d8 are not fingerprint failures and d	item5	covered by P3
+**6. `export` and unconfirmed seeds** (Brian 2026-11-24).	item6	covered by BI-4, P3
+`export` refuses a run in which a seat is filled by a given seed or by a child derived from one, or is a `0000	item6	covered by pp_rv_export_nofp_refused, pp_rv_export_zero_refused, pp_rv_export_zero_value_confirms_candidate
+At a `00000000` seat a seed is tried at, the seat checks are those of the seating with that seed there, which	item6	covered by pp_rv_export_zero_value_confirms_candidate
+Exit 1, no descriptor: "seat @<i> is unconfirmed: nothing on this card checks its seed; give its plate, or you	item6	covered by pp_rv_export_zero_refused, pp_rv_export_nofp_refused
+It is `member`'s text without "or device records" (`export` refuses records, §7).	item6	covered by pp_rv_export_nofp_refused
+An untied seat is printed, not refused, as today.	item6	covered by m12_export_child_unconfirmed_label
+Item 5's refusal, when due, is given first.	item6	covered by pp_rv_export_mixed_fp_first
+With `--accept-unconfirmed-seeds` the run goes on as `export` runs today (a `00000000` seat keeps its candidat	item6	covered by pp_rv_export_nofp_accept_warns, pp_rv_export_zero_accept_candidate
+Given with no unconfirmed seat, the flag prints nothing and changes nothing (as in `member`).	item6	covered by pp_rv_export_accept_nothing_unconfirmed
+A command `export` prints that repeats its run (SAME_ARGUMENTS, the `--next` commands) carries the flag when t	item6	covered by pp_rv_export_next_same_arguments
+The cheap hot wallet's scan command (`handout.rs:949`@725d131d8) carries `--accept-unconfirmed-seeds`, after i	item6	covered by pp_rv_scan_line_carries_flag_nofp
+**7. Other printed texts.** Each text below is replaced as shown; every other text is unchanged.	item7	covered by P4
+- (a) The usage note after `member`'s, `address`'s or `export`'s `--passphrase` (`common.rs:576`@725d131d8): "	item7	covered by pp_rv_passphrase_note_new_flags
+- (b) The note after `verify`'s card-form `--passphrase` (`common.rs:656`): "note: `verify` takes a seed's pas	item7	covered by pp_rv_verify_card_form_note
+- (c) `export`'s spend-line header clauses (`export.rs:429` and `:434`, `NO_SEED_NO_PLATE_ON_LINE`, `NO_SEED_O	item7	covered by r5_1_export_no_seed_header_without_plates, r5_1_export_spend_line_no_seed_says_add_seeds, jf5_q3_no_seed_header_does_not_advise_a_passphrased_seed
+- (d) The bundle entry no seed derives (`app/export.rs:1144`, `:1151` and `:1160`): "(a wrong seed, or one wit	item7	covered by jf3_nit_next_entry_on_the_card_but_not_derived, jf4_26_next_names_a_given_seed_of_the_entry_letter
+- (e) `export`'s seed that disagrees with the plate filling its seat (`seating.rs:4764-4766`): "; seed <n> sig	item7	covered by jf6_n_j7_n2_export_seed_against_its_plate_says_it_signs_nothing
+(`export` takes no passphrase: leave such a seed out)" becomes `member --for-spend`'s "; seed <n> signs nothin	item7	covered by jf6_n_j7_n2_export_seed_against_its_plate_says_it_signs_nothing
+- (f) `verify`'s seat-line refusal's next step (`error.rs:5412`, `SEAT_LINE_NO_PASSPHRASE`): "`verify` takes n	item7	covered by pp_rv_verify_seat_lines_text, pp_rv_warn_seat_lines, pr31_verify_seat_lines_failures
+- (g) `verify`'s refusal of `--passphrase` in the parentage form (`verify.rs:169`@725d131d8, exit 2): "`verify	item7	covered by pp_rv_verify_hot_record_passphrase_text, m12_fold_usage_error_closed_list
+- (h) The hot seat no input fills (`error.rs:5508`): "give the hot child's own words, or its parent seed, if i	item7	covered by jf4_13a_hot_seat_missing_says_no_kit_holds_its_plate, jf7_r7_20_missing_hot_seat_names_the_re_derive_and_the_passphrase, jf7_rr_b_n1_missing_hot_seat_names_no_other_verb, jf8_e_pr69_17_missing_hot_seat_names_its_plate_and_followed_hands_out
+- (i) The commands `mr` prints that type this run's seeds: `export`'s spend lines and `stem:` lines (`app/expo	item7	covered by pp_rv_export_stem_carries_passphrase_flag, pp_rv_export_spend_line_carries_passphrase_flag
+Each carries, for each seed it types that item 1 gave a passphrase, `--passphrase-stdin <m>`, <m> that seed's	item7	covered by pp_rv_export_spend_line_flag_renumbered, pp_rv_export_spend_line_carries_passphrase_flag
+A spend line that carries one also carries each `--seat-check` value the run applied (item 6) that confirmed a	item7	covered by pp_rv_export_spend_line_carries_seed_seat_value, pp_rv_spend_line_value_refuses_mistyped_passphrase
+A spend line that carries one adds to its header, before "; the command is the next line": "; type, after the	item7	covered by pp_rv_export_spend_line_carries_passphrase_flag, pp_rv_member_recipe_carries_passphrase_flag, pp_rv_warn_unconfirmed_verify_carries_flag
+A run given no passphrase prints them as today.	item7	covered by P4
+SAME_ARGUMENTS (the run's own arguments, §7) holds the run's passphrase flags as the holder typed them; `mr` p	item7	covered by pp_rv_export_stem_carries_passphrase_flag, pp_rv_export_spend_line_carries_passphrase_flag
+- (j) `export`'s parent seed whose child is not the seat's or not the entry's (`app/export.rs:1517` and `:2954	item7	covered by jf2_18_hot_seat_remedy_names_given_parent, jf2_18_hot_seat_remedy_names_given_passphrase, jf5_export_cheap_wallet_wrong_child_omitted
+**8. The API** (`SPEC_mr_codec_api.md` §3.6).	item8	covered by BI-5, P1
+`ExportRequest`, `AddressRequest` and `MemberRequest` gain `passphrase: Vec<Zeroizing<String>>`, each entry `<	item8	covered by pp_rv_key_mixed_flags_names_refused_entry, pp_rv_lib_entry_without_flag_names_passphrase, P1
+The `Zeroizing` entries scrub themselves, so these three requests gain no `Drop` and stay buildable with `..De	item8	covered by P1
+`ExportRequest` gains `accept_unconfirmed_seeds: bool` (`member`'s field).	item8	covered by P3
+Field counts: `ExportRequest` 16 to 19, `AddressRequest` 17 to 19, `MemberRequest` 15 to 17; `VerifyRequest` 2	item8	covered by P1, P3
+The clap twins (`ExportArgs`, `AddressArgs`, `MemberArgs`, `VerifyArgs`) gain the parsed fields `passphrase_st	item8	covered by P1
+A library caller that gives no passphrase gets item 4's "(no passphrase was given)" and items 5 and 6's refusa	item8	covered by jf_seat_wrong_passphrase_refused, m10a_seat_no_fp_match_refused
+**9. Not in this unit.** `create` and `upgrade` keep `--passphrase <n>=-` and their prompts read twice (E91),	item9	covered by pp_rv_passphrase_note_new_flags, P6
+That unit decides what becomes of the parentage prompt under the convention's rule 6 (no verb asks for a passp	item9	not this plan's: unit pp-mr-reader decides the parentage prompt's fate; this unit changes neither the prompt nor its texts
+No verb here refuses a passphrase for its length or characters: item 12 warns, and the refusal of such a passp	item9	covered by pp_rv_warn_long_passphrase, pp_rv_warn_none_at_100
+**10. The kit notes, the closing checklist, the procedures and mr-sitting** (Brian 2026-11-24, ruling (3)).	item10	covered by BI-9, P7
+Each text below that tells a holder of a seed with a passphrase to leave it out, or to give a record or plate	item10	covered by P7
+Where a row names "the clause", it is: "a seed with a passphrase adds `--passphrase-stdin N`, N its position a	item10	covered by P7
+Code sites are at `725d131d8`; spec sites are this file's lines, which this section quotes and which now read	item10	covered by P7
+| (a) | §6 *Unengraved sets*, "this set is unrecoverable until …" (`guard.rs:3257-3259`; spec `SPEC_refugium_m	item10	covered by m9_guard_unengraved_text, m9_guard_unrecoverable_line_keys, today_first_line, jf9_unengraved_verify_lines_name_card
+| (b) | §7 `create` *Root mode: day-0 checks*, T20's line (`error.rs:808`, and the two spans `error.rs:1096-10	item10	covered by t20, jf4_r1_m3_checklist_keys_placeholders_stand_for_one_value_each, fi_checklist_t20_seeds_placeholder_names_other_seeds
+| (c) | §6, the closing checklist's step for each seed given `--passphrase` (`guard.rs:3417-3460`, `passphrase	item10	covered by jf2_7_passphrase_seed_lines, jf2_7_passphrase_hot_parent_with_seats, p13s_at4_passphrase_unchecked_runs, pr31_create_checklist_passphrase_clause, jf2_7_create_checklist_passphrase_records_only, m13a_create_print_closing_checklist, pr51_per_seed_checklist_line_card_form
+| (d) | §5c *Heir card modes*, the seat-key check of a sealed or executor-mode heir's kit notes (`kits.rs:3111	item10	covered by pr31_create_default_heir_kit_sealed, pr31_create_executor_heir_kit, passphrase_tail
+| (e) | §5c *Heir card modes*, a sealed heir's bag label and an open heir's kit notes (`kits.rs:4372-4378`, `p	item10	covered by jf8_pr64_2_bag_label_passphrase_clause_names_the_value_sources, jf8_pr64_2_bag_label_names_the_sheets_values, jf8_pr64_2_open_kit_note_names_its_values, jf6_s50_7_open_heir_kit_names_verify_then_export, pr43_bag_label_export_step, label_export
+| (f) | §5c *Heir card modes*, an executor-mode heir's kit notes (`kits.rs:3344`; spec `SPEC_refugium_mr1.md:L	item10	covered by pr43_executor_heir_note_export
+| (g) | §5d AT14, the later card's address step (`chain_text.rs:225`; spec `SPEC_refugium_mr1.md:L22091-22122`	item10	covered by p13s_at4_passphrase_unchecked_runs, w14s2_at4_bare_creator_runs, pp_rv_at14_nofp_no_value_record
+| (h) | §5d AT5, the registration step (`chain_text.rs:261`; spec `SPEC_refugium_mr1.md:L22184-22207`) | every	item10	covered by b3_at5_unchecked_runs, pp_rv_at5_nofp_value_checks_passphrase, pp_rv_at5_nofp_no_value_record_route
+| (i) | The root procedures, "A `verify` line fails" (`root_procedures.in:309-313`; spec `SPEC_refugium_mr1.md	item10	covered by pp_rv_root_procedure_words
+| (j) | The same procedure, item (d) (`root_procedures.in:347-350`; spec `SPEC_refugium_mr1.md:L20399-20402`)	item10	covered by pp_rv_root_procedure_words
+| (k) | mr-sitting, the skipped wallet check (`session.rs:1897`; `SPEC_w1t_mr_sitting_tui.md:1313`, ST-CL-02)	item10	covered by ms_w1t_glossary_unknown, ms_w1t_skip_passphrased
+| (l) | The same procedure, item (d)'s last bullet (`root_procedures.in:380-382`; spec `SPEC_refugium_mr1.md:L	item10	covered by pp_rv_root_procedure_words
+In (a) to (h) and (k) the texts are printed lines; a line that wraps in this file is one line.	item10	covered by P7
+In (g) and (h), the new text's sentence from "; this card carries no fingerprints" (in (g) up to "; H and T ar	item10	covered by pp_rv_at14_fp_card_no_nofp_sentence, pp_rv_at5_fp_card_no_nofp_sentence, pp_rv_at14_nofp_no_value_record
+(i), (j) and (l) are markdown in `root_procedures.in`, wrapped at that file's width: the words are replaced, a	item10	covered by pp_rv_root_procedure_words
+The spec sentences that give the old route's reasons no longer apply: §5c *Heir card modes* "and `mr`'s read v	item10	covered by P7, BI-9
+`verify`'s parentage line in `create`'s closing checklist (§6, "; give seed <L>'s passphrase when `mr` asks fo	item10	covered by pr51_per_seed_checklist_line_card_form, jf8_d_parentage_seeds_you_hold_names_its_separator
+**11. `verify`'s parentage form** (`--hot-record`; Brian 2026-11-24, ruling (2)).	item11	covered by BI-10, P6
+It takes both flags for seed L only, where §7 `verify` took a `--passphrase` value for seed L before E91 ("§5c	item11	covered by pp_rv_parentage_stdin_for_l
+The run's order is §7 `verify`'s, with the flags in the request value's places:	item11	covered by P6
+- (a) A flag whose key is a letter other than seed L's is refused, exit 1, after `--against`'s check and the n	item11	covered by pp_rv_parentage_other_seed_refused
+The text is today's request-value text with the flag in place of `--passphrase` (`parentage.rs:110-116`): "`<f	item11	covered by pp_rv_parentage_other_seed_refused
+A value with no `passphrase_flag` entry keeps `--passphrase` in that text.	item11	covered by pp_rv_lib_parentage_other_seed_no_flag
+Every flag's value is read before this refusal (item 2's steps 3 to 6).	item11	covered by pp_rv_parentage_other_seed_refused
+- (b) Step (1)'s `--hot-key` paths check and its check that seed L is given once come next, as today; then, wh	item11	covered by pp_rv_parentage_no_with_flag_refused, pp_rv_parentage_stdin_for_l, pp_rv_parentage_warn_once
+- (c) A value is read once: neither "seed <L>'s passphrase, typed a second time:" nor the no-seat parent's "se	item11	covered by pp_rv_parentage_stdin_for_l, pp_rv_parentage_file_no_seat_parent_once
+The library drops that one more question for a request value too (`parentage.rs:321-332`), so an in-process ca	item11	covered by pp_rv_lib_parentage_value_read_once, pp_rv_parentage_file_no_seat_parent_once
+- (d) With `yes` and no flag naming seed L, the prompt is asked as today (E91: twice, its texts and refusals u	item11	covered by P6
+- (e) Every check after the passphrase (step (1)'s `--hot-parent-passphrase` and fingerprint checks, steps (2)	item11	covered by pp_rv_parentage_given_wrong_warning, pp_rv_parentage_given_wrong_refusal
+**12. The warning on a passphrase no plate can hold** (Brian 2026-11-24, ruling (4); the limit, Brian 2026-11-	item12	covered by BI-11, P5
+`export`, `verify` (every form), `member` and `address` print, for each seed given a passphrase by `--passphra	item12	covered by pp_rv_warn_long_passphrase, pp_rv_warn_non_ascii, pp_rv_warn_two_seeds_once_each, pp_rv_warn_seat_lines
+Characters are counted as Unicode scalar values of the value as read (before NFKD).	item12	covered by pp_rv_warn_two_seeds_once_each, pp_rv_warn_non_ascii
+It prints once per seed per run (one value per seed, item 3 (j)), at item 2's step 8, after every value is rea	item12	covered by pp_rv_warn_two_seeds_once_each, pp_rv_parentage_warn_once
+A passphrase of 1 to 100 printable ASCII characters draws none; nothing else draws it (not `create`'s or `upgr	item12	covered by pp_rv_warn_none_at_100
+It names no character, position or length beyond the two facts (rule 9).	item12	covered by pp_rv_warn_long_passphrase, pp_rv_warn_non_ascii
+**RED rows** (one per rule; each runs on master `725d131d8` and fails there as its "Today" cell says; `scripts	redrows	not this plan's: the RED rows' fixture definitions (run by the spec gate and by the build's test fixtures)
+Fixtures: signet; seed A is the 24-word BIP-39 test vector "abandon … art", seed Z "zoo … vote"; CARD_FP is th	redrows	not this plan's: the RED rows' fixture definitions (run by the spec gate and by the build's test fixtures)
+CARD_FP's `create` arguments (the gate's) are `--template-preset owner-heir --height 300000 --time 1700000000	redrows	not this plan's: the RED rows' fixture definitions (run by the spec gate and by the build's test fixtures)
+PLATE_K0 is the mk1 plate `mk encode --xpub <K0's xpub> --origin-fingerprint 88bca92b --origin-path "m/270028'	redrows	not this plan's: the RED rows' fixture definitions (run by the spec gate and by the build's test fixtures)
+TIP is `--height 300000 --time 1700000000`, TIPA adds `--accept-tip`, F_* are files, the stdin column is print	redrows	not this plan's: the RED rows' fixture definitions (run by the spec gate and by the build's test fixtures)
+| pp_rv_export_fp_refused | export CARD_FP --seeds - TIP | {A}\n{Z}\n\n | rc=0 ;; err~seed 1 is tried there as	redrows	covered by pp_rv_export_fp_refused
+| pp_rv_export_fp_refused_flag_no_lift | export CARD_FP --seeds - TIP --accept-unconfirmed-seeds | {A}\n{Z}\n\	redrows	covered by pp_rv_export_fp_refused_flag_no_lift
+| pp_rv_member_fp_template | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 | {A}\n{Z}\n\n | rc=1 ;; err~(`v	redrows	covered by pp_rv_member_fp_template
+| pp_rv_address_fp_template | address CARD_FP --seeds - TIPA --epoch 0 --slot 0 --index 0 | {A}\n{Z}\n\n | rc=	redrows	covered by pp_rv_address_fp_template
+| pp_rv_verify_fp_template | verify CARD_FP --seeds - | {A}\n{Z}\n\n | rc=1 ;; err~take no passphrase yet | rc	redrows	covered by pp_rv_verify_fp_template
+| pp_rv_member_wrong_passphrase_given | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-stdin 1	redrows	covered by pp_rv_member_wrong_passphrase_given
+| pp_rv_export_passphrase_stdin | export CARD_FP --seeds - TIP --passphrase-stdin 1 | {A}\n{Z}\n\nTREZOR\n | r	redrows	covered by pp_rv_export_passphrase_stdin
+| pp_rv_export_passphrase_stdin_crlf | export CARD_FP --seeds - TIP --passphrase-stdin A | {A}\n{Z}\n\nTREZOR\	redrows	covered by pp_rv_export_passphrase_stdin_crlf
+| pp_rv_member_passphrase_file | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file 1=F_TREZOR	redrows	covered by pp_rv_member_passphrase_file
+| pp_rv_member_passphrase_file_no_newline | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file	redrows	covered by pp_rv_member_passphrase_file_no_newline
+| pp_rv_address_passphrase_file_crlf | address CARD_FP --seeds - TIPA --epoch 0 --slot 0 --index 0 --passphras	redrows	covered by pp_rv_address_passphrase_file_crlf
+| pp_rv_verify_passphrase_stdin | verify CARD_FP --seeds - --passphrase-stdin 1 | {A}\n{Z}\n\nTREZOR\n | rc=2	redrows	covered by pp_rv_verify_passphrase_stdin
+| pp_rv_two_seeds_stdin_and_file | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-stdin 1 --pas	redrows	covered by pp_rv_two_seeds_stdin_and_file
+| pp_rv_one_seed_two_passphrases | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-stdin 1 --pas	redrows	covered by pp_rv_one_seed_two_passphrases
+| pp_rv_key_no_seed | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-stdin 3 | {A}\n{Z}\n\nTREZ	redrows	covered by pp_rv_key_no_seed
+| pp_rv_key_letter_none | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file c=F_TREZOR_NL | {	redrows	covered by pp_rv_key_letter_none
+| pp_rv_no_seeds | export CARD_FP TIP --passphrase-stdin 1 | TREZOR\n | rc=2 ;; err~unexpected argument | rc=1	redrows	covered by pp_rv_no_seeds
+| pp_rv_stdin_key_not_echoed | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-stdin hunter2 | {	redrows	covered by pp_rv_stdin_key_not_echoed
+| pp_rv_file_value_not_echoed | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file hunter2 | {	redrows	covered by pp_rv_file_value_not_echoed
+| pp_rv_stdin_eof_refused | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-stdin 1 | {A}\n{Z}\n	redrows	covered by pp_rv_stdin_eof_refused
+| pp_rv_file_empty_refused | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file 1=F_EMPTY | {A	redrows	covered by pp_rv_file_empty_refused
+| pp_rv_file_newline_only_refused | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file 1=F_NL	redrows	covered by pp_rv_file_newline_only_refused
+| pp_rv_file_two_newlines_refused | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file 1=F_TRE	redrows	covered by pp_rv_file_two_newlines_refused
+| pp_rv_file_bom_refused | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file 1=F_BOM | {A}\n{	redrows	covered by pp_rv_file_bom_refused
+| pp_rv_file_not_utf8_refused | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file 1=F_NOTUTF8	redrows	covered by pp_rv_file_not_utf8_refused
+| pp_rv_file_unreadable | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file 1=F_MISSING | {A}	redrows	covered by pp_rv_file_unreadable
+| pp_rv_stdin_tab_refused | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-stdin 1 | {A}\n{Z}\n	redrows	covered by pp_rv_stdin_tab_refused
+| pp_rv_export_nofp_refused | export CARD_NOFP --seeds - TIP | {A}\n{Z}\n\n | rc=0 ;; out~seat @0: unconfirmed	redrows	covered by pp_rv_export_nofp_refused
+| pp_rv_export_nofp_accept_warns | export CARD_NOFP --seeds - TIP --accept-unconfirmed-seeds | {A}\n{Z}\n\n |	redrows	covered by pp_rv_export_nofp_accept_warns
+| pp_rv_export_zero_refused | export CARD_ZERO --seeds - TIP | {A}\n{Z}\n\n | rc=0 ;; out~candidate: seat @0,	redrows	covered by pp_rv_export_zero_refused
+| pp_rv_export_zero_accept_candidate | export CARD_ZERO --seeds - TIP --accept-unconfirmed-seeds | {A}\n{Z}\n\	redrows	covered by pp_rv_export_zero_accept_candidate
+| pp_rv_export_mixed_fp_first | export CARD_MIX --seeds - TIP --accept-unconfirmed-seeds | {A}\n{Z}\n\n | rc=2	redrows	covered by pp_rv_export_mixed_fp_first
+| pp_rv_export_accept_nothing_unconfirmed | export CARD_FP --seeds - TIP --passphrase-stdin 1 --accept-unconfi	redrows	covered by pp_rv_export_accept_nothing_unconfirmed
+| pp_rv_passphrase_note_new_flags | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase 1=- | {A}\n{	redrows	covered by pp_rv_passphrase_note_new_flags
+| pp_rv_verify_card_form_note | verify CARD_FP --seeds - --passphrase 1=- | {A}\n{Z}\n\n | rc=2 ;; err~note: `	redrows	covered by pp_rv_verify_card_form_note
+| pp_rv_verify_seat_lines_passphrase_stdin | verify --seeds - --seat-lines SL_A --passphrase-stdin 1 | {A}\n\n	redrows	covered by pp_rv_verify_seat_lines_passphrase_stdin
+| pp_rv_verify_seat_lines_text | verify --seeds - --seat-lines SL_A | {A}\n\n | rc=1 ;; err~(`verify` takes no	redrows	covered by pp_rv_verify_seat_lines_text
+| pp_rv_verify_hot_record_flag_taken | verify CARD_FP --seeds - --hot-record A/24/0 --hot-key K0 --hot-parent-	redrows	covered by pp_rv_verify_hot_record_flag_taken
+| pp_rv_verify_hot_record_passphrase_text | verify CARD_FP --seeds - --hot-record A/24/0 --hot-key K0 --hot-pa	redrows	covered by pp_rv_verify_hot_record_passphrase_text
+| pp_rv_warn_long_passphrase | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-stdin 1 --passphr	redrows	covered by pp_rv_warn_long_passphrase
+| pp_rv_warn_non_ascii | export CARD_FP --seeds - TIP --passphrase-stdin 1 --passphrase-file 2=F_NONASCII | {A	redrows	covered by pp_rv_warn_non_ascii
+| pp_rv_warn_two_seeds_once_each | address CARD_FP --seeds - TIPA --epoch 0 --slot 0 --index 0 --passphrase-fi	redrows	covered by pp_rv_warn_two_seeds_once_each
+| pp_rv_warn_none_at_100 | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-stdin 1 --passphrase-	redrows	covered by pp_rv_warn_none_at_100
+| pp_rv_warn_seat_lines | verify --seeds - --seat-lines SL_A --passphrase-file 1=F_LONG | {A}\n\n | rc=2 ;; er	redrows	covered by pp_rv_warn_seat_lines
+| pp_rv_export_spend_line_carries_passphrase_flag | export CARD_FP --seeds - TIP --passphrase-stdin 1 | {A}\n{	redrows	covered by pp_rv_export_spend_line_carries_passphrase_flag
+| pp_rv_export_spend_line_flag_renumbered | export CARD_FP --seeds - TIP --passphrase-stdin 2 | {L}\n{A}\n{Z}\	redrows	covered by pp_rv_export_spend_line_flag_renumbered
+| pp_rv_member_recipe_carries_passphrase_flag | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --for-spend -	redrows	covered by pp_rv_member_recipe_carries_passphrase_flag
+| pp_rv_warn_unconfirmed_verify_carries_flag | member CARD_NOFP --seeds - TIPA --epoch 0 --slot 0 --for-spend	redrows	covered by pp_rv_warn_unconfirmed_verify_carries_flag
+| pp_rv_key_mixed_flags_names_refused_entry | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-fi	redrows	covered by pp_rv_key_mixed_flags_names_refused_entry
+| pp_rv_export_zero_value_confirms_candidate | export CARD_MIX --seeds - TIP --keys PLATE_K0 --seat-check SC_M	redrows	covered by pp_rv_export_zero_value_confirms_candidate
+| pp_rv_export_spend_line_carries_seed_seat_value | export CARD_NOFP --seeds - TIP --passphrase-stdin 1 --seat	redrows	covered by pp_rv_export_spend_line_carries_seed_seat_value
+| pp_rv_help_export_flags | export --help | | rc=0 ;; out!~--passphrase-stdin | rc=0 ;; out~--passphrase-stdin	redrows	covered by pp_rv_help_export_flags
+| pp_rv_help_export_accept | export --help | | rc=0 ;; out!~--accept-unconfirmed-seeds | rc=0 ;; out~--accept-	redrows	covered by pp_rv_help_export_accept
+| pp_rv_help_member_flags | member --help | | rc=0 ;; out!~--passphrase-stdin | rc=0 ;; out~--passphrase-stdin	redrows	covered by pp_rv_help_member_flags
+| pp_rv_help_address_flags | address --help | | rc=0 ;; out!~--passphrase-stdin | rc=0 ;; out~--passphrase-std	redrows	covered by pp_rv_help_address_flags
+| pp_rv_help_verify_flags | verify --help | | rc=0 ;; out!~--passphrase-stdin | rc=0 ;; out~--passphrase-stdin	redrows	covered by pp_rv_help_verify_flags
+| pp_rv_help_verify_passphrase_line | verify --help | | rc=0 ;; out~Refused (exit 2): seed L's passphrase is a	redrows	covered by pp_rv_help_verify_passphrase_line
+| pp_rv_order_key_before_no_seeds | export CARD_FP TIP --passphrase-stdin hunter2 | | rc=2 ;; err~unexpected a	redrows	covered by pp_rv_order_key_before_no_seeds
+| pp_rv_order_file_read_before_byte_rule | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-stdin	redrows	covered by pp_rv_order_file_read_before_byte_rule
+| pp_rv_order_stdin_values_checked_first | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file	redrows	covered by pp_rv_order_stdin_values_checked_first
+| pp_rv_file_leading_space_kept | member CARD_FP --seeds - TIPA --epoch 0 --slot 0 --passphrase-file 1=F_SP_TR	redrows	covered by pp_rv_file_leading_space_kept
+| pp_rv_extra_seed_letter_valid | export CARD_FP --seeds - TIP --passphrase-stdin A --passphrase-stdin H | {L}	redrows	covered by pp_rv_extra_seed_letter_valid
+| pp_rv_export_fp_letter_order | export CARD_PA --seeds - TIP | {Z}\n{A}\n\n | rc=0 ;; out~candidate: seat @1,	redrows	covered by pp_rv_export_fp_letter_order
+| pp_rv_export_fp_before_zero_same_letter | export CARD_AZ --seeds - TIP | {A}\n{AB}\n\n | rc=0 ;; out~candida	redrows	covered by pp_rv_export_fp_before_zero_same_letter
+| pp_rv_export_cards_first_refuses | export CARD_PA --card CARD_FP --seeds - TIP | {Z}\n{A}\n\n | rc=0 ;; out~	redrows	covered by pp_rv_export_cards_first_refuses
+| pp_rv_export_next_same_arguments | export CARD_NOFP --seeds - TIP --accept-unconfirmed-seeds | {A}\n{Z}\n\n	redrows	covered by pp_rv_export_next_same_arguments
+| pp_rv_export_stem_carries_passphrase_flag | export CARD_AA --seeds - TIP --accept-unconfirmed-seeds --passph	redrows	covered by pp_rv_export_stem_carries_passphrase_flag
+| pp_rv_root_procedure_words | procedure when-a-day-0-check-fails | | rc=0 ;; outw~every other seed your role	redrows	covered by pp_rv_root_procedure_words
+Gate fixtures beyond those above: SL_A is the seat-key line of CARD_FP's seat @0, "seat key: seat @0 (letter A	fix	not this plan's: fixture definitions for the gated rows
+A check `err1~TEXT` holds when stderr holds TEXT exactly once.	fix	not this plan's: the err1~ check's definition (a gate check, not behaviour)
+CARD_PA, CARD_AZ and CARD_AA are made with CARD_FP's `create` arguments less `--seat-map`, `--role`, `--keys`,	fix	covered by pp_rv_export_fp_letter_order, pp_rv_export_fp_before_zero_same_letter, pp_rv_export_stem_carries_passphrase_flag
+A check `outw~TEXT` (`outw!~TEXT`) holds when stdout, with each run of white space made one space, holds (does	fix	covered by pp_rv_root_procedure_words
+A row that needs a terminal (item 2's label and echo) is the build's, in the pseudo-terminal harness of `crate	terminal	covered by pp_rv_stdin_terminal_label
+The rows of item 11 need a card minted from a hot child's public record, and are the build's, in the harness o	item11rows	covered by P6
+- `pp_rv_parentage_stdin_for_l`: a card whose seed L fills a seat; the parentage line plus `--passphrase-stdin	item11rows	covered by pp_rv_parentage_stdin_for_l
+- `pp_rv_parentage_file_no_seat_parent_once`: a card whose seed L fills no seat; the parentage line plus `--pa	item11rows	covered by pp_rv_parentage_file_no_seat_parent_once
+- `pp_rv_parentage_other_seed_refused`: the parentage line plus `--passphrase-stdin <the position of a given s	item11rows	covered by pp_rv_parentage_other_seed_refused
+- `pp_rv_parentage_no_with_flag_refused`: the parentage line with `no` in place of `yes` plus `--passphrase-fi	item11rows	covered by pp_rv_parentage_no_with_flag_refused
+- `pp_rv_parentage_warn_once`: the parentage line plus `--passphrase-file L=<file holding 101 "x">`, on `pr51_	item11rows	covered by pp_rv_parentage_warn_once
+- `pp_rv_parentage_given_wrong_warning` (item 11 (e), in `crates/mr-cli/tests/jf8_e_pr69.rs`): the run of `jf8	item11rows	covered by pp_rv_parentage_given_wrong_warning
+- `pp_rv_parentage_given_wrong_refusal` (item 11 (e), in `crates/mr-cli/tests/jf8_pr64.rs`): the run of `jf8_p	item11rows	covered by pp_rv_parentage_given_wrong_refusal
+- `pp_rv_lib_parentage_value_read_once` (item 11 (c), in process, in `pr51_build.rs`): the card, seeds, `--hot	item11rows	covered by pp_rv_lib_parentage_value_read_once
+- `pp_rv_lib_parentage_other_seed_no_flag` (items 8 and 11 (a), in process, in `pr51_build.rs`): the request o	item11rows	covered by pp_rv_lib_parentage_other_seed_no_flag
+Other rows the build writes, in the harness named (not gated: each needs a fixture the gate does not make):	item11rows	covered by pp_rv_export_child_takes_passphrase, pp_rv_lib_entry_without_flag_names_passphrase, pp_rv_at14_fp_card_no_nofp_sentence, pp_rv_at5_fp_card_no_nofp_sentence
+- `pp_rv_export_child_takes_passphrase` (item 1, in `crates/mr-cli/tests/m12_export_bundle.rs`): the run of `m	item11rows	covered by pp_rv_export_child_takes_passphrase
+- `pp_rv_lib_entry_without_flag_names_passphrase` (item 8, in `crates/mr-codec/tests/api.rs`): `api::address`	item11rows	covered by pp_rv_lib_entry_without_flag_names_passphrase
+- `pp_rv_at14_fp_card_no_nofp_sentence` (item 10 (g), in `crates/mr-cli/tests/w14s2_cli.rs`): RG1A's address s	item11rows	covered by pp_rv_at14_fp_card_no_nofp_sentence
+- `pp_rv_at5_fp_card_no_nofp_sentence` (item 10 (h), in `w14s2_cli.rs`): RG1A's registration step for shape 0	item11rows	covered by pp_rv_at5_fp_card_no_nofp_sentence
+**Tests that change.** The prototype the author ran (items 5 and 6 planted in `seating.rs` on `725d131d8`, not	tests	covered by BI-5, P2, P3, P4, P7
+A row whose name is a helper (`t20`, `today_first_line`, `label_export`, `old_form`, `passphrase_tail`, `pp_re	tests	covered by BI-5, P4, P7
+Each is re-expected by its cause, in commits that change only them (and the files they regenerate) and name ea	tests	covered by P2, P3, P4, P7
+Items 11 and 12 change no existing test's expected output (a run without the new flags is unchanged).	tests	covered by P5, P6
+The build's own full-suite run is the list's authority: a failing test not in the TSV is a STOP for the builde	tests	covered by P8
+**Build impact** (each a `design/FOLLOWUPS.md` line, status `owed-to-build`, slugs `pp-mr-read-verbs-bi-1` to	bi	covered by BI-5, P4
+1. Items 1 to 3: the two flags on the four verbs, the reading order, the byte rule and the refusals; rows `pp_	bi	covered by BI-1, P2
+2. Item 4: the template in the four verbs and the three other clauses; rows `pp_rv_member_fp_template`, `pp_rv	bi	covered by BI-2, P2
+3. Item 5: `export`'s fingerprint refusal; rows `pp_rv_export_fp_refused`, `pp_rv_export_fp_refused_flag_no_li	bi	covered by BI-3, P3
+4. Item 6: `export --accept-unconfirmed-seeds`; rows `pp_rv_export_nofp_refused`, `pp_rv_export_nofp_accept_wa	bi	covered by BI-4, P3
+5. Item 7's texts and item 8's API (`SPEC_mr_codec_api.md` §3.6's table and §3.12's `MemberRequest` listing, `	bi	covered by BI-5, P4
+6. The toolkit manual's `mr` chapter (`mnemonic-toolkit/docs/manual/src/40-cli-reference/45-mr.md`, at toolkit	bi	covered by BI-6, M
+- `45-mr.md@7ff7de83:L129` "`verify`, `member` and `address` refuse (exit 1):" becomes "`verify`, `member` and	bi	covered by BI-6, M
+- `L131-138`: "(`verify`, `member` and `address` take no passphrase yet: if seed <n> has one, leave it out, an	bi	covered by BI-6, M
+- `L139-144`: "(`verify`, `member` and `address` take no passphrase yet: if seed <n> has one, leave it out and	bi	covered by BI-6, M
+- `L145-159`: the quoted text becomes item 4's template, <given> written "no passphrase was given | a passphra	bi	covered by BI-6, M
+- `L160-176`: the hot parent's "(`verify`, `member` and `address` take no passphrase yet: … in its place)" bec	bi	covered by BI-6, M
+- `L234-235`: item 7 (h)'s text;	bi	covered by BI-6, M
+- `L322-324`: ", and `export`'s warning adds the same with "(`export` takes no passphrase: leave such a seed o	bi	covered by BI-6, M
+- `L332`: "Where the seat's seed has a passphrase the read verbs cannot take," becomes "Where a seed of the se	bi	covered by BI-6, M
+- `L344-354` (the candidate paragraph) becomes: "On a card with fingerprints, `export` refuses a seat whose de	bi	covered by BI-6, M
+At a seat declaring `00000000` it tries a seed of the seat's letter as a labelled candidate only with `--accep	bi	covered by BI-6, M
+- `L356-364` (the "take no BIP-39 passphrase yet" paragraph) becomes: "`verify`, `member`, `address` and `expo	bi	covered by BI-6, M
+On a card without fingerprints, and at a seat declaring `00000000`, `export` refuses the seats seeds fill as u	bi	covered by BI-6, M
+- `L1829`: "(`verify` takes no passphrase: if your seed has one, compare … with the line)" becomes "(check the	bi	covered by BI-6, M
+- `L1878-1889` (the parentage form's passphrase): before "With `--hot-parent-passphrase yes`, seed L's passphr	bi	covered by BI-6, M
+Without either flag, ", the sentence then going on "with `--hot-parent-passphrase yes`, …", and the quoted `--	bi	covered by BI-6, M
+- `L1991`: "The card form takes no passphrase yet." becomes "Both forms take a seed's passphrase with `--passp	bi	covered by BI-6, M
+- `L2025` (`mr verify`'s `--passphrase` row): item 7 (g)'s help line;	bi	covered by BI-6, M
+- `L5025-5026`: item 7 (d)'s first text;	bi	covered by BI-6, M
+- `L5267`: "A parent given without its passphrase (`export` takes none) derives another child" becomes "A pare	bi	covered by BI-6, M
+- item 10's texts, each in place of its old text, in the same lines the manual quotes them: (a) none (not quot	bi	covered by BI-6, M
+- the flag tables of `mr verify` (`L2017-2025`), `mr member` (`L2332-2349`), `mr address` (`L2512-2528`) and `	bi	covered by BI-6, M
+`cli-subcommands.list` gains the three flags; `ci/toolkit-manual.rev` moves as CLAUDE.md says.	bi	covered by BI-6, M
+7. TRACE: the rows above (the gated rows, the terminal row, item 11's rows and every other build row named her	bi	covered by BI-7, P8
+8. The WORDING_REVIEW row (`design/WORDING_REVIEW.md`, direct-pushed by the coordinator) for items 3, 4, 6, 7,	bi	covered by BI-8, P8
+9. Item 10: the kit-note, closing-checklist, procedure and mr-sitting texts (`guard.rs`, `error.rs`, `kits.rs`	bi	covered by BI-9, P7
+10. Item 11: the parentage form's flags, its other-seed refusal, the `no` refusal of a flag for seed L, the va	bi	covered by BI-10, P6
+11. Item 12: the warning; rows `pp_rv_warn_long_passphrase`, `pp_rv_warn_non_ascii`, `pp_rv_warn_two_seeds_onc	bi	covered by BI-11, P5
+§5c (the fingerprint refusal's tail; "Two seeds with the same letter"; the read verbs' seed refusals), §7 Inpu	E107	not this plan's: erratum header: the sections it touches
+`export`, `verify`, `member` and `address` took no passphrase, so a seed with one was left out or derived othe	E107	covered by pp_rv_export_fp_refused, pp_rv_export_nofp_refused
+They now take a seed's passphrase with `--passphrase-stdin <n>` (one line of stdin after the seeds, read once,	E107	covered by pp_rv_export_passphrase_stdin, pp_rv_member_passphrase_file, pp_rv_stdin_terminal_label, pp_rv_export_fp_refused, pp_rv_export_zero_refused, pp_rv_member_fp_template
+`verify`'s `--seat-lines` form takes the flags, and its parentage form takes them for seed L only, in the prom	E107	covered by pp_rv_verify_seat_lines_passphrase_stdin, pp_rv_parentage_stdin_for_l, pp_rv_parentage_file_no_seat_parent_once
+The kit notes, the closing checklist's per-seed step, the root procedures and mr-sitting's skipped-check line	E107	covered by P7, jf2_7_passphrase_seed_lines, ms_w1t_glossary_unknown, pp_rv_at5_nofp_value_checks_passphrase, pp_rv_warn_long_passphrase
+The commands `mr` prints that type a run's seeds (`export`'s spend lines and `stem:` lines, `member --for-spen	E107	covered by pp_rv_export_spend_line_carries_passphrase_flag, pp_rv_member_recipe_carries_passphrase_flag, pp_rv_warn_unconfirmed_verify_carries_flag, pp_rv_export_spend_line_carries_seed_seat_value, pp_rv_kit_export_line_accepts_when_nothing_confirms, pp_rv_export_zero_value_confirms_candidate, pp_rv_at14_nofp_no_value_record
+Texts, exit codes and edge cases: §18 items 1 to 12.	E107	not this plan's: a pointer to items 1 to 12, each mapped on its own sentences
+Justification: Brian, sweep P3, 2026-11-23 ("REFUSE", superseding R2-20; the read verbs gain passphrase input	E107	not this plan's: the justification: the binding rulings (rationale)

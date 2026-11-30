@@ -628,7 +628,7 @@ fn jf9_unengraved_verify_lines_name_card() {
         lines.contains(
             &"this set is unrecoverable until this card is engraved and `mr verify MR1_CARD \
           --network signet --set-id a1b2c3d4e5f60718 --seeds - --keys \
-          \"KEY_1\" \"KEY_2\"` (at its seeds prompt, SEEDS_YOU_HOLD) passes, MR1_CARD being this card's strings, SEEDS_YOU_HOLD every seed your role lists that has no passphrase of its own, one seed per line (a seed with its own passphrase is given by its seat's record or plate in `--keys`), and KEY_1, KEY_2 and so on the record or plate of each seat, one quoted value each"
+          \"KEY_1\" \"KEY_2\"` (at its seeds prompt, SEEDS_YOU_HOLD) passes, MR1_CARD being this card's strings, SEEDS_YOU_HOLD every seed your role lists, one seed per line (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds), and KEY_1, KEY_2 and so on the record or plate of each seat, one quoted value each"
                 .to_owned()
         ),
         "{lines:?}"

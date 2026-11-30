@@ -32,7 +32,7 @@ card). The whole-diff review (`agent-reports/whole-diff-mr-w1t.md`) is mandatory
   once to a file and grep it. Tools the rows need, checked at S0: `unshare -rnm true` (exit 0), `prlimit --memlock=8388608 true` (exit 0),
   `script` (util-linux), `python3`, a host network device other than `lo` (base rows `ms_net_*`), the toolkit checkout
   `/scratch/code/shibboleth/mnemonic-toolkit` (S37).
-- New dependencies (S10, S16): `aes-gcm` 0.10.3 (`default-features = false, features = ["aes", "alloc"]`) in `mr-codec`; `pbkdf2` and `hmac`
+- New dependencies (S10, S16): `aes-gcm` 0.10.3 (`default-features = false, features = ["aes", "alloc", "zeroize"]`) in `mr-codec`; `pbkdf2` and `hmac`
   move to `[dependencies]` of `mr-codec`; `getrandom` 0.3 as a direct dependency of `mr-sitting`. Each lands with `cargo vendor --locked vendor/`
   committed and `bash ci/repro/vendor-freshness.sh` passing; the gate's built mode refuses a TUI crate in `Cargo.lock`; the other crates S10 and S16 add are listed in their commit messages and read by the whole-diff review (not machine-checked).
 - Baseline measured at plan time on c67260527: 5024 tests listed (`cargo nextest list --locked --workspace`; re-measured at S0 if STOP-P1 (a) merges master, the increment below is the same). The finished build

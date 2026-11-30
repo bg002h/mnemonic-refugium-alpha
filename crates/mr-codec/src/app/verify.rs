@@ -11,7 +11,6 @@ use mr_codec::card::resolved_paths;
 use mr_codec::header::OwnMark;
 use mr_codec::hot::derivation_path;
 use mr_codec::plates::{SeatVerb, show_path};
-use mr_codec::seeds::SeedOptions;
 use mr_codec::{Network, guard};
 
 mod parentage;
@@ -395,7 +394,12 @@ fn run_seat_lines(
         }
         other => other?,
     };
-    let Some(set) = a.seeds.read(r)? else {
+    let base = crate::app::create::seedrun::read_options(
+        !a.seeds.seeds.is_empty(),
+        &a.passphrase,
+        &a.passphrase_flag,
+    )?;
+    let Some(set) = a.seeds.read_with(r, base, Failure::from)? else {
         return Err(Failure::fail(
             "`--seat-lines` checks seeds: give the kit's seeds with `--seeds`",
         ));
@@ -615,15 +619,11 @@ pub fn run(
     // The card form reads `passphrase` as `create` reads `--passphrase`
     // (W1T §T19.4): by `--seeds` position or letter, `create`'s refusals,
     // and `create`'s refusal of a passphrase with no seed.
-    if a.seeds.seeds.is_empty() && !a.passphrase.is_empty() {
-        return Err(Failure::fail(
-            "`--passphrase`: no --seeds given; a passphrase belongs to a seed given with --seeds",
-        ));
-    }
-    let base = SeedOptions {
-        passphrases: crate::app::create::seedrun::parse_passphrases(&a.passphrase)?,
-        ..SeedOptions::default()
-    };
+    let base = crate::app::create::seedrun::read_options(
+        !a.seeds.seeds.is_empty(),
+        &a.passphrase,
+        &a.passphrase_flag,
+    )?;
     let mut seeds = a.seeds.read_with(r, base, Failure::from)?;
     seat::language_fold(&mut seeds, &[&card], network, &keys, SeatVerb::Verify, r)?;
     // Spec §5d *`--seat-check` in a chain run*: a value without a set id

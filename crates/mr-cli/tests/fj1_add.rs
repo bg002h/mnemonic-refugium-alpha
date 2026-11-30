@@ -623,7 +623,7 @@ fn fj1_add_at4_text() {
         &a.digest,
         None,
         &[n.strings.clone()],
-        &[0, 3],
+        true,
     );
     let got = lines_with(&a, "no address is printed for this card yet");
     assert_eq!(got, vec![want], "AT4 once, K = 1: no --shape");
@@ -638,7 +638,7 @@ fn fj1_add_at4_text() {
                 &sa.digest,
                 None,
                 &[n.strings.clone(), a.strings.clone()],
-                &[0, 1, 2, 3],
+                true,
             )
         })
         .collect();
@@ -875,7 +875,7 @@ fn fj1_add_at5_text() {
                 None,
                 false,
                 &[n.strings.clone()],
-                &[0, 3],
+                true,
             )
         })
         .collect();
@@ -886,7 +886,10 @@ fn fj1_add_at5_text() {
     );
     for l in &want {
         holds(l, "--seeds - --keys KIT_PLATES KIT_SEAT_CHECKS");
-        holds(l, "a seed with a passphrase cannot be given here");
+        holds(
+            l,
+            "; a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds",
+        );
         for bad in [
             "RECORD",
             "hot child",
@@ -914,7 +917,7 @@ fn fj1_add_at5_text() {
                 Some(k),
                 false,
                 &given,
-                &[0, 1, 2, 3],
+                true,
             ));
         }
     }
@@ -1086,7 +1089,7 @@ fn fj1_add_at5_hot_shape_runs() {
     holds(&s1[1], "holding seat @1 (letter D)");
     for l in &s1 {
         holds(l, hot_ms1);
-        holds(l, parent);
+        lacks(l, parent);
     }
     for l in lines_starting(&hn1e, "to sign for shape 0 with") {
         lacks(&l, hot_ms1);
@@ -2008,4 +2011,182 @@ fn fj1_create_flag_no_other_addenda() {
         &out(&Cmd::new("create").with(&["--help"]).go()),
         "--no-other-addenda",
     );
+}
+
+// ---- P7 (spec section 18, item 10 (g) and (h)): a card without fingerprints ----
+
+/// The passphrase of seed B in the P7 rows' cards.
+const PP_B: &str = "x";
+
+/// Seed B of seat @0 with passphrase [`PP_B`].
+fn pp_b() -> mr_codec::seeds::Seed {
+    crate::root_fixtures::own_seed('B', 0, PP_B)
+}
+
+/// Fixture NP with seat @0's key exported from seed B with its passphrase.
+fn np_pass() -> Made {
+    let mut a = n_args(&[
+        "--no-fingerprints",
+        "--accept-typed-letter",
+        "@0",
+        "--accept-typed-letter",
+        "@1",
+        "--accept-typed-letter",
+        "@2",
+    ]);
+    a = swap(
+        a,
+        &key('B', 0, 0),
+        &format!("@0={}", record_at(&pp_b(), 0, 0)),
+    );
+    create(&a)
+}
+
+/// Fixture AP on [`np_pass`], seat @0 as there.
+fn ap_pass(np: &Made) -> Made {
+    create(&swap(
+        a_args(np, &[]),
+        &key('B', 0, 0),
+        &format!("@0={}", record_at(&pp_b(), 0, 0)),
+    ))
+}
+
+/// The clause of spec section 18 item 10, as AT5 and AT14 print it.
+const PP_CLAUSE: &str = "a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds";
+
+/// Alice's seat-check values with seat @0's left out (a kit with no value
+/// for the seat seed B fills).
+fn alice_without_seat0(np: &Made, ap: &Made) -> Vec<String> {
+    [values_of(ap, "alice"), values_of(np, "alice")]
+        .concat()
+        .into_iter()
+        .filter(|v| !v.contains(":@0="))
+        .collect()
+}
+
+#[test]
+fn pp_rv_at5_nofp_value_checks_passphrase() {
+    let np = np();
+    let ap = ap(&np);
+    let l = at5_line(&ap, 0, 0);
+    holds(
+        &l,
+        &format!(
+            "leaving `--seeds -` out when no seed is given and `--keys` out when no mk1 plate is given; {PP_CLAUSE}; this card carries no fingerprints, so only a `--seat-check` value checks that passphrase here"
+        ),
+    );
+    lacks(&l, "takes no passphrase yet");
+    let args = span_args(&l, "mr member ");
+    let alice = [values_of(&ap, "alice"), values_of(&np, "alice")].concat();
+    let fills = vec![
+        ("H", s(&[&crate::m11_common::TIP.0.to_string()])),
+        ("T", s(&[&crate::m11_common::TIP.1.to_string()])),
+        ("KIT_SEEDS", vec![words('B', 0)]),
+        ("KIT_PLATES", vec![np.plate(1), np.plate(2), ap.plate(3)]),
+        ("KIT_SEAT_CHECKS", check_args(&alice)),
+    ];
+    let filled = fill(&args, &fills);
+    // Seed B given a passphrase it does not have: the kit's value refuses it.
+    let mut with_flag = filled.clone();
+    with_flag.extend(s(&["--passphrase-stdin", "1"]));
+    let o = crate::m13a_common::run_with_stdin(&with_flag, "x\n");
+    exit(&o, 1);
+    holds(&err(&o), "a wrong seed or passphrase there");
+    // With no flag: the seed as the value was made from it.
+    exit(&run(&filled), 0);
+}
+
+#[test]
+fn pp_rv_at5_nofp_no_value_record_route() {
+    let np = np_pass();
+    let ap = ap_pass(&np);
+    let l = at5_line(&ap, 0, 0);
+    holds(
+        &l,
+        "this card carries no fingerprints, so only a `--seat-check` value checks that passphrase here (`mr member --for-spend` takes no record and refuses no unconfirmed seed): where this kit's notes give no `--seat-check` value, first run `mr verify",
+    );
+    holds(
+        &l,
+        "where this kit keeps no such record, register no policy here with that seed",
+    );
+    let record = format!("@0={}", record_at(&pp_b(), 0, 0));
+    let plates = vec![np.plate(1), np.plate(2), ap.plate(3)];
+    // The `verify` step: this command's seeds, passphrase flags and keys, and
+    // the kept record; the chain cards are the printed command's.
+    let vargs = |extra: &[&str]| {
+        let mut v = vec![
+            "verify".to_owned(),
+            ap.value(),
+            "--network".to_owned(),
+            "testnet".to_owned(),
+            "--card".to_owned(),
+            np.value(),
+            "--seeds".to_owned(),
+            words('B', 0),
+            "--keys".to_owned(),
+        ];
+        v.extend(plates.iter().cloned());
+        v.push(record.clone());
+        v.extend(s(extra));
+        v
+    };
+    let o = crate::m13a_common::run_with_stdin(&vargs(&["--passphrase-stdin", "1"]), "y\n");
+    exit(&o, 1);
+    let o = crate::m13a_common::run_with_stdin(&vargs(&["--passphrase-stdin", "1"]), "x\n");
+    exit(&o, 0);
+    holds(&out(&o), "verify: passed");
+    let sc = out(&o)
+        .lines()
+        .find(|l| l.starts_with("record ") && l.contains("→ seat @0, sc:"))
+        .unwrap_or_else(|| panic!("no record line in:\n{}", out(&o)))
+        .split("sc:")
+        .nth(1)
+        .expect("a value")
+        .trim()
+        .to_owned();
+    // AT5 with that value and no other for seat @0.
+    let args = span_args(&l, "mr member ");
+    let mut checks = alice_without_seat0(&np, &ap);
+    checks.push(format!("@0=sc:{sc}"));
+    let fills = vec![
+        ("H", s(&[&crate::m11_common::TIP.0.to_string()])),
+        ("T", s(&[&crate::m11_common::TIP.1.to_string()])),
+        ("KIT_SEEDS", vec![words('B', 0)]),
+        ("KIT_PLATES", plates.clone()),
+        ("KIT_SEAT_CHECKS", check_args(&checks)),
+    ];
+    let mut filled = fill(&args, &fills);
+    filled.extend(s(&["--passphrase-stdin", "1"]));
+    exit(&crate::m13a_common::run_with_stdin(&filled, "y\n"), 1);
+    exit(&crate::m13a_common::run_with_stdin(&filled, "x\n"), 0);
+}
+
+#[test]
+fn pp_rv_at14_nofp_no_value_record() {
+    let np = np_pass();
+    let ap = ap_pass(&np);
+    let l = at4_line(&ap, None);
+    holds(
+        &l,
+        "this card carries no fingerprints, so only a `--seat-check` value or a device record checks that passphrase here",
+    );
+    holds(
+        &l,
+        "where this kit keeps no such record, take no address here with that seed",
+    );
+    let record = format!("@0={}", record_at(&pp_b(), 0, 0));
+    let args = span_args(&l, "mr address ");
+    let checks = alice_without_seat0(&np, &ap);
+    let fills = kit_fills(
+        &[words('B', 0)],
+        &[np.plate(1), np.plate(2), ap.plate(3), record],
+        &checks,
+    );
+    let mut filled = fill(&args, &fills);
+    filled.extend(s(&["--passphrase-stdin", "1"]));
+    let o = crate::m13a_common::run_with_stdin(&filled, "y\n");
+    exit(&o, 1);
+    let o = crate::m13a_common::run_with_stdin(&filled, "x\n");
+    exit(&o, 0);
+    assert_eq!(address_lines(&o), 1, "{}", all(&o));
 }

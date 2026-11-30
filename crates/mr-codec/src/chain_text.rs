@@ -182,23 +182,15 @@ fn shape_flag(shape: Option<usize>) -> String {
     shape.map_or_else(String::new, |k| format!("--shape {k} "))
 }
 
-/// \<FP_SEATS\> as AT4 and AT5 print it (mr-batch-2 item (4); mr-batch-3
-/// item (3a)): "@0", "@0 and @2", "@0, @1 and @2", or "none".
-fn fp_seats_text(fp_seats: &[u8]) -> String {
-    if fp_seats.is_empty() {
-        "none".to_owned()
-    } else {
-        crate::seeds::and_list(&fp_seats.iter().map(|i| format!("@{i}")).collect::<Vec<_>>())
-    }
-}
-
 /// AT4 (spec §5d L21303-21327): per shape of a new addendum or successor,
 /// in place of an address. `shape` is `Some(k)` on a card with two or more
 /// shapes; `hot_path` is the hot seat's path on the new card, filled,
 /// when shape \<k\> uses the hot seat (`None` drops `"HOT_RECORD"`, its
-/// clause and the hot child's ms1 plate clause). `fp_seats` is \<FP_SEATS\>
-/// (mr-batch-2 item (4)): the new card's seats whose Fingerprints TLV entry
-/// is a fingerprint other than `00000000`, ascending.
+/// clause and the hot child's ms1 plate clause). `fingerprints` is whether
+/// the new card carries the Fingerprints TLV: a card without it prints
+/// spec section 18 item 10 (g)'s sentence "this card carries no
+/// fingerprints" (the seats whose fingerprint the card declares are no
+/// longer listed).
 pub fn at4(
     card_strings: &[String],
     net: &str,
@@ -206,7 +198,7 @@ pub fn at4(
     d: &str,
     hot_path: Option<&str>,
     chain_cards_given: &[Vec<String>],
-    fp_seats: &[u8],
+    fingerprints: bool,
 ) -> String {
     let (record, hot_ms1, hot_clause) = match hot_path {
         Some(p) => (
@@ -218,11 +210,15 @@ pub fn at4(
         ),
         None => ("", "", String::new()),
     };
-    let fp_seats = fp_seats_text(fp_seats);
     let card = card_strings.join(" ");
     let chain = chain_cards(chain_cards_given);
+    let nofp = if fingerprints {
+        ""
+    } else {
+        "; this card carries no fingerprints, so only a `--seat-check` value or a device record checks that passphrase here: where this kit's notes give no `--seat-check` value, add \"SEAT=RECORD\" to `--keys` for each seat that seed fills, SEAT the seat (`@0`, `@1`, …) and RECORD the device record this kit keeps for that seat, never a new export (a seed and a record that give different keys are refused), and where this kit keeps no such record, take no address here with that seed"
+    };
     format!(
-        "no address is printed for this card yet. Once every holder has told you that `mr verify --digest {d}` passed at their kit (mailing the card is not enough), take addresses with `mr address {card} --network {net} {}--epoch E --slot S --index I --seeds - --keys KIT_PLATES {record}KIT_SEAT_CHECKS --kits-updated {d} --height H --time T {chain}` (at its seeds prompt, KIT_SEEDS), E and S from `mr current`, I the next unused index, KIT_SEEDS this kit's seeds (words or ms1 plates, one seed per line{hot_ms1}), KIT_PLATES this kit's mk1 plates, {hot_clause}and KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, leaving `--seeds -` out when KIT_SEEDS is empty (this kit holds no seed, or only seeds with a passphrase, below) and `--keys` out when it holds no plate and no record; a seed with a passphrase cannot be given here (`mr address` takes no passphrase yet): leave it out of KIT_SEEDS; the seats whose master fingerprint this card declares, where a record's passphrase is checked, are {fp_seats}; for each seat with that seed's letter and, where that seed is the hot child's parent and this kit holds no hot child's ms1 plate, for the hot seat, add \"SEAT=RECORD\" to `--keys`, SEAT the seat (`@0`, `@1`, …) and RECORD the `[fingerprint/path]xpub` record its signer, or for the hot seat the hot device, exports at the seat's origin path (for the hot seat in place of \"HOT_RECORD\"); at a seat not among them, where nothing checks a new export's passphrase, RECORD is instead the device record this kit keeps for that seat, never a new export, and \"SEAT=RECORD\" is added the same way, with its kept record, for every other seat not among them that this kit's seeds fill (a card without fingerprints asks the creator's kit to keep every seat's device record); where this kit keeps no record of such a seat, take no address here with that seed, since `mr address` takes no passphrase yet; then run `mr verify {card} --network {net} {chain}` with this command's `--seeds` and `--keys`, which must say \"verify: passed\" (a record it refuses for its fingerprint was exported with a wrong passphrase or from another wallet: export it again), and add `--seat-check SEAT=sc:X` for each such seat, X from that run's \"record K → seat SEAT, sc:X\" line; this command then refuses, exit 1, naming one such seat and printing the `mk encode` command that mints its mk1 plate: run that, give the plate in place of that seat's \"SEAT=RECORD\", and run this command again until it prints the address; once the addresses are taken, keep none of these with this kit's seeds except each device record this kit kept before this run: keep it as before, for the next `mr address`, `mr verify` and `mr member` run, where H and T are the tip's block height and median time past when you run it (`blocks` and `mediantime` in your node's `bitcoin-cli getblockchaininfo`)",
+        "no address is printed for this card yet. Once every holder has told you that `mr verify --digest {d}` passed at their kit (mailing the card is not enough), take addresses with `mr address {card} --network {net} {}--epoch E --slot S --index I --seeds - --keys KIT_PLATES {record}KIT_SEAT_CHECKS --kits-updated {d} --height H --time T {chain}` (at its seeds prompt, KIT_SEEDS), E and S from `mr current`, I the next unused index, KIT_SEEDS this kit's seeds (words or ms1 plates, one seed per line{hot_ms1}), KIT_PLATES this kit's mk1 plates, {hot_clause}and KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, leaving `--seeds -` out when KIT_SEEDS is empty (this kit holds no seed) and `--keys` out when it holds no plate and no record; a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds{nofp}; H and T are the tip's block height and median time past when you run it (`blocks` and `mediantime` in your node's `bitcoin-cli getblockchaininfo`)",
         shape_flag(shape),
     )
 }
@@ -230,10 +226,9 @@ pub fn at4(
 /// AT5 (spec §5d L21335-21362): the registration command for shape \<k\>
 /// (always named in the lead) and seat @\<i\> (letter \<L\>). `shape_flag_k`
 /// is `Some(k)` on a card with two or more shapes; `hot` when shape \<k\>
-/// uses the hot seat (its two clauses). `fp_seats` is \<FP_SEATS\> as AT4
-/// takes it (mr-batch-3 item (3a)): the clause naming it, and the kept
-/// device record the passphrase route takes at any other seat, is printed
-/// whole on every AT5 line, with or without a hot seat.
+/// uses the hot seat (its two clauses). `fingerprints` is as AT4 takes it:
+/// spec section 18 item 10 (h)'s sentence "this card carries no
+/// fingerprints" is printed only when it is false.
 #[allow(clippy::too_many_arguments)]
 pub fn at5(
     k: usize,
@@ -244,25 +239,28 @@ pub fn at5(
     shape_flag_k: Option<usize>,
     hot: bool,
     chain_cards_given: &[Vec<String>],
-    fp_seats: &[u8],
+    fingerprints: bool,
 ) -> String {
-    let fp_seats = fp_seats_text(fp_seats);
+    let card = card_strings.join(" ");
+    let chain = chain_cards(chain_cards_given);
+    let nofp = if fingerprints {
+        String::new()
+    } else {
+        format!(
+            "; this card carries no fingerprints, so only a `--seat-check` value checks that passphrase here (`mr member --for-spend` takes no record and refuses no unconfirmed seed): where this kit's notes give no `--seat-check` value, first run `mr verify {card} --network {net} {chain}` with this command's `--seeds`, passphrase flags, `--keys` and `--seat-check` values, and \"SEAT=RECORD\" added to `--keys` for each seat this command's seeds fill that they leave unconfirmed, SEAT the seat (`@0`, `@1`, …) and RECORD the device record this kit keeps for that seat, never a new export; it must say \"verify: passed\" (a seed and a record that give different keys are refused); then add `--seat-check SEAT=sc:X` to this command for each such seat, X from that run's \"record K → seat SEAT, sc:X\" line, kept nowhere; where this kit keeps no such record, register no policy here with that seed"
+        )
+    };
     let hot_ms1 = if hot {
         ", the hot child's own ms1 plate among them where this kit holds it"
     } else {
         ""
     };
-    let hot_parent = if hot {
-        "; where that seed is the hot child's parent, give for the hot seat the hot child's own ms1 plate in KIT_SEEDS (a kit that lists `hot` holds it) or the hot seat's mk1 plate in `--keys`, copied or minted the same way from the record the hot device exports at the hot seat's path"
-    } else {
-        ""
-    };
     format!(
-        "to sign for shape {k} with the signer holding seat @{seat} (letter {}), register its policy: `mr member {} --network {net} {}--epoch 0 --slot 0 --for-spend --as policy --height H --time T --seeds - --keys KIT_PLATES KIT_SEAT_CHECKS {}` (at its seeds prompt, KIT_SEEDS), KIT_SEEDS this kit's seeds (words or ms1 plates, one seed per line{hot_ms1}), KIT_PLATES this kit's mk1 plates (one quoted value each) and KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, leaving `--seeds -` out when no seed is given and `--keys` out when no mk1 plate is given; a seed with a passphrase cannot be given here (`mr member` takes no passphrase yet): leave it out of KIT_SEEDS and, for each seat of shape {k} with its letter, give that seat's mk1 plate in `--keys`, a copy from a kit of this set that holds one or, where none does, the plate `mk encode` mints from the `[fingerprint/path]xpub` record its signer exports at that seat's path: give that record in `--keys` in the plate's place, and `mr member` refuses it, exit 1, and prints that `mk encode` command (one record per run); run it, and give the plate it prints in the record's place{hot_parent}; the seats whose master fingerprint this card declares are {fp_seats}; at a seat not among them nothing checks a new export's passphrase (a wrong one gives another key, and `mr member` prints its policy all the same), so take that record only from the device record this kit keeps for the seat (a card without fingerprints asks the creator's kit to keep every seat's device record), never from a new export, and where this kit keeps none, register no policy here with that seed; a plate so minted carries no master fingerprint, so that seat's own signer cannot register this policy until `mr` takes passphrases; for another member, ask the creator for its `--epoch` and `--slot`. Registering to sign needs no `--kits-updated`",
+        "to sign for shape {k} with the signer holding seat @{seat} (letter {}), register its policy: `mr member {} --network {net} {}--epoch 0 --slot 0 --for-spend --as policy --height H --time T --seeds - --keys KIT_PLATES KIT_SEAT_CHECKS {}` (at its seeds prompt, KIT_SEEDS), KIT_SEEDS this kit's seeds (words or ms1 plates, one seed per line{hot_ms1}), KIT_PLATES this kit's mk1 plates (one quoted value each) and KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, leaving `--seeds -` out when no seed is given and `--keys` out when no mk1 plate is given; a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds{nofp}; for another member, ask the creator for its `--epoch` and `--slot`. Registering to sign needs no `--kits-updated`",
         letter_char(letter),
-        card_strings.join(" "),
+        card,
         shape_flag(shape_flag_k),
-        chain_cards(chain_cards_given),
+        chain,
     )
 }
 

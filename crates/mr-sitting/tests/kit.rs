@@ -875,6 +875,56 @@ fn ms_kit_erase_not_blank() {
     assert!(!ram_of(&rt).join("erase-check").exists());
 }
 
+/// K9.3 / ST-KIT-12 (FOLLOWUPS kitday-erase-read-seam): the read-back of the
+/// erased region comes back short; `erase-sealed` says so and exits 1, never
+/// reporting the region erased (the fake's `FAKE_PICOTOOL_SHORT=3:100`: its
+/// call 3, the save, writes 100 bytes).
+#[test]
+fn ms_kit_erase_sealed_short_read() {
+    let rt = RuntimeDir::new();
+    let fake = FakeDir::new();
+    std::fs::write(fake.0.join("10E00000.bin"), vec![0x5au8; 65_536]).unwrap();
+    let r = dev(
+        &["erase-sealed"],
+        Some(&rt.0),
+        &fake.0,
+        &[("FAKE_PICOTOOL_SHORT", "3:100".into())],
+    );
+    assert_eq!(r.code, 1, "{}", r.err);
+    assert_eq!(
+        r.err.trim_end(),
+        "mr-sitting: the SeedHammer's sealed payload region could not be read back: it read back 100 bytes, not 65536"
+    );
+}
+
+/// ST-SH-17 (b) (FOLLOWUPS kitday-sit-erase-read-seam): the same short
+/// read-back inside `sit`'s erase: the SeedHammer is not reported erased
+/// (call 6, the save, writes 100 bytes).
+#[test]
+fn ms_kit_erase_short_read() {
+    let ms1 = c_ms1();
+    let (_rt, r) = sit_c(
+        &[("FAKE_PICOTOOL_SHORT", "6:100".to_owned())],
+        &["", &ms1, "", "", "", "", ""],
+    );
+    assert_eq!(r.code, 0, "{r:?}");
+    let lines = r.err_lines();
+    let failed = lines
+        .iter()
+        .position(|l| {
+            l.starts_with(
+                "the SeedHammer was not erased (its region could not be read back: it read back 100 bytes, not 65536): ",
+            )
+        })
+        .unwrap_or_else(|| panic!("{r:?}"));
+    // The erase is tried again (the answers go on); a blank line, if any,
+    // comes only from that second erase, after the failure.
+    let blank = lines
+        .iter()
+        .position(|l| l.contains("is erased and reads back blank"));
+    assert!(blank.is_none_or(|b| b > failed), "{r:?}");
+}
+
 #[test]
 fn ms_kit_erase_failure() {
     let ms1 = c_ms1();

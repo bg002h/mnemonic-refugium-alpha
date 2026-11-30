@@ -78,11 +78,12 @@ fn m12_export_vec_seed_fills_letter_beside_plate() {
     for (given, without) in [(vec![0, 1, 2], vec![1, 2]), (vec![1, 2, 3], vec![1, 2])] {
         let keys: Vec<String> = given.iter().map(|&i| p[i].clone()).collect();
         let alone: Vec<String> = without.iter().map(|&i| p[i].clone()).collect();
-        let seed_only = run(&fx, Some(&s), &alone, &[]);
+        let seed_only = run(&fx, Some(&s), &alone, &["--accept-unconfirmed-seeds"]);
         code(&seed_only, 0);
+        has(&seed_only, W6);
         let want = member_descs(&seed_only);
         assert_eq!(want.len(), 2, "{}", all(&seed_only));
-        let o = run(&fx, Some(&s), &keys, &[]);
+        let o = run(&fx, Some(&s), &keys, &["--accept-unconfirmed-seeds"]);
         code(&o, 0);
         let got = member_descs(&o);
         assert!(
@@ -95,10 +96,10 @@ fn m12_export_vec_seed_fills_letter_beside_plate() {
     // A three-seat letter with one plate.
     let fx = lettered("wsh(multi(2,@0,@1,@2))", &[0, 0, 0], false);
     let p = plates(&fx);
-    let seed_only = run(&fx, Some(&s), &[], &[]);
+    let seed_only = run(&fx, Some(&s), &[], &["--accept-unconfirmed-seeds"]);
     code(&seed_only, 0);
     let want = member_descs(&seed_only);
-    let o = run(&fx, Some(&s), &p[..1], &[]);
+    let o = run(&fx, Some(&s), &p[..1], &["--accept-unconfirmed-seeds"]);
     code(&o, 0);
     assert!(want.is_subset(&member_descs(&o)), "{}", all(&o));
 }
@@ -113,8 +114,14 @@ fn m12_export_stray_seed_whole_fill_count() {
     let p = plates(&fx);
     let s1 = SeedSpec::tag(0, "r2-stray-1");
     let s2 = SeedSpec::tag(0, "r2-stray-2");
-    let o = run(&fx, Some(&seeds_of(&[&s1, &s2])), &p, &[]);
+    let o = run(
+        &fx,
+        Some(&seeds_of(&[&s1, &s2])),
+        &p,
+        &["--accept-unconfirmed-seeds"],
+    );
     code(&o, 0);
+    has(&o, W6);
     assert_eq!(seating_count(&out(&o)), vec![3], "{}", all(&o));
     let t = out(&o);
     let labels: Vec<&str> = t.lines().filter(|l| l.starts_with("seating ")).collect();
@@ -142,8 +149,14 @@ fn m12_export_stray_seed_whole_fill_count() {
         }
     }
     // With the correct seed too: still one candidate per stray.
-    let o = run(&fx, Some(&seeds_of(&[&fx.owners[0], &s1, &s2])), &p, &[]);
+    let o = run(
+        &fx,
+        Some(&seeds_of(&[&fx.owners[0], &s1, &s2])),
+        &p,
+        &["--accept-unconfirmed-seeds"],
+    );
     code(&o, 0);
+    has(&o, W6);
     assert_eq!(seating_count(&out(&o)), vec![3], "{}", all(&o));
 }
 
@@ -154,8 +167,9 @@ fn m12_export_count_line_emittable_descriptors() {
     let fx = lettered(HOT, &[0, 1, 2, 0], false);
     let p = plates(&fx);
     let s = seeds_of(&[&SeedSpec::tag(0, "r2-m1-stranger")]);
-    let o = run(&fx, Some(&s), &p[..3], &[]);
+    let o = run(&fx, Some(&s), &p[..3], &["--accept-unconfirmed-seeds"]);
     code(&o, 0);
+    has(&o, W6);
     has(
         &o,
         "seatings: 2: 2 descriptors (1 of the 2 seatings leaves a seat missing and emits nothing), ",
@@ -241,6 +255,7 @@ fn m12_export_seatings_property_seed_fill_kept() {
     // no fingerprint). Under the TLV only a seed whose fingerprint is a
     // seat's has a fill to keep: one whose fingerprint is no seat's is a
     // candidate only for seats no given seed matches.
+    let mut refused = 0;
     let cases: [(&str, &[u8]); 3] = [
         (HOT, &[0, 1, 2, 0]),
         ("wsh(multi(2,@0,@1,@2))", &[0, 0, 1]),
@@ -283,7 +298,28 @@ fn m12_export_seatings_property_seed_fill_kept() {
                 vec![&odd1, &odd2],
                 vec![&fx.owners[a_seats[0]], &odd1],
             ] {
-                let o = run(&fx, Some(&seeds_of(&mix)), &keys, &["--try-seatings", "6"]);
+                let o = run(
+                    &fx,
+                    Some(&seeds_of(&mix)),
+                    &keys,
+                    &["--try-seatings", "6", "--accept-unconfirmed-seeds"],
+                );
+                // Spec section 18 item 5 (architect P3 ruling): under the
+                // TLV a seed whose fingerprint is no seat's, beside a seat
+                // of its letter no given seed matches, is refused (item 4's
+                // text), not a candidate.
+                let odd = mix.iter().any(|s| {
+                    !seat_fps.contains(&s.seed().unwrap().master_fingerprint().to_string())
+                });
+                let unmatched = a_seats
+                    .iter()
+                    .any(|&i| !a_plates.contains(&i) && !mix.iter().any(|s| s.0 == fx.owners[i].0));
+                if fps && odd && unmatched {
+                    code(&o, 1);
+                    has(&o, "no given seed has its fingerprint; seed ");
+                    refused += 1;
+                    continue;
+                }
                 code(&o, 0);
                 let got = member_descs(&o);
                 assert_eq!(
@@ -297,7 +333,12 @@ fn m12_export_seatings_property_seed_fill_kept() {
                     if fps && !seat_fps.contains(&fp) {
                         continue;
                     }
-                    let alone = run(&fx, Some(&seeds_of(&[s])), &other_keys, &[]);
+                    let alone = run(
+                        &fx,
+                        Some(&seeds_of(&[s])),
+                        &other_keys,
+                        &["--accept-unconfirmed-seeds"],
+                    );
                     if alone.status.code() != Some(0) {
                         continue;
                     }
@@ -311,6 +352,7 @@ fn m12_export_seatings_property_seed_fill_kept() {
             }
         }
     }
+    assert!(refused > 0, "item 5's refusal was never reached");
 }
 
 #[test]
@@ -354,3 +396,6 @@ fn m12_export_heir_file_rule_bound_and_discovery() {
     assert!(!t.contains("its history alone"), "{t}");
     assert!(!t.contains("mr export SAME_ARGUMENTS"), "{t}");
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

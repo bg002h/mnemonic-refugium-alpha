@@ -215,7 +215,12 @@ pub fn run(
     }
 
     let keys = a.keys.read_for(&card, r)?;
-    let mut seeds = a.seeds.read(r)?;
+    let base = crate::app::create::seedrun::read_options(
+        !a.seeds.seeds.is_empty(),
+        &a.passphrase,
+        &a.passphrase_flag,
+    )?;
+    let mut seeds = a.seeds.read_with(r, base, Failure::from)?;
     seat::language_fold(&mut seeds, &[&card], network, &keys, SeatVerb::Address, r)?;
     let all_checks = if cards.len() > 1 {
         let ids: Vec<(String, usize)> = cards

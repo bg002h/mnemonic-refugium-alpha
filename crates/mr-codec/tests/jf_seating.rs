@@ -71,7 +71,7 @@ fn jf_seat_plate_seat_wrong_seed_refused() {
             assert_eq!(
                 e.to_string(),
                 format!(
-                    "seat 1: seed 1 and plate 2 give different keys: a wrong plate, a wrong seed or a wrong passphrase; drop one or fix it{clause} (`verify`, `member` and `address` take no passphrase yet: if seed 1 has one, leave it out, and plate 2 fills the seat)"
+                    "seat 1: seed 1 and plate 2 give different keys: a wrong plate, a wrong seed or a wrong passphrase; drop one or fix it{clause}; check the seed words and its passphrase (no passphrase was given), or leave seed 1 out: plate 2 fills the seat"
                 ),
                 "{verb:?} fingerprints {fps}"
             );
@@ -160,7 +160,7 @@ fn jf_seat_wrong_passphrase_refused() {
             assert_eq!(
                 e.to_string(),
                 format!(
-                    "seat 1: seed 1 and plate 2 give different keys: a wrong plate, a wrong seed or a wrong passphrase; drop one or fix it{clause} (`verify`, `member` and `address` take no passphrase yet: if seed 1 has one, leave it out, and plate 2 fills the seat)"
+                    "seat 1: seed 1 and plate 2 give different keys: a wrong plate, a wrong seed or a wrong passphrase; drop one or fix it{clause}; check the seed words and its passphrase (no passphrase was given), or leave seed 1 out: plate 2 fills the seat"
                 ),
                 "{verb:?} fingerprints {fps}"
             );
@@ -191,7 +191,7 @@ fn jf_seat_swapped_letters_refused() {
         case.seeds = vec![a(), b()];
         assert_eq!(
             case.run().unwrap_err().to_string(),
-            "seat 0: seed 2 and plate 1 give different keys: a wrong plate, a wrong seed or a wrong passphrase; drop one or fix it (`verify`, `member` and `address` take no passphrase yet: if seed 2 has one, leave it out, and plate 1 fills the seat)",
+            "seat 0: seed 2 and plate 1 give different keys: a wrong plate, a wrong seed or a wrong passphrase; drop one or fix it; check the seed words and its passphrase (no passphrase was given), or leave seed 2 out: plate 1 fills the seat",
             "{verb:?}"
         );
         // A seat map that gives seat 0 a letter no seed has: seed A fills
@@ -319,7 +319,7 @@ fn jf_seat_hot_parent_letter_not_exempt() {
         assert_eq!(
             case.run().unwrap_err().to_string(),
             format!(
-                "seed 1 (letter A, fp {}) has the hot entry's parent letter, but its child 24/0 gives no seat's key: a wrong parent, a wrong passphrase, another card's seed of letter A, or a card minted from another child's record? drop it or fix it, and verify each card with the seeds of its own seats (`verify`, `member` and `address` take no passphrase yet: if seed 1 has one, leave it out and give the hot child's own words in its place); for a card minted from another child's record, or when the child's words are refused too, run the parentage check of the creator's closing checklist (its `mr verify` line with `--hot-record A/24/0`, run with every flag that line prints, `--hot-parent-passphrase` and the history values among them, and with the hot child's records (the hot device's, or child 24/0's from seed A's signer; the mint's transcript has them too, where it was kept)): it compares this card with child 24/0 of seed A, and a card that fails it is minted again",
+                "seed 1 (letter A, fp {}) has the hot entry's parent letter, but its child 24/0 gives no seat's key: a wrong parent, a wrong passphrase, another card's seed of letter A, or a card minted from another child's record? drop it or fix it, and verify each card with the seeds of its own seats; check the seed words and its passphrase (no passphrase was given), or give the hot child's own words in its place; for a card minted from another child's record, or when the child's words are refused too, run the parentage check of the creator's closing checklist (its `mr verify` line with `--hot-record A/24/0`, run with every flag that line prints, `--hot-parent-passphrase` and the history values among them, and with the hot child's records (the hot device's, or child 24/0's from seed A's signer; the mint's transcript has them too, where it was kept)): it compares this card with child 24/0 of seed A, and a card that fails it is minted again",
                 fp(&wrong)
             ),
             "{verb:?}"
@@ -492,7 +492,7 @@ fn jf_seat_record_disagree_names_record() {
         assert_eq!(
             case.run().unwrap_err().to_string(),
             format!(
-                "seat 1: seed 1 and record 2 give different keys: a wrong record, a wrong seed or a wrong passphrase; drop one or fix it{clause} (`verify`, `member` and `address` take no passphrase yet: if seed 1 has one, leave it out, and record 2 fills the seat)"
+                "seat 1: seed 1 and record 2 give different keys: a wrong record, a wrong seed or a wrong passphrase; drop one or fix it{clause}; check the seed words and its passphrase (no passphrase was given), or leave seed 1 out: record 2 fills the seat"
             ),
             "fingerprints {fps}"
         );

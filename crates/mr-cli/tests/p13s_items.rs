@@ -618,10 +618,11 @@ const S2_PP: &str = "pp-test";
 /// written out from the spec with `\"` read as `"`: `{d}` the card's
 /// digest, `{card}` its strings, `{shape}` "--shape <k> " or nothing,
 /// `{chain}` <chain cards>, `{fp}` <FP_SEATS>.
-const S2_AT4: &str = "no address is printed for this card yet. Once every holder has told you that `mr verify --digest {d}` passed at their kit (mailing the card is not enough), take addresses with `mr address {card} --network testnet {shape}--epoch E --slot S --index I --seeds - --keys KIT_PLATES KIT_SEAT_CHECKS --kits-updated {d} --height H --time T {chain}` (at its seeds prompt, KIT_SEEDS), E and S from `mr current`, I the next unused index, KIT_SEEDS this kit's seeds (words or ms1 plates, one seed per line), KIT_PLATES this kit's mk1 plates, and KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, leaving `--seeds -` out when KIT_SEEDS is empty (this kit holds no seed, or only seeds with a passphrase, below) and `--keys` out when it holds no plate and no record; a seed with a passphrase cannot be given here (`mr address` takes no passphrase yet): leave it out of KIT_SEEDS; the seats whose master fingerprint this card declares, where a record's passphrase is checked, are {fp}; for each seat with that seed's letter and, where that seed is the hot child's parent and this kit holds no hot child's ms1 plate, for the hot seat, add \"SEAT=RECORD\" to `--keys`, SEAT the seat (`@0`, `@1`, …) and RECORD the `[fingerprint/path]xpub` record its signer, or for the hot seat the hot device, exports at the seat's origin path (for the hot seat in place of \"HOT_RECORD\"); at a seat not among them, where nothing checks a new export's passphrase, RECORD is instead the device record this kit keeps for that seat, never a new export, and \"SEAT=RECORD\" is added the same way, with its kept record, for every other seat not among them that this kit's seeds fill (a card without fingerprints asks the creator's kit to keep every seat's device record); where this kit keeps no record of such a seat, take no address here with that seed, since `mr address` takes no passphrase yet; then run `mr verify {card} --network testnet {chain}` with this command's `--seeds` and `--keys`, which must say \"verify: passed\" (a record it refuses for its fingerprint was exported with a wrong passphrase or from another wallet: export it again), and add `--seat-check SEAT=sc:X` for each such seat, X from that run's \"record K → seat SEAT, sc:X\" line; this command then refuses, exit 1, naming one such seat and printing the `mk encode` command that mints its mk1 plate: run that, give the plate in place of that seat's \"SEAT=RECORD\", and run this command again until it prints the address; once the addresses are taken, keep none of these with this kit's seeds except each device record this kit kept before this run: keep it as before, for the next `mr address`, `mr verify` and `mr member` run, where H and T are the tip's block height and median time past when you run it (`blocks` and `mediantime` in your node's `bitcoin-cli getblockchaininfo`)";
+const S2_AT4: &str = "no address is printed for this card yet. Once every holder has told you that `mr verify --digest {d}` passed at their kit (mailing the card is not enough), take addresses with `mr address {card} --network testnet {shape}--epoch E --slot S --index I --seeds - --keys KIT_PLATES KIT_SEAT_CHECKS --kits-updated {d} --height H --time T {chain}` (at its seeds prompt, KIT_SEEDS), E and S from `mr current`, I the next unused index, KIT_SEEDS this kit's seeds (words or ms1 plates, one seed per line), KIT_PLATES this kit's mk1 plates, and KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, leaving `--seeds -` out when KIT_SEEDS is empty (this kit holds no seed) and `--keys` out when it holds no plate and no record; a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds; H and T are the tip's block height and median time past when you run it (`blocks` and `mediantime` in your node's `bitcoin-cli getblockchaininfo`)";
 
 /// The `--seeds` clause the seedless rows follow (§5d AT4, item (4)).
-const S2_SEEDS_CLAUSE: &str = "leaving `--seeds -` out when KIT_SEEDS is empty (this kit holds no seed, or only seeds with a passphrase, below)";
+const S2_SEEDS_CLAUSE: &str =
+    "leaving `--seeds -` out when KIT_SEEDS is empty (this kit holds no seed)";
 
 /// [`S2_AT4`] filled for `card`'s shape `shape`, its chain `chain` and
 /// <FP_SEATS> `fp` (a chunked card's strings one double-quoted value, §5d).
@@ -850,134 +851,68 @@ fn s2_mr_line(o: &std::process::Output) -> String {
         .to_owned()
 }
 
-/// The passphrase clause's `mr verify` command, taken out of AT4 line
-/// `line` (its second `mr verify` span; the first is `--digest`'s).
-fn s2_verify_words(line: &str) -> Vec<String> {
-    let at = line
-        .find("for the hot seat, add \"SEAT=RECORD\"")
-        .unwrap_or_else(|| panic!("no passphrase clause in:\n{line}"));
-    crate::fj1_common::span_args(&line[at..], "mr verify ")
+/// Runs the AT4 command of `line` as printed at a kit that holds seed B
+/// (passphrase `pp-test`) and `seeds`: the seeds typed at the prompt, B
+/// first, then the empty line that ends them and B's passphrase, with
+/// `--passphrase-stdin N` added for each of `pps`, the passphrase `pp-test` once each (item 10 (g)); `plates` and `checks` are
+/// the kit's, `keys` any device records added to `--keys`.
+fn s2_at4_run(
+    line: &str,
+    seeds: &[String],
+    plates: &[String],
+    checks: &[String],
+    keys: &[String],
+    pps: &[usize],
+) -> std::process::Output {
+    use crate::fj1_common::*;
+    let mut all_seeds = vec![words('B', 0)];
+    all_seeds.extend(seeds.iter().cloned());
+    let mut fills = kit_fills(
+        &all_seeds,
+        &[plates.to_vec(), keys.to_vec()].concat(),
+        checks,
+    );
+    fills.push(("HOT_RECORD", vec![]));
+    let mut a = fill(&span_args(line, "mr address "), &fills);
+    for n in pps {
+        a.extend(s(&["--passphrase-stdin", &n.to_string()]));
+    }
+    crate::seeds_stdin::run(&a, &format!("{S2_PP}\n").repeat(pps.len()))
 }
 
-/// The printed `mr verify` of `line` with `--seeds` (when given) and
-/// `--keys` (when given) appended: the clause's step (1).
-fn s2_verify(line: &str, seeds: &[String], keys: &[String]) -> std::process::Output {
-    let mut w = s2_verify_words(line);
-    if !seeds.is_empty() {
-        w.push("--seeds".to_owned());
-        w.extend(seeds.iter().cloned());
-    }
-    if !keys.is_empty() {
-        w.push("--keys".to_owned());
-        w.extend(keys.iter().cloned());
-    }
-    crate::fj1_common::run(&w)
-}
-
-/// One leg of `p13s_at4_passphrase_runs` (or the route of
-/// `p13s_at4_passphrase_unchecked_runs`): a kit and what TRACE measured.
+/// One leg of `p13s_at4_passphrase_runs`: a kit and what TRACE measured.
 struct S2Leg<'a> {
     /// The leg's name, for messages.
     name: &'a str,
     /// The later card's AT4 line for the shape.
     line: String,
-    /// KIT_SEEDS (words), KIT_PLATES, KIT_SEAT_CHECKS.
+    /// KIT_SEEDS (words, seed B's not among them), KIT_PLATES,
+    /// KIT_SEAT_CHECKS.
     seeds: Vec<String>,
     plates: Vec<String>,
     checks: Vec<String>,
-    /// Each "SEAT=RECORD": the seat and the record.
-    records: Vec<(u8, String)>,
-    /// Step (1): the line its stdout begins a line with.
-    verify_head: &'a str,
-    /// Step (1): each "record K → seat SEAT, sc:X" line, whole, or its
-    /// start where TRACE gives no X.
-    record_lines: Vec<String>,
-    /// Step (2): the refusals, in order: seat and letter.
-    refusals: Vec<(u8, char)>,
-    /// Step (3): the address line.
+    /// The seeds' positions that carry the passphrase `pp-test`.
+    pps: Vec<usize>,
+    /// The address line the run prints.
     address: &'a str,
 }
 
-/// Follows AT4's passphrase clause for `leg` (TRACE: steps (1) to (3)).
+/// Follows AT4's command for `leg` (item 10 (g)): one run, exit 0, the
+/// leg's address.
 fn s2_follow(leg: &S2Leg) -> std::process::Output {
     use crate::fj1_common::*;
-    let recs: Vec<String> = leg
-        .records
-        .iter()
-        .map(|(i, r)| format!("@{i}={r}"))
-        .collect();
-    // (1) the clause's `mr verify` with this command's `--seeds` and `--keys`.
-    let keys = [leg.plates.clone(), recs.clone()].concat();
-    let o = s2_verify(&leg.line, &leg.seeds, &keys);
-    assert_eq!(
-        o.status.code(),
-        Some(0),
-        "{}: step (1):\n{}",
-        leg.name,
-        all(&o)
+    let o = s2_at4_run(
+        &leg.line,
+        &leg.seeds,
+        &leg.plates,
+        &leg.checks,
+        &[],
+        &leg.pps,
     );
-    let t = out(&o);
-    assert!(
-        t.lines().any(|l| l.starts_with(leg.verify_head)),
-        "{}: no line beginning {:?} in:\n{t}",
-        leg.name,
-        leg.verify_head
-    );
-    let mut checks = leg.checks.clone();
-    for (n, (i, _)) in leg.records.iter().enumerate() {
-        let want = &leg.record_lines[n];
-        let got = t
-            .lines()
-            .find(|l| l.starts_with(want.as_str()))
-            .unwrap_or_else(|| panic!("{}: no line {want:?} in:\n{t}", leg.name));
-        // X from that run's "record K → seat SEAT, sc:X" line.
-        let x = got.rsplit_once(", sc:").expect("an sc value").1;
-        checks.push(format!("@{i}=sc:{x}"));
-    }
-    // (2) the `mr address` command with each "SEAT=RECORD" after
-    // KIT_PLATES, "HOT_RECORD" left out, each `--seat-check SEAT=sc:X`.
-    let words_ = span_args(&leg.line, "mr address ");
-    let mut keys = keys;
-    let mut refused = Vec::new();
-    loop {
-        let mut fills = kit_fills(&leg.seeds, &keys, &checks);
-        fills.push(("HOT_RECORD", vec![]));
-        let o = run(&fill(&words_, &fills));
-        if o.status.code() == Some(0) {
-            // (3) the last run prints the address.
-            assert_eq!(address_lines(&o), 1, "{}:\n{}", leg.name, all(&o));
-            has_line(&out(&o), leg.address);
-            assert_eq!(refused, leg.refusals, "{}: the refusals in order", leg.name);
-            return o;
-        }
-        exit(&o, 1);
-        let m = s2_mr_line(&o);
-        let (i, l) = *leg
-            .refusals
-            .get(refused.len())
-            .unwrap_or_else(|| panic!("{}: an extra refusal:\n{}", leg.name, all(&o)));
-        let rec = format!(
-            "@{i}={}",
-            leg.records.iter().find(|r| r.0 == i).expect("its record").1
-        );
-        let k = keys
-            .iter()
-            .position(|x| *x == rec)
-            .expect("the record is given")
-            + 1;
-        let want = format!(
-            "mr: seat @{i}, letter {l}: no seed and no plate given (record {k} at its path confirms a seat a seed fills, and never supplies its key here)"
-        );
-        assert!(
-            m.starts_with(&want),
-            "{}: {m:?} does not begin {want:?}",
-            leg.name
-        );
-        holds(&err(&o), "mint it from the record: `mk encode");
-        let plate = plate_of(&mk_cmd_of(&err(&o)));
-        keys[k - 1] = plate;
-        refused.push((i, l));
-    }
+    assert_eq!(o.status.code(), Some(0), "{}:\n{}", leg.name, all(&o));
+    assert_eq!(address_lines(&o), 1, "{}:\n{}", leg.name, all(&o));
+    has_line(&out(&o), leg.address);
+    o
 }
 
 /// AHE's AT4 command, taken from AHE's stdout, run at Erin's kit as TRACE
@@ -1066,8 +1001,6 @@ fn p13s_at4_seedless_runs() {
 
 /// CO's (and SH's, OH's, PPC's) address line.
 const S2_CO_ADDRESS: &str = "address (receive, index 0, shape 0 (id 2b996327)): tb1qw3utdksz3pvczzrl68w3ewkyvx456cn2wqqkwghjzt7ayamqswls8jz9jw";
-/// The record line of RB at seat @0 on CO's set.
-const S2_CO_SC: &str = "8ecd-fa30-d158-b4e6-a101-c0ec-a25e-9213";
 /// Today's fill's refusal at a kit whose seed B has a passphrase.
 const S2_B_FIRST: &str = "mr: seat @0, letter B: no given seed has its fingerprint; seed 1 has this letter but fp 8d8cd58a, not the card's 1b2d827a: ";
 
@@ -1097,7 +1030,6 @@ fn p13s_at4_passphrase_runs() {
     use crate::fj1_common::*;
     let rb = s2_rb();
     let co_roles = ["--role", "alice=creator:B,C,F"];
-    let rec_line = |k: usize, seat: u8, x: &str| format!("record {k} → seat @{seat}, sc:{x}");
     let none = |seat: u8| -> String { panic!("no record owed for seat @{seat}") };
 
     // CO (creator-only).
@@ -1118,7 +1050,6 @@ fn p13s_at4_passphrase_runs() {
         ("e10cd16a10e650a3", "215dbd4dca37b663")
     );
     let co_line = at4_line(&coa, None);
-    holds(&co_line, "are @0 and @2");
     let co_seeds = vec![words('C', 1), words('F', 2)];
     assert!(s2_kit_plates(&co, "alice", false, &none).is_empty());
     assert!(s2_kit_plates(&coa, "alice", false, &none).is_empty());
@@ -1129,22 +1060,10 @@ fn p13s_at4_passphrase_runs() {
         seeds: co_seeds.clone(),
         plates: vec![],
         checks: vec![],
-        records: vec![(0, rb.clone())],
-        verify_head: "verify: passed, but seat @0 is only filled: ",
-        record_lines: vec![rec_line(1, 0, S2_CO_SC)],
-        refusals: vec![(0, 'B')],
+        pps: vec![1],
         address: S2_CO_ADDRESS,
     });
     s2_b_first("CO", &co_line, &co_seeds, &[], &[]);
-    // Fingerprint guard: CO's step (1) with RB′ in RB's place.
-    let o = s2_verify(&co_line, &co_seeds, &[format!("@0={}", s2_rb_typo())]);
-    exit(&o, 1);
-    let m = s2_mr_line(&o);
-    assert!(
-        m.starts_with("mr: the seating rule fails: record 1 at seat @0's path m/270028'/1'/0' carries fingerprint de385011, but the card declares 1b2d827a for seat @0: "),
-        "{m:?}"
-    );
-
     // CO2 (two passphrase seeds).
     let co2 = s2_pb(
         &["alice=creator:B,C,F"],
@@ -1172,37 +1091,17 @@ fn p13s_at4_passphrase_runs() {
         ("af968757198f14f4", "0ee8268654353e26")
     );
     let co2_line = at4_line(&co2a, None);
-    holds(&co2_line, "are @0, @1 and @2");
     assert!(s2_kit_plates(&co2a, "alice", false, &none).is_empty());
     assert!(s2_kit_values(&[&co2, &co2a], "alice").is_empty());
     s2_follow(&S2Leg {
         name: "CO2",
         line: co2_line.clone(),
-        seeds: vec![words('F', 2)],
+        seeds: vec![words('C', 1), words('F', 2)],
         plates: vec![],
         checks: vec![],
-        records: vec![(0, rb.clone()), (1, s2_rc())],
-        verify_head: "verify: passed, but seats @0, @1 ",
-        record_lines: vec![
-            rec_line(1, 0, "8567-fe2a-3736-cd20-1398-ad49-2702-3261"),
-            rec_line(2, 1, "c789-937e-b1d0-ab68-7edb-5b0d-ac7c-f1cd"),
-        ],
-        refusals: vec![(0, 'B'), (1, 'C')],
+        pps: vec![1, 2],
         address: "address (receive, index 0, shape 0 (id bfb339ed)): tb1q2eh8t9ml0qqmn7fz2r2xylasecwr03huf0msympfjrwgrasew7hqw3rpxw",
     });
-    // RED: review r1's `mr verify` with one record.
-    let o = s2_verify(&co2_line, &[words('F', 2)], &[format!("@0={rb}")]);
-    exit(&o, 1);
-    let m = s2_mr_line(&o);
-    assert!(
-        m.starts_with("mr: seat @1, letter C: no seed and no plate given: "),
-        "{m:?}"
-    );
-    holds(
-        &err(&o),
-        "no seat check printed: seat @1 has no key in this run, and a seat check covers every seat's key",
-    );
-
     // SH (the seed shared with a co-signer).
     let sh = s2_pb(
         &["alice=creator:B,C", "bob=cosigner:B,F"],
@@ -1245,22 +1144,10 @@ fn p13s_at4_passphrase_runs() {
         seeds: vec![words('C', 1)],
         plates: sh_plates.clone(),
         checks: sh_values.clone(),
-        records: vec![(0, rb.clone())],
-        verify_head: "verify: passed, but seats @0, @2 ",
-        record_lines: vec![rec_line(2, 0, S2_CO_SC)],
-        refusals: vec![(0, 'B')],
+        pps: vec![1],
         address: S2_CO_ADDRESS,
     });
     s2_b_first("SH", &sh_line, &[words('C', 1)], &sh_plates, &sh_values);
-    // RED: review r1's `mr verify` without her plate.
-    let o = s2_verify(&sh_line, &[words('C', 1)], &[format!("@0={rb}")]);
-    exit(&o, 1);
-    let m = s2_mr_line(&o);
-    assert!(
-        m.starts_with("mr: seat @2, letter F: no seed and no plate given: "),
-        "{m:?}"
-    );
-
     // OH (a sealed heir) and EX (an executor's helper).
     for (name, extra) in [
         ("OH", vec![]),
@@ -1308,10 +1195,7 @@ fn p13s_at4_passphrase_runs() {
             seeds: vec![words('F', 2)],
             plates: plates.clone(),
             checks: values.clone(),
-            records: vec![(0, rb.clone())],
-            verify_head: "verify: passed, but seat @0 is only filled: ",
-            record_lines: vec![rec_line(2, 0, S2_CO_SC)],
-            refusals: vec![(0, 'B')],
+            pps: vec![1],
             address: S2_CO_ADDRESS,
         });
         if name == "OH" {
@@ -1370,10 +1254,7 @@ fn p13s_at4_passphrase_runs() {
         seeds: vec![],
         plates: ppc_plates.clone(),
         checks: ppc_values.clone(),
-        records: vec![(0, rb.clone())],
-        verify_head: "verify: passed, but seats @0, @2 ",
-        record_lines: vec![rec_line(3, 0, S2_CO_SC)],
-        refusals: vec![(0, 'B')],
+        pps: vec![1],
         address: S2_CO_ADDRESS,
     });
     s2_b_first("PPC", &ppc_line, &[], &ppc_plates, &ppc_values);
@@ -1427,7 +1308,6 @@ fn p13s_at4_passphrase_runs() {
             ),
         ] {
             let line = at4_line(&hnq1, Some(k));
-            holds(&line, "are @0, @1 and @2");
             if k == 0 {
                 // Shape 0 prints no "HOT_RECORD", yet the hot seat is needed.
                 lacks(&line, "\"HOT_RECORD\" ");
@@ -1438,13 +1318,7 @@ fn p13s_at4_passphrase_runs() {
                 seeds: vec![words('D', 1)],
                 plates: vec![],
                 checks: vec![],
-                records: vec![(0, rb.clone()), (2, s2_hr(3))],
-                verify_head: "verify: passed, but seats @0, @2 ",
-                record_lines: vec![
-                    rec_line(1, 0, "cf54-6258-8af2-de06-6173-d70d-8d31-8a50"),
-                    rec_line(2, 2, "babc-dfc3-5b73-6241-995e-6fbe-323b-a465"),
-                ],
-                refusals: vec![(0, 'B'), (2, 'N')],
+                pps: vec![1],
                 address,
             });
         }
@@ -1452,7 +1326,6 @@ fn p13s_at4_passphrase_runs() {
             continue;
         }
         let l1 = at4_line(&hnq1, Some(1));
-        let l0 = at4_line(&hnq1, Some(0));
         // RED: review r1's fill without a hot-seat plate.
         let p0 = plate_of(&mk_cmd_of(&line_with_prefix(
             &hnq1,
@@ -1479,37 +1352,6 @@ fn p13s_at4_passphrase_runs() {
         let m = s2_mr_line(&o);
         assert!(
             m.starts_with("mr: seat @2, letter N: no seed and no plate given (record 2 at its path confirms a seat a seed fills, and never supplies its key here): the hot seat is child 24/3 of seed B: "),
-            "{m:?}"
-        );
-        // RED: shape 0's step (1) without the hot seat's record.
-        let o = s2_verify(&l0, &[words('D', 1)], &[format!("@0={rb}")]);
-        exit(&o, 1);
-        let m = s2_mr_line(&o);
-        assert!(
-            m.starts_with("mr: seat @2, letter N: no seed and no plate given: the hot seat is child 24/3 of seed B: "),
-            "{m:?}"
-        );
-        // RED: "HOT_RECORD" kept beside "@2=HR".
-        let o = s2_verify(
-            &l1,
-            &[words('D', 1)],
-            &[s2_hr(3), format!("@0={rb}"), format!("@2={}", s2_hr(3))],
-        );
-        exit(&o, 1);
-        assert_eq!(
-            s2_mr_line(&o),
-            "mr: record 1 and record 3 carry the same key: the same key is given twice; drop one"
-        );
-        // Fingerprint guard: child 24/4's record for @2.
-        let o = s2_verify(
-            &l1,
-            &[words('D', 1)],
-            &[format!("@0={rb}"), format!("@2={}", s2_hr(4))],
-        );
-        exit(&o, 1);
-        let m = s2_mr_line(&o);
-        assert!(
-            m.starts_with("mr: the seating rule fails: record 2 at seat @2's path m/270028'/1'/34' carries fingerprint 06fe1496, but the card declares 4646f254 for seat @2: "),
             "{m:?}"
         );
     }
@@ -1543,66 +1385,53 @@ fn p13s_at4_passphrase_unchecked_runs() {
             .all(Option::is_none)
     );
     let line = at4_line(&cona, None);
-    holds(&line, "where a record's passphrase is checked, are none;");
+    holds(
+        &line,
+        "this card carries no fingerprints, so only a `--seat-check` value or a device record checks that passphrase here",
+    );
     for m in [&con, &cona] {
         holds(
             &m.stdout,
             "the heir needs the passphrase of every seed that has one, and nothing on this card checks a passphrase: it carries no fingerprints",
         );
     }
-    // Why it stops: the route followed anyway at Alice's kit.
+    // Why it stops: the seed with its passphrase and no record or value.
     let seeds = vec![words('C', 1), words('F', 2)];
-    let o = s2_verify(&line, &seeds, &[format!("@0={}", s2_rb())]);
+    let o = s2_at4_run(&line, &seeds, &[], &[], &[], &[1]);
     exit(&o, 1);
     assert_eq!(
         s2_mr_line(&o),
-        "mr: seat @2 is not confirmed: give its device record, exported at m/270028'/1'/2', or mk1 plate with `--keys`, or your kit notes' `--seat-check` values"
+        "mr: seats @0, @2 are unconfirmed: nothing on this card checks their seeds; give their plates or device records, or your kit notes' `--seat-check` values, or pass `--accept-unconfirmed-seeds`"
     );
-    holds(
+    // The records RB (the seat of B, the seed with the passphrase) and F2r0
+    // (seat @2, which this fixture's seeds also leave unconfirmed) added to
+    // `--keys`: exit 0.
+    let o = s2_at4_run(
+        &line,
+        &seeds,
+        &[],
+        &[],
+        &[format!("@0={}", s2_rb()), key('F', 2, 0)],
+        &[1],
+    );
+    exit(&o, 0);
+    has_line(
         &out(&o),
-        "record 1 → seat @0, sc:152b-f288-07eb-111a-2a23-ff71-4218-a928",
-    );
-    // The `mr address` command with "@0=RB" and `--seat-check @0=sc:X`, X
-    // from that run's "record 1 → seat @0, sc:X" line, the refusal's plate
-    // minted in place of "@0=RB": exit 0.
-    let follow = |rb: String, verified: &std::process::Output, want_sc: &str, address: &str| {
-        let t = out(verified);
-        let x = t
-            .lines()
-            .find_map(|l| l.strip_prefix("record 1 → seat @0, sc:"))
-            .unwrap_or_else(|| panic!("no record line in:\n{t}"))
-            .to_owned();
-        assert_eq!(x, want_sc);
-        let words_ = span_args(&line, "mr address ");
-        let mut keys = vec![format!("@0={rb}")];
-        let checks = vec![format!("@0=sc:{x}")];
-        let o = run(&fill(&words_, &kit_fills(&seeds, &keys, &checks)));
-        exit(&o, 1);
-        let m = s2_mr_line(&o);
-        assert!(
-            m.starts_with("mr: seat @0, letter B: no seed and no plate given (record 1 at its path confirms a seat a seed fills, and never supplies its key here)"),
-            "{m:?}"
-        );
-        holds(&err(&o), "mint it from the record: `mk encode");
-        keys[0] = plate_of(&mk_cmd_of(&err(&o)));
-        let o = run(&fill(&words_, &kit_fills(&seeds, &keys, &checks)));
-        exit(&o, 0);
-        has_line(&out(&o), address);
-    };
-    follow(
-        s2_rb(),
-        &o,
-        "152b-f288-07eb-111a-2a23-ff71-4218-a928",
         "address (receive, index 0, shape 0 (id f25a3090)): tb1qw3utdksz3pvczzrl68w3ewkyvx456cn2wqqkwghjzt7ayamqswls8jz9jw",
     );
-    // RB′ in RB's place: another address, exit 0, where the card declares no
-    // fingerprint.
-    let o = s2_verify(&line, &seeds, &[format!("@0={}", s2_rb_typo())]);
-    follow(
-        s2_rb_typo(),
-        &o,
-        "3156-9505-1841-b4b6-a181-48d1-39bc-0ec0",
-        "address (receive, index 0, shape 0 (id f25a3090)): tb1qautymj25200agkphpv5pj8n2vt2l0gv8new65r5x2n42gt9ama4qxxn9jc",
+    // RB′ in RB's place: a seed and a record that give different keys are refused.
+    let o = s2_at4_run(
+        &line,
+        &seeds,
+        &[],
+        &[],
+        &[format!("@0={}", s2_rb_typo()), key('F', 2, 0)],
+        &[1],
+    );
+    exit(&o, 1);
+    assert_eq!(
+        s2_mr_line(&o),
+        "mr: seat @0 is unconfirmed: nothing on this card checks its seed; give its plate or device records, or your kit notes' `--seat-check` values, or pass `--accept-unconfirmed-seeds`"
     );
 }
 // ---- section S2 end ----

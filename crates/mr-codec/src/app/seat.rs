@@ -270,6 +270,11 @@ impl SeedView<'_> {
         // copied, into the report's zeroizing buffer, which prints them to
         // stderr and scrubs them on drop.
         r.take_seed_prints(std::mem::take(&mut set.prints));
+        // Item 12 (spec section 18), at item 2's step 8: the warning on a
+        // passphrase no plate can hold, once per seed, in seed order.
+        for w in mr_codec::seeds::passphrase_warnings(&opts, &set) {
+            r.warn_each(w);
+        }
         // T22, seed form (spec §5c *Root mode*, the passphrase warning):
         // `create` and `upgrade` given a seed's own non-empty passphrase
         // print it, one per such seed, before going on.

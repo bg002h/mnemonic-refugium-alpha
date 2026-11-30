@@ -511,6 +511,33 @@ pub fn scratch(name: &str, contents: &str) -> String {
     p.to_string_lossy().into_owned()
 }
 
+/// A scratch file removed when it drops, a panic's unwinding included, so a
+/// failing test leaves no seeds file in `CARGO_TARGET_TMPDIR`
+/// (secret row bsff-fixture-seeds).
+pub struct ScratchFile {
+    path: String,
+}
+
+impl ScratchFile {
+    /// Writes `contents` as [`scratch`] does and guards the file.
+    pub fn new(name: &str, contents: &str) -> ScratchFile {
+        ScratchFile {
+            path: scratch(name, contents),
+        }
+    }
+
+    /// The file's path.
+    pub fn path(&self) -> &str {
+        &self.path
+    }
+}
+
+impl Drop for ScratchFile {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.path);
+    }
+}
+
 /// `["--network", "testnet"]`.
 pub fn testnet() -> Vec<String> {
     vec!["--network".into(), "testnet".into()]

@@ -2743,7 +2743,7 @@ fn w14s2_at4_bare_creator_runs() {
     let line = crate::fj1_common::at4_line(&m, None);
     holds(
         &line,
-        "leaving `--seeds -` out when KIT_SEEDS is empty (this kit holds no seed, or only seeds with a passphrase, below)",
+        "leaving `--seeds -` out when KIT_SEEDS is empty (this kit holds no seed)",
     );
     let words = crate::fj1_common::span_args(&line, "mr address ");
     let plates = crate::jf8_runprint::kit_plates(&as_output(&r), "alice");
@@ -3817,4 +3817,33 @@ fn w23_help_text_clean() {
             "{a:?}"
         );
     }
+}
+
+// ---- P7 (spec section 18, item 10 (g) and (h)): a card with fingerprints ----
+
+#[test]
+fn pp_rv_at14_fp_card_no_nofp_sentence() {
+    let line = crate::fj1_common::at4_line(&rg1a(&rg1()), None);
+    holds(
+        &line,
+        "leaving `--seeds -` out when KIT_SEEDS is empty (this kit holds no seed) and",
+    );
+    holds(
+        &line,
+        "; a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds; H and T are the tip's block height",
+    );
+    lacks(&line, "this card carries no fingerprints");
+    lacks(&line, "takes no passphrase yet");
+}
+
+#[test]
+fn pp_rv_at5_fp_card_no_nofp_sentence() {
+    let line = crate::fj1_common::at5_line(&rg1a(&rg1()), 0, 0);
+    holds(
+        &line,
+        "; a seed with a passphrase adds `--passphrase-stdin N`, N its position in KIT_SEEDS, and its passphrase on the line after the empty line that ends the seeds; for another member, ask the creator for its `--epoch` and `--slot`",
+    );
+    lacks(&line, "this card carries no fingerprints");
+    lacks(&line, "takes no passphrase yet");
+    lacks(&line, "until `mr` takes passphrases");
 }

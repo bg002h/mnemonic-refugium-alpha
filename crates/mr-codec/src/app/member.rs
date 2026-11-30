@@ -271,7 +271,12 @@ pub fn run(
 
     // Seating (spec §5c, §4).
     let keys = a.keys.read_for(&card, r)?;
-    let mut seeds = a.seeds.read(r)?;
+    let base = crate::app::create::seedrun::read_options(
+        !a.seeds.seeds.is_empty(),
+        &a.passphrase,
+        &a.passphrase_flag,
+    )?;
+    let mut seeds = a.seeds.read_with(r, base, Failure::from)?;
     let seeds_given = seeds.is_some();
     let verb = if for_spend {
         SeatVerb::ForSpend
@@ -279,6 +284,15 @@ pub fn run(
         SeatVerb::Member
     };
     let read_as = seat::language_fold(&mut seeds, &[&card], network, &keys, verb, r)?;
+    // The input positions of the seeds item 1 gave a passphrase (spec section
+    // 18 item 7 (i): the recipe's `--passphrase-stdin` flags and gloss).
+    let mut pp_positions: Vec<usize> = seeds
+        .iter()
+        .flat_map(|s| s.seeds.iter())
+        .filter(|s| s.has_passphrase())
+        .map(mr_codec::seeds::Seed::position)
+        .collect();
+    pp_positions.sort_unstable();
     let all_checks = if cards.len() > 1 {
         let ids: Vec<(String, usize)> = cards
             .iter()
@@ -572,7 +586,28 @@ pub fn run(
                 .map(|k| mr_codec::export::given_seed_name(k, n_seeds))
                 .collect();
             tail.push("--seeds -".to_owned());
-            seeds_at = format!(" (at its seeds prompt, {})", names.join(","));
+            // Item 7 (i): `--passphrase-stdin <m>` for each seed given a
+            // passphrase, right after `--seeds -`, and its gloss.
+            let with: Vec<usize> = pp_positions
+                .iter()
+                .copied()
+                .filter(|&k| k <= n_seeds)
+                .collect();
+            for k in &with {
+                tail.push(format!("--passphrase-stdin {k}"));
+            }
+            let gloss = if with.is_empty() {
+                String::new()
+            } else {
+                format!(
+                    "; then, after the empty line that ends the seeds, the passphrase of {}, one line each, in that order",
+                    with.iter()
+                        .map(|&k| mr_codec::export::given_seed_name(k, n_seeds))
+                        .collect::<Vec<_>>()
+                        .join(" and of ")
+                )
+            };
+            seeds_at = format!(" (at its seeds prompt, {}{gloss})", names.join(","));
         }
         // The run's `--seat-check` values, as `export`'s spend line keeps
         // them (journeys r8 R8-3): a seat this run ties by a value is tied
@@ -678,7 +713,9 @@ pub fn run(
             // command and this run's tip.
             let set_id = card.set_id().to_hex();
             for hot in handout::child_entries(card.header.bundle.as_deref().unwrap_or_default()) {
-                r.note(handout::cheap_hot_wallet_line(&hot, &set_id, network, tip));
+                r.note(handout::cheap_hot_wallet_line(
+                    &hot, &set_id, network, tip, &card,
+                ));
             }
         } else {
             if ev.axis().has_axis() {

@@ -229,7 +229,7 @@ fn jf5_4b_seat_lines_file_name_typo_is_named() {
     has(&o, "mr: no seat-key line given");
 }
 
-const NO_PASSPHRASE: &str = "`verify` takes no passphrase: if your seed has one, compare the xpub your signer shows at the line's origin path with the line";
+const NO_PASSPHRASE: &str = "check the seed words and its passphrase (no passphrase was given)";
 
 #[test]
 fn jf5_4c_fingerprint_refusal_gives_the_passphrase_step() {
@@ -1440,7 +1440,7 @@ fn jf5_q3_no_seed_header_does_not_advise_a_passphrased_seed() {
     let h = lines_with(&out(&o).replace("\r\n", "\n"), "spend line of ");
     assert_eq!(h.len(), 1, "{}", out(&o));
     assert!(
-        h[0].contains("`--seeds -` (at its seeds prompt, THEIR_OWN_SEED; `member` and `export` take no passphrase: leave such a seed out: its seat's mk1 plate, on this line or given with `--keys`, stands for it), or the recipe counts every plate as a signer; "),
+        h[0].contains("`--seeds -` (at its seeds prompt, THEIR_OWN_SEED; a seed with a passphrase adds `--passphrase-stdin N`, N its position, and its passphrase on the line after the empty line that ends the seeds), or the recipe counts every plate as a signer; "),
         "{}",
         h[0]
     );
@@ -1450,7 +1450,7 @@ fn jf5_q3_no_seed_header_does_not_advise_a_passphrased_seed() {
     let h = lines_with(&out(&o).replace("\r\n", "\n"), "spend line of ");
     assert_eq!(h.len(), 1, "{}", out(&o));
     assert!(
-        h[0].contains("`--seeds -` (at its seeds prompt, THEIR_OWN_SEED; `member` and `export` take no passphrase: leave such a seed out and give its seat's mk1 plate with `--keys`), or the recipe says of every path that nothing you gave signs it; "),
+        h[0].contains("`--seeds -` (at its seeds prompt, THEIR_OWN_SEED; a seed with a passphrase adds `--passphrase-stdin N`, N its position, and its passphrase on the line after the empty line that ends the seeds), or the recipe says of every path that nothing you gave signs it; "),
         "{}",
         h[0]
     );

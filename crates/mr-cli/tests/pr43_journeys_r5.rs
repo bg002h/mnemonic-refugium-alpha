@@ -566,14 +566,14 @@ fn pr43_checklist_executor_line() {
 /// L7804-7816).
 fn label_export(net: &str) -> String {
     format!(
-        ", then `mr export MR1_CARD --network {net} --seeds - --keys THEIR_KIT_MK1_PLATES THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED) to find this set's funds, HEIGHT and TIME the chain tip's height and time when you run it, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments on the sheet in this bag, each with its flag, as the sheet prints it (a seed with a passphrase cannot fill its seats in `export` yet, as `mr` takes no passphrase: leave it out of `--seeds`, and drop `--seeds` when every seed you hold has one"
+        ", then `mr export MR1_CARD --network {net} --seeds - --keys THEIR_KIT_MK1_PLATES THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED) to find this set's funds, HEIGHT and TIME the chain tip's height and time when you run it, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments on the sheet in this bag, each with its flag, as the sheet prints it (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)"
     )
 }
 
 /// Spec §5c L7801-7816 (reviews r164 I-1, M-4, r165 M-1, N-3, r166 M-1,
 /// M-2, r167 M-1, N-1): the bag label names `mr export` after `verify
 /// --digest`, with the tip gloss and the passphrase clause; its bracketed
-/// tail names the own seats the card does not key.
+/// tail is gone (item 10 (e)).
 #[test]
 fn pr43_bag_label_export_step() {
     let o = multi().roles(&ROLES).run();
@@ -583,20 +583,17 @@ fn pr43_bag_label_export_step() {
     assert_eq!(
         b[4],
         format!(
-            "  bag label: \"sealed: the mr1 card of set {id} (digest {digest}) and 2 mk1 plates, for heir bob: open it only to recover this set's funds; first check that the seal is unbroken, and if it is broken tell the creator; once open, run `mr verify MR1_CARD --network testnet --digest {digest}` first{}; this bag holds no mk1 plate of seat @2: for each such seat a seed with a passphrase fills, give that seat's mk1 plate in `--keys`, the creator's extra plate of it if the creator kept one, with the value on its label, or the mk1 plate of it in a helper's, a co-signer's or another kit that holds one, with that kit's `--seat-check` value for the seat, returned to where you took it afterwards; without it `export` cannot find that seat's funds until `mr` takes passphrases)\"",
+            "  bag label: \"sealed: the mr1 card of set {id} (digest {digest}) and 2 mk1 plates, for heir bob: open it only to recover this set's funds; first check that the seal is unbroken, and if it is broken tell the creator; once open, run `mr verify MR1_CARD --network testnet --digest {digest}` first{}\"",
             label_export("testnet")
         )
     );
-    // Two own seats: both named.
+    // Two own seats: no tail now (item 10 (e): a seed given with its passphrase fills its seats).
     let o = c13::Cr::new("wsh(multi(3,@0,@1,@2,@3))")
         .roles(&["alice=creator:A,B", "bob=heir:C,D"])
         .run();
     c13::ok(&o);
     let b = kit_block(&o, "bob");
-    assert!(
-        b[4].contains("; this bag holds no mk1 plate of seats @2, @3: for each such seat"),
-        "{b:#?}"
-    );
+    assert!(b[4].contains(&label_export("testnet")), "{b:#?}");
     // A card that keys the heir's seat: no tail.
     let o = c13b::Up::new(c13b::OH)
         .fully_keyed()
@@ -606,7 +603,7 @@ fn pr43_bag_label_export_step() {
     let b = kit_block(&o, "bob");
     assert!(b[4].contains(&label_export("testnet")), "{b:#?}");
     assert!(
-        b[4].ends_with("drop `--seeds` when every seed you hold has one)\""),
+        b[4].ends_with("on the line after the empty line that ends the seeds)\""),
         "{b:#?}"
     );
     assert!(!b[4].contains("this bag holds no mk1 plate"), "{b:#?}");
@@ -625,7 +622,7 @@ fn pr43_executor_heir_note_export() {
     c13::ok(&o);
     let (id, digest) = id_digest(&o);
     let want = format!(
-        "the card and the plates that find this set's funds are with executor carol: your seeds find and spend this set's funds only with that kit, or with the card of another kit and, unless the card carries every seat's xpub, its plates; with that kit, recovery is `mr verify MR1_CARD --network testnet --digest {digest}`, then `mr export MR1_CARD --network testnet --seeds - --keys EXECUTOR_KIT_PLATES EXECUTOR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED), MR1_CARD and EXECUTOR_KIT_PLATES the card and mk1 plates executor carol's kit holds for you, EXECUTOR_KIT_SEAT_CHECKS the `--seat-check` arguments executor carol's kit notes give for set {id}, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it (a seed with a passphrase cannot fill its seats in `export` yet, as `mr` takes no passphrase: leave it out of `--seeds`, since that kit's plates fill its seats; when every seed you hold has one, give no `--seeds`: the plates still find this set's funds, and you spend them with your signer)"
+        "the card and the plates that find this set's funds are with executor carol: your seeds find and spend this set's funds only with that kit, or with the card of another kit and, unless the card carries every seat's xpub, its plates; with that kit, recovery is `mr verify MR1_CARD --network testnet --digest {digest}`, then `mr export MR1_CARD --network testnet --seeds - --keys EXECUTOR_KIT_PLATES EXECUTOR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED), MR1_CARD and EXECUTOR_KIT_PLATES the card and mk1 plates executor carol's kit holds for you, EXECUTOR_KIT_SEAT_CHECKS the `--seat-check` arguments executor carol's kit notes give for set {id}, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)"
     );
     let notes = kit_notes(&o, "bob");
     assert!(notes.contains(&want), "{notes:#?}");
@@ -918,6 +915,66 @@ fn pr43_compromised_scan_runs_with_child_words() {
     has(&r, "entry A/24/0:86:0");
 }
 
+/// Spec §18 item 6: the cheap hot wallet's scan command carries
+/// `--accept-unconfirmed-seeds` after its `--next 0:<entry>` when the card
+/// neither keys nor declares a fingerprint for the seat the entry's child fills
+/// (here a card with no fingerprints and nothing keyed), and runs as printed
+/// with the child's words; the same card with fingerprints prints no flag.
+#[test]
+fn pp_rv_scan_line_carries_flag_nofp() {
+    let mut fx = hot_fx();
+    fx.fingerprints = false;
+    let id = fx.card().set_id().to_hex();
+    let s = seeds(&fx, &[0, 1, 2]);
+    let o = for_spend(
+        &fx,
+        &["--seeds", &s, "--compromised", "--accept-unconfirmed-seeds"],
+    );
+    code(&o, 0);
+    let l = all(&o)
+        .lines()
+        .find(|l| l.contains("the cheap hot wallet A/24/0:86:0: the thief"))
+        .unwrap()
+        .to_owned();
+    let cmd = l
+        .split("see what it holds with `")
+        .nth(1)
+        .unwrap()
+        .split('`')
+        .next()
+        .unwrap()
+        .to_owned();
+    assert!(
+        cmd.ends_with("--next 0:A/24/0:86:0 --accept-unconfirmed-seeds"),
+        "{cmd}"
+    );
+    let child = SeedSpec::child(0, "A13", 24, 0);
+    let words = child.words().unwrap().to_string();
+    let mut a: Vec<String> = Vec::new();
+    for w in cmd.split(' ').skip(1) {
+        match w {
+            "MR1_CARD" => a.extend(fx.strings()),
+            "HOT_CHILD_WORDS" => a.push(words.clone()),
+            "-" if a.last().map(String::as_str) == Some("--seeds") => a.push(words.clone()),
+            _ => a.push(w.to_owned()),
+        }
+    }
+    let r = mr(&a);
+    code(&r, 0);
+    has(&r, "seat @3: unconfirmed");
+    // The same card with its fingerprints: nothing to accept, no flag.
+    let fp = hot_fx();
+    let sp = seeds(&fp, &[0, 1, 2]);
+    let o = for_spend(&fp, &["--seeds", &sp, "--compromised"]);
+    code(&o, 0);
+    assert!(
+        !all(&o).contains("--next 0:A/24/0:86:0 --accept-unconfirmed-seeds"),
+        "{}",
+        all(&o)
+    );
+    assert!(!id.is_empty());
+}
+
 // ---- Journeys r5 R5-1: `export` keeps a seed beside a plate ----------------
 
 /// The spend lines of `text`: (header, command).
@@ -1002,7 +1059,7 @@ fn r5_1_export_spend_line_no_seed_says_add_seeds() {
     let (h, cmd) = &s[0];
     assert!(!cmd.contains("--seeds"), "{cmd}");
     assert!(
-        h.contains("this line gives no seed: an heir who spends adds their own with `--seeds -` (at its seeds prompt, THEIR_OWN_SEED; `member` and `export` take no passphrase: leave such a seed out: its seat's mk1 plate, on this line or given with `--keys`, stands for it), or the recipe counts every plate as a signer; "),
+        h.contains("this line gives no seed: an heir who spends adds their own with `--seeds -` (at its seeds prompt, THEIR_OWN_SEED; a seed with a passphrase adds `--passphrase-stdin N`, N its position, and its passphrase on the line after the empty line that ends the seeds), or the recipe counts every plate as a signer; "),
         "{h}"
     );
 }
@@ -1083,7 +1140,7 @@ fn r5_1_export_no_seed_header_without_plates() {
     let (h, cmd) = &s[0];
     assert!(!cmd.contains("--seeds") && !cmd.contains("--keys"), "{cmd}");
     assert!(
-        h.contains("this line gives no seed: an heir who spends adds their own with `--seeds -` (at its seeds prompt, THEIR_OWN_SEED; `member` and `export` take no passphrase: leave such a seed out and give its seat's mk1 plate with `--keys`), or the recipe says of every path that nothing you gave signs it; "),
+        h.contains("this line gives no seed: an heir who spends adds their own with `--seeds -` (at its seeds prompt, THEIR_OWN_SEED; a seed with a passphrase adds `--passphrase-stdin N`, N its position, and its passphrase on the line after the empty line that ends the seeds), or the recipe says of every path that nothing you gave signs it; "),
         "{h}"
     );
     // The passphrase clause names "mk1 plate"; no other clause may.

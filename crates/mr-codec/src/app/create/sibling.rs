@@ -1364,6 +1364,7 @@ pub fn history_print(
         // Named once per entry: sets that share a device share the wallet
         // (errata E55 R5-6 (c)); a later card's line drops the scan clause.
         let mut scan = |hot: &mr_codec::seating::HotEntry| {
+            let card = g.card.as_ref()?;
             let w = mr_codec::handout::cheap_hot_wallet_entry(hot);
             if cheap.named.contains(&w) {
                 return None;
@@ -1371,7 +1372,7 @@ pub fn history_print(
             cheap.named.push(w.clone());
             Some(format!(
                 "; the thief can drain the cheap hot wallet {w} at once: see what it holds with `{}` (at its seeds prompt, HOT_CHILD_WORDS), {}",
-                mr_codec::handout::cheap_hot_wallet_scan_command(hot, cx.network, cx.tip),
+                mr_codec::handout::cheap_hot_wallet_scan_command(hot, cx.network, cx.tip, card),
                 mr_codec::handout::cheap_hot_wallet_glosses(&id, hot)
             ))
         };

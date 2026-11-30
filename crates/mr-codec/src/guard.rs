@@ -3095,8 +3095,7 @@ pub struct Unengraved {
     pub network: crate::Network,
     /// The given seeds with a passphrase: each one's records-only step
     /// ([`passphrase_seed_lines`]) follows every `mr verify --seeds` line it
-    /// covers, the extra plates' included (errata E52 R2-7, "Minors M1:
-    /// review r1 fold" N-4).
+    /// covers, the extra plates' included.
     pub passphrase_seeds: Vec<PassphraseSeed>,
     /// Whether the run has an heir whose card is sealed or with an
     /// executor (spec §5c *Heir card modes*): their seat-line check.
@@ -3254,9 +3253,10 @@ pub fn unengraved_lines_chain(chain: &[Vec<String>], u: &Unengraved) -> Vec<Stri
             if u.seedless_creator {
                 " and"
             } else {
-                ", SEEDS_YOU_HOLD every seed your role lists that has no passphrase of its \
-                 own, one seed per line (a seed with its own passphrase is given by its \
-                 seat's record or plate in `--keys`), and"
+                ", SEEDS_YOU_HOLD every seed your role lists, one seed per line (a seed with a \
+                 passphrase adds `--passphrase-stdin N`, N its position among the seeds \
+                 typed, and its passphrase on the line after the empty line that ends the \
+                 seeds), and"
             }
         ));
     }
@@ -3375,7 +3375,8 @@ pub fn unengraved_lines_chain(chain: &[Vec<String>], u: &Unengraved) -> Vec<Stri
 }
 
 /// A given seed with a BIP-39 passphrase, for the closing checklist's
-/// records-only step (errata E52 R2-7).
+/// step that names `--passphrase-stdin` (spec section 18 item 10 (c)); only
+/// `seed` and `letter` are printed now.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PassphraseSeed {
     /// The seed's input position.
@@ -3401,69 +3402,21 @@ pub struct PassphraseSeed {
     pub zero_seats: Vec<(u8, String)>,
 }
 
-/// The closing checklist's step for each seed with a passphrase (errata
-/// E52 R2-7, journeys J4 N7, J6 N1): `mr verify`'s card form takes no
-/// passphrase yet (FOLLOWUP `mr-m11-passphrase-prompt`; only the
-/// parentage form takes seed L's, spec PR 51), so spec §6's `--seeds` runs
-/// (L8226-8236) cannot pass with that seed. Its seats are confirmed by
-/// their device records instead (records only), and a hot child's parent
-/// is replaced by the hot child's own words, also when it fills a cold
-/// seat too ("Minors M1: review r1 fold" N-3). Printed after §6's
-/// `--seeds` lines ([`unengraved_lines`]), which stand.
-pub fn passphrase_seed_lines(network: crate::Network, seeds: &[PassphraseSeed]) -> Vec<String> {
-    let v = format!("`mr verify {CARD_PLACEHOLDER} --network {network}");
+/// The closing checklist's step for each seed with a passphrase (spec
+/// section 18 item 10 (c); errata E52 R2-7, journeys J4 N7, J6 N1 before
+/// it): `mr verify` takes the passphrase with `--passphrase-stdin N`, so
+/// the step says so and no other clause is printed (a `00000000` seat keeps
+/// section 6's own line for every seed; a hot child derives from its parent
+/// given with the passphrase). Printed after section 6's `--seeds` lines
+/// ([`unengraved_lines`]), which stand.
+pub fn passphrase_seed_lines(_network: crate::Network, seeds: &[PassphraseSeed]) -> Vec<String> {
     seeds
         .iter()
         .map(|p| {
-            let head = format!(
-                "seed {} (letter {}) has a passphrase, which `mr verify`'s card form cannot take yet",
-                p.seed, p.letter
-            );
-            match p.hot_seat {
-                Some(h) if p.seats.is_empty() => format!(
-                    "{head}: in every `mr verify` run above give the hot child's own words in place of seed {} (they fill hot seat @{h})",
-                    p.seed
-                ),
-                hot => {
-                    let hot = hot.map_or(String::new(), |h| {
-                        format!(
-                            ", and give the hot child's own words in place of seed {} (they fill hot seat @{h})",
-                            p.seed
-                        )
-                    });
-                    let list: Vec<String> = p.seats.iter().map(|s| format!("@{s}")).collect();
-                    let (seats, by) = if p.seats.len() == 1 {
-                        (format!("seat {}", list.join(", ")), "its device record")
-                    } else {
-                        (format!("seats {}", list.join(", ")), "their device records")
-                    };
-                    let closed = "its holder compares the xpub their signer shows at each seat-key line's origin path with that line";
-                    let card = format!(
-                        "its holder runs {v} --keys THEIR_KIT_MK1_PLATES \"THEIR_DEVICE_RECORD\" THEIR_KIT_SEAT_CHECKS` at their kit"
-                    );
-                    let holder = match (p.closed_holder, p.loose_holder) {
-                        (true, false) => closed.to_owned(),
-                        // Mixed holders: each gets its own instruction.
-                        (true, true) => format!(
-                            "{card}; for a holder whose card is sealed or with an executor, {}",
-                            closed.replacen("its holder", "the holder", 1)
-                        ),
-                        (false, _) => card,
-                    };
-                    // A seat the card declares `00000000` for: its record in
-                    // the form the card declares (spec §6, spec PR 69 (2)).
-                    let mut zero = String::new();
-                    for (i, path) in &p.zero_seats {
-                        zero.push_str(&format!(
-                            "; for seat @{i} the record is `\"[00000000/{path}]XPUB\"`, XPUB the xpub their signer exports at {path}, the record written with 00000000 in place of its fingerprint, as the card declares"
-                        ));
-                    }
-                    format!(
-                        "{head}: leave seed {} out of `--seeds` in every `mr verify` run above and confirm {seats} by {by} in `--keys`{hot}; {holder}{zero}",
-                        p.seed
-                    )
-                }
-            }
+            format!(
+                "seed {} (letter {}) has a passphrase: each `mr verify` run above that types seed {}, and each run of its holder's at their kit, adds `--passphrase-stdin N`, N its position among the seeds that run types, and takes its passphrase on the line after the empty line that ends the seeds",
+                p.seed, p.letter, p.seed
+            )
         })
         .collect()
 }

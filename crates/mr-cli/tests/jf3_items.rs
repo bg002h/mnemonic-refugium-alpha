@@ -550,8 +550,17 @@ fn jf3_6_export_restore_names_child() {
     // four purposes, gets one line per purpose, its written purpose first.
     let fx = r21_fx(false);
     let s = seeds_of(&[&fx.owners[0], &fx.owners[2]]);
-    let o = export_tip(&fx, &["--seeds", &s, "--no-child-discovery"]);
+    let o = export_tip(
+        &fx,
+        &[
+            "--seeds",
+            &s,
+            "--no-child-discovery",
+            "--accept-unconfirmed-seeds",
+        ],
+    );
     code(&o, 0);
+    has(&o, W6);
     let t = out(&o).replace("\r\n", "\n");
     let lines: Vec<&str> = t
         .lines()
@@ -2948,9 +2957,11 @@ fn jf3_nit_zero_fingerprint_candidate_is_not_a_wrong_seed() {
             "--seeds",
             &s,
             "--no-child-discovery",
+            "--accept-unconfirmed-seeds",
         ],
     ));
     let t = all(&o).replace("\r\n", "\n");
+    assert!(t.contains(W6), "{t}");
     // The branch was reached: the candidate line and the warning's tail.
     assert!(
         t.contains("candidate: seat @0, letter A: the card's fingerprint for this seat is 00000000 (none is known), so no given seed is disproved by it"),
@@ -3096,7 +3107,7 @@ fn jf3_nit_passphrase_flag_in_read_verbs_is_explained() {
         "{e}"
     );
     assert!(
-        e.contains("`member`, `address`, `export` and `verify`'s card form take no passphrase; `create` and `upgrade` do (`--passphrase N=-`, the passphrase then typed at its prompt), and `verify`'s parentage form takes the hot child's parent's: leave a seed that has one out and give its seat's mk1 plate with `--keys` (in `verify`, also its device record)"),
+        e.contains("`member`, `address`, `export` and `verify` take a seed's passphrase with `--passphrase-stdin N` or `--passphrase-file N=PATH` (N the seed's position in `--seeds`, from 1, or its letter), never on the command line (`verify`'s parentage form takes seed L's only); `create` and `upgrade` take `--passphrase N=-`"),
         "{e}"
     );
     assert!(!e.contains("1=x"), "{e}");
@@ -3107,7 +3118,7 @@ fn jf3_nit_passphrase_flag_in_read_verbs_is_explained() {
     assert!(!e.contains("1=x"), "{e}");
     // `create` takes it: no such note elsewhere.
     let o = mr(&["verify", "mr1qq", "--bogus"]);
-    assert!(!err(&o).contains("take no passphrase"), "{}", err(&o));
+    assert!(!err(&o).contains("a seed's passphrase with"), "{}", err(&o));
 }
 
 #[test]
@@ -3219,7 +3230,7 @@ fn jf3_nit_next_entry_on_the_card_but_not_derived() {
     code(&o, 1);
     let e = err(&o);
     assert!(
-        e.contains("the bundle entry `A/24/0:86:0` is on the given card, but no given seed derives it: seed A is not among the given seeds (`export` takes no passphrase, so a seed that has one does not derive it)"),
+        e.contains("the bundle entry `A/24/0:86:0` is on the given card, but no given seed derives it: seed A is not among the given seeds (a seed with a passphrase derives it only with its passphrase: `--passphrase-stdin N`)"),
         "{e}"
     );
     assert!(!e.contains("no bundle entry of the given cards is"), "{e}");
@@ -3755,3 +3766,6 @@ fn jf3_r2_current_finds_an_open_row_by_is_open_row() {
         "the migration line is built from it"
     );
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

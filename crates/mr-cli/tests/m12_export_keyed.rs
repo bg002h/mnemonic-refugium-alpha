@@ -119,9 +119,17 @@ fn m12_export_vec_a0_keyed_card() {
     let s = seeds_of(&[&a2, &fx.owners[1], &fx.owners[2]]);
     let o = export(
         &fx,
-        &["--epochs", "0..0", "--seeds", &s, "--no-child-discovery"],
+        &[
+            "--epochs",
+            "0..0",
+            "--seeds",
+            &s,
+            "--no-child-discovery",
+            "--accept-unconfirmed-seeds",
+        ],
     );
     code(&o, 0);
+    has(&o, W6);
     has(
         &o,
         "seat 0: the card carries its xpub and seed 1 derives another: set aside, not seated",
@@ -250,3 +258,6 @@ fn m12_export_stub_keyed_template_id() {
         ),
     );
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

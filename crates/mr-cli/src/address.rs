@@ -39,6 +39,18 @@ pub struct AddressArgs {
     pub keys: KeyArgs,
     #[command(flatten)]
     pub seeds: SeedArgs,
+    /// A seed's BIP-39 passphrase, one line read from stdin after the seeds (echo off on a terminal): give `<n>` (its input position) or `<letter>` (a letter one given seed has), never the passphrase itself
+    #[arg(long, value_name = "n", allow_hyphen_values = true)]
+    pub passphrase_stdin: Vec<String>,
+    /// A seed's BIP-39 passphrase, read from a file: give `<n>=<path>` (`<n>` its input position) or `<letter>=<path>` (a letter one given seed has); one line end at the file's end is dropped
+    #[arg(long, value_name = "n>=<path", allow_hyphen_values = true)]
+    pub passphrase_file: Vec<String>,
+    /// The `<n>=<passphrase>` entries `mr` read from those flags (never a flag).
+    #[arg(skip)]
+    pub passphrase: Vec<zeroize::Zeroizing<String>>,
+    /// The flag that gave each `passphrase` entry (never a flag).
+    #[arg(skip)]
+    pub passphrase_flag: Vec<&'static str>,
     #[command(flatten)]
     pub tip: TipArgs,
     /// The change chain (/c+1/*) instead of the receive chain.
@@ -83,6 +95,10 @@ impl crate::address::AddressArgs {
             index,
             keys,
             seeds,
+            passphrase_stdin: _,
+            passphrase_file: _,
+            passphrase,
+            passphrase_flag,
             tip,
             change,
             guards,
@@ -102,6 +118,8 @@ impl crate::address::AddressArgs {
             index: take(index),
             keys: keys.take_request(),
             seeds: seeds.take_request(),
+            passphrase: take(passphrase),
+            passphrase_flag: take(passphrase_flag),
             tip: tip.take_request(),
             change: take(change),
             guards: guards.take_request(),

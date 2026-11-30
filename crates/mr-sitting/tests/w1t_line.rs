@@ -275,7 +275,7 @@ fn ms_w1t_glossary_unknown() {
 
 pub(crate) const ST_W_L1: &str = "wallet check, before any deposit: in mr-gui, look the keys over and press Mint; when mr-gui says the Refugium wallet file is written, press Enter here to verify it, or type skip to check later:";
 pub(crate) const ST_CL_02_PRE: &str = r#"wallet check skipped: make no deposit until it is done. With the wallet card (its mr1 strings), mr-gui lists the checks to run before any deposit: run them on an offline computer that has mr, typing each seed's words from its plate"#;
-const ST_CL_02_POST: &str = r#"; a seed with a passphrase is checked as that list says for it (mr verify's wallet card check takes no passphrase: its holder loads the seed with its passphrase on their Coldcard, checks the fingerprint on the Coldcard's main screen, then, from mr-gui, registers this Refugium wallet on the Coldcard with its Skip Checks setting off), never by typing the seed without its passphrase"#;
+const ST_CL_02_POST: &str = r#"; a seed with a passphrase is typed with it (mr verify takes it with `--passphrase-stdin N`, N the seed's position, on the line after the empty line that ends the seeds), never without it"#;
 
 /// ST-CL-02 with `<regrow>` = `regrow`.
 pub(crate) fn st_cl_02(regrow: &str) -> String {
@@ -932,7 +932,7 @@ fn ms_w1t_closing_hot_mismatch() {
 }
 
 /// §T15.1 ST-CL-02 (I-6, STOP-T7): plan-root-e (B `x`, E `y`), `skip`: the passphrased-seed
-/// clause names the Coldcard route, not a key record nor `--keys`.
+/// clause says the seed is typed with its passphrase (item 10 (k)), not a key record nor `--keys`.
 #[test]
 fn ms_w1t_skip_passphrased() {
     let v = crate::sit_roots::emergency_script();
@@ -944,10 +944,7 @@ fn ms_w1t_skip_passphrased() {
         .iter()
         .find(|x| x.starts_with(ST_CL_02_PRE))
         .unwrap_or_else(|| panic!("ST-CL-02: {:?}", s.run));
-    assert!(
-        cl02.contains("takes no passphrase: its holder loads the seed with its passphrase on their Coldcard, checks the fingerprint on the Coldcard's main screen, then, from mr-gui, registers this Refugium wallet on the Coldcard with its Skip Checks setting off)"),
-        "{cl02}"
-    );
+    assert!(cl02.contains(ST_CL_02_POST), "{cl02}");
     assert!(
         !cl02.contains("key record") && !cl02.contains("--keys"),
         "{cl02}"

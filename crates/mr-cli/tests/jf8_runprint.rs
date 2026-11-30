@@ -810,15 +810,14 @@ fn jf8_rp_c11_the_executor_checklist_line_run_as_printed_at_the_executors_kit_pa
 #[test]
 fn jf8_rp_c11_the_passphrase_holders_checklist_line_run_as_printed_reads_the_seat_check_of_its_record()
  {
-    // Spec §6 *Unengraved sets* (spec PR 64 (11)): "its holder runs `mr verify
-    // MR1_CARD --network testnet --keys THEIR_KIT_MK1_PLATES
-    // "THEIR_DEVICE_RECORD" THEIR_KIT_SEAT_CHECKS` at their kit", for a seed
-    // with a passphrase left out of every run. Run as printed at alice's kit
-    // (seed A has a passphrase; the kit holds the plates of seats @1 and @2
-    // and the values her notes give for them; the record is the one seed A's
-    // signer exports at seat @0's path): exit 0, seats @1 and @2 tied by the
-    // values, and seat @0's line prints the seat check `record 3 → seat @0`
-    // the holder compares.
+    // Spec section 18 item 10 (c) (pp-mr-read-verbs P7), replacing spec PR
+    // 64 (11)'s command: the passphrase step is one line with no command of
+    // its own; "each `mr verify` run above that types seed 1 ... adds
+    // `--passphrase-stdin N`". Run as printed at alice's kit, seed A typed
+    // with that flag and its passphrase: the closing checklist's first line
+    // (SEEDS_YOU_HOLD seed A; KEY_1, KEY_2 and so on the record of seat @0
+    // and her kit's plates of seats @1 and @2): exit 0, "verify: passed";
+    // the same run with a wrong passphrase: exit 1.
     let mut c =
         c13::Cr::new(c13::MULTI).roles(&["alice=creator:A", "bob=cosigner:B", "carol=heir:C"]);
     c.owners[0] = mr_codec::corpus_m10a::SeedSpec::with_passphrase(0, "m13a", "jf8-pass");
@@ -830,33 +829,45 @@ fn jf8_rp_c11_the_passphrase_holders_checklist_line_run_as_printed_reads_the_sea
         .run_in("jf8-pass\njf8-pass\n");
     code(&o, 0);
     let card = c13::card_strings(&o).join(" ");
-    let line = checklist(&o)
-        .into_iter()
+    let lines = checklist(&o);
+    let line = lines
+        .iter()
         .find(|l| l.starts_with("seed 1 (letter A) has a passphrase"))
         .expect("the passphrase line");
-    let cmd = spans(&line)
-        .into_iter()
-        .find(|s| s.contains("THEIR_DEVICE_RECORD"))
-        .expect("command");
-    let plates = kit_plates(&o, "alice");
-    let values = kit_values(&o, "alice");
-    assert_eq!((plates.len(), values.len()), (2, 2), "{}", text(&o));
-    let quoted: Vec<String> = plates.iter().map(|p| format!("\"{p}\"")).collect();
-    let flags: Vec<String> = values.iter().map(|v| format!("--seat-check {v}")).collect();
-    let v = run_printed(
-        &cmd,
-        &[
-            ("MR1_CARD", &card),
-            ("THEIR_KIT_MK1_PLATES", &quoted.join(" ")),
-            ("THEIR_DEVICE_RECORD", &c.record(0)),
-            ("THEIR_KIT_SEAT_CHECKS", &flags.join(" ")),
-        ],
-        &scratch_dir("jf8_rp_c11"),
+    assert_eq!(
+        line,
+        "seed 1 (letter A) has a passphrase: each `mr verify` run above that types seed 1, and each run of its holder's at their kit, adds `--passphrase-stdin N`, N its position among the seeds that run types, and takes its passphrase on the line after the empty line that ends the seeds"
     );
+    assert!(
+        spans(line).iter().all(|s| !s.contains("--network")),
+        "{line}"
+    );
+    let first = lines
+        .iter()
+        .find(|l| l.starts_with("this set is unrecoverable until"))
+        .expect("the first line");
+    let cmd = spans(first)
+        .into_iter()
+        .find(|s| s.starts_with("mr verify ") && s.contains("\"KEY_1\" \"KEY_2\""))
+        .expect("command");
+    let cmd = format!("{cmd} --passphrase-stdin 1");
+    let plates = kit_plates(&o, "alice");
+    assert_eq!(plates.len(), 2, "{}", text(&o));
+    let keys: Vec<String> = std::iter::once(c.record(0))
+        .chain(plates)
+        .map(|p| format!("\"{p}\""))
+        .collect();
+    let fills = [
+        ("MR1_CARD", card.as_str()),
+        ("\"KEY_1\" \"KEY_2\"", &keys.join(" ")),
+    ];
+    let seed = seeds_arg(&[&plain]);
+    let dir = scratch_dir("jf8_rp_c11");
+    let v = run_printed_stdin(&cmd, &fills, &dir, &format!("{seed}\n\njf8-pass\n"));
     code(&v, 0);
-    has(&v, "record 3 → seat @0, sc:");
-    has(&v, "seat @1: filled by plate 1, tied by `--seat-check`");
-    has(&v, "seat @2: filled by plate 2, tied by `--seat-check`");
+    has(&v, "verify: passed");
+    let v = run_printed_stdin(&cmd, &fills, &dir, &format!("{seed}\n\njf8-pasz\n"));
+    code(&v, 1);
 }
 
 #[test]
@@ -1086,7 +1097,16 @@ fn jf8_rp_d8_the_record_offers_mk_encode_run_under_mk_gives_a_plate_the_verb_tak
         let export = |key: &str| -> Output {
             let mut a = args("export", &fx.strings(), &["--network", "testnet"]);
             a.extend(tip_args());
-            a.extend(["--seeds", &seeds, "--keys", key].map(str::to_owned));
+            a.extend(
+                [
+                    "--seeds",
+                    &seeds,
+                    "--keys",
+                    key,
+                    "--accept-unconfirmed-seeds",
+                ]
+                .map(str::to_owned),
+            );
             mr(&a)
         };
         let o = export(&fx.record(1));
@@ -1100,6 +1120,8 @@ fn jf8_rp_d8_the_record_offers_mk_encode_run_under_mk_gives_a_plate_the_verb_tak
         let o = export(&plate);
         code(&o, 0);
         has(&o, "plate 1");
+        // Without fingerprints seed 1 at seat @0 is checked by nothing.
+        assert_eq!(text(&o).contains(W6), nofp, "{}", text(&o));
     }
 }
 
@@ -1652,3 +1674,6 @@ fn jf8_rp_d19_the_length_the_refusal_says_every_string_but_the_last_has_is_the_p
         assert!(!text(&o).contains("cannot be corrected"), "{}", text(&o));
     }
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

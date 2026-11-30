@@ -2216,11 +2216,6 @@ pub fn build_kits(card: &KitCard, roles: &[RoleDecl]) -> Result<Kits, Error> {
         )?;
         let bag = match mode {
             Some(CardMode::Sealed) => {
-                let unkeyed: Vec<u8> = held
-                    .iter()
-                    .copied()
-                    .filter(|&i| !card.seats[usize::from(i)].keyed)
-                    .collect();
                 // Spec §7 kit notes (journeys r6 R6-6): the sheet names the
                 // seat-key lines when the kit's seeds fill a cold seat.
                 let records = sheet_records(card, r)?;
@@ -2237,7 +2232,7 @@ pub fn build_kits(card: &KitCard, roles: &[RoleDecl]) -> Result<Kits, Error> {
                         card,
                         &format!("{} {}", r.role.holder_word(), r.label(roles)),
                         mk1.len(),
-                        &unkeyed,
+                        &export_unconfirmed(card, r, r),
                     ),
                     sheet,
                 })
@@ -3108,7 +3103,7 @@ fn closed_own_seat_note(network: Network, executor: Option<&str>) -> String {
         None => "without opening the bag".to_owned(),
     };
     format!(
-        "your own seat is checked {without}, by this kit's seat-key lines below: `mr verify --network {network} --seeds - --seat-lines \"THEIR_KIT_SEAT_LINES\"` (at its seeds prompt, THEIR_OWN_SEED), THEIR_OWN_SEED your seed's words or its ms1 plate and THEIR_KIT_SEAT_LINES a file holding this kit's \"seat key:\" lines; for a seed with a passphrase, leave it out and compare the xpub your signer shows at each line's origin path with that line"
+        "your own seat is checked {without}, by this kit's seat-key lines below: `mr verify --network {network} --seeds - --seat-lines \"THEIR_KIT_SEAT_LINES\"` (at its seeds prompt, THEIR_OWN_SEED), THEIR_OWN_SEED your seed's words or its ms1 plate and THEIR_KIT_SEAT_LINES a file holding this kit's \"seat key:\" lines; a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds"
     )
 }
 
@@ -3335,13 +3330,18 @@ fn kit_notes(
         crate::guard::CARD_PLACEHOLDER,
         card.digest
     );
-    let export = format!(
-        "`mr export {} --network {net} --seeds - --keys {EXECUTOR_KIT_PLATES} {EXECUTOR_KIT_SEAT_CHECKS} --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED)",
-        crate::guard::CARD_PLACEHOLDER
-    );
+    let export_for = |seeds_of: &RoleDecl, values_of: &RoleDecl| {
+        let (flag, gloss) = export_flag_gloss(&export_unconfirmed(card, seeds_of, values_of));
+        format!(
+            "`mr export {} --network {net} --seeds - --keys {EXECUTOR_KIT_PLATES} {EXECUTOR_KIT_SEAT_CHECKS}{flag} --height HEIGHT --time TIME` ({gloss})",
+            crate::guard::CARD_PLACEHOLDER
+        )
+    };
     if let Some(h) = mode.as_ref().and_then(CardMode::executor) {
+        // The values are the executor's kit's (EXECUTOR_KIT_SEAT_CHECKS).
+        let export = export_for(r, roles.iter().find(|x| x.name == h).unwrap_or(r));
         notes.push(format!(
-            "the card and the plates that find this set's funds are with executor {h}: your seeds find and spend this set's funds only with that kit, or with the card of another kit and, unless the card carries every seat's xpub, its plates; with that kit, recovery is {verify}, then {export}, {card_ph} and {EXECUTOR_KIT_PLATES} the card and mk1 plates executor {h}'s kit holds for you, {EXECUTOR_KIT_SEAT_CHECKS} the `--seat-check` arguments executor {h}'s kit notes give for set {id}, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it (a seed with a passphrase cannot fill its seats in `export` yet, as `mr` takes no passphrase: leave it out of `--seeds`, since that kit's plates fill its seats; when every seed you hold has one, give no `--seeds`: the plates still find this set's funds, and you spend them with your signer)",
+            "the card and the plates that find this set's funds are with executor {h}: your seeds find and spend this set's funds only with that kit, or with the card of another kit and, unless the card carries every seat's xpub, its plates; with that kit, recovery is {verify}, then {export}, {card_ph} and {EXECUTOR_KIT_PLATES} the card and mk1 plates executor {h}'s kit holds for you, {EXECUTOR_KIT_SEAT_CHECKS} the `--seat-check` arguments executor {h}'s kit notes give for set {id}, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds)",
             card_ph = crate::guard::CARD_PLACEHOLDER,
             id = card.set_id
         ));
@@ -3349,17 +3349,13 @@ fn kit_notes(
     // An open heir's kit names its recovery too (spec §5c *Heir card
     // modes*, journeys r6 R6-15).
     if r.role.is_heir_kind() && mode == Some(CardMode::Open) {
-        let unkeyed: Vec<u8> = card
-            .covered(r)
-            .into_iter()
-            .filter(|&i| !card.seats[usize::from(i)].keyed)
-            .collect();
         let card_ph = crate::guard::CARD_PLACEHOLDER;
         let keys = " --keys THEIR_KIT_MK1_PLATES";
         let glossed = format!("{card_ph} and THEIR_KIT_MK1_PLATES this kit's card and mk1 plates");
+        let (flag, gloss) = export_flag_gloss(&export_unconfirmed(card, r, r));
         notes.push(format!(
-            "to find this set's funds, run {verify} first, then `mr export {card_ph} --network {net} --seeds -{keys} THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED), {glossed}, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it {}",
-            passphrase_clause(&unkeyed, "kit")
+            "to find this set's funds, run {verify} first, then `mr export {card_ph} --network {net} --seeds -{keys} THEIR_KIT_SEAT_CHECKS{flag} --height HEIGHT --time TIME` ({gloss}), {glossed}, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments this kit's notes give, each with its flag, and HEIGHT and TIME the chain tip's height and time when you run it {}",
+            passphrase_clause()
         ));
     }
     if r.kind() == Role::Helper {
@@ -3368,6 +3364,7 @@ fn kit_notes(
                 .card_mode(heir)
                 .is_some_and(|m| m.executor() == Some(r.name.as_str()))
             {
+                let export = export_for(heir, r);
                 notes.push(format!(
                     "executor for {} {}, whose kit holds seeds and no card: their recovery starts with this kit: {verify}, then {export}, {card_ph} and {EXECUTOR_KIT_PLATES} this kit's card and mk1 plates, {EXECUTOR_KIT_SEAT_CHECKS} the `--seat-check` arguments this kit's notes give for set {id}, each with its flag, THEIR_OWN_SEED the heir's seeds (one with a passphrase left out: these plates fill its seats; no `--seeds` when every seed has one, the plates still finding the funds) and HEIGHT and TIME the chain tip's height and time when it is run",
                     heir.role.holder_word(),
@@ -4019,6 +4016,42 @@ fn executor_only_plates(
     (lines, seats)
 }
 
+/// The seats a kit's `mr export` line needs `--accept-unconfirmed-seeds` for
+/// (spec §18 item 6): the seats the seeds of `seeds_of` fill that the card
+/// neither keys nor declares a fingerprint other than `00000000` for, and
+/// only when the notes of `values_of` give no `--seat-check` value. Empty:
+/// the line has no flag.
+fn export_unconfirmed(card: &KitCard, seeds_of: &RoleDecl, values_of: &RoleDecl) -> Vec<u8> {
+    if !seat_check_values(card, values_of).is_empty() {
+        return Vec::new();
+    }
+    card.covered(seeds_of)
+        .into_iter()
+        .filter(|&i| !card.seats[usize::from(i)].keyed && !card.declares_fingerprint(i))
+        .collect()
+}
+
+/// The `mr export` line's "(at its seeds prompt, THEIR_OWN_SEED...)" and the
+/// flag before it, for the seats [`export_unconfirmed`] found (spec §18
+/// item 6): ("", the plain gloss) when there are none.
+fn export_flag_gloss(unconfirmed: &[u8]) -> (&'static str, String) {
+    if unconfirmed.is_empty() {
+        return ("", "at its seeds prompt, THEIR_OWN_SEED".to_owned());
+    }
+    (
+        " --accept-unconfirmed-seeds",
+        format!(
+            "at its seeds prompt, THEIR_OWN_SEED; `--accept-unconfirmed-seeds` because nothing on this card checks your seed at {} {}: check it first, with its passphrase, by the `mr verify` line your kit notes give for it",
+            if unconfirmed.len() == 1 {
+                "seat"
+            } else {
+                "seats"
+            },
+            seats_text(unconfirmed)
+        ),
+    )
+}
+
 /// The `--seat-check` values a kit's notes give (spec §5c, journeys r6
 /// R6-1, r7 R7-1, R7-2, review r198 I-3, r199 N-4, r200 I-1): one line per
 /// untied-possible seat ([`KitCard::untied_possible`]) the role holds no
@@ -4337,12 +4370,10 @@ pub const EXECUTOR_KIT_SEAT_CHECKS: &str = "EXECUTOR_KIT_SEAT_CHECKS";
 /// placeholder DIGEST of the quoted `mr verify` is filled in with the
 /// card digest, as the closing checklist's is; then `mr export`, the
 /// heir's next step, with the tip gloss and the passphrase clause
-/// (journeys r5 R5-12(b), reviews r163 M-5, N-5, r164 I-1, M-4), whose
-/// bracketed tail names the own seats `unkeyed` (the seats the heir's seeds
-/// fill that the card's Pubkeys TLV does not key; reviews r165 M-1, N-3,
-/// r166 M-1, M-2, r167 M-1, N-1); on an `upgrade` run the bag holds the
+/// (journeys r5 R5-12(b), reviews r163 M-5, N-5, r164 I-1, M-4); on an `upgrade` run the bag holds the
 /// (0, 0) md1 card too (R5-8(c)).
-fn bag_label(card: &KitCard, who: &str, plates: usize, unkeyed: &[u8]) -> String {
+fn bag_label(card: &KitCard, who: &str, plates: usize, unconfirmed: &[u8]) -> String {
+    let (flag, gloss) = export_flag_gloss(unconfirmed);
     let net = card.network;
     let ph = crate::guard::CARD_PLACEHOLDER;
     let md1 = if card.ctx.verb == Verb::Upgrade {
@@ -4353,31 +4384,23 @@ fn bag_label(card: &KitCard, who: &str, plates: usize, unkeyed: &[u8]) -> String
     let held = format!(" and {}{md1}", n_of(plates, "mk1 plate"));
     let keys = " --keys THEIR_KIT_MK1_PLATES";
     format!(
-        "sealed: the mr1 card of set {} (digest {}){held}, for {who}: open it only to recover this set's funds; first check that the seal is unbroken, and if it is broken tell the creator; once open, run `mr verify {ph} --network {net} --digest {}` first, then `mr export {ph} --network {net} --seeds -{keys} THEIR_KIT_SEAT_CHECKS --height HEIGHT --time TIME` (at its seeds prompt, THEIR_OWN_SEED) to find this set's funds, HEIGHT and TIME the chain tip's height and time when you run it, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments on the sheet in this bag, each with its flag, as the sheet prints it {}",
+        "sealed: the mr1 card of set {} (digest {}){held}, for {who}: open it only to recover this set's funds; first check that the seal is unbroken, and if it is broken tell the creator; once open, run `mr verify {ph} --network {net} --digest {}` first, then `mr export {ph} --network {net} --seeds -{keys} THEIR_KIT_SEAT_CHECKS{flag} --height HEIGHT --time TIME` ({gloss}) to find this set's funds, HEIGHT and TIME the chain tip's height and time when you run it, THEIR_KIT_SEAT_CHECKS the `--seat-check` arguments on the sheet in this bag, each with its flag, as the sheet prints it {}",
         card.set_id,
         card.digest,
         card.digest,
-        passphrase_clause(unkeyed, "bag")
+        passphrase_clause()
     )
 }
 
-/// A bag label's passphrase clause, its tail naming the seats the holder
-/// has no mk1 plate of (spec §5c *Heir card modes*); `holder` "bag", or
-/// "kit" in an open heir's kit notes (journeys r6 R6-15).
-fn passphrase_clause(unkeyed: &[u8], holder: &str) -> String {
-    let tail = if unkeyed.is_empty() {
-        String::new()
-    } else {
-        format!(
-            "; this {holder} holds no mk1 plate of {} {}: for each such seat a seed with a passphrase fills, give that seat's mk1 plate in `--keys`, the creator's extra plate of it if the creator kept one, with the value on its label, or the mk1 plate of it in a helper's, a co-signer's or another kit that holds one, with that kit's `--seat-check` value for the seat, returned to where you took it afterwards; without it `export` cannot find that seat's funds until `mr` takes passphrases",
-            if unkeyed.len() == 1 { "seat" } else { "seats" },
-            seats_text(unkeyed)
-        )
-    };
-    format!(
-        "(a seed with a passphrase cannot fill its seats in `export` yet, as `mr` takes no passphrase: leave it out of `--seeds`, and drop `--seeds` when every seed you hold has one{tail})"
-    )
+/// A bag label's and an open heir's kit notes' passphrase clause (spec
+/// section 18 item 10 (e)); the bracketed tail naming the seats the holder
+/// has no mk1 plate of is no longer printed.
+fn passphrase_clause() -> String {
+    format!("({PASSPHRASE_CLAUSE})")
 }
+
+/// Spec section 18 item 10's "the clause", as the kit notes and labels print it.
+const PASSPHRASE_CLAUSE: &str = "a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds";
 
 /// A sealed or executor-mode heir's seat-key lines (spec §5c *Heir card
 /// modes*): one per seat the kit's seeds fill, counted as in the one rule

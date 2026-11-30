@@ -703,7 +703,7 @@ fn pr51_per_seed_checklist_line_card_form() {
     ok(&o);
     has(
         &o,
-        "seed 1 (letter A) has a passphrase, which `mr verify`'s card form cannot take yet: leave seed 1 out of `--seeds` in every `mr verify` run above and confirm seat @0 by its device record in `--keys`",
+        "seed 1 (letter A) has a passphrase: each `mr verify` run above that types seed 1, and each run of its holder's at their kit, adds `--passphrase-stdin N`, N its position among the seeds that run types, and takes its passphrase on the line after the empty line that ends the seeds",
     );
     lacks(&o, "which `mr verify` cannot take yet");
 }
@@ -883,7 +883,7 @@ fn m11_verify_flag_passphrase() {
     pp_refused(&v, PW);
 }
 
-const PP_V1: &str = "`verify` takes no `--passphrase`: it asks for the hot child's parent's passphrase on stdin, twice, when `--hot-parent-passphrase yes` is given; a passphrase is never typed on the command line";
+const PP_V1: &str = "`verify` takes no `--passphrase`: give seed A's passphrase with `--passphrase-stdin A` or `--passphrase-file A=PATH`, or type it at the prompt `--hot-parent-passphrase yes` asks with when neither is given; a passphrase is never typed on the command line";
 
 /// `verify` given a `--passphrase` value: the usage refusal (exit 2), no
 /// question asked, the value never printed.
@@ -910,4 +910,194 @@ fn fix_pp_verify_passphrase_refused() {
         assert_eq!(asked(&o, Q1), 0);
         assert!(!all(&o).contains(PW));
     }
+}
+
+// ---------------------------------------------------------------------
+// P6 (spec section 18 item 11): the parentage form takes seed L's
+// passphrase by `--passphrase-stdin` and `--passphrase-file`.
+// ---------------------------------------------------------------------
+
+/// A file holding `value` and a LF, for `--passphrase-file`.
+fn pass_file(name: &str, value: &str) -> String {
+    scratch(name, &format!("{value}\n"))
+}
+
+/// Item 11's pass line.
+#[track_caller]
+fn passes_line(o: &Output, i: u32) {
+    ok(o);
+    has(
+        o,
+        &format!("verify: passed for hot child 24/{i}'s parentage"),
+    );
+}
+
+#[test]
+fn pp_rv_parentage_stdin_for_l() {
+    // A card whose seed L fills a seat; the parentage line plus
+    // `--passphrase-stdin A`, stdin the seeds, the empty line and the
+    // passphrase: no question is asked.
+    let (card, i) = seated_card();
+    let v = run_with_stdin(
+        &seated_sitting(&card, i, &["--passphrase-stdin", "A"]),
+        &format!("{PW}\n"),
+    );
+    passes_line(&v, i);
+    lacks(&v, "typed a second time");
+    lacks(&v, "the hot child's parent's:");
+}
+
+#[test]
+fn pp_rv_parentage_file_no_seat_parent_once() {
+    // A card whose seed L fills no seat; `--passphrase-file A=<file>`, stdin
+    // the seeds and the empty line only: the pass line, and no "type it
+    // again:".
+    let (card, i) = card();
+    let f = pass_file("pp_rv_parentage_file_no_seat_parent_once", PW);
+    let v = run_with_stdin(
+        &sitting(
+            &card,
+            i,
+            &seeds_of_letters(&[0, 1]),
+            &["--passphrase-file", &format!("A={f}")],
+        ),
+        "",
+    );
+    passes_line(&v, i);
+    lacks(&v, "type it again:");
+}
+
+#[test]
+fn pp_rv_parentage_other_seed_refused() {
+    // The flag names seed 2 (letter B), not seed A: item 11 (a)'s text
+    // names `--passphrase-stdin`.
+    let (card, i) = card();
+    let v = run_with_stdin(
+        &sitting(
+            &card,
+            i,
+            &seeds_of_letters(&[0, 1]),
+            &["--passphrase-stdin", "2"],
+        ),
+        &format!("{PW}\n"),
+    );
+    refused(
+        &v,
+        "`--passphrase-stdin` names seed 2, not seed A: the parentage form takes seed A's passphrase only; give a seed that has a passphrase by its seat's plate or record in `--keys`, not in `--seeds`",
+    );
+}
+
+#[test]
+fn pp_rv_parentage_no_with_flag_refused() {
+    // `no` in place of `yes` plus a flag for seed L: step (1)'s mismatch
+    // text.
+    let (card, i) = card();
+    let f = pass_file("pp_rv_parentage_no_with_flag_refused", PW);
+    let mut a = sitting(
+        &card,
+        i,
+        &seeds_of_letters(&[0, 1]),
+        &["--passphrase-file", &format!("A={f}")],
+    );
+    let at = a
+        .iter()
+        .position(|x| x == "--hot-parent-passphrase")
+        .expect("flag")
+        + 1;
+    a[at] = "no".to_owned();
+    let v = run_with_stdin(&a, "");
+    refused(
+        &v,
+        "`--hot-parent-passphrase no` does not match seed A as given here (with a passphrase): give seed A as the child was made from it",
+    );
+}
+
+#[test]
+fn pp_rv_parentage_warn_once() {
+    // On `seated_card` (seed L fills a seat) a 101-character value draws
+    // item 12's warning for seed L's position exactly once, then step (1)'s
+    // fingerprint refusal.
+    let (card, i) = seated_card();
+    let f = pass_file("pp_rv_parentage_warn_once", &"x".repeat(101));
+    let v = run_with_stdin(
+        &seated_sitting(&card, i, &["--passphrase-file", &format!("A={f}")]),
+        "",
+    );
+    code(&v, 1);
+    let w = "warning: seed 1's passphrase is longer than 100 characters, so it cannot go on a plate or into a new kit (those take 1 to 100 printable ASCII characters); this run uses it as given";
+    assert_eq!(err(&v).matches(w).count(), 1, "{}", err(&v));
+    let r = "seed A as given here has master fingerprint";
+    has(&v, r);
+    let e = err(&v);
+    assert!(e.find(w) < e.find(r), "{e}");
+}
+
+/// The in-process request of row `pp_rv_parentage_file_no_seat_parent_once`'s
+/// card, seeds, record and keys, with `passphrase` the one entry `entry`
+/// and no `passphrase_flag`.
+fn parentage_request(card: &[String], i: u32, entry: &str) -> mr_codec::api::VerifyRequest {
+    let c = oh_hot();
+    let child = child_of(&seed_a_pw(), i);
+    let mut a = mr_codec::api::VerifyRequest::default();
+    a.card = card.to_vec();
+    a.seeds.seeds = vec![seeds_of_letters(&[0, 1])];
+    a.hot_record = Some(format!("A/24/{i}"));
+    a.hot_key = record_paths(&c)
+        .iter()
+        .map(|p| record_of(&child, p, c.network))
+        .collect();
+    a.hot_parent_passphrase = Some("yes".to_owned());
+    a.first_hot_child = vec!["A".to_owned()];
+    a.passphrase = vec![zeroize::Zeroizing::new(entry.to_owned())];
+    a
+}
+
+/// Runs `api::verify` on a thread of the codec's stack with no input; the
+/// outcome and what the run said on stderr by its own `Io`.
+fn run_verify(req: mr_codec::api::VerifyRequest) -> (mr_codec::api::Outcome<()>, String) {
+    std::thread::Builder::new()
+        .stack_size(mr_codec::par::STACK_BYTES)
+        .spawn(move || {
+            let mut io = mr_codec::api::ScriptedIo::new("");
+            let o = mr_codec::api::verify(req, Network::Testnet, &mut io);
+            (o, io.stderr().to_owned())
+        })
+        .expect("thread")
+        .join()
+        .expect("join")
+}
+
+#[test]
+fn pp_rv_lib_parentage_value_read_once() {
+    // Item 11 (c), in process: a request value for seed L is the one
+    // asking; no question is asked, and the pass line is printed.
+    let (card, i) = card();
+    let (o, said) = run_verify(parentage_request(&card, i, &format!("A={PW}")));
+    assert_eq!(o.code(), 0, "{said}{}", o.stderr().as_str());
+    assert!(
+        o.stdout()
+            .contains(&format!("verify: passed for hot child 24/{i}'s parentage")),
+        "{}",
+        o.stdout()
+    );
+    let all = format!("{said}{}", o.stderr().as_str());
+    assert!(!all.contains("type it again:"), "{all}");
+    assert!(!all.contains("typed a second time"), "{all}");
+}
+
+#[test]
+fn pp_rv_lib_parentage_other_seed_no_flag() {
+    // Items 8 and 11 (a), in process: a request value for the seed at
+    // position 2 (letter B), `passphrase_flag` empty: the text keeps
+    // `--passphrase`.
+    let (card, i) = card();
+    let (o, said) = run_verify(parentage_request(&card, i, &format!("2={PW}")));
+    assert_eq!(o.code(), 1, "{said}{}", o.stderr().as_str());
+    let all = format!("{said}{}", o.stderr().as_str());
+    assert!(
+        all.contains(
+            "`--passphrase` names seed 2, not seed A: the parentage form takes seed A's passphrase only; give a seed that has a passphrase by its seat's plate or record in `--keys`, not in `--seeds`"
+        ),
+        "{all}"
+    );
 }

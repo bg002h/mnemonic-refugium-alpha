@@ -19,7 +19,7 @@ fn last_line(o: &std::process::Output) -> String {
 #[test]
 fn sw1122_verify_only_filled_kept_record_text() {
     let (_, cona) = co_pair(true);
-    let line = at4_line(&cona, None);
+    let line = at5_line(&cona, 0, 2);
     // Singular: seat @0 only filled (RB′), seat @2 tied by its record.
     let o = clause_verify(
         &line,
@@ -61,7 +61,7 @@ fn sw1122_verify_only_filled_kept_record_text() {
 #[test]
 fn sw1122_verify_only_filled_kept_record_runs() {
     let (_, cona) = co_pair(true);
-    let line = at4_line(&cona, None);
+    let line = at5_line(&cona, 0, 2);
     let seeds = [words('C', 1), words('F', 2)];
     let keys = [format!("@0={}", s2_rb()), format!("@2={}", rec('F', 2, 0))];
     let sc = "sc:152b-f288-07eb-111a-2a23-ff71-4218-a928";
@@ -71,8 +71,8 @@ fn sw1122_verify_only_filled_kept_record_runs() {
     // The same run with the seat check the run printed.
     let mut w = span_args(
         &line[line
-            .find("for the hot seat, add \"SEAT=RECORD\"")
-            .expect("clause")..],
+            .find("first run `mr verify ")
+            .expect("AT5's `mr verify` step")..],
         "mr verify ",
     );
     w.push("--seeds".to_owned());

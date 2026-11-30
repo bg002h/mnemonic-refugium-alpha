@@ -939,7 +939,7 @@ fn jf5_export_cheap_wallet_wrong_child_omitted() {
     );
     let x = mr_codec::header::letter_char(kid.letter());
     let note = format!(
-        "seed 1 has letter A but its child 24/0 has letter {x}, not K: it is not this entry's child, so its wallet is not printed; seed 1 is not this card's parent, or its passphrase is wrong (a BIP-85 child depends on its parent's passphrase, which `export` does not take): give the child's own words with `--seeds` and `--child N=A/24/0`"
+        "seed 1 has letter A but its child 24/0 has letter {x}, not K: it is not this entry's child, so its wallet is not printed; seed 1 is not this card's parent, or its passphrase is wrong (a BIP-85 child depends on its parent's passphrase: give it with `--passphrase-stdin 1`): give the child's own words with `--seeds` and `--child N=A/24/0`"
     );
     has(&o, &note);
     // Stderr says it once (errata E52 R2-48): the seating's warning, which
@@ -2570,9 +2570,19 @@ fn jf9_export_stems_network_given_seeds() {
     let s = seeds_of(&[&fx.owners[2], &c2]);
     let o = export(
         &fx,
-        &["--epochs", "0..0", "--seeds", &s, "--keys", &p[0], &p[1]],
+        &[
+            "--epochs",
+            "0..0",
+            "--seeds",
+            &s,
+            "--keys",
+            &p[0],
+            &p[1],
+            "--accept-unconfirmed-seeds",
+        ],
     );
     code(&o, 0);
+    has(&o, W6);
     has(
         &o,
         "stem: mr member MR1_CARD --network testnet --for-spend --epoch EPOCH --slot SLOT --seeds - --keys @0=",
@@ -4854,3 +4864,6 @@ fn m12_export_heir_file_other_named_fifo_via_dev_fd_refused() {
     drop(f);
     let _ = std::fs::remove_file(&fifo);
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

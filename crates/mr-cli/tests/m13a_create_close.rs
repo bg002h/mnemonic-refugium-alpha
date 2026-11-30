@@ -51,7 +51,7 @@ fn m13a_create_print_closing_checklist() {
     let c = checklist(&o);
     let want = [
         format!(
-            "this set is unrecoverable until this card is engraved and `mr verify MR1_CARD --network testnet --set-id {id} --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, SEEDS_YOU_HOLD) passes, MR1_CARD being this card's strings, SEEDS_YOU_HOLD every seed your role lists that has no passphrase of its own, one seed per line (a seed with its own passphrase is given by its seat's record or plate in `--keys`), and KEY_1, KEY_2 and so on the record or plate of each seat, one quoted value each"
+            "this set is unrecoverable until this card is engraved and `mr verify MR1_CARD --network testnet --set-id {id} --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, SEEDS_YOU_HOLD) passes, MR1_CARD being this card's strings, SEEDS_YOU_HOLD every seed your role lists, one seed per line (a seed with a passphrase adds `--passphrase-stdin N`, N its position among the seeds typed, and its passphrase on the line after the empty line that ends the seeds), and KEY_1, KEY_2 and so on the record or plate of each seat, one quoted value each"
         ),
         // Spec PR 31 (L9581-L9591): the co-signers' and open heirs' line,
         // then, the heir's card being sealed by default (§5c L6790), the

@@ -35,6 +35,18 @@ pub struct ExportArgs {
     pub keys: KeyArgs,
     #[command(flatten)]
     pub seeds: SeedArgs,
+    /// A seed's BIP-39 passphrase, one line read from stdin after the seeds (echo off on a terminal): give `<n>` (its input position) or `<letter>` (a letter one given seed has), never the passphrase itself
+    #[arg(long, value_name = "n", allow_hyphen_values = true)]
+    pub passphrase_stdin: Vec<String>,
+    /// A seed's BIP-39 passphrase, read from a file: give `<n>=<path>` (`<n>` its input position) or `<letter>=<path>` (a letter one given seed has); one line end at the file's end is dropped
+    #[arg(long, value_name = "n>=<path", allow_hyphen_values = true)]
+    pub passphrase_file: Vec<String>,
+    /// The `<n>=<passphrase>` entries `mr` read from those flags (never a flag).
+    #[arg(skip)]
+    pub passphrase: Vec<zeroize::Zeroizing<String>>,
+    /// The flag that gave each `passphrase` entry (never a flag).
+    #[arg(skip)]
+    pub passphrase_flag: Vec<&'static str>,
     /// The tip's block height (with --time; `blocks` in your node's
     /// `bitcoin-cli getblockchaininfo`): the default scan, epochs 0 … e_hi.
     #[arg(long, value_name = "H", value_parser = crate::common::parse_height, requires = "time", conflicts_with_all = ["epochs", "exhaustive"])]
@@ -82,6 +94,9 @@ pub struct ExportArgs {
     /// BIP-85 children 0 … 15, both lengths, four purposes).
     #[arg(long)]
     pub no_child_discovery: bool,
+    /// Use seeds nothing on the card confirms.
+    #[arg(long)]
+    pub accept_unconfirmed_seeds: bool,
     #[command(flatten)]
     pub seat_checks: crate::seat::SeatCheckArgs,
 }
@@ -95,6 +110,10 @@ impl crate::export::ExportArgs {
             more,
             keys,
             seeds,
+            passphrase_stdin: _,
+            passphrase_file: _,
+            passphrase,
+            passphrase_flag,
             height,
             time,
             horizon,
@@ -106,6 +125,7 @@ impl crate::export::ExportArgs {
             try_seatings,
             heir_file,
             no_child_discovery,
+            accept_unconfirmed_seeds,
             seat_checks,
         } = self;
         ExportRequest {
@@ -113,6 +133,8 @@ impl crate::export::ExportArgs {
             more: take(more),
             keys: keys.take_request(),
             seeds: seeds.take_request(),
+            passphrase: take(passphrase),
+            passphrase_flag: take(passphrase_flag),
             height: take(height),
             time: take(time),
             horizon: take(horizon),
@@ -124,6 +146,7 @@ impl crate::export::ExportArgs {
             try_seatings: take(try_seatings),
             heir_file: take(heir_file),
             no_child_discovery: take(no_child_discovery),
+            accept_unconfirmed_seeds: take(accept_unconfirmed_seeds),
             seat_checks: seat_checks.take_request(),
         }
     }
@@ -500,14 +523,14 @@ fn owner(_m: &std::fs::Metadata) -> u32 {
 /// The effective user id `mr` runs as (0 off unix, where every file is
 /// taken as the user's own).
 #[cfg(unix)]
-fn effective_user() -> u32 {
+pub(crate) fn effective_user() -> u32 {
     // SAFETY: geteuid takes no argument, cannot fail and touches no
     // memory of ours.
     unsafe { libc::geteuid() }
 }
 
 #[cfg(not(unix))]
-fn effective_user() -> u32 {
+pub(crate) fn effective_user() -> u32 {
     0
 }
 

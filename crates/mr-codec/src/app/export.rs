@@ -51,6 +51,28 @@ enum Range {
     Epochless,
 }
 
+/// Item 4's `<given>` for a seed (spec section 18 item 7 (d)).
+fn given_clause(given: bool) -> &'static str {
+    if given {
+        "a passphrase was given"
+    } else {
+        "no passphrase was given"
+    }
+}
+
+/// The input positions of the given seeds that were given a passphrase, in
+/// ascending order (spec section 18 item 7 (i)).
+fn passphrase_positions(seeds: Option<&SeedSet>) -> Vec<usize> {
+    let mut v: Vec<usize> = seeds
+        .into_iter()
+        .flat_map(|s| s.seeds.iter())
+        .filter(|s| s.has_passphrase())
+        .map(Seed::position)
+        .collect();
+    v.sort_unstable();
+    v
+}
+
 /// Whether any shape of `card` has an epoch axis (spec §3 *Shapes*: each
 /// shape has its own deltas; §7 `export`: the tip / epoch group is required
 /// for a card with an epoch axis).
@@ -275,7 +297,12 @@ pub fn run(
     let keys = a.keys.read_for(&runs[0].card, r)?;
     // Spec §7: a seventeenth seed is refused, naming the cap and that
     // `held` covers at most 16 seeds (r10 M3, §9 Q32).
-    let mut seeds = a.seeds.read_mapped(r, |e| match e {
+    let base = crate::app::create::seedrun::read_options(
+        !a.seeds.seeds.is_empty(),
+        &a.passphrase,
+        &a.passphrase_flag,
+    )?;
+    let mut seeds = a.seeds.read_with(r, base, |e| match e {
         mr_codec::Error::SeedCount(n) => Failure::fail(format!(
             "{} seeds after merging: export takes at most 16 seeds, and a `held` entry covers at most 16 seeds; run export once per group of at most 16, the card's own seeds in one group and the others in further groups",
             fmt_int(n as i128)
@@ -701,6 +728,7 @@ pub fn run(
             .collect();
         let writable = reasons.iter().filter(|r| r.is_none()).count() as u64;
         // Seating (spec §5c, §4).
+        let pp_positions = passphrase_positions(seeds.as_ref());
         let before = r.out.len();
         let choices = seatings(
             &card_tag,
@@ -713,6 +741,8 @@ pub fn run(
             members + writable,
             &declared,
             card.shape_count(),
+            a.accept_unconfirmed_seeds,
+            &pp_positions,
             r,
         )?;
         // Review M12 m-6: the heir file carries the card's rule and seat
@@ -827,18 +857,21 @@ pub fn run(
                         &card.set_id().to_hex(),
                         &card_checks,
                         *sk,
+                        &sc,
+                        &pp_positions,
                     ) + &chain_flag;
                     let (used, bound) = stem_inputs(&choice.seats, &seating.seed_seats);
                     let child = choice.seats.seats.iter().flatten().any(|f| {
                         matches!(f.filler, Filler::Child { parent: n, .. }
                         if declared.iter().any(|d| d.arg.n == n))
                     });
-                    spend.push(ex::spend_header_for(
+                    spend.push(ex::spend_header_with(
                         &tag,
                         &given_seed_notes(&used, seeds.as_ref(), seed_total),
                         command.len(),
                         child,
                         !bound.is_empty(),
+                        &passphrase_names(&used, &pp_positions, seed_total),
                     ));
                     spend.push(command);
                 }
@@ -1137,19 +1170,23 @@ pub fn run(
                     // A given seed of the entry's letter is named, with
                     // what it lacks (errata E54 R4-26; journey J6 N4).
                     let given = letter.zip(seeds.as_ref()).and_then(|(l, set)| {
-                        set.with_letter(l).first().map(|sd| (l, sd.position()))
+                        set.with_letter(l)
+                            .first()
+                            .map(|sd| (l, sd.position(), sd.has_passphrase()))
                     });
                     let why = match (given, e.seed) {
-                        (Some((l, n)), EntrySeed::Child(_, len, i)) => format!(
-                            "seed {n} (letter {}) is given, but its child {}/{i} is not this entry's (a wrong seed, or one with a passphrase, which `export` takes none for): give the child's own words with `--seeds` and `--child N={}/{}/{i}`",
+                        (Some((l, n, pp)), EntrySeed::Child(_, len, i)) => format!(
+                            "seed {n} (letter {}) is given, but its child {}/{i} is not this entry's (a wrong seed or a wrong passphrase? check the seed words and its passphrase ({})): give the child's own words with `--seeds` and `--child N={}/{}/{i}`",
                             letter_char(l),
                             len.words(),
+                            given_clause(pp),
                             letter_char(l),
                             len.words()
                         ),
-                        (Some((l, n)), _) => format!(
-                            "seed {n} (letter {}) is given, but it does not derive this entry (a wrong seed, or one with a passphrase, which `export` takes none for)",
-                            letter_char(l)
+                        (Some((l, n, pp)), _) => format!(
+                            "seed {n} (letter {}) is given, but it does not derive this entry (a wrong seed or a wrong passphrase? check the seed words and its passphrase ({}))",
+                            letter_char(l),
+                            given_clause(pp)
                         ),
                         (None, _) => {
                             let who = match letter {
@@ -1157,7 +1194,7 @@ pub fn run(
                                 Some(l) => format!("seed {}", letter_char(l)),
                             };
                             format!(
-                                "{who} is not among the given seeds (`export` takes no passphrase, so a seed that has one does not derive it)"
+                                "{who} is not among the given seeds (a seed with a passphrase derives it only with its passphrase: `--passphrase-stdin N`)"
                             )
                         }
                     };
@@ -1475,9 +1512,15 @@ fn unscanned_lines(
             let (len, idx) = (h.length.words(), h.index);
             // A seed of the parent's letter was given and did not seat the
             // hot child: giving it again does not help (errata E52 R2-18).
-            if seeds.is_some_and(|s| !s.with_letter(h.parent).is_empty()) {
+            let parent_given = seeds.and_then(|s| {
+                s.with_letter(h.parent)
+                    .first()
+                    .map(|sd| sd.has_passphrase())
+            });
+            if let Some(pp) = parent_given {
                 line.push_str(&format!(
-                    "; it is the hot child {len}/{idx} of seed {p}: seed {p} was given, but its child is not this seat's (a wrong seed, or one with a passphrase, which `export` does not take): give the child's own words with `--seeds` and `--child N={p}/{len}/{idx}`"
+                    "; it is the hot child {len}/{idx} of seed {p}: seed {p} was given, but its child is not this seat's (a wrong seed or a wrong passphrase? check the seed words and its passphrase ({})): give the child's own words with `--seeds` and `--child N={p}/{len}/{idx}`",
+                    given_clause(pp)
                 ));
             } else {
                 line.push_str(&format!(
@@ -1975,12 +2018,39 @@ fn seatings(
     emitted: u64,
     declared: &[Declared],
     shapes: usize,
+    accept_unconfirmed: bool,
+    with_passphrase: &[usize],
     r: &mut Report,
 ) -> Result<Vec<Choice>, Failure> {
+    let plates_too = try_k.is_some();
+    let undecided: Vec<u8> = seating
+        .undecided
+        .iter()
+        .flat_map(|g| g.seats.iter().copied())
+        .collect::<std::collections::BTreeSet<u8>>()
+        .into_iter()
+        .collect();
+    let k = try_k.unwrap_or(plates::DEFAULT_K);
+    let count = seating.count_with(plates_too);
+    // The seatings the run enumerates, with the `--seat-check` values
+    // applied, are known before the first line is printed: a seat a value
+    // confirms (spec §18 item 6) prints as confirmed.
+    let pre = (plates::check_bound(count, k).is_ok() && (plates_too || undecided.is_empty()))
+        .then(|| filter_seatings(sc, seating, checks, keys, plates_too, count));
+    let filtered = pre.as_ref().and_then(|p| p.as_ref().ok());
+    let (cand_confirmed, unconfirmed) = unconfirmed_seats(sc, seating, filtered, checks);
+    let confirmed_set: std::collections::BTreeSet<u8> = cand_confirmed.keys().copied().collect();
     // The seats' notes beside the rerun line drop their rerun tail (spec
     // PR 63 (9)(a)).
     let rerun = seating.warnings.iter().any(|w| plates::is_rerun_note(w));
     for w in &seating.warnings {
+        // A candidate's warning is not printed for a seat a value confirms.
+        if confirmed_set
+            .iter()
+            .any(|s| w.starts_with(&format!("seat @{s}, letter ")) && w.contains(" there as "))
+        {
+            continue;
+        }
         r.warn(if rerun && !plates::is_rerun_note(w) {
             plates::without_rerun(w)
         } else {
@@ -1992,8 +2062,37 @@ fn seatings(
     for l in &seating.set_aside {
         r.warn(format!("{card_tag}{l}"));
     }
-    r.lines(seating.confirmation_report());
-    if let Some(l) = seating.no_seat_check_line() {
+    // Seats a seed fills, or a `00000000` seat seeds are tried at, that
+    // nothing confirms (spec §18 item 6).
+    if !unconfirmed.is_empty() {
+        if !accept_unconfirmed {
+            return Err(mr_codec::Error::ExportSeatsUnconfirmed {
+                seats: unconfirmed
+                    .iter()
+                    .map(|i| format!("@{i}"))
+                    .collect::<Vec<_>>()
+                    .join(", "),
+            }
+            .into());
+        }
+        r.warn(mr_codec::seating::unconfirmed_seeds_warning(
+            true,
+            sc.network,
+            with_passphrase,
+        ));
+    }
+    r.lines(seating.confirmation_report().into_iter().map(|l| {
+        confirmed_set
+            .iter()
+            .find(|s| l == format!("seat @{s}: undecided"))
+            .map_or(l.clone(), |s| {
+                format!(
+                    "seat @{s}: confirmed by `--seat-check` value {}",
+                    cand_confirmed[s]
+                )
+            })
+    }));
+    if let Some(l) = seating.no_seat_check_line_but(&confirmed_set) {
         r.note(l);
     }
     // Each undecided plate at an untied-possible seat (review JF6 s50 r1
@@ -2003,15 +2102,17 @@ fn seatings(
     // A seed seated as a fingerprint-failing candidate is marked on stdout
     // (and so in the heir file's head), not only on stderr (errata E52, M2
     // review r1 Minor 1).
-    r.lines(seating.candidate_notes.iter().cloned());
-    let plates_too = try_k.is_some();
-    let undecided: Vec<u8> = seating
-        .undecided
-        .iter()
-        .flat_map(|g| g.seats.iter().copied())
-        .collect::<std::collections::BTreeSet<u8>>()
-        .into_iter()
-        .collect();
+    r.lines(
+        seating
+            .candidate_notes
+            .iter()
+            .filter(|n| {
+                !confirmed_set
+                    .iter()
+                    .any(|s| n.starts_with(&format!("candidate: seat @{s},")))
+            })
+            .cloned(),
+    );
     if !plates_too && !undecided.is_empty() {
         r.line(format!(
             "{} undecided: the plates at their origin path carry nothing that seats them; rerun with `--try-seatings` to export every seating, or bind each with `@i=`; nothing is emitted for this card",
@@ -2026,8 +2127,6 @@ fn seatings(
     if emitted == 0 {
         return Ok(Vec::new());
     }
-    let k = try_k.unwrap_or(plates::DEFAULT_K);
-    let count = seating.count_with(plates_too);
     // The scan of `n` seatings' descriptors: (descriptors, scripts, time).
     let scan = |n: u128| {
         let descs = u128::from(members) * 2 * n;
@@ -2051,64 +2150,19 @@ fn seatings(
             "{e}; the scan would take {time} per window"
         )));
     }
-    let mut all = seating.enumerate(sc, &keys.inputs, plates_too)?;
-    // The `--seat-check` values against each candidate seating (spec §7
-    // `--seat-check`, journeys r7 R7-2, review r233 I-3): a seating at
-    // which a value differs is dropped, and the run refuses only when none
-    // is left.
-    let mut count = count;
-    if !checks.is_empty() {
-        let n_all = all.len();
-        let mut kept = Vec::with_capacity(n_all);
-        let mut dropped_by_key: Vec<bool> = Vec::new();
-        let mut single = None;
-        for e in all {
-            let v = mr_codec::seating::value_check(
-                &e.seats,
-                &sc.set_id,
-                checks,
-                n_all == 1,
-                &sc.chain.unused,
-            );
-            if v.differs() {
-                dropped_by_key.push(!v.key.is_empty());
-                single = Some(v);
-            } else {
-                kept.push(e);
+    let (all, count) = match pre {
+        Some(p) => {
+            let fl = p?;
+            for w in fl.warns {
+                r.warn(w);
             }
-        }
-        if kept.is_empty() && n_all > 0 {
-            // One candidate: §5c's per-half texts (review r235 N-5, r236
-            // M-5); several: one text that names no candidate.
-            if n_all == 1 {
-                if let Some(v) = single {
-                    let lines = if v.key.is_empty() { v.wallet } else { v.key };
-                    return Err(Failure::fail(lines.join("\n")));
-                }
+            if let Some(n) = fl.note {
+                r.note(n);
             }
-            let tail = if dropped_by_key.iter().all(|&k| k) {
-                mr_codec::error::LEAVE_OUT
-            } else {
-                "; some seating matches every given key half, so a key at another seat may be forged: do not deposit until each holder's full value matches"
-            };
-            return Err(Failure::fail(format!(
-                "`--seat-check`: all {n_all} candidate seatings dropped: no seating of the given plates gives these values; they were made for another wallet, or a plate is not this wallet's; compare each seat's value with its holder's{tail}"
-            )));
+            (fl.kept, fl.count)
         }
-        // A value no kept candidate can check (every one lacks a key)
-        // is ignored with the spec's warning, once.
-        for w in mr_codec::seating::candidate_warnings(kept.iter().map(|e| &e.seats[..]), checks) {
-            r.warn(w);
-        }
-        let d = n_all - kept.len();
-        if d > 0 {
-            r.note(format!(
-                "`--seat-check`: {d} of {n_all} candidate seatings dropped: a value differs"
-            ));
-            count = kept.len() as u128;
-        }
-        all = kept;
-    }
+        None => unreachable!("emitted != 0 and the bound held"),
+    };
     // Only a seating with every seat filled emits (review M12 r2 m-r2-1).
     let emitting = all.iter().filter(|e| e.missing().is_empty()).count() as u128;
     let (descs, scripts, time) = scan(emitting);
@@ -2152,13 +2206,172 @@ fn seatings(
             for sk in per_shape {
                 r.line(format!(
                     "  stem: {}",
-                    stem(&e, &seating.seed_seats, keys, sc.network, sk)
+                    stem(
+                        &e,
+                        &seating.seed_seats,
+                        keys,
+                        sc.network,
+                        sk,
+                        with_passphrase
+                    )
                 ));
             }
         }
         out.push(Choice { seats: e });
     }
     Ok(out)
+}
+
+/// The seatings a run enumerates, with the `--seat-check` values applied, and
+/// what that says (printed where the original run printed it).
+struct Filtered {
+    kept: Vec<Enumerated>,
+    count: u128,
+    warns: Vec<String>,
+    note: Option<String>,
+}
+
+/// The enumerate and `--seat-check` filter of [`seatings`] (spec §7
+/// `--seat-check`, journeys r7 R7-2, review r233 I-3): a seating at which a
+/// value differs is dropped, and the run refuses only when none is left.
+fn filter_seatings(
+    sc: &SeatingCard,
+    seating: &Seating,
+    checks: &mr_codec::seatcheck::CardChecks,
+    keys: &Keys,
+    plates_too: bool,
+    count: u128,
+) -> Result<Filtered, Failure> {
+    let mut all = seating.enumerate(sc, &keys.inputs, plates_too)?;
+    let mut count = count;
+    let mut warns = Vec::new();
+    let mut note = None;
+    if !checks.is_empty() {
+        let n_all = all.len();
+        let mut kept = Vec::with_capacity(n_all);
+        let mut dropped_by_key: Vec<bool> = Vec::new();
+        let mut single = None;
+        for e in all {
+            let v = mr_codec::seating::value_check(
+                &e.seats,
+                &sc.set_id,
+                checks,
+                n_all == 1,
+                &sc.chain.unused,
+            );
+            if v.differs() {
+                dropped_by_key.push(!v.key.is_empty());
+                single = Some(v);
+            } else {
+                kept.push(e);
+            }
+        }
+        if kept.is_empty() && n_all > 0 {
+            // One candidate: §5c's per-half texts (review r235 N-5, r236
+            // M-5); several: one text that names no candidate.
+            if n_all == 1 {
+                if let Some(v) = single {
+                    let lines = if v.key.is_empty() { v.wallet } else { v.key };
+                    return Err(Failure::fail(lines.join("\n")));
+                }
+            }
+            let tail = if dropped_by_key.iter().all(|&k| k) {
+                mr_codec::error::LEAVE_OUT
+            } else {
+                "; some seating matches every given key half, so a key at another seat may be forged: do not deposit until each holder's full value matches"
+            };
+            return Err(Failure::fail(format!(
+                "`--seat-check`: all {n_all} candidate seatings dropped: no seating of the given plates gives these values; they were made for another wallet, or a plate is not this wallet's; compare each seat's value with its holder's{tail}"
+            )));
+        }
+        // A value no kept candidate can check (every one lacks a key)
+        // is ignored with the spec's warning, once.
+        for w in mr_codec::seating::candidate_warnings(kept.iter().map(|e| &e.seats[..]), checks) {
+            warns.push(w);
+        }
+        let d = n_all - kept.len();
+        if d > 0 {
+            note = Some(format!(
+                "`--seat-check`: {d} of {n_all} candidate seatings dropped: a value differs"
+            ));
+            count = kept.len() as u128;
+        }
+        all = kept;
+    }
+    Ok(Filtered {
+        kept: all,
+        count,
+        warns,
+        note,
+    })
+}
+
+/// The seats a run's kept seatings fill with a seed (or a seed's child) that
+/// nothing confirms, in seat order, and the `00000000` candidate seats a
+/// `--seat-check` value confirms in every kept seating, with the value's
+/// position (spec §18 item 6). A seed whose fingerprint the card declares
+/// (not `00000000`) at the seat is confirmed. Empty when the run enumerated
+/// nothing.
+fn unconfirmed_seats(
+    sc: &SeatingCard,
+    seating: &Seating,
+    filtered: Option<&Filtered>,
+    checks: &mr_codec::seatcheck::CardChecks,
+) -> (std::collections::BTreeMap<u8, usize>, Vec<u8>) {
+    let mut confirmed = std::collections::BTreeMap::new();
+    let mut unconfirmed = std::collections::BTreeSet::new();
+    let Some(fl) = filtered else {
+        return (confirmed, Vec::new());
+    };
+    let mut first = true;
+    let mut cand_seen = std::collections::BTreeSet::new();
+    let mut common: std::collections::BTreeMap<u8, usize> = std::collections::BTreeMap::new();
+    for e in &fl.kept {
+        let v =
+            mr_codec::seating::value_check(&e.seats, &sc.set_id, checks, false, &sc.chain.unused);
+        let p = v.matched.first().copied();
+        let mut here = std::collections::BTreeMap::new();
+        for (i, f) in e.seats.iter().enumerate() {
+            let i = i as u8;
+            let Some(f) = f else { continue };
+            if sc.chain.unused.contains(&i)
+                || !matches!(
+                    f.filler,
+                    mr_codec::seating::Filler::Seed(_) | mr_codec::seating::Filler::Child { .. }
+                )
+                || !f.confirmations.is_empty()
+                || (f.master_fingerprint.is_some()
+                    && sc.fingerprint(i).is_some_and(|d| {
+                        d.to_bytes() != [0u8; 4] && Some(d) == f.master_fingerprint
+                    }))
+            {
+                continue;
+            }
+            match p {
+                Some(p) if seating.candidates.contains_key(&i) => {
+                    cand_seen.insert(i);
+                    here.insert(i, p);
+                }
+                Some(_) => {}
+                None => {
+                    unconfirmed.insert(i);
+                }
+            }
+        }
+        if first {
+            common = here;
+            first = false;
+        } else {
+            common.retain(|i, p| here.get(i).is_some_and(|q| q == p));
+        }
+    }
+    // A candidate seat confirmed in every kept seating prints as confirmed;
+    // one confirmed in only some stays unconfirmed.
+    for (i, p) in &common {
+        confirmed.insert(*i, *p);
+    }
+    unconfirmed.extend(cand_seen.into_iter().filter(|i| !confirmed.contains_key(i)));
+    (confirmed, unconfirmed.into_iter().collect())
 }
 
 /// "@0=plate 1, @1=seed 2 (fp); leaves out plate 3".
@@ -2244,6 +2457,28 @@ fn stem_inputs(e: &Enumerated, seed_seats: &[SeedSeat]) -> (Vec<usize>, Vec<(usi
     (seeds, bound)
 }
 
+/// ` --passphrase-stdin <m>` for each of the seeds a line types (`seeds`,
+/// ascending input positions) that item 1 gave a passphrase (`with`), `<m>`
+/// the seed's position among the seeds the line types, ascending (spec
+/// section 18 item 7 (i)): never `--passphrase-file`, a path or a value.
+fn passphrase_flags(seeds: &[usize], with: &[usize]) -> String {
+    let mut out = String::new();
+    for (m, _) in seeds.iter().enumerate().filter(|(_, n)| with.contains(n)) {
+        out.push_str(&format!(" --passphrase-stdin {}", m + 1));
+    }
+    out
+}
+
+/// The GIVEN_SEED names of the seeds a line types that carry a passphrase
+/// flag, in the line's order ([`passphrase_flags`]).
+fn passphrase_names(seeds: &[usize], with: &[usize], total: usize) -> Vec<String> {
+    seeds
+        .iter()
+        .filter(|n| with.contains(n))
+        .map(|&n| ex::given_seed_name(n, total))
+        .collect()
+}
+
 /// ` --seeds -`, or nothing (errata E92); the seeds the line takes are
 /// [`given_seed_notes`]'s.
 fn given_seeds_flag(seeds: &[usize]) -> String {
@@ -2282,6 +2517,7 @@ fn stem(
     keys: &Keys,
     network: mr_codec::Network,
     shape: Option<usize>,
+    with_passphrase: &[usize],
 ) -> String {
     let (seeds, bound) = stem_inputs(e, seed_seats);
     let mut s = format!(
@@ -2290,6 +2526,7 @@ fn stem(
         shape.map_or(String::new(), |k| format!(" --shape {k}"))
     );
     s.push_str(&given_seeds_flag(&seeds));
+    s.push_str(&passphrase_flags(&seeds, with_passphrase));
     if !bound.is_empty() {
         s.push_str(" --keys ");
         s.push_str(
@@ -2403,6 +2640,8 @@ fn spend_command(
     set_id: &str,
     checks: &mr_codec::seatcheck::CardChecks,
     shape: Option<usize>,
+    sc: &SeatingCard,
+    with_passphrase: &[usize],
 ) -> String {
     let (seeds, bound) = stem_inputs(e, seed_seats);
     let mut s = format!(
@@ -2412,6 +2651,8 @@ fn spend_command(
     );
     s.push_str(&given_seeds_flag(&seeds));
     s.push_str(&language_flags(&seeds, seed_args, read_as));
+    let pp = passphrase_flags(&seeds, with_passphrase);
+    s.push_str(&pp);
     if !bound.is_empty() {
         s.push_str(" --keys ");
         s.push_str(
@@ -2424,6 +2665,28 @@ fn spend_command(
         for &(i, _) in &bound {
             if let Some((_, value)) = u8::try_from(i).ok().and_then(|i| checks.get(&i)) {
                 s.push_str(&format!(" --seat-check {set_id}:@{i}={value}"));
+            }
+        }
+    }
+    // Spec section 18 item 7 (i): a line that carries a passphrase flag also
+    // carries each `--seat-check` value the run applied that confirmed a
+    // seat a seed it types fills, once each and as the run gave it, so its
+    // `member --for-spend` run refuses a mistyped passphrase as this run did.
+    if !pp.is_empty() {
+        let tied =
+            mr_codec::seating::value_check(&e.seats, &sc.set_id, checks, false, &sc.chain.unused)
+                .tied;
+        for (i, f) in e.seats.iter().enumerate() {
+            let seed_of = match f.as_ref().map(|f| f.filler) {
+                Some(Filler::Seed(n)) | Some(Filler::Child { parent: n, .. }) => n,
+                _ => continue,
+            };
+            let Ok(j) = u8::try_from(i) else { continue };
+            if seeds.contains(&seed_of) && tied.contains(&j) && !bound.iter().any(|&(b, _)| b == i)
+            {
+                if let Some((_, value)) = checks.get(&j) {
+                    s.push_str(&format!(" --seat-check {set_id}:@{i}={value}"));
+                }
             }
         }
     }
@@ -2694,7 +2957,7 @@ fn entry_sources(
                 };
                 if let Some(why) = why {
                     not_child.push(format!(
-                        "seed {n} has letter {l} but its child {}/{index} {why}: it is not this entry's child, so its wallet is not printed; seed {n} is not this card's parent, or its passphrase is wrong (a BIP-85 child depends on its parent's passphrase, which `export` does not take): give the child's own words with `--seeds` and `--child N={l}/{}/{index}`",
+                        "seed {n} has letter {l} but its child {}/{index} {why}: it is not this entry's child, so its wallet is not printed; seed {n} is not this card's parent, or its passphrase is wrong (a BIP-85 child depends on its parent's passphrase: give it with `--passphrase-stdin {n}`): give the child's own words with `--seeds` and `--child N={l}/{}/{index}`",
                         c.length.words(),
                         c.length.words(),
                         n = p.position()

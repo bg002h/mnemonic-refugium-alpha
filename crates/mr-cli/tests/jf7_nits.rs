@@ -193,13 +193,13 @@ fn jf7_n_j7n1_verify_card_form_passphrase_gets_the_note() {
     has(&o, "--hot-record");
     has(
         &o,
-        "note: `verify`'s card form takes no passphrase; its parentage form (`--hot-record`) takes the hot child's parent's: leave a seed that has one out and give its seat's mk1 plate with `--keys`, and its device record",
+        "note: `verify` takes a seed's passphrase with `--passphrase-stdin N` or `--passphrase-file N=PATH` (N the seed's position in `--seeds`, from 1, or its letter), never on the command line; its parentage form (`--hot-record`) takes seed L's only, and asks for it on stdin, twice, when `--hot-parent-passphrase yes` is given without either flag",
     );
     lacks(&o, "hunter2");
     // The parentage form's own missing-flag error carries no such note.
     let o = mr(&verify(&fx, &["--hot-record", "A/24/0"]));
     code(&o, 2);
-    lacks(&o, "takes no passphrase");
+    lacks(&o, "a seed's passphrase with");
 }
 
 #[test]
@@ -216,7 +216,7 @@ fn jf7_n_r1_upgrade_passphrase_gets_no_verify_note() {
     ]);
     code(&o, 2);
     has(&o, "--hot-record");
-    lacks(&o, "takes no passphrase");
+    lacks(&o, "a seed's passphrase with");
     lacks(&o, "hunter2");
     // `--network` before the verb still finds `verify`.
     let fx = Fx::new(MULTI);
@@ -229,7 +229,10 @@ fn jf7_n_r1_upgrade_passphrase_gets_no_verify_note() {
     ));
     let o = mr(&a);
     code(&o, 2);
-    has(&o, "card form takes no passphrase");
+    has(
+        &o,
+        "note: `verify` takes a seed's passphrase with `--passphrase-stdin N` or `--passphrase-file N=PATH`",
+    );
 }
 
 // ---- J7 N-2: a mixed-case mk1 plate -------------------------------------

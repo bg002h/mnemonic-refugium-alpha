@@ -1404,7 +1404,22 @@ fn m10a_seat_prec_d_drop_warning() {
         .unwrap()
         .letter();
     assert_ne!(x, 10, "the test's stranger must not have a K child");
+    // Spec §18 item 5: with the TLV, `export` refuses the stranger as a seed
+    // of seat 0's letter no seat's fingerprint matches.
     let mut case = hot3(SeatVerb::Export, true);
+    case.seeds = vec![stranger.clone(), b(), c()];
+    assert!(matches!(
+        case.run().unwrap_err(),
+        Error::SeatNoFingerprintSeed {
+            seat: 0,
+            letter: 'A',
+            seed: 1,
+            no_passphrase: true,
+            ..
+        }
+    ));
+    // `member` keeps the drop warning's own row; here, without the TLV.
+    let mut case = hot3(SeatVerb::Export, false);
     case.seeds = vec![stranger, b(), c()];
     let s = case.run().unwrap();
     let want = format!(
@@ -1703,6 +1718,7 @@ fn m10a_seat_seed_plate_once() {
     assert_eq!(
         case.run().unwrap_err(),
         Error::SeedPlateDisagree {
+            given: false,
             seat: 2,
             seed: 3,
             kind: "plate",
@@ -1756,8 +1772,8 @@ fn shared_c(n_seeds: usize, equal: bool) -> SeatCase {
 }
 
 /// Spec §5c L3517: with a Fingerprints TLV two seeds of one letter are
-/// seated by fingerprint; `export`'s factor counts fingerprint classes:
-/// n!/(n − k)! (3 × 2 = 6), 12, 20, 30 refused; equal fingerprints 3, 4, 5.
+/// seated by fingerprint; spec §18 item 5: `export` counts no factor for a
+/// seat no given seed matches, it refuses.
 #[test]
 fn m10a_seat_shared_letter_tlv() {
     let c1 = SeedSpec::tag(2, "c1");
@@ -1767,27 +1783,45 @@ fn m10a_seat_shared_letter_tlv() {
     let s = case.run().unwrap();
     assert_eq!(fill(&s, 2).filler, Filler::Seed(4));
     assert_eq!(fill(&s, 3).filler, Filler::Seed(3));
-    for (n, want) in [(3, 6u128), (4, 12), (5, 20), (6, 30)] {
-        let s = shared_c(n, false).run().unwrap();
-        assert_eq!(s.count(), want, "{n} seeds");
-        assert_eq!(check_bound(s.count(), DEFAULT_K).is_ok(), want <= 24);
-    }
-    for (n, want) in [(3, 3u128), (4, 4), (5, 5)] {
-        assert_eq!(
-            shared_c(n, true).run().unwrap().count(),
-            want,
-            "{n} seeds, equal"
+    // Spec §18 item 5: `export` counts no factor for such a seat; it refuses
+    // (item 4's error) at seat 3, the first seat of letter C that no given
+    // seed has the fingerprint of.
+    for (n, equal) in [
+        (3, false),
+        (4, false),
+        (5, false),
+        (6, false),
+        (3, true),
+        (4, true),
+        (5, true),
+        (1, false),
+    ] {
+        assert!(
+            matches!(
+                shared_c(n, equal).run().unwrap_err(),
+                Error::SeatNoFingerprintSeed {
+                    seat: 3,
+                    letter: 'C',
+                    seed: 1,
+                    no_passphrase: true,
+                    ..
+                }
+            ),
+            "{n} seeds, equal {equal}"
         );
     }
-    // Fewer seeds than classes: k!/(k − n)!.
-    assert_eq!(shared_c(1, false).run().unwrap().count(), 2);
 }
 
 /// Spec §5c L3523: `member`, `address` and `verify` refuse a seat no given
-/// seed of its letter matches by fingerprint.
+/// seed of its letter matches by fingerprint; spec §18 item 5: `export` too.
 #[test]
 fn m10a_seat_no_fp_match_refused() {
-    for verb in [SeatVerb::Verify, SeatVerb::Member, SeatVerb::Address] {
+    for verb in [
+        SeatVerb::Verify,
+        SeatVerb::Member,
+        SeatVerb::Address,
+        SeatVerb::Export,
+    ] {
         let mut case = m3(verb);
         case.seeds = vec![a(), b(), SeedSpec::tag(2, "c-prime")];
         // The seed of its letter is named (errata E52 R2-6, R2-7).
@@ -1805,11 +1839,6 @@ fn m10a_seat_no_fp_match_refused() {
             "{verb:?}"
         );
     }
-    let mut case = m3(SeatVerb::Export);
-    case.seeds = vec![a(), b(), SeedSpec::tag(2, "c-prime")];
-    let s = case.run().unwrap();
-    assert_eq!(s.candidates[&2].len(), 1);
-    assert!(has(&s.warnings, "seat @2"), "{:?}", s.warnings);
 }
 
 /// Spec §5c L3550: without a Fingerprints TLV, two given seeds of a letter
@@ -2086,6 +2115,7 @@ fn m10a_letter_from_seeds_at_path() {
     assert_eq!(
         seating::create_letters(&seats_fp, &inp).unwrap_err(),
         Error::SeedFillsNoSeat {
+            given: false,
             seed: 1,
             letter: 'A',
             fingerprint: a().seed().unwrap().master_fingerprint().to_string(),
@@ -2294,7 +2324,7 @@ fn m10a_seat_vec_a0_keyed_card() {
     // (Errata E53 batch N1, M-j: the kit sentence and the ready `mk encode`.)
     let got = fpc.run().unwrap_err().to_string();
     let want = format!(
-        "seat @0, letter A: no given seed has its fingerprint; seed 1 has this letter but fp {}, not the card's {}: a wrong seed or a wrong passphrase? (`verify`, `member` and `address` take no passphrase yet: if seed 1 has one, leave it out and give seat @0's mk1 plate with `--keys` (kits that do not hold seat @0's seed hold its mk1 plate; a set made without kits has an extra mk1 plate for seat @0, stored with another seed's ms1 plate (§1a): ask for a copy (an executor-mode heir's kit holds none: its executor's kit does)), or, once its seat check matches the seat holder's (a plate minted from a record is only filled: nothing on this card ties its key to this wallet), mint it: `mk encode --xpub ",
+        "seat @0, letter A: no given seed has its fingerprint; seed 1 has this letter but fp {}, not the card's {}: a wrong seed or a wrong passphrase? check the seed words and its passphrase (no passphrase was given), or give seat @0's mk1 plate with `--keys` (kits that do not hold seat @0's seed hold its mk1 plate; a set made without kits has an extra mk1 plate for seat @0, stored with another seed's ms1 plate (§1a): ask for a copy (an executor-mode heir's kit holds none: its executor's kit does)), or, once its seat check matches the seat holder's (a plate minted from a record is only filled: nothing on this card ties its key to this wallet), mint it: `mk encode --xpub ",
         a2().seed().unwrap().master_fingerprint(),
         a().seed().unwrap().master_fingerprint()
     );
@@ -2730,17 +2760,21 @@ fn m10a_seat_hot_in_undecided_group_not_filled() {
 /// enumeration, and the check is bounded for any K.
 #[test]
 fn m10a_try_seatings_bound_checked() {
-    let s = shared_c(6, false).run().unwrap();
-    assert_eq!(s.count(), 30);
+    // Spec §18 item 5: `export` counts no factor for seeds no seat's
+    // fingerprint matches (the 30 seatings of 6 such seeds): it refuses.
+    assert!(matches!(
+        shared_c(6, false).run().unwrap_err(),
+        Error::SeatNoFingerprintSeed { .. }
+    ));
     assert_eq!(
-        s.check_try_seatings(DEFAULT_K).unwrap_err(),
+        check_bound(30, DEFAULT_K).unwrap_err(),
         Error::TooManySeatings {
             count: 30,
             k: 4,
             bound: 24
         }
     );
-    assert_eq!(s.check_try_seatings(5), Ok(30));
+    assert_eq!(check_bound(30, 5), Ok(()));
     let start = std::time::Instant::now();
     assert_eq!(check_bound(u128::MAX, u32::MAX), Ok(()));
     assert_eq!(check_bound(25, u32::MAX), Ok(()));

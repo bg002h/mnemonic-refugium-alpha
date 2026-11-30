@@ -1,7 +1,8 @@
 # CLAUDE.md — mnemonic-refugium (`mr`)
 
-Refugium `mr1` cards: `crates/mr-codec` (library, no CLI deps) and
-`crates/mr-cli` (binary `mr`).
+Refugium `mr1` cards: `crates/mr-codec` (library, no CLI deps),
+`crates/mr-cli` (binary `mr`) and `crates/mr-sitting` (binary `mr-sitting`,
+Linux only; spec `design/SPEC_mr_sitting.md`).
 
 @AGENTS.md
 
@@ -112,8 +113,9 @@ Refugium `mr1` cards: `crates/mr-codec` (library, no CLI deps) and
   printed text (toolkit FOLLOWUPS `verify-examples-skips-mr`) and not flags
   in synopses or examples.
 - `mr --version` prints the commit it was built from (`crates/mr-cli/build.rs`,
-  e.g. `mr 0.1.0-dev (ee692025)`); README "Install / update" has the
-  reinstall line to run after a build PR merges.
+  e.g. `mr 0.1.0-alpha.2 (ee692025)`; `mr-sitting --version` prints the
+  same stamp); README "Install / update" has the reinstall line to run
+  after a build PR merges.
 
 ## Tests and builds
 

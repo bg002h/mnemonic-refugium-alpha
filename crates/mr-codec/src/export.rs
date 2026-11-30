@@ -398,6 +398,22 @@ pub fn spend_header(tag: &str, notes: &str, len: usize, child: bool) -> String {
 /// line with no seed says so, naming plates only when it gives some
 /// (journeys r5 R5-1, review r1 I-1).
 pub fn spend_header_for(tag: &str, notes: &str, len: usize, child: bool, plates: bool) -> String {
+    spend_header_with(tag, notes, len, child, plates, &[])
+}
+
+/// [`spend_header_for`] for a line that carries `--passphrase-stdin` for the
+/// seeds named in `passphrased` (their GIVEN_SEED names, in the line's
+/// order): the header adds, before "the command is the next line", "type,
+/// after the empty line that ends the seeds, the passphrase of `<names>`, one
+/// line each, in that order" (spec section 18 item 7 (i)).
+pub fn spend_header_with(
+    tag: &str,
+    notes: &str,
+    len: usize,
+    child: bool,
+    plates: bool,
+    passphrased: &[String],
+) -> String {
     let mut s = format!("spend line of {tag}: ");
     if notes.is_empty() {
         s.push_str(if plates {
@@ -419,6 +435,12 @@ pub fn spend_header_for(tag: &str, notes: &str, len: usize, child: bool, plates:
             fmt_int(len as i128)
         ));
     }
+    if !passphrased.is_empty() {
+        s.push_str(&format!(
+            "type, after the empty line that ends the seeds, the passphrase of {}, one line each, in that order; ",
+            passphrased.join(" and of ")
+        ));
+    }
     s.push_str("the command is the next line");
     s
 }
@@ -426,12 +448,12 @@ pub fn spend_header_for(tag: &str, notes: &str, len: usize, child: bool, plates:
 /// The spend-line header's clause for a line that gives no seed and no
 /// plate, every seat being keyed by the card (journeys r5 R5-1, review r1
 /// I-1, *default*).
-pub const NO_SEED_NO_PLATE_ON_LINE: &str = "this line gives no seed: an heir who spends adds their own with `--seeds -` (at its seeds prompt, THEIR_OWN_SEED; `member` and `export` take no passphrase: leave such a seed out and give its seat's mk1 plate with `--keys`), or the recipe says of every path that nothing you gave signs it";
+pub const NO_SEED_NO_PLATE_ON_LINE: &str = "this line gives no seed: an heir who spends adds their own with `--seeds -` (at its seeds prompt, THEIR_OWN_SEED; a seed with a passphrase adds `--passphrase-stdin N`, N its position, and its passphrase on the line after the empty line that ends the seeds), or the recipe says of every path that nothing you gave signs it";
 
 /// The spend-line header's clause for a line that gives no seed (journeys
 /// r5 R5-1, *default*: the fix list's "a spend line with no seed should say
 /// to add --seeds").
-pub const NO_SEED_ON_LINE: &str = "this line gives no seed: an heir who spends adds their own with `--seeds -` (at its seeds prompt, THEIR_OWN_SEED; `member` and `export` take no passphrase: leave such a seed out: its seat's mk1 plate, on this line or given with `--keys`, stands for it), or the recipe counts every plate as a signer";
+pub const NO_SEED_ON_LINE: &str = "this line gives no seed: an heir who spends adds their own with `--seeds -` (at its seeds prompt, THEIR_OWN_SEED; a seed with a passphrase adds `--passphrase-stdin N`, N its position, and its passphrase on the line after the empty line that ends the seeds), or the recipe counts every plate as a signer";
 
 /// A member line's chains (errata E54 R4-1): "chain c, change chain c+1".
 pub fn chain_text(chain: u32) -> String {

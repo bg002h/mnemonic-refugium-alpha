@@ -107,11 +107,13 @@ fn choose_parent_tail(upgrade: bool) -> &'static str {
     }
 }
 
-/// Spec §7 `verify` (spec PR 51): a `--passphrase` value for a seed other
-/// than seed L (`n` its position or letter), refused before any prompt.
-fn other_seed_passphrase(n: &str, lc: char) -> Failure {
+/// Spec §7 `verify` (spec PR 51; spec §18 item 11 (a)): a passphrase value
+/// for a seed other than seed L (`n` its position or letter), refused before
+/// any prompt, naming the `flag` that gave it (`--passphrase` for a value
+/// with no `passphrase_flag` entry).
+fn other_seed_passphrase(flag: &str, n: &str, lc: char) -> Failure {
     Failure::fail(format!(
-        "`--passphrase` names seed {n}, not seed {lc}: the parentage form takes seed {lc}'s passphrase only; give a seed that has a passphrase by its seat's plate or record in `--keys`, not in `--seeds`"
+        "`{flag}` names seed {n}, not seed {lc}: the parentage form takes seed {lc}'s passphrase only; give a seed that has a passphrase by its seat's plate or record in `--keys`, not in `--seeds`"
     ))
 }
 
@@ -199,10 +201,16 @@ pub(super) fn run(
     // before any prompt. One by letter is refused here; one by position
     // once `--seeds` is read, just below, which says whose it is.
     let passes = crate::app::create::seedrun::parse_passphrases(&a.passphrase)?;
-    for (k, _) in &passes {
+    // The flag that gave entry `i` (spec §18 item 8); none is `--passphrase`.
+    let flag_of = |i: usize| a.passphrase_flag.get(i).copied().unwrap_or("--passphrase");
+    for (i, (k, _)) in passes.iter().enumerate() {
         if let PassphraseKey::Letter(x) = k {
             if *x != l {
-                return Err(other_seed_passphrase(&letter_char(*x).to_string(), lc));
+                return Err(other_seed_passphrase(
+                    flag_of(i),
+                    &letter_char(*x).to_string(),
+                    lc,
+                ));
             }
         }
     }
@@ -215,10 +223,10 @@ pub(super) fn run(
     let mut seeds = a.seeds.read(r)?;
     seat::language_fold(&mut seeds, &[card], network, &keys, SeatVerb::Verify, r)?;
     let mut set = seeds.unwrap_or_default();
-    for (k, _) in &passes {
+    for (i, (k, _)) in passes.iter().enumerate() {
         if let PassphraseKey::Position(n) = k {
             if set.at_position(*n).map(Seed::letter) != Some(l) {
-                return Err(other_seed_passphrase(&n.to_string(), lc));
+                return Err(other_seed_passphrase(flag_of(i), &n.to_string(), lc));
             }
         }
     }
@@ -300,6 +308,8 @@ pub(super) fn run(
     // (after the refusals above and step (1)'s seed L check, before its
     // `--hot-parent-passphrase` and fingerprint checks), or `--passphrase`.
     let old = parent.clone();
+    // Whether the value came from a flag (item 11 (e)).
+    let given_by_flag = passes.len() == 1 && flag_of(0) != "--passphrase";
     match &passes[..] {
         [] if said_yes => {
             let first = io
@@ -318,15 +328,12 @@ pub(super) fn run(
         [] => {}
         [(_, pw)] => {
             parent = parent.with_passphrase(pw)?;
-            // A parent that fills no seat is asked once more, never a
-            // third time (§5c "Questions on stdin"; review r207 M-1).
-            if said_yes && parent.has_passphrase() && !fills(&parent) {
-                let again = io.ask_secret(&format!(
-                    "seed {lc}, the hot child's parent, fills no seat, so nothing on the card checks its passphrase: type it again:"
-                ))?
-                .ok_or_else(|| none_given(lc))?;
-                if !parent.passphrase_gives(&again) {
-                    return Err(differs(lc));
+            // A value is read once (spec §18 item 11 (c)): none is asked
+            // again, a parent that fills no seat included. Item 12's
+            // warning, for a value a flag gave, comes first (item 11 (b)).
+            if flag_of(0) != "--passphrase" {
+                if let Some(w) = mr_codec::seeds::passphrase_warning(parent.position(), pw) {
+                    r.warn_each(w);
                 }
             }
         }
@@ -387,8 +394,14 @@ pub(super) fn run(
                     fp_warned = true;
                     r.warn(if parent.has_passphrase() {
                         format!(
-                            "seed {lc} as given here, with the passphrase given, has master fingerprint {pfp}, but {}'s seat @{j} has letter {lc} with fingerprint {b}: if that is seed {lc}, the passphrase typed here is wrong, and the fingerprint this run prints for seed {lc} is not the one to keep; run this check again and type seed {lc}'s passphrase again",
-                            g.name
+                            "seed {lc} as given here, with the passphrase given, has master fingerprint {pfp}, but {}'s seat @{j} has letter {lc} with fingerprint {b}: if that is seed {lc}, the passphrase {} here is wrong, and the fingerprint this run prints for seed {lc} is not the one to keep; run this check again {}",
+                            g.name,
+                            if given_by_flag { "given" } else { "typed" },
+                            if given_by_flag {
+                                format!("with seed {lc}'s right passphrase")
+                            } else {
+                                format!("and type seed {lc}'s passphrase again")
+                            }
                         )
                     } else {
                         format!(
@@ -523,8 +536,14 @@ pub(super) fn run(
                         let b = sibling::real(g.fps.get(j).copied().flatten())?;
                         (*gl == l && b != pfp).then(|| {
                             format!(
-                                "seed {lc} as given here has master fingerprint {pfp}, but {}'s seat @{j} has letter {lc} with fingerprint {b}: if that is seed {lc}, the passphrase typed here is wrong; type it again; ",
-                                g.name
+                                "seed {lc} as given here has master fingerprint {pfp}, but {}'s seat @{j} has letter {lc} with fingerprint {b}: if that is seed {lc}, the passphrase {} here is wrong; {}; ",
+                                g.name,
+                                if given_by_flag { "given" } else { "typed" },
+                                if given_by_flag {
+                                    format!("run this check again with seed {lc}'s right passphrase")
+                                } else {
+                                    "type it again".to_owned()
+                                }
                             )
                         })
                     })

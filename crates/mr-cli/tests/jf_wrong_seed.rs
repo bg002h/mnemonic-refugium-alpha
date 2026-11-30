@@ -290,7 +290,7 @@ fn jf_verify_warnings_before_error() {
             .iter()
             .position(|l| {
                 l == &format!(
-                    "mr: seed 1 (letter A, fp {}) has the hot entry's parent letter, but its child 24/0 gives no seat's key: a wrong parent, a wrong passphrase, another card's seed of letter A, or a card minted from another child's record? drop it or fix it, and verify each card with the seeds of its own seats (`verify`, `member` and `address` take no passphrase yet: if seed 1 has one, leave it out and give the hot child's own words in its place); for a card minted from another child's record, or when the child's words are refused too, run the parentage check of the creator's closing checklist (its `mr verify` line with `--hot-record A/24/0`, run with every flag that line prints, `--hot-parent-passphrase` and the history values among them, and with the hot child's records (the hot device's, or child 24/0's from seed A's signer; the mint's transcript has them too, where it was kept)): it compares this card with child 24/0 of seed A, and a card that fails it is minted again",
+                    "mr: seed 1 (letter A, fp {}) has the hot entry's parent letter, but its child 24/0 gives no seat's key: a wrong parent, a wrong passphrase, another card's seed of letter A, or a card minted from another child's record? drop it or fix it, and verify each card with the seeds of its own seats; check the seed words and its passphrase (no passphrase was given), or give the hot child's own words in its place; for a card minted from another child's record, or when the child's words are refused too, run the parentage check of the creator's closing checklist (its `mr verify` line with `--hot-record A/24/0`, run with every flag that line prints, `--hot-parent-passphrase` and the history values among them, and with the hot child's records (the hot device's, or child 24/0's from seed A's signer; the mint's transcript has them too, where it was kept)): it compares this card with child 24/0 of seed A, and a card that fails it is minted again",
                     fp(&wrong)
                 )
             })
@@ -379,12 +379,15 @@ fn jf_address_wrong_seed_refused() {
 fn jf_export_wrong_seed_warns() {
     for fps in [true, false] {
         let fx = multi(fps);
-        let o = plated("export", &fx, &[&b2()], &[]);
+        let o = plated("export", &fx, &[&b2()], &["--accept-unconfirmed-seeds"]);
         code(&o, 0);
         has(
             &o,
             "warning: seat 1: seed 1 and plate 2 give different keys: the plate fills the seat",
         );
+        // Without fingerprints seed 1 is also tried at seat 1 as a stray
+        // fill that nothing checks (spec section 18 item 6).
+        assert_eq!(all(&o).contains(W6), !fps, "{}", all(&o));
         // The right seed: no such warning.
         let o = plated("export", &fx, &[&fx.owners[1].clone()], &[]);
         code(&o, 0);
@@ -548,7 +551,7 @@ fn jf_verify_hot_parent_named_letter_refused() {
     let s = seeds_arg(&[&wrong, &fx.owners[1]]);
     let f = fp(&wrong);
     let refusal = format!(
-        "seed 1 (letter A, fp {f}) has the hot entry's parent letter, but its child 24/0 gives no seat's key: a wrong parent, a wrong passphrase, another card's seed of letter A, or a card minted from another child's record? drop it or fix it, and verify each card with the seeds of its own seats (`verify`, `member` and `address` take no passphrase yet: if seed 1 has one, leave it out and give the hot child's own words in its place); for a card minted from another child's record, or when the child's words are refused too, run the parentage check of the creator's closing checklist (its `mr verify` line with `--hot-record A/24/0`, run with every flag that line prints, `--hot-parent-passphrase` and the history values among them, and with the hot child's records (the hot device's, or child 24/0's from seed A's signer; the mint's transcript has them too, where it was kept)): it compares this card with child 24/0 of seed A, and a card that fails it is minted again"
+        "seed 1 (letter A, fp {f}) has the hot entry's parent letter, but its child 24/0 gives no seat's key: a wrong parent, a wrong passphrase, another card's seed of letter A, or a card minted from another child's record? drop it or fix it, and verify each card with the seeds of its own seats; check the seed words and its passphrase (no passphrase was given), or give the hot child's own words in its place; for a card minted from another child's record, or when the child's words are refused too, run the parentage check of the creator's closing checklist (its `mr verify` line with `--hot-record A/24/0`, run with every flag that line prints, `--hot-parent-passphrase` and the history values among them, and with the hot child's records (the hot device's, or child 24/0's from seed A's signer; the mint's transcript has them too, where it was kept)): it compares this card with child 24/0 of seed A, and a card that fails it is minted again"
     );
     // One diagnosis of the wrong parent, the one that names the child's
     // letter (errata E52 R2-48).
@@ -639,7 +642,7 @@ fn jf_verify_sibling_same_letter_seed_text() {
         has(
             &o,
             &format!(
-                "mr: seed 4 (letter B, fp {f}) derives no seat's key: a wrong seed, a wrong passphrase, or another card's seed of letter B? drop it or fix it, and verify each card with the seeds of its own seats (`verify`, `member` and `address` take no passphrase yet: if seed 4 has one, leave it out and give its seat's mk1 plate with `--keys`)\n"
+                "mr: seed 4 (letter B, fp {f}) derives no seat's key: a wrong seed, a wrong passphrase, or another card's seed of letter B? drop it or fix it, and verify each card with the seeds of its own seats; check the seed words and its passphrase (no passphrase was given), or give its seat's mk1 plate with `--keys`\n"
             ),
         );
     }
@@ -666,7 +669,7 @@ fn jf_verify_sibling_same_letter_seed_text() {
         has(
             &o,
             &format!(
-                "mr: seed 3 (letter A, fp {}) has the hot entry's parent letter, but its child 24/0 gives no seat's key: a wrong parent, a wrong passphrase, another card's seed of letter A, or a card minted from another child's record? drop it or fix it, and verify each card with the seeds of its own seats (`verify`, `member` and `address` take no passphrase yet: if seed 3 has one, leave it out and give the hot child's own words in its place); for a card minted from another child's record, or when the child's words are refused too, run the parentage check of the creator's closing checklist (its `mr verify` line with `--hot-record A/24/0`, run with every flag that line prints, `--hot-parent-passphrase` and the history values among them, and with the hot child's records (the hot device's, or child 24/0's from seed A's signer; the mint's transcript has them too, where it was kept)): it compares this card with child 24/0 of seed A, and a card that fails it is minted again\n",
+                "mr: seed 3 (letter A, fp {}) has the hot entry's parent letter, but its child 24/0 gives no seat's key: a wrong parent, a wrong passphrase, another card's seed of letter A, or a card minted from another child's record? drop it or fix it, and verify each card with the seeds of its own seats; check the seed words and its passphrase (no passphrase was given), or give the hot child's own words in its place; for a card minted from another child's record, or when the child's words are refused too, run the parentage check of the creator's closing checklist (its `mr verify` line with `--hot-record A/24/0`, run with every flag that line prints, `--hot-parent-passphrase` and the history values among them, and with the hot child's records (the hot device's, or child 24/0's from seed A's signer; the mint's transcript has them too, where it was kept)): it compares this card with child 24/0 of seed A, and a card that fails it is minted again\n",
                 fp(&sibling)
             ),
         );
@@ -706,3 +709,6 @@ fn jf_create_unnamed_seed_refused_before_questions() {
         lacks(&o, "card:");
     }
 }
+
+/// Spec section 18 item 6's warning (architect P3 ruling).
+const W6: &str = "warning: nothing on this card checks these seeds: a wrong seed or passphrase gives descriptors that find nothing; check with `mr verify MR1_CARD --network testnet --seeds - --keys \"KEY_1\" \"KEY_2\"` (at its seeds prompt, THESE_SEEDS), KEY_1, KEY_2 and so on a record or plate for each seat those seeds fill, one quoted value each";

@@ -95,8 +95,8 @@ fn passphrases(a: &CreateRequest) -> Result<Vec<(PassphraseKey, Zeroizing<String
 
 /// The `--passphrase` values' syntax, as `create` parses them (also
 /// `verify`'s parentage form, spec PR 51): each value is never echoed.
-pub(crate) fn parse_passphrases(
-    values: &[String],
+pub(crate) fn parse_passphrases<S: AsRef<str>>(
+    values: &[S],
 ) -> Result<Vec<(PassphraseKey, Zeroizing<String>)>, Failure> {
     let mut out = Vec::with_capacity(values.len());
     for (k, v) in values.iter().enumerate() {
@@ -106,7 +106,7 @@ pub(crate) fn parse_passphrases(
                 crate::app::common::nth("--passphrase", k + 1)
             ))
         };
-        let (key, pass) = v.split_once('=').ok_or_else(bad)?;
+        let (key, pass) = v.as_ref().split_once('=').ok_or_else(bad)?;
         let key = key.trim();
         let key = if let Ok(n) = key.parse::<usize>() {
             PassphraseKey::Position(n)
@@ -122,6 +122,27 @@ pub(crate) fn parse_passphrases(
         out.push((key, Zeroizing::new(pass.to_owned())));
     }
     Ok(out)
+}
+
+/// The read verbs' seed options from their `passphrase` entries
+/// (`<n>=<passphrase>`, spec §18 item 8) and the flags that gave them;
+/// the refusal of an entry with no `--seeds` names its flag (item 3 (c)).
+pub(crate) fn read_options(
+    seeds_given: bool,
+    entries: &[Zeroizing<String>],
+    flags: &[&'static str],
+) -> Result<SeedOptions, Failure> {
+    if !seeds_given && !entries.is_empty() {
+        let flag = flags.first().copied().unwrap_or("--passphrase");
+        return Err(Failure::fail(format!(
+            "`{flag}`: no --seeds given; a passphrase belongs to a seed given with --seeds"
+        )));
+    }
+    Ok(SeedOptions {
+        passphrases: parse_passphrases(entries)?,
+        passphrase_flags: flags.to_vec(),
+        ..SeedOptions::default()
+    })
 }
 
 /// Reads `--seeds` in writer mode (spec §5c), its prints moved into the
