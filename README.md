@@ -2,6 +2,8 @@
 > needs much work and testing. Formats, commands and output may change without notice. Use it only with test seeds and
 > testnet/signet coins. This repository is a periodic snapshot of the development tree.
 
+**This copy is old and no longer updated. The current code is at <https://github.com/bg002h/mnemonic-refugium>.**
+
 # mnemonic-refugium
 
 Refugium: epoch-based deep cold storage wallet sets, and the `mr1` backup card
